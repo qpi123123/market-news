@@ -131,7 +131,7 @@ def add_amounts(items: list[dict], key: str, cache_path: Path, limit: int) -> in
         if d["type"] not in AMOUNT_TYPES:
             continue
         rc = d.get("rcpt", "")
-        if rc not in cache and fetched < limit:
+        if (rc not in cache or (cache[rc].get("v") != 2 and not cache[rc].get("amt"))) and fetched < limit:
             fetched += 1
             try:
                 raw = http_get(f"{DOC}?{urllib.parse.urlencode({'crtfc_key': key, 'rcept_no': rc})}", timeout=20, retries=1)
@@ -140,7 +140,12 @@ def add_amounts(items: list[dict], key: str, cache_path: Path, limit: int) -> in
                     for n in z.namelist()[:3]:
                         b = z.read(n)
                         text += b.decode("utf-8", "replace") if b[:200].lower().find(b"euc-kr") < 0 else b.decode("euc-kr", "replace")
-                cache[rc] = {**parse_amount(text), "date": d["date"]}
+                got = parse_amount(text)
+                cache[rc] = {**got, "date": d["date"], "v": 2}
+                if not got:   # 형식 확인용: 금액 근처 원문 조금 (공개 공시 문서)
+                    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
+                    i = max(plain.find("금액"), 0)
+                    cache[rc]["snip"] = d["type"] + " | " + plain[max(0, i - 80):i + 220]
             except Exception:
                 cache[rc] = {"date": d["date"], "err": 1}   # 원문 없음(거래소 공시 등) → 다시 시도 안 함
         a = cache.get(rc) or {}
