@@ -731,9 +731,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f7f4ed">
 <title>증시 뉴스 · {md(now)} {now:%H:%M}</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
@@ -1397,6 +1396,11 @@ body[data-scope="mom"] .mscore{color:var(--ink);background:rgba(58,53,47,calc(.0
 .fb-bar.seq{background:var(--ink2)}
 .arch a:hover{border-color:var(--ink2);color:var(--ink)}
 .info{color:var(--faint)}
+/* 글꼴: 전부 명조(Noto Serif KR)로 통일 */
+body,button,input,select,textarea{font-family:var(--serif)}
+body{letter-spacing:-.005em}
+.ti{letter-spacing:-.01em}
+.tm,.n,.mq,.bq,.pf b,.num,.b-cal,.fv,.wmeta,.updated,.shown{font-variant-numeric:tabular-nums lining-nums}
 @media (max-width:760px){
   #list,#fxlist{padding:2px 8px 14px}
   .row{padding:0 10px;margin-bottom:5px;border-radius:10px}

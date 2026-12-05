@@ -64,8 +64,8 @@ def save_snapshot(folder: Path, now: datetime, stories: list[Story]) -> None:
 
 
 ARCHIVE_CSS = """
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#191f28;font-family:"Pretendard Variable",Pretendard,-apple-system,
-"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14.5px;line-height:1.55;letter-spacing:-.01em}
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap");
+*{box-sizing:border-box}body{margin:0;background:#f3efe6;color:#2b2824;font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-size:14.5px;line-height:1.55;letter-spacing:-.01em}
 .wrap{max-width:920px;margin:0 auto;padding:24px 20px 60px}
 a{color:inherit}.back{color:#3182f6;text-decoration:none;font-size:13px}
 h1{font-size:22px;margin:8px 0 4px}.sub{color:#8b95a1;font-size:13px;margin:0 0 20px}
