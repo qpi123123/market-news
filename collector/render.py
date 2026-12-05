@@ -1412,9 +1412,9 @@ body{letter-spacing:-.005em}
 html,body{max-width:100%;overflow-x:clip}
 .bar-row{flex-wrap:wrap!important}
 .seg{flex:0 0 auto!important;min-width:0}
-.ctl{flex:1 1 600px!important;min-width:0;flex-wrap:nowrap!important;justify-content:flex-end}
+.ctl{flex:1 0 auto!important;min-width:auto!important;flex-wrap:nowrap!important;justify-content:flex-end}
 .ctl > *{flex-shrink:0}
-.search{flex:1 1 220px!important;min-width:150px!important;max-width:380px}
+.search{flex:1 0 200px!important;min-width:200px!important;max-width:none}
 .ctl input{min-width:0!important}
 .ctl select{flex:0 0 auto!important;max-width:none!important;width:auto;padding-left:12px!important;padding-right:30px!important;
   background-position:right 11px center!important}
@@ -1438,6 +1438,30 @@ html,body{max-width:100%;overflow-x:clip}
   .b-cal li{grid-template-columns:62px 42px minmax(0,1fr) auto}
 }
 @media (max-width:430px){ #catsel{display:none!important} }
+.fl-cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
+.bboard{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
+@media (max-width:400px){.fb{grid-template-columns:76px minmax(0,1fr) 34px 58px;gap:6px}}
+/* 태블릿·좁은 PC: 오른쪽 정보 칸 줄이기 */
+@media (min-width:761px) and (max-width:1100px){
+  .shown{display:none}
+  .search{flex:1 0 160px!important;min-width:160px!important}
+  .meta{grid-template-columns:minmax(0,120px) 30px}
+  .m-cat{display:none}
+  .frow .meta{grid-template-columns:auto 30px!important}
+  .frow .m-cat{display:block}
+  .frow .m-stock{display:none}
+}
+/* '새 기사 n건' 버튼: 좁은 화면에서는 아래쪽에 떠 있는 버튼으로 (상단 줄을 밀어내지 않게) */
+@media (max-width:900px){
+  .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f7f4ed!important}  /* 흐림 효과가 있으면 떠 있는 버튼이 바 안에 갇힘 */
+  #live{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;padding:9px 18px;font-size:13.5px;
+    box-shadow:0 6px 20px rgba(46,42,37,.25);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:480px){
+  .m-stock .sk{max-width:92px!important}
+  #newonly{padding:4px 7px!important}
+}
+@media (max-width:380px){ body[data-scope="mom"] .m-stock .sk{max-width:70px!important} }
 """
 
 JS = r"""
