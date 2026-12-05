@@ -48,6 +48,9 @@ jobs:
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TZ: Asia/Seoul
           # 15분 예약이면 빠른 갱신, 나머지 예약은 전체 수집, 수동 실행은 선택한 값
           COLLECT_MODE: ${{ (github.event.schedule == '15,30,45 23 * * 0-4' || github.event.schedule == '*/15 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode || 'full') }}

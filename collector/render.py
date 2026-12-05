@@ -140,6 +140,9 @@ def stock_chip(name: str, code: str, moves: dict) -> str:
 def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None) -> str:
     bucket_key, bucket_label = session_of(s.first_published)
     stocks = "".join(stock_chip(st[0], st[1], moves or {}) for st in s.stocks[:2])
+    if not s.stocks and s.related_stocks:   # 종목명 없는 테마 뉴스: 관련 종목 후보 (점선 칩)
+        n, c = s.related_stocks[0]
+        stocks = stock_chip(n, c, moves or {}).replace('class="sk"', 'class="sk cand" data-cand="후보"', 1)
     catalyst = next((r[4:].split(",")[0] for r in s.mom_reasons if r.startswith("촉매: ")), "")
     cat_tag = f'<span class="cat">{escape(catalyst)}</span>' if catalyst and s.momentum >= MOM_MIN else ""
     old = s.days_old >= OLD_NEWS_DAYS
@@ -200,7 +203,76 @@ def panel_data(s: Story) -> dict:
 HEAT = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#5598e7", "#3987e5", "#256abf", "#184f95"]
 
 
-def render_flow(log: dict, dates: list, now: datetime) -> str:
+def render_disclosures(disclosures: list[dict], moves: dict) -> str:
+    """모멘텀 보기 맨 위: 오늘 주요 공시 (OpenDART)."""
+    if not disclosures:
+        return ""
+    good = [d for d in disclosures if d["sign"] > 0][:10]
+    bad = [d for d in disclosures if d["sign"] < 0][:6]
+    other = [d for d in disclosures if d["sign"] == 0][:6]
+
+    def li(d):
+        m = moves.get(d["code"])
+        pct = ""
+        if m and m.get("pct") is not None:
+            cls = "up" if m["pct"] > 0 else "down" if m["pct"] < 0 else ""
+            pct = f'<i class="{cls}">{m["pct"]:+.1f}%</i>'
+        sign = {1: "pos", -1: "neg", 0: "neu"}[d["sign"]]
+        return (f'<li><span class="dt {sign}">{escape(d["type"])}</span><b>{escape(d["name"])}</b>{pct}'
+                f'<a href="{escape(safe_url(d["url"]))}" target="_blank" rel="noopener">{escape(d["title"])}</a>'
+                f'<small>{d["date"][4:6]}/{d["date"][6:]} · {escape(d["market"])}</small></li>')
+    cols = "".join(f'<div><h3>{t}</h3><ul>{"".join(li(d) for d in ds)}</ul></div>'
+                   for t, ds in (("호재성", good), ("주의", bad), ("기타 주요", other)) if ds)
+    return (f'<section id="disc" class="disc" hidden><h2>오늘 주요 공시 <small>OpenDART · 어제 장 마감 후~오늘 · '
+            f'등락률은 직전 거래일 대비 지연 시세</small></h2><div class="disc-cols">{cols}</div></section>')
+
+
+def render_brief(brief: dict | None, now: datetime) -> str:
+    if not brief:
+        return ('<section id="brief" class="brief" hidden><p class="fl-note">아직 브리핑 없음 — '
+                'Groq 키가 있으면 아침 전체 수집(06:30·08:00) 때 만들어짐.</p></section>')
+    stale = brief["date"] != now.date().isoformat()
+    head = (f'<h2>아침 브리핑 <small>{brief["date"][5:].replace("-", "/")} {brief["at"]} · '
+            f'AI 작성(수집 기사만 근거) · 참고용{" · 오늘 브리핑 아님" if stale else ""}</small></h2>')
+    secs = []
+    for sec in brief["sections"]:
+        lines = "".join(
+            f'<li>{escape(l["text"])}' + "".join(f' <button class="ref" type="button" data-ref="{escape(r)}">근거</button>' for r in l["refs"][:2])
+            + "</li>" for l in sec["lines"])
+        secs.append(f'<div class="b-sec"><h3>{escape(sec["title"])}</h3><ul>{lines}</ul></div>')
+    return f'<section id="brief" class="brief" hidden>{head}{"".join(secs)}</section>'
+
+
+def render_perf(perf: dict | None) -> str:
+    perf = perf or {}
+    if not perf.get("days"):
+        return ('<div class="fl-card"><h2>모멘텀 성과</h2><p class="fl-note">아직 기록 없음 — 매일 장 마감 후 모멘텀 상위 10개 재료의 '
+                '종목과 가격을 기록하고, 다음 거래일·3거래일 뒤 수익률을 채움.</p></div>')
+
+    def stat(label, st):
+        if not st:
+            return f'<div class="pf"><small>{label}</small><b>결과 대기</b></div>'
+        cls = "up" if st["avg"] > 0 else "down" if st["avg"] < 0 else ""
+        ex = f'<span>코스닥 대비 {st["excess"]:+.2f}%p</span>' if st.get("excess") is not None else ""
+        return (f'<div class="pf"><small>{label}</small><b class="{cls}">{st["avg"]:+.2f}%</b>'
+                f'<span>적중률 {st["hit"]}% · {st["n"]}건</span>{ex}</div>')
+    cats = "".join(f'<tr><td>{escape(c)}</td><td class="num">{st["n"]}</td>'
+                   f'<td class="num {"up" if st["avg"] > 0 else "down"}">{st["avg"]:+.2f}%</td><td class="num">{st["hit"]}%</td></tr>'
+                   for c, st in perf.get("cats", []))
+    rec = "".join(
+        f'<tr><td>{r["date"][5:].replace("-", "/")}</td><td>{escape(r["name"])}{" <small>후보</small>" if r.get("related") else ""}</td>'
+        f'<td class="ti2" title="{escape(r["title"])}">{escape(r["title"])}</td>'
+        + "".join(f'<td class="num {"up" if r.get(k, 0) > 0 else "down" if r.get(k, 0) < 0 else ""}">'
+                  f'{(f"{r[k]:+.1f}%") if k in r else "–"}</td>' for k in ("ret1", "ret3")) + "</tr>"
+        for r in perf.get("recent", [])[:20])
+    return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}일 · 장 마감 후 상위 10개 재료 · 매수 추천 아님, 지표 검증용</small></h2>'
+            f'<div class="pf-row">{stat("다음 거래일", perf.get("ret1"))}{stat("3거래일 뒤", perf.get("ret3"))}</div>'
+            + (f'<h3 class="pf-h">촉매별 다음 거래일 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th>건</th><th>평균</th><th>적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
+            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th>+1일</th><th>+3일</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
+            + '</div>')
+
+
+def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None) -> str:
     from datetime import timedelta
     today = now.date()
     days = [today - timedelta(days=i) for i in range(13, -1, -1)]          # 최근 14일
@@ -271,7 +343,11 @@ def render_flow(log: dict, dates: list, now: datetime) -> str:
             f'<span class="hm-k">· 0건</span><span class="hm-k"><i class="nd"></i> 기록 없음</span></div>')
 
     archive = "".join(f'<a href="archive/{d}.html">{d[5:7]}/{d[8:10]}</a>' for d in dates[:60]) or "아직 없음"
-    return (f'<section id="flow" hidden><p class="fl-note">테마별 주식 관련 뉴스 건수 기록 · {n_days}일째 '
+    return (f'<section id="flow" hidden>{render_perf(perf)}'
+            f'<div class="fl-card"><h2>내 피드백 <small>기사 패널의 👍/👎 — 판별 기준 개선용</small></h2>'
+            f'<p class="fl-note" id="fbcount">아직 없음</p><button id="fbexport" class="pill" type="button">피드백 파일 내려받기</button>'
+            f'<p class="fl-note">내려받은 파일을 Claude에게 주면 AI 판별·모멘텀 기준을 고치는 데 씀. 이 브라우저에만 저장됨.</p></div>'
+            f'<p class="fl-note">테마별 주식 관련 뉴스 건수 기록 · {n_days}일째 '
             f'(하루 마지막 수집 기준). 테마는 키워드 사전 기준. 칸에 마우스를 올리면 건수 표시.</p>'
             f'<div class="fl-card"><h2>이번 주 테마 변화</h2>{weekly}</div>'
             f'<div class="fl-card"><h2>최근 14일 테마 흐름</h2>{heat}</div>'
@@ -311,7 +387,9 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                 n_articles: int, n_ai: int, now: datetime, window_hours: int,
                 stock_list: list[dict] | None = None, theme_log: dict | None = None,
                 archive_dates: list[str] | None = None,
-                mode: str = "full", summaries: dict | None = None, moves: dict | None = None) -> str:
+                mode: str = "full", summaries: dict | None = None, moves: dict | None = None,
+                theme_map: dict | None = None, disclosures: list | None = None, perf: dict | None = None,
+                brief: dict | None = None) -> str:
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related][:STAR_N]}
     ids = {id(s): story_id(s) for s in stories}
@@ -330,7 +408,9 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
         d = panel[ids[id(s)]]
         d["mom"] = s.momentum if s.momentum >= MOM_MIN else 0
         d["mom_reasons"] = s.mom_reasons if s.momentum >= MOM_MIN else []
-        d["moves"] = {c: (moves or {})[c] for _, c, _ in s.stocks if c in (moves or {})}
+        codes = [c for _, c, _ in s.stocks] + [c for _, c in s.related_stocks]
+        d["moves"] = {c: (moves or {})[c] for c in codes if c in (moves or {})}
+        d["cands"] = [[n, c] for n, c in s.related_stocks]
     data = json.dumps(panel, ensure_ascii=False).replace("</", "<\\/")
     names = json.dumps(sorted({s["name"] for s in (stock_list or [])}), ensure_ascii=False).replace("</", "<\\/")
 
@@ -364,11 +444,12 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     <button id="mk" class="mk" type="button" title="시장 지표 펼치기">{market_button(quotes)}</button>
     <nav class="seg" id="scope">
       <button class="on" data-scope="mom" type="button" title="테마주 단기 모멘텀 재료 (촉매·신선도·종목·테마 급증·AI 판단)">모멘텀<span>{n_mom:,}</span></button>
+      <button data-scope="brief" type="button" title="AI 아침 브리핑 (수집 기사 기반)">브리핑</button>
       <button data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
       <button data-scope="dom" type="button">국내 전체<span>{n_dom:,}</span></button>
       <button data-scope="world" type="button">해외 핵심<span>{len(world)}</span></button>
       <button data-scope="watch" type="button">관심<span id="watchcount">0</span></button>
-      <button data-scope="flow" type="button">테마 흐름</button>
+      <button data-scope="flow" type="button" title="모멘텀 성과·테마 흐름·지난 날짜">복기</button>
     </nav>
     <div class="ctl">
       <input id="q" type="search" placeholder="종목·키워드·언론사 검색">
@@ -397,12 +478,14 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 
 <div class="wrap open">
   <main>
+    {render_disclosures(disclosures or [], moves or {})}
+    {render_brief(brief, now)}
     <div id="list">{rows}</div>
     <div id="world" hidden>
       <p class="wnote">여러 언론사가 다룬 해외 뉴스 중 분쟁·테러·정치·외교·경제 비중과 AI 중요도로 고른 상위 {len(world)}건. 요약은 언론사 기사 앞부분.</p>
       <div class="wgrid">{world_cards}</div>
     </div>
-    {render_flow(theme_log or {}, archive_dates or [], now)}
+    {render_flow(theme_log or {}, archive_dates or [], now, perf)}
     <p class="empty" id="empty" hidden>조건에 맞는 뉴스 없음</p>
     {render_info(statuses, n_articles, n_ai, stories, now, window_hours)}
   </main>
@@ -611,6 +694,39 @@ main{min-width:0}
 .p-moves{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .p-moves span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .p-moves-note{display:block;color:var(--faint);font-size:11.5px;margin-top:4px}
+.sk.cand{background:#fff;border:1px dashed #a8c8ff;color:var(--sub)}
+.sk.cand::before{content:attr(data-cand) " ";font-weight:500;color:var(--faint);font-size:11px}
+.row.fb-down .ti{color:var(--faint);text-decoration:line-through;text-decoration-color:#d0d5dc}
+.p-fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.fbb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
+.fbb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.disc{padding:12px 20px 4px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.disc h2{font-size:14px;margin:0 0 8px}.disc h2 small,.brief h2 small,.fl-card h2 small{font-size:11.5px;color:var(--faint);font-weight:400;margin-left:6px}
+.disc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 20px}
+.disc h3{font-size:12px;color:var(--faint);margin:2px 0 4px}
+.disc ul{list-style:none;margin:0 0 8px;padding:0}
+.disc li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.disc li b{font-weight:700}.disc li i{font-style:normal;font-weight:700;font-size:12px}
+.disc li a{color:var(--sub);text-decoration:none;flex:1 1 100%;font-size:12.5px}.disc li a:hover{color:var(--accent)}
+.disc li small{color:var(--faint);font-size:11px}
+.dt{font-size:11.5px;font-weight:700;border-radius:5px;padding:0 6px}
+.dt.pos{background:#ffeef0;color:#d22030}.dt.neg{background:#e8f3ff;color:#1b64da}.dt.neu{background:var(--soft2);color:var(--sub)}
+.brief{padding:18px 20px;max-width:900px}
+.brief h2{font-size:17px;margin:0 0 12px}
+.b-sec{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.b-sec h3{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.b-sec ul{margin:0;padding-left:18px}.b-sec li{font-size:14.5px;line-height:1.75;color:#333d4b}
+.ref{border:0;background:var(--soft2);color:var(--sub);border-radius:5px;font-size:11px;padding:0 6px;cursor:pointer;vertical-align:1px}
+.ref:hover{background:var(--accent-soft);color:var(--accent)}
+.pf-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+.pf{background:var(--soft);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.pf small{color:var(--faint);font-size:12px}.pf b{font-size:22px;font-variant-numeric:tabular-nums}
+.pf span{font-size:12px;color:var(--sub)}
+.pf-h{font-size:13px;color:var(--sub);margin:12px 0 4px}
+.pf-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.pf-t th,.pf-t td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.pf-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.pf-t .ti2{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
 .p-sum{background:linear-gradient(180deg,#f3f8ff,#fff);border:1px solid #d6e6ff;border-radius:12px;padding:12px 16px;margin:0 0 18px}
 .p-sum h3{color:var(--accent)!important;margin:0 0 6px!important}
 .p-sum h3 small{color:var(--faint);font-weight:400;margin-left:8px}
@@ -740,6 +856,27 @@ JS = r"""
   const base = new Set(seen.base);
   if (base.size) rows.forEach(r => { if (!base.has(r.dataset.id)) r.classList.add('new'); });
 
+  // ---- 피드백 ----
+  const fb = load('mn_fb', {});
+  function applyFb() {
+    rows.forEach(r => r.classList.toggle('fb-down', fb[r.dataset.id]?.v === 'down'));
+    const n = Object.keys(fb).length, up = Object.values(fb).filter(x => x.v === 'up').length;
+    const c = document.getElementById('fbcount');
+    if (c) c.textContent = n ? `👍 ${up} · 👎 ${n - up} (총 ${n}건)` : '아직 없음 — 기사 패널 아래 👍/👎를 눌러주세요';
+  }
+  document.addEventListener('click', e => {
+    if (e.target.id === 'fbexport') {
+      const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), feedback: fb }, null, 1)], { type: 'application/json' });
+      const a = el('a', { href: URL.createObjectURL(blob), download: `market-news-feedback-${new Date().toISOString().slice(0, 10)}.json` });
+      document.body.append(a); a.click(); a.remove();
+    }
+    const ref = e.target.closest('.ref');
+    if (ref) {
+      const it = items.find(x => x.dataset.id === ref.dataset.ref);
+      if (it) openPanel(it); else toast('해당 기사는 지금 목록에 없음');
+    }
+  });
+
   // ---- 관심종목 ----
   let watch = load('mn_watch', []);
   const dl = $('stocknames');
@@ -825,6 +962,20 @@ JS = r"""
     parts.push(d.lead ? el('p', { class: 'p-lead' }, d.lead)
                       : el('p', { class: 'p-none' }, '이 기사는 수집 소스에서 본문 요약을 제공하지 않음. 아래 원문에서 확인.'));
 
+    if (d.cands && d.cands.length) {
+      const box = el('div', { class: 'p-box' });
+      box.append(el('h3', {}, '관련 종목 후보 (뉴스 동반 언급 기준 · 추정)'));
+      const s = el('div', { class: 'p-stocks' });
+      d.cands.forEach(([name, code]) => {
+        const m = d.moves[code];
+        const a = el('a', { href: `https://finance.naver.com/item/main.naver?code=${code}`, target: '_blank', rel: 'noopener' }, name);
+        if (m && m.pct != null) a.append(el('small', { class: m.pct > 0 ? 'up' : m.pct < 0 ? 'down' : '' }, `${m.pct > 0 ? '+' : ''}${m.pct.toFixed(1)}%`));
+        s.append(a);
+      });
+      box.append(s);
+      box.append(el('small', { class: 'p-moves-note' }, '기사에 종목명은 없음. 같은 테마 기사에 자주 함께 나온 종목을 보여주는 것이라 실제 수혜 여부는 확인 필요.'));
+      parts.push(box);
+    }
     if (d.stocks.length) {
       const box = el('div', { class: 'p-box' });
       {
@@ -858,6 +1009,20 @@ JS = r"""
       src.append(el('a', { class: 'open', href: d.url, target: '_blank', rel: 'noopener' }, '원문 열기 ↗'));
     }
     parts.push(src);
+
+    // 👍/👎 피드백 (이 브라우저에만 저장, '복기'에서 파일로 내려받기)
+    const fbBox = el('div', { class: 'p-fb' });
+    fbBox.append(el('span', {}, '이 기사, 쓸모 있었나요?'));
+    [['up', '👍 쓸모 있음'], ['down', '👎 별로']].forEach(([v, label]) => {
+      const b = el('button', { type: 'button', class: 'fbb' + (fb[id]?.v === v ? ' on' : '') }, label);
+      b.addEventListener('click', () => {
+        if (fb[id]?.v === v) delete fb[id];
+        else fb[id] = { v, t: d.title, mom: d.mom || 0, rel: d.related, at: new Date().toISOString() };
+        save('mn_fb', fb); applyFb(); openPanel(item);
+      });
+      fbBox.append(b);
+    });
+    parts.push(fbBox);
 
     pbody.replaceChildren(...parts);
     $('close').hidden = false; panel.scrollTop = 0;
@@ -934,9 +1099,11 @@ JS = r"""
   }
   function render() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const isWorld = scope === 'world', isFlow = scope === 'flow';
-    wrap.classList.toggle('open', !isFlow); panel.hidden = isFlow;
-    list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld; $('flow').hidden = !isFlow;
+    const isWorld = scope === 'world', isBrief = scope === 'brief', isFlow = scope === 'flow' || isBrief;
+    wrap.classList.toggle('open', scope !== 'flow'); panel.hidden = scope === 'flow';
+    list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
+    $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief;
+    if ($('disc')) $('disc').hidden = scope !== 'mom';
     $('chiprow').hidden = isWorld || isFlow;
     theme.disabled = isWorld || isFlow; sort.disabled = isWorld || isFlow || scope === 'mom'; q.disabled = isFlow;
 
@@ -999,6 +1166,7 @@ JS = r"""
   window.addEventListener('resize', setBarH);
   setMarket(load('mn_market', false));
   applyWatch();
+  applyFb();
   emptyPanel();
 
   // ---- 새 버전 확인: 열어둔 페이지가 3분마다 version.json을 보고, 새 기사가 있으면 안내 ----

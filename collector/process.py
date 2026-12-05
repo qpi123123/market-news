@@ -38,6 +38,8 @@ class Story:
     stock_related: bool = False  # 주식 관련 판별 결과
     stocks: list[tuple[str, str, str]] = field(default_factory=list)  # (종목명, 종목코드, 업종)
     ai: dict | None = None       # AI 판별 결과 {"rel", "imp", "wcat", "mom"}
+    related_stocks: list[tuple[str, str]] = field(default_factory=list)  # 관련 종목 후보 (themestocks.py)
+    novelty: tuple | None = None                          # (며칠 전, 비슷한 예전 제목) — novelty.py
     momentum: float = 0.0                                 # 단기 모멘텀 점수 (momentum.py)
     mom_reasons: list[str] = field(default_factory=list)  # 모멘텀 근거
     world_cats: list[str] = field(default_factory=list)  # 해외 뉴스 분류

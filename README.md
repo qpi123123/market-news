@@ -34,6 +34,14 @@
 2. 저장소 Secrets에 `ECOS_API_KEY` 등록
 - 국고채 3년·10년 일별 금리(전 영업일 기준)가 시장 지표 '금리' 칸에 표시됨. 키가 없으면 "ECOS_API_KEY 없음".
 
+### (권장) 주요 공시 — OpenDART 무료
+https://opendart.fss.or.kr → 인증키 신청 → Secrets `DART_API_KEY`. 모멘텀 탭 위에 오늘 주요 공시 카드가 생기고, 공시 난 종목 기사에 가산점.
+
+### (선택) 텔레그램 알림
+1. 텔레그램 @BotFather → `/newbot` → 토큰 받기
+2. 만든 봇에게 아무 메시지 보내기 → 브라우저에서 `https://api.telegram.org/bot<토큰>/getUpdates` → `"chat":{"id":숫자}` 확인
+3. Secrets에 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` 등록 → 아침 브리핑·강한 모멘텀 재료 알림
+
 ### (선택) 네이버 뉴스 검색 추가
 네이버 API를 같이 쓰면 검색어당 최대 300건까지 받아 누락이 줄어듦. 현재 한시적 무료, 유료 전환 가능성 있음.
 1. https://www.ncloud.com 가입 → 콘솔 → Services → Application Services → **NAVER API HUB**

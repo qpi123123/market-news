@@ -29,6 +29,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
 from ai import classify  # noqa: E402
 from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa: E402
+from briefing import make_briefing, notify  # noqa: E402
+from carry import site_url  # noqa: E402
+from dart import fetch_disclosures  # noqa: E402
+from novelty import mark_rehash  # noqa: E402
+from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
+from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
@@ -80,13 +86,35 @@ def main() -> None:
                              deadline=time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"] * 2 / 3))
     summaries, sum_status = summarize(stories, ids, ROOT / "data" / "summary_cache.json", quick, deadline=ai_deadline)
     statuses.append(sum_status)
+    # 테마-종목 사전 (전체 수집 때만 갱신) → 종목명 없는 테마 뉴스에 관련 종목 후보
+    data = ROOT / "data"
+    ts_path = data / "theme_stocks.json"
+    if quick and ts_path.exists():
+        theme_map = json.loads(ts_path.read_text(encoding="utf-8"))["map"]
+    else:
+        theme_map = update_map(ts_path, data / "archive", stories, ids, stock_list, now)
+    attach_related(stories, theme_map)
+    # 재탕 재료 표시 (지난 14일 기록과 비교) + 주요 공시
+    n_rehash = mark_rehash(stories, data / "history.json", now)
+    statuses.append(SourceStatus("새 재료 판정 (지난 14일 비교)", True, n_rehash, f"비슷한 재료가 이미 있던 사건 {n_rehash}건"))
+    disclosures, disc_status = fetch_disclosures(now)
+    statuses.append(disc_status)
     # 단기 모멘텀 (테마 급증은 지난 기록과 비교) + 거론 종목 등락률
-    themes_path = ROOT / "data" / "themes.json"
+    themes_path = data / "themes.json"
     prev_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
     stock_markets = {st["code"]: st["market"] for st in stock_list}
-    score_momentum(stories, prev_log, stock_markets, now)
-    moves, move_status = stock_moves(stories, stock_markets)
+    score_momentum(stories, prev_log, stock_markets, now, disclosures)
+    moves, move_status = stock_moves(stories, stock_markets, disclosures)
     statuses.append(move_status)
+    # 모멘텀 성과 추적: 지난 기록 채점(전체 수집 때) + 오늘 상위 10개 기록
+    if not quick:
+        statuses.append(evaluate(data / "picks", now))
+        save_picks(data / "picks", now, stories, moves, stock_markets)
+    perf = picks_summary(data / "picks")
+    # 아침 브리핑 + 텔레그램
+    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick)
+    statuses.append(brief_status)
+    statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
@@ -98,7 +126,8 @@ def main() -> None:
     archive_dates = build_archive_pages(ROOT / "data" / "archive", ROOT / "docs" / "archive")
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
-                       theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves)
+                       theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
+                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief)
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

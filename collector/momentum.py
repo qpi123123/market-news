@@ -38,7 +38,12 @@ NEGATIVE = ["하한가", "급락", "유상증자", "횡령", "배임", "거래�
 PROMO = re.compile(r"고래사냥|적중|대박|예감|투자본부|내일장|월요일에 선택|이 종목은|종목은\?|추천주|급등주 공개|무료 공개|리딩|수익률 \d+%|매수 타이밍|top\s*\d|TOP\s*\d")
 
 
-def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[str, str], now: datetime) -> None:
+def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[str, str], now: datetime,
+                   disclosures: list[dict] | None = None) -> None:
+    # 종목별 오늘 공시 (호재·악재)
+    disc: dict[str, list[dict]] = {}
+    for d in disclosures or []:
+        disc.setdefault(d["code"], []).append(d)
     # 테마 급증: 오늘(주식 관련 사건 기준) vs 지난 7일 평균
     today = {}
     for s in stories:
@@ -64,6 +69,9 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         kosdaq = [st[0] for st in s.stocks if stock_markets.get(st[1]) == "코스닥"]
         surge = [t for t in s.themes if t in hot]
         ai_mom = (s.ai or {}).get("mom", 0)
+        related = [r[0] for r in s.related_stocks] if not s.stocks else []
+        good_disc = [(st[0], d["type"]) for st in s.stocks for d in disc.get(st[1], []) if d["sign"] > 0]
+        bad_disc = [(st[0], d["type"]) for st in s.stocks for d in disc.get(st[1], []) if d["sign"] < 0]
 
         score = (
             2.5 * min(len(cats), 3)
@@ -74,9 +82,12 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             + 2.5 * ai_mom
             + 0.5 * min(len(s.outlets), 6)
             - 1.5 * len(negs)
+            + (0.5 if related else 0)                  # 종목명은 없지만 테마 관련 종목 후보가 있음 (추정이라 작게)
+            - (4 if s.novelty else 0)                  # 며칠 전에 비슷한 재료가 이미 나옴
+            + (3 if good_disc else 0) - (2 if bad_disc else 0)
         )
-        # 재료 근거(촉매 단어·테마 급증·AI 강한 판단)가 하나도 없으면 모멘텀으로 보지 않음
-        if not (cats or surge or ai_mom >= 2):
+        # 재료 근거(촉매 단어·테마 급증·AI 최고점(3)·호재 공시)가 하나도 없으면 모멘텀으로 보지 않음
+        if not (cats or surge or ai_mom >= 3 or good_disc):
             continue
         s.momentum = round(score, 1)
         if cats:
@@ -85,12 +96,20 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             s.mom_reasons.append(f"새 재료 (첫 보도 {int(hours)}시간 전)" if hours >= 1 else "새 재료 (1시간 이내)")
         if kosdaq:
             s.mom_reasons.append("코스닥 개별 종목: " + ", ".join(kosdaq[:3]))
+        if good_disc:
+            s.mom_reasons.append("같은 종목 공시: " + ", ".join(f"{n} {t}" for n, t in good_disc[:2]))
+        if related:
+            s.mom_reasons.append("관련 종목 후보(뉴스 동반 언급): " + ", ".join(related))
         if surge:
             s.mom_reasons.append("테마 뉴스 급증: " + ", ".join(surge))
         if ai_mom:
             s.mom_reasons.append(f"AI 판단 단기 반응 가능성 {ai_mom}/3")
         if negs:
             s.mom_reasons.append("주의 단어: " + ", ".join(negs[:3]))
+        if bad_disc:
+            s.mom_reasons.append("주의 공시: " + ", ".join(f"{n} {t}" for n, t in bad_disc[:2]))
+        if s.novelty:
+            s.mom_reasons.append(f"비슷한 재료가 {s.novelty[0]}일 전에도 보도됨 (재탕 가능성)")
 
 
 def _quote(code: str, market: str):
@@ -101,15 +120,19 @@ def _quote(code: str, market: str):
                   "at": f"{q.as_of.month}/{q.as_of.day} {q.as_of:%H:%M}" if q.as_of else ""}
 
 
-def stock_moves(stories: list[Story], stock_markets: dict[str, str]) -> tuple[dict, SourceStatus]:
-    """모멘텀 상위 사건에 거론된 종목의 등락률."""
+def stock_moves(stories: list[Story], stock_markets: dict[str, str],
+                disclosures: list[dict] | None = None) -> tuple[dict, SourceStatus]:
+    """모멘텀 상위 사건에 거론된 종목(+관련 종목 후보, 호재 공시 종목)의 등락률."""
     codes = []
     for s in sorted(stories, key=lambda s: s.momentum, reverse=True):
-        for _, code, _ in s.stocks[:2]:
+        for code in [st[1] for st in s.stocks[:2]] + [r[1] for r in s.related_stocks[:1]]:
             if code not in codes:
                 codes.append(code)
         if len(codes) >= MAX_PRICE_LOOKUPS:
             break
+    for d in (disclosures or [])[:12]:
+        if d["code"] not in codes:
+            codes.append(d["code"])
     with ThreadPoolExecutor(max_workers=4) as pool:
         moves = {c: m for c, m in pool.map(lambda c: _quote(c, stock_markets.get(c, "")), codes) if m}
     return moves, SourceStatus("거론 종목 등락률 (Yahoo, 지연 시세)", bool(moves) or not codes, len(moves),
