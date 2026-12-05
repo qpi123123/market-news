@@ -384,7 +384,8 @@ def render_calendar(calendar: list, now: datetime) -> str:
     """미국 경제지표·FOMC 공식 일정 (한국 시간) — 규칙 표시, AI 안 거침."""
     rows = [e for e in calendar if e["imp"] >= 1][:10]
     if not rows:
-        return ""
+        return ('<div class="b-sec"><h3>일정 <small>한국 시간 · 공식 일정표 · 8일 이내</small></h3>'
+                '<p class="fl-note">확인된 주요 일정 없음</p></div>')
     wd = "월화수목금토일"
     items = []
     for e in rows:
@@ -393,7 +394,7 @@ def render_calendar(calendar: list, now: datetime) -> str:
         stars = "●" * e["imp"] + "○" * (3 - e["imp"])
         items.append(f'<li class="i{e["imp"]}"><span class="cd">{day}</span><span class="ct">{at:%H:%M}</span>'
                      f'<b>{escape(e["ko"])}</b><span class="ci" title="시장 영향 {e["imp"]}/3">{stars}</span></li>')
-    return ('<div class="b-sec"><h3>미국 지표·이벤트 일정 <small>한국 시간 · 미 경제분석국·인구조사국·연준 공식 일정표 · 8일 이내</small></h3>'
+    return ('<div class="b-sec"><h3>일정 <small>미국 지표·FOMC · 한국 시간 · 미 경제분석국·인구조사국·연준 공식 일정표 · 8일 이내</small></h3>'
             f'<ul class="b-cal">{"".join(items)}</ul></div>')
 
 
@@ -415,11 +416,11 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
             out.append(f'<li>{escape(l["text"])}{refs}</li>')
         return "".join(out)
 
-    def ai_sec(title, sub=""):
+    def ai_sec(title, sub="", show=None):
         lines = sections.get(title)
         if not lines:
             return ""
-        return f'<div class="b-sec"><h3>{escape(title)}{f" <small>{sub}</small>" if sub else ""}</h3><ul>{lines_html(lines)}</ul></div>'
+        return f'<div class="b-sec"><h3>{escape(show or title)}{f" <small>{sub}</small>" if sub else ""}</h3><ul>{lines_html(lines)}</ul></div>'
 
     if brief:
         stale = brief["date"] != now.date().isoformat()
@@ -427,7 +428,11 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
                 + (" · 오늘 브리핑 아님" if stale else ""))
     else:
         meta = "AI 문장은 아침 전체 수집(06:30·08:00) 때 생성 · 숫자·재료·공시는 지금 기준"
-    head = f'<div class="b-head"><h2>모닝 브리핑 <span>{when}</span></h2><p>{meta}</p></div>'
+    off = (brief or {}).get("off", now.weekday() >= 5)
+    nxt = (brief or {}).get("next")
+    nxt_txt = f'{int(nxt[5:7])}/{int(nxt[8:10])}' if nxt else ""
+    title = "주말 정리" if off else "모닝 브리핑"
+    head = f'<div class="b-head"><h2>{title} <span>{when}</span></h2><p>{meta}</p></div>'
 
     concl = sections.get("한 줄 결론")
     concl_html = ""
@@ -435,7 +440,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
         concl_html = f'<div class="b-concl"><small>한 줄 결론</small><p>{escape(concl[0]["text"])}</p></div>'
 
     board = render_brief_board(quotes)
-    board_html = f'<div class="b-sec"><h3>간밤 시장 <small>직전 종가 대비 · 지연 시세</small></h3>{board}</div>' if board else ""
+    board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>직전 종가 대비 · 지연 시세</small></h3>{board}</div>' if board else ""
 
     # 간밤 해외: AI 요약 + 국내 미보도 원문
     fx_html = ""
@@ -446,7 +451,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     us = sections.get("간밤 해외") or []
     us_html = ""
     if us or fx_html:
-        us_html = (f'<div class="b-sec"><h3>간밤 해외</h3>{"<ul>" + lines_html(us) + "</ul>" if us else ""}{fx_html}</div>')
+        us_html = (f'<div class="b-sec"><h3>{"지난 미국장·해외" if off else "간밤 해외"}</h3>{"<ul>" + lines_html(us) + "</ul>" if us else ""}{fx_html}</div>')
 
     mom_html = ""
     if mom:
@@ -469,15 +474,16 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
         disc_html = ('<div class="b-sec"><h3>공시 하이라이트 <small>전자공시(DART) 최근 · 호재성 / 주의</small></h3><ul class="b-disc">'
                      + "".join(li(d, "up") for d in good) + "".join(li(d, "down") for d in bad) + "</ul></div>")
 
-    empty = "" if brief else ('<p class="fl-note">AI 문장(결론·간밤 해외·체크포인트·일정·리스크)은 아직 없음 — '
+    empty = "" if brief else ('<p class="fl-note">AI 문장(결론·간밤 해외·체크포인트·리스크)은 아직 없음 — '
                               'Groq 키가 있으면 아침 전체 수집 때 만들어짐.</p>')
     body = (head + concl_html + board_html + render_sector_signals(quotes) + us_html
-            + ai_sec("오늘 국내 체크포인트") + mom_html + disc_html
-            + render_calendar(calendar or [], now) + ai_sec("일정", "AI가 고른 핵심 · 기사·공식 일정 근거")
+            + ai_sec("오늘 국내 체크포인트", f"{nxt_txt} 장 기준" if off and nxt_txt else "",
+                     show="다음 거래일 체크포인트" if off else None) + mom_html + disc_html
+            + render_calendar(calendar or [], now)
             + ai_sec("리스크") + empty)
     # 예전 형식(v1) 브리핑 섹션도 보여줌
     for title in sections:
-        if title not in ("한 줄 결론", "간밤 해외", "오늘 국내 체크포인트", "일정", "리스크"):
+        if title not in ("한 줄 결론", "간밤 해외", "오늘 국내 체크포인트", "일정", "리스크"):   # 예전 AI '일정'은 안 보임
             body += ai_sec(title)
     return f'<section id="brief" class="brief" hidden>{body}</section>'
 
@@ -1572,7 +1578,18 @@ body{background-image:none}
 .gbtn:active,.pill:active,.icon-btn:active,.mk:active,.fbb:active,.empty button:active,.p-src a.open:active{transform:scale(.95)}
 .pill,.icon-btn,.mk,.fbb,.p-src a.open{transition:transform .2s var(--ease),background-color .2s}
 #live{transition:background-color .2s}  /* 떠 있는 버튼 위치(transform)는 즉시 바뀌게 */
-@media (max-width:400px){ #refresh{display:none!important} }  /* 휴대폰은 당겨서 새로고침이 있으니 검색창에 자리 양보 */
+@media (max-width:400px){ #refresh{display:none!important} }
+/* 마우스를 올린 줄·키보드로 고른 줄이 바로 보이게 (흰 바탕에서 옅은 회색은 안 보였음) */
+@media (hover:hover){
+  #list .row:hover,#fxlist .row:hover{background-color:#eeeef2}
+  .wcard:hover{background:#fafafc}
+}
+#list .row.sel,#fxlist .row.sel{background-color:#e4e4ea}
+.row.sel::after{display:block!important;content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--ink)}
+.row.sel .ti{color:var(--ink)!important}
+.wcard.sel{box-shadow:0 0 0 2px var(--ink)!important}
+.row,.wcard{scroll-margin-top:calc(var(--bar-h,92px) + 40px);scroll-margin-bottom:24px}
+  /* 휴대폰은 당겨서 새로고침이 있으니 검색창에 자리 양보 */
 /* ---- 기사 목록: 묶음 목록 (흰 그릇 하나 + 가는 구분선) ---- */
 #list,#fxlist{padding:6px 16px 22px}
 .div,.fx-h{background:#f5f5f7;border:0;padding:16px 8px 7px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--faint)}

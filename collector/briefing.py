@@ -23,11 +23,14 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 2   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 3   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
-SYSTEM = """너는 증권사 PB에게 아침마다 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
+SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
-문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 사실 하나와 그 의미(국내 영향) 하나. 미사여구 금지.
+'매수 기회', '추격 매수', '담아', '비중 확대' 같은 매매 권유 표현은 절대 쓰지 않는다. 관찰할 점만 쓴다.
+날짜: 맨 위 '오늘' 날짜를 기준으로 한다. 입력에 없는 날짜·요일은 절대 쓰지 않는다. 날짜를 모르면 쓰지 않는다.
+문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
+환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
 각 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다 (숫자만 근거면 번호 생략 가능).
 출력 형식 (다른 말 없이, 제목 그대로):
 ## 한 줄 결론
@@ -35,9 +38,8 @@ SYSTEM = """너는 증권사 PB에게 아침마다 시황 메일을 쓰는 리�
 ## 간밤 해외
 - 3~4개. 미국 증시 결과와 원인, 그게 국내 어느 업종에 어떤 영향인지까지
 ## 오늘 국내 체크포인트
-- 3~5개. 오늘 장에서 지켜볼 업종·테마·재료와 이유. 해외 원문 중 국내 미보도 재료가 있으면 우선
-## 일정
-- 주어진 '공식 일정'과 뉴스에 나온 국내 일정 중 오늘~이번 주 시장에 중요한 것 2~4개와 왜 중요한지 (없으면 '확인된 주요 일정 없음')
+- 3~5개. 다음 국내 거래일 장에서 지켜볼 업종·테마·재료와 이유. 해외 원문 중 국내 미보도 재료가 있으면 우선.
+  주말·휴장일이면 '간밤', '오늘 장' 대신 '지난 미국장', '다음 거래일'로 쓴다
 ## 리스크
 - 1~2개. 하락 요인·주의할 점"""
 
@@ -76,9 +78,61 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
     return "\n".join(lines), refs
 
 
+# 한국거래소 휴장일 (주말 제외). 연초에 다음 해 날짜를 추가할 것.
+KRX_HOLIDAYS = {"2026-12-25", "2026-12-31", "2027-01-01"}
+WD = "월화수목금토일"
+CAL_DAYS = 8   # 화면 일정표(8일 이내)와 같은 범위
+
+# 매매 권유로 읽히는 표현 → 문장째 버림
+BANNED = re.compile(r"추격 ?매수|매수 ?기회|매도 ?기회|저가 ?매수|매수 ?(?:추천|권유|유효|관점)|담아|비중 ?(?:확대|축소)|"
+                    r"사야|팔아야|매수하|매도하|진입 ?(?:기회|시점)")
+
+
+def is_trading_day(d) -> bool:
+    return d.weekday() < 5 and d.isoformat() not in KRX_HOLIDAYS
+
+
+def next_trading_day(now: datetime):
+    """지금 이후 처음 열리는 국내 장 날짜 (오늘 15:30 전이면 오늘)."""
+    d = now.date()
+    if is_trading_day(d) and (now.hour, now.minute) < (15, 30):
+        return d
+    d += timedelta(days=1)
+    while not is_trading_day(d):
+        d += timedelta(days=1)
+    return d
+
+
+def _today_text(now: datetime) -> str:
+    nd = next_trading_day(now)
+    off = "" if is_trading_day(now.date()) else " · 오늘은 국내 휴장일(주말·공휴일)"
+    return (f"오늘: {now:%Y-%m-%d}({WD[now.weekday()]}) {now:%H:%M} 한국 시간{off}\n"
+            f"다음 국내 거래일: {nd:%Y-%m-%d}({WD[nd.weekday()]})\n\n")
+
+
+DATE_MD = re.compile(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일|(?<![\d.])(\d{1,2})/(\d{1,2})(?![\d/])")
+DATE_M = re.compile(r"(?<!\d)(\d{1,2})\s*월")   # "4월 8~12일" 같은 범위도 달로 걸러냄
+
+
+def _dates_in(text: str) -> tuple[set, set]:
+    md = set()
+    for m in DATE_MD.finditer(text):
+        a, b = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        if 1 <= int(a) <= 12 and 1 <= int(b) <= 31:
+            md.add((int(a), int(b)))
+    months = {int(x) for x in DATE_M.findall(text) if 1 <= int(x) <= 12}
+    return md, months
+
+
+def _bad_date(line: str, allowed_md: set, allowed_m: set) -> bool:
+    """입력(오늘·일정·기사)에 없는 날짜나 달이 나오면 True."""
+    md, months = _dates_in(line)
+    return any(x not in allowed_md for x in md) or any(m not in allowed_m for m in months)
+
+
 def _calendar_text(calendar: list[dict] | None, now: datetime) -> str:
-    """공식 일정(한국 시간) 중 중요도 2 이상, 4일 이내 → 프롬프트 몇 줄."""
-    rows = [e for e in (calendar or []) if e["imp"] >= 2 and e["at"] <= now + timedelta(days=4)][:8]
+    """공식 일정(한국 시간) 중 중요도 2 이상, 8일 이내 → 프롬프트 몇 줄."""
+    rows = [e for e in (calendar or []) if e["imp"] >= 2 and e["at"] <= now + timedelta(days=CAL_DAYS)][:8]
     if not rows:
         return ""
     wd = "월화수목금토일"
@@ -104,13 +158,18 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
     want = not quick and (now.hour in MORNING_HOURS or not fresh_today)
-    key = os.environ.get("GROQ_API_KEY", "")
+    key = os.environ.get("GROQ_API_KEY", "") or os.environ.get("GEMINI_API_KEY", "")
     if not want or not key or not config.AI_ENABLED:
         why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", True, 0, why), False
     items, refs = _items(stories, ids, fx, fx_ids)
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n{_calendar_text(calendar, now)}뉴스:\n{items}"}]
+    user = f"{_today_text(now)}시장 숫자: {_quotes_text(quotes)}\n\n{_calendar_text(calendar, now)}뉴스:\n{items}"
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+    allowed_md, allowed_m = _dates_in(user)
+    for d in (now.date(), next_trading_day(now)):
+        allowed_md.add((d.month, d.day)); allowed_m.add(d.month)
+    allowed_m |= {m for m, _ in allowed_md}
+    dropped = {"권유 표현": 0, "입력에 없는 날짜": 0}
     try:
         text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
@@ -127,14 +186,26 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             body = line.lstrip("-•* ").strip()
             nums = [int(x) for x in re.findall(r"\[(\d+)\]", body)]
             text = re.sub(r"\s*\[[^\]]*\]", "", body).strip()   # [3], [시장 숫자] 같은 표시 제거
+            if text and cur["title"] == "일정":   # 일정은 공식 일정표로 코드가 직접 보여줌 → AI 문장 안 씀
+                continue
+            if text and BANNED.search(text):
+                dropped["권유 표현"] += 1
+                continue
+            if text and _bad_date(text, allowed_md, allowed_m):
+                dropped["입력에 없는 날짜"] += 1
+                continue
             if text:
                 cur["lines"].append({"text": text, "refs": [refs[n] for n in nums if n in refs]})
     if not sections:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "형식 이상 — 이전 브리핑 유지"), False
-    brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION}
+    sections = [sec for sec in sections if sec["lines"]]
+    nd = next_trading_day(now)
+    brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
+             "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": dropped}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
-    return brief, SourceStatus("AI 아침 브리핑 (Groq)", True, 1, f"{now:%H:%M} 생성"), True
+    cut = " · ".join(f"{k} {v}문장 제외" for k, v in dropped.items() if v)
+    return brief, SourceStatus("AI 아침 브리핑 (Groq)", True, 1, f"{now:%H:%M} 생성" + (f" · {cut}" if cut else "")), True
 
 
 # ---------------------------------------------------------------------------
