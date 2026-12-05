@@ -19,7 +19,12 @@ REFRESH_DAYS = 7
 SHORT_NAME_ALLOW = {"기아", "한화", "효성", "농심", "풍산", "한샘", "동서", "SK", "LG", "KT", "GS", "LS", "CJ", "DL", "HL"}
 # 세 글자 이상이지만 일반 단어로 자주 쓰여 오탐이 나는 이름
 NAME_STOPLIST = {"디지털", "인터넷", "에이스", "유니온", "미래산업", "대한제당"}
-SPORTS = re.compile(r"감독|연승|연패|세트|프로야구|프로농구|프로배구|K리그|홈경기|원정|득점|선발|우승|\d+-\d+")
+SPORTS = re.compile(r"감독|연승|연패|세트|프로야구|프로농구|프로배구|K리그|V리그|KOVO|KBL|KBO|홈경기|원정|득점|선발|우승"
+                    r"|완승|완패|진땀승|역전승|블로킹|\d+-\d+")
+# 드라마·서비스 이름 등과 겹치는 종목: 제목에 증시 문맥이 있을 때만 종목으로 봄
+AMBIGUOUS = {"덱스터", "오로라", "레이", "노을"}
+MARKET_CTX = re.compile(r"주가|주식|증시|상장|코스닥|코스피|공시|수주|실적|매출|영업이익|특징주|상한가|하한가|급등|급락|목표가"
+                        r"|신고가|투자|계약|인수|합병|공급|자사주|배당|증자|시총|株|↑|↓")
 
 
 CACHE_VERSION = 2  # 업종 추가
@@ -93,4 +98,6 @@ class StockMatcher:
         if not self.pattern or SPORTS.search(text):  # 스포츠 기사의 구단 이름(현대건설 배구단 등) 제외
             return []
         found = dict.fromkeys(m.group(0) for m in self.pattern.finditer(text))
+        if not MARKET_CTX.search(text):
+            found = {n: None for n in found if n not in AMBIGUOUS}
         return [(n, self.codes[n], self.industry.get(self.codes[n], "")) for n in found]

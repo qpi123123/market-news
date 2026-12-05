@@ -34,6 +34,14 @@ CATALYSTS = {
 }
 NEGATIVE = ["하한가", "급락", "유상증자", "횡령", "배임", "거래정지", "상장폐지", "감사의견", "불성실공시", "소송", "실패", "철회"]
 
+# 짧은 촉매 단어는 다른 단어 안에 든 경우 무시 ('무인수상정'의 '인수', '인수위', '자승인' 등)
+_BOUNDED = {"인수", "승인", "지정", "선정", "특허", "수주", "임상", "출시", "독점", "예산", "수혜", "납품", "양산"}
+_CAT_RE = {w: re.compile(rf"(?<![가-힣]){re.escape(w)}(?!위|인계|자)" if w in _BOUNDED else re.escape(w)) for w in CATALYSTS}
+# 국내 종목 없이 미국 종목만 다룬 기사 (미국장 분야에서 보여주고, 국내 단기 모멘텀에서는 뺌)
+US_ONLY = re.compile(r"美\s*특징주|미국 ?특징주|\[GAM\]|뉴욕증시|개장\s?전|시간외|나스닥|월가")
+# 칼럼·사설·훈계형 제목
+OPINION = re.compile(r"\[(?:칼럼|사설|시론|기고|데스크|기자수첩|오피니언|논단|시평)|마라[…\.\"'”’]*$|마라…|말아야")
+
 # 종목 추천 홍보성 기사(방송·리딩 광고)는 모멘텀에서 제외
 PROMO = re.compile(r"고래사냥|적중|대박|예감|투자본부|내일장|월요일에 선택|이 종목은|종목은\?|추천주|급등주 공개|무료 공개|리딩|수익률 \d+%|매수 타이밍|top\s*\d|TOP\s*\d")
 
@@ -60,10 +68,12 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
 
     for s in stories:
         s.momentum, s.mom_reasons = 0.0, []
-        if not s.stock_related or PROMO.search(s.lead.title):
+        if not s.stock_related or PROMO.search(s.lead.title) or OPINION.search(s.lead.title):
+            continue
+        if not s.stocks and US_ONLY.search(s.lead.title):
             continue
         text = " ".join(a.title for a in s.articles[:6])
-        cats = list(dict.fromkeys(label for word, label in CATALYSTS.items() if kw.find(text, [word])))
+        cats = list(dict.fromkeys(label for word, label in CATALYSTS.items() if _CAT_RE[word].search(text)))
         negs = kw.find(text, NEGATIVE)
         hours = (now - s.first_published).total_seconds() / 3600
         kosdaq = [st[0] for st in s.stocks if stock_markets.get(st[1]) == "코스닥"]
@@ -110,6 +120,17 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             s.mom_reasons.append("주의 공시: " + ", ".join(f"{n} {t}" for n, t in bad_disc[:2]))
         if s.novelty:
             s.mom_reasons.append(f"비슷한 재료가 {s.novelty[0]}일 전에도 보도됨 (재탕 가능성)")
+
+    # 같은 종목·같은 촉매 재료가 제목이 달라 여러 사건으로 나뉜 경우 → 보도 많은 사건 하나만 모멘텀에 남김
+    # (1곳짜리 '어떤 회사길래' 같은 제목보다 여러 매체가 다룬 사실 위주 제목이 대표가 되게)
+    seen: set[tuple[str, str]] = set()
+    for s in sorted((s for s in stories if s.momentum > 0), key=lambda s: (-len(s.outlets), -s.momentum)):
+        cat = next((r[4:].split(",")[0].strip() for r in s.mom_reasons if r.startswith("촉매: ")), "")
+        keys = {(st[1], cat) for st in s.stocks[:2]} if cat and s.stocks else set()
+        if keys & seen:
+            s.momentum, s.mom_reasons = 0.0, []
+            continue
+        seen |= keys
 
 
 def _quote(code: str, market: str):

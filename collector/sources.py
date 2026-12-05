@@ -81,6 +81,7 @@ def clean_text(raw: str) -> str:
     for _ in range(2):  # 일부 매체는 &amp;quot; 처럼 두 번 인코딩됨
         text = html.unescape(text)
     text = re.sub(r"<[^>]+>", " ", text)
+    text = text.translate(str.maketrans({"＇": "'", "＂": '"', "｀": "'", "`": "'"}))   # 전각·백틱 따옴표 통일
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -93,8 +94,12 @@ def strip_dateline(text: str) -> str:
 def lead_text(text: str, limit: int = 420) -> str:
     """패널에 보여줄 기사 앞부분 (몇 문장)."""
     text = strip_dateline(text)
+    text = re.sub(r"([다요음])\.(?=[가-힣A-Za-z\"“‘'])", r"\1. ", text)   # 했다.트럼프 → 했다. 트럼프
     if len(text) <= limit:
-        return text
+        if re.search(r"[.!?…\"”'’)]\s*$", text):
+            return text
+        end = max(text.rfind("다. "), text.rfind("다.\""), text.rfind("다.”"), text.rfind("다."))
+        return text[: end + 2] if end > len(text) * 0.4 else text.rstrip() + "…"   # 매체가 RSS에서 문장 중간에 자른 경우
     cut = text[:limit]
     end = max(cut.rfind("다. "), cut.rfind("다."))
     return cut[: end + 2] if end > limit * 0.5 else cut.rstrip() + "…"

@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
-from process import Story
+from process import Story, is_noise
 from sources import KST, SourceStatus, http_get
 
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
@@ -98,7 +98,7 @@ def _call(key: str, model: str, batch: list[tuple[str, str]], low_reasoning: boo
 
 def _apply(s: Story, r: dict) -> None:
     s.ai = r
-    s.stock_related = r["rel"]
+    s.stock_related = r["rel"] and not is_noise(s)
     if s.is_world:
         s.world_score += 3.0 * r["imp"]
         if r["wcat"] and r["wcat"] not in s.world_cats:

@@ -17,7 +17,7 @@ from sources import KST, Article
 # (2026-11-22 실측: 같은 사건은 7개 이상·30~64% 겹침, 다른 사건은 3개 이하)
 MIN_SHARED = 6
 MIN_OVERLAP = 0.35
-STRONG_SHARED, STRONG_OVERLAP = 8, 0.6   # 이만큼 겹치면 주어가 달라도 같은 사건
+STRONG_SHARED, STRONG_OVERLAP = 8, 0.8   # 거의 같은 제목이면 주어가 달라도 같은 사건 (0.6은 수출의 탑 수상 기사끼리 묶임)
 # 며칠 전 사건과 같은지(= 'N일 전 재료') 판정은 훨씬 엄격하게. 매일 비슷한 문구로 나오는 기사
 # (환율 기준가, 마감, 사이드카, 기름값 N주째 등)가 예전 사건으로 잘못 이어지는 것 방지.
 HISTORY_MIN_SHARED = 10
@@ -153,6 +153,21 @@ class SimilarIndex:
 # ---------------------------------------------------------------------------
 # 단계별 처리
 # ---------------------------------------------------------------------------
+PHOTO = re.compile(r"^\s*[\[【(](?:포토|사진|화보|영상|포토뉴스|카드뉴스|그래픽)[^\]】)]*[\]】)]")
+NOISE = re.compile(
+    r"^\s*[\[【](?:부고|인사|부음|게시판|오늘의 ?운세|운세|날씨|내주날씨|주말날씨|오늘 날씨|알림|사고|정정|바로잡습니다)[\]】]"
+    r"|V리그|K리그|KBO|KBL|KOVO|프로야구|프로농구|프로배구|\d+연승|\d+연패|진땀승|완승|역전승|홈런|LPGA|PGA투어|EPL|챔피언스리그"
+    r"|호우(?:주의보|경보|특보)|강풍(?:주의보|경보)|풍랑(?:주의보|경보)|대설(?:주의보|경보)|건조(?:주의보|경보)|빙판길|눈비 가능성")
+
+
+def is_noise(s: "Story") -> bool:
+    """스포츠·날씨·부고·사진만 있는 사건 → 주식 관련에서 뺌 (종목이 직접 거론되면 예외)."""
+    titles = [a.title for a in s.articles[:5]]
+    if all(PHOTO.search(t) for t in titles):
+        return not s.stocks
+    return bool(NOISE.search(s.lead.title)) and not s.stocks
+
+
 def is_ai_written(a: Article) -> bool:
     """AI·로봇 자동 작성 기사 여부 (config.AI_ARTICLE_MARKERS)."""
     text = f"{a.title} {a.summary} {a.author}"
@@ -185,7 +200,15 @@ def group_stories(articles: list[Article]) -> list[Story]:
         texts[match] += " " + _norm(a.title)
         index.add(grams, key=match)  # 묶음 안 모든 제목과 비교되도록 전부 등록
 
-    return [Story(articles=g, first_published=g[0].published, latest_published=g[-1].published) for g in groups]
+    out = []
+    for g in groups:
+        first, last = g[0].published, g[-1].published
+        # [포토]·[영상] 기사가 먼저 나왔으면 첫 일반 기사를 대표로 (대표 제목이 사진 설명이 되지 않게)
+        body = [a for a in g if not PHOTO.search(a.title)]
+        if body and body[0] is not g[0]:
+            g = [body[0]] + [a for a in g if a is not body[0]]
+        out.append(Story(articles=g, first_published=first, latest_published=last))
+    return out
 
 
 def apply_history(stories: list[Story], path: Path, now: datetime) -> None:
@@ -227,7 +250,7 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
         or bool(s.themes)
         or any(c != "issue" for c in s.categories)
         or len(s.outlets) >= BIG_ISSUE_OUTLETS
-    )
+    ) and not is_noise(s)
 
     title_text = " ".join(a.title for a in s.articles[:5])
     hours_since = (now - s.latest_published).total_seconds() / 3600
