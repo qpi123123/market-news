@@ -75,8 +75,11 @@ def main() -> None:
 
     stories, n_ai = process(articles, ROOT / "data" / "history.json", now, StockMatcher(stock_list))
     ids = {id(s): story_id(s) for s in stories}
-    statuses.append(classify(stories, ids, ROOT / "data" / "ai_cache.json"))
-    summaries, sum_status = summarize(stories, ids, ROOT / "data" / "summary_cache.json", quick)
+    ai_deadline = time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"]
+    # 판별이 시간의 2/3까지, 요약은 남은 시간
+    statuses.append(classify(stories, ids, ROOT / "data" / "ai_cache.json",
+                             deadline=time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"] * 2 / 3))
+    summaries, sum_status = summarize(stories, ids, ROOT / "data" / "summary_cache.json", quick, deadline=ai_deadline)
     statuses.append(sum_status)
     statuses.append(fill_leads(stories))
     flows, flow_status = collect_flows(now, ROOT / "data" / "flows.json")

@@ -105,7 +105,7 @@ def _apply(s: Story, r: dict) -> None:
             s.world_cats.insert(0, r["wcat"])
 
 
-def classify(stories: list[Story], ids: dict[int, str], cache_path: Path) -> SourceStatus:
+def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadline: float = float("inf")) -> SourceStatus:
     """stories에 AI 판별 결과를 반영. ids: id(story) → 사건 id."""
     if not config.AI_ENABLED:
         return SourceStatus("AI 판별 (Groq)", True, error="꺼짐 — 키워드 규칙 사용")
@@ -132,6 +132,8 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path) -> Sou
         error = "GROQ_API_KEY 없음 — 새 기사는 키워드 규칙 사용"
     elif pending:
         for n, i in enumerate(range(0, min(len(pending), BATCH * MAX_REQUESTS), BATCH)):
+            if time.time() + PAUSE > deadline:      # 시간 상한 → 다음 실행에서 이어서
+                break
             if n:
                 time.sleep(PAUSE)
             batch = pending[i:i + BATCH]

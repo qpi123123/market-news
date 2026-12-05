@@ -68,7 +68,8 @@ def _call(key: str, model: str, title: str, body: str, low_reasoning: bool = Tru
     return [b for b in bullets if b][:4]
 
 
-def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick: bool) -> tuple[dict, SourceStatus]:
+def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick: bool,
+              deadline: float = float("inf")) -> tuple[dict, SourceStatus]:
     """반환: ({사건 id: [요약 문장]}, 상태)"""
     now = datetime.now(KST)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
@@ -87,7 +88,11 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
     key, model = os.environ["GROQ_API_KEY"], config.AI_MODELS[0]
     done, skipped, error = 0, 0, ""
     low_reasoning = True
+    out_of_time = 0
     for n, s in enumerate(targets):
+        if time.time() + PAUSE > deadline:          # 시간 상한 → 남은 건 다음 실행에서
+            out_of_time = len(targets) - n
+            break
         direct = next((a for a in s.articles if a.via != "구글"), None)
         if direct is None:          # 구글 경유 링크만 있으면 본문을 받을 수 없음
             skipped += 1
@@ -134,6 +139,8 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
     note = f"새로 {done}건 요약 · 저장된 요약 {len(result) - done}건 사용"
     if skipped:
         note += f" · 본문을 못 받아 건너뜀 {skipped}건"
+    if out_of_time:
+        note += f" · 시간 상한으로 {out_of_time}건은 다음 실행에서"
     if error:
         note += f" · {error}"
     return result, SourceStatus("AI 요약 (Groq)", True, len(result), note)
