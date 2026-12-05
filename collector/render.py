@@ -174,6 +174,39 @@ def render_world_card(s: Story, sid: str, now: datetime, rank: int) -> str:
     )
 
 
+def render_fx_row(s: Story, sid: str, now: datetime) -> str:
+    """해외 원문 한 줄: 시각 · 매체 · 번역 제목 · 테마 · 보도 수."""
+    ai = s.ai or {}
+    imp = ai.get("imp", 0)
+    theme = ai.get("theme", "")
+    search = escape(" ".join([ai.get("ko", ""), s.lead.title, ai.get("sum", ""), *s.outlets, theme]).lower())
+    return (
+        f'<div class="row frow{" top" if imp >= 2 else ""}" data-id="{sid}" data-time="{s.first_published.timestamp():.0f}" '
+        f'data-imp="{imp}" data-search="{search}">'
+        f'<span class="tm" title="첫 보도 {md(s.first_published)} {s.first_published:%H:%M} (KST)">{short_time(s.first_published, now)}</span>'
+        f'<span class="src">{escape(s.lead.outlet)}</span>'
+        f'<span class="ti" title="{escape(s.lead.title)}">{escape(ai.get("ko") or s.lead.title)}</span>'
+        f'<span class="meta"><span class="m-stock">{f"<span class=sk>{escape(theme)}</span>" if theme else ""}</span>'
+        f'<span class="m-cat">{"<span class=cat>중요</span>" if imp >= 2 else ""}</span>'
+        f'<span class="n">{len(s.outlets)}곳</span></span></div>'
+    )
+
+
+def fx_panel_data(s: Story) -> dict:
+    ai = s.ai or {}
+    direct = next((a for a in s.articles if a.via != "구글"), None)
+    src = direct or s.lead
+    return {
+        "fx": 1, "title": ai.get("ko") or s.lead.title, "title_en": s.lead.title, "sum": ai.get("sum", ""),
+        "lead_en": (s.lead_text or s.summary or "")[:300],
+        "first": f"{md(s.first_published)} {s.first_published:%H:%M}", "outlets": s.outlets,
+        "theme": ai.get("theme", ""), "imp": ai.get("imp", 0), "rel": ai.get("rel", False),
+        "url": safe_url(src.url), "outlet": src.outlet, "via_google": direct is None,
+        "arts": [[a.outlet, f"{md(a.published)} {a.published:%H:%M}", a.title, safe_url(a.url)] for a in s.articles[:12]],
+        "more": max(0, len(s.articles) - 12),
+    }
+
+
 def panel_data(s: Story) -> dict:
     # 원문 링크: 구글 경유 주소보다 언론사 직접 주소를 우선
     direct = next((a for a in s.articles if a.via != "구글"), None)
@@ -404,6 +437,14 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     world_cards = "".join(render_world_card(s, ids[id(s)], now, i + 1) for i, s in enumerate(world))
 
     panel = {ids[id(s)]: panel_data(s) for s in stories}
+    # 해외 원문: 번역된 것 중 국내 증시 영향(rel) 또는 중요도 2 이상만 (국내 목록과 완전히 분리)
+    fx = sorted([f for f in (foreign or []) if f.ai and (f.ai.get("rel") or f.ai.get("imp", 0) >= 2)],
+                key=lambda f: f.first_published, reverse=True)
+    fx_pending = sum(1 for f in (foreign or []) if not f.ai)
+    fx_ids = {id(f): story_id(f) for f in fx}
+    fx_rows = "".join(render_fx_row(f, fx_ids[id(f)], now) for f in fx)
+    for f in fx:
+        panel[fx_ids[id(f)]] = fx_panel_data(f)
     for sid, bullets in (summaries or {}).items():
         if sid in panel:
             panel[sid]["ai_sum"] = bullets
@@ -446,13 +487,24 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     <span class="logo">증시 뉴스</span>
     <button id="mk" class="mk" type="button" title="시장 지표 펼치기">{market_button(quotes)}</button>
     <nav class="seg" id="scope">
-      <button class="on" data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
-      <button data-scope="mom" type="button" title="테마주 단기 모멘텀 재료 (촉매·신선도·종목·테마 급증·AI 판단)">모멘텀<span>{n_mom:,}</span></button>
-      <button data-scope="brief" type="button" title="AI 아침 브리핑 (수집 기사 기반)">브리핑</button>
-      <button data-scope="dom" type="button">국내 전체<span>{n_dom:,}</span></button>
-      <button data-scope="world" type="button">해외 핵심<span>{len(world)}</span></button>
-      <button data-scope="watch" type="button">관심<span id="watchcount">0</span></button>
-      <button data-scope="flow" type="button" title="모멘텀 성과·테마 흐름·지난 날짜">복기</button>
+      <div class="grp" data-group="kr">
+        <button class="gbtn on" type="button" data-group="kr">국내 <b class="gsub">주식 관련</b><i class="gcaret">▾</i></button>
+        <div class="gmenu" hidden>
+          <button data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
+          <button data-scope="mom" type="button" title="테마주 단기 모멘텀 재료">모멘텀<span>{n_mom:,}</span></button>
+          <button data-scope="dom" type="button">국내 전체<span>{n_dom:,}</span></button>
+          <button data-scope="watch" type="button">관심 종목<span id="watchcount">0</span></button>
+        </div>
+      </div>
+      <div class="grp" data-group="fx">
+        <button class="gbtn" type="button" data-group="fx">해외 <b class="gsub">원문 속보</b><i class="gcaret">▾</i></button>
+        <div class="gmenu" hidden>
+          <button data-scope="fx" type="button" title="영문 원문 기계 번역 · 국내 증시 영향 있는 것만">원문 속보<span>{len(fx):,}</span></button>
+          <button data-scope="world" type="button" title="국내 언론이 정리한 해외 핵심 20건">핵심 정리<span>{len(world)}</span></button>
+        </div>
+      </div>
+      <button class="gbtn" data-scope="brief" type="button" title="AI 아침 브리핑 (수집 기사 기반)">브리핑</button>
+      <button class="gbtn" data-scope="flow" type="button" title="모멘텀 성과·테마 흐름·지난 날짜">복기</button>
     </nav>
     <div class="ctl">
       <label class="search"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="q" type="search" placeholder="종목·키워드 검색"></label>
@@ -485,6 +537,10 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     {render_disclosures(disclosures or [], moves or {})}
     {render_brief(brief, now)}
     <div id="list">{rows}</div>
+    <div id="foreign" hidden>
+      <p class="wnote">영문 원문 제목을 AI가 번역(기계 번역)한 것 · 국내 증시 영향이 있거나 중요도 높은 것만 · 최신순{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}. 유료 매체(로이터·블룸버그·WSJ 등)는 제목만.</p>
+      <div id="fxlist">{fx_rows or '<p class="empty">아직 번역된 해외 원문 없음 — 다음 수집 때 채워짐</p>'}</div>
+    </div>
     <div id="world" hidden>
       <p class="wnote">여러 언론사가 다룬 해외 뉴스 중 분쟁·테러·정치·외교·경제 비중과 AI 중요도로 고른 상위 {len(world)}건. 요약은 언론사 기사 앞부분.</p>
       <div class="wgrid">{world_cards}</div>
@@ -784,6 +840,30 @@ main{min-width:0}
 .info tr.fail td{color:var(--up)}
 
 
+/* ---------- 2단 탭 ---------- */
+#scope{overflow:visible!important}
+.grp{position:relative}
+.gbtn{border:0;background:none;border-radius:9px;padding:5px 12px;font-size:13.5px;cursor:pointer;color:var(--sub);font-weight:500;white-space:nowrap}
+.gbtn:hover:not(.on){color:var(--text)}
+.gbtn.on{background:var(--bg);color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(0,27,55,.08),0 2px 8px rgba(0,27,55,.06)}
+.gsub{font-weight:700;color:var(--accent);margin-left:4px}
+.gbtn:not(.on) .gsub{color:var(--faint);font-weight:500}
+.gcaret{font-style:normal;font-size:10px;color:var(--faint);margin-left:4px;display:inline-block;transition:transform .12s}
+.grp.open .gcaret{transform:rotate(180deg)}
+.gmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:170px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 10px 30px rgba(0,27,55,.12);padding:5px}
+.gmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;background:none;
+  border-radius:8px;padding:8px 10px;font-size:13.5px;cursor:pointer;color:var(--text);text-align:left}
+.gmenu button:hover{background:var(--soft)}
+.gmenu button.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.gmenu button span{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}
+/* 해외 원문 */
+#foreign{padding:0}
+#foreign .wnote{padding:10px 20px 6px;margin:0}
+.frow{grid-template-columns:42px 92px minmax(0,1fr) auto!important}
+.src{font-size:11.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-en{color:var(--faint);font-size:13px;line-height:1.6;margin:0 0 12px;font-style:italic}
+
 /* ---------- 디자인 다듬기 ---------- */
 ::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-thumb{background:#d7dce2;border-radius:9px;border:2px solid #fff}
@@ -834,6 +914,10 @@ body[data-scope="mom"] .mscore{display:inline-flex;align-items:center;justify-co
   body[data-scope="mom"] .row{grid-template-columns:38px 30px minmax(0,1fr) auto}
   .logo::before{display:none}
   .search{flex:1 1 110px;min-width:96px}
+  .gbtn{padding:5px 9px;font-size:13px}
+  .gmenu{left:auto;right:auto}
+  .frow{grid-template-columns:38px minmax(0,1fr) auto!important}
+  .frow .src{display:none}
   .meta{grid-template-columns:auto 28px;gap:6px}
   .m-cat{display:none}
   .m-stock .sk{max-width:118px}
@@ -900,7 +984,8 @@ JS = r"""
   const list = $('list'), worldBox = $('world'), panel = $('panel'), pbody = $('pbody'), wrap = document.querySelector('.wrap');
   const rows = [...list.querySelectorAll('.row')];
   const cards = [...worldBox.querySelectorAll('.wcard')];
-  const items = [...rows, ...cards];
+  const frows = [...document.querySelectorAll('#fxlist .frow')];
+  const items = [...rows, ...cards, ...frows];
   const q = $('q'), theme = $('theme'), sort = $('sort'), newBtn = $('newonly');
   let cat = '', scope = 'rel', newOnly = false, selected = null, visible = [];
   const catsel = $('catsel');
@@ -987,9 +1072,46 @@ JS = r"""
   mk.addEventListener('click', () => setMarket(market.hidden));
 
   // ---- 오른쪽 패널 ----
+  function openFxPanel(item, d) {
+    const parts = [];
+    const tags = el('div', { class: 'p-tags' });
+    tags.append(el('span', { class: 'rel' }, '해외 원문 · 기계 번역'));
+    if (d.theme) tags.append(el('span', {}, d.theme));
+    if (d.imp >= 2) tags.append(el('span', {}, '중요도 ' + d.imp + '/3'));
+    parts.push(tags, el('h2', {}, d.title));
+    parts.push(el('p', { class: 'p-en' }, d.title_en));
+    const meta = el('div', { class: 'p-meta' });
+    meta.append('첫 보도 ', el('b', {}, d.first + ' (KST)'), ` · ${d.outlets.length}곳: ${d.outlets.join(', ')}`);
+    parts.push(meta);
+    if (d.sum) parts.push(el('p', { class: 'p-lead' }, d.sum));
+    else parts.push(el('p', { class: 'p-none' }, '소개문이 없는 기사(유료 매체 등)라 제목만 번역됨. 아래 원문에서 확인.'));
+    if (d.lead_en) parts.push(el('p', { class: 'p-en' }, d.lead_en));
+    if (d.arts.length > 1) {
+      parts.push(el('h3', {}, `같은 사건 보도 ${d.arts.length + d.more}건`));
+      const ul = el('ul', { class: 'p-arts' });
+      d.arts.forEach(([o, t, ti, u]) => { const li = el('li'); li.append(el('small', {}, `${o} · ${t}`), u ? el('a', { href: u, target: '_blank', rel: 'noopener' }, ti) : el('span', {}, ti)); ul.append(li); });
+      parts.push(ul);
+    }
+    const src = el('div', { class: 'p-src' });
+    src.append(el('h3', {}, `원문 · ${d.outlet}`));
+    if (d.url) {
+      if (d.via_google) src.append(el('p', { class: 'via' }, '구글 뉴스를 거쳐 원문 매체로 이동'));
+      else src.append(el('a', { class: 'url', href: d.url, target: '_blank', rel: 'noopener' }, d.url));
+      src.append(el('a', { class: 'open', href: d.url, target: '_blank', rel: 'noopener' }, '원문 열기 ↗'));
+    }
+    parts.push(src);
+    pbody.replaceChildren(...parts);
+  }
   function openPanel(item) {
     const id = item.dataset.id, d = DATA[id];
     if (!d) return;
+    if (d.fx) {
+      selected?.classList.remove('sel'); selected = item; item.classList.add('sel'); markRead(id);
+      openFxPanel(item, d);
+      $('close').hidden = false; panel.scrollTop = 0;
+      if (isMobile() && !document.body.classList.contains('panel-on')) { document.body.classList.add('panel-on'); history.pushState({ panel: 1 }, ''); }
+      return;
+    }
     selected?.classList.remove('sel');
     selected = item; item.classList.add('sel'); markRead(id);
 
@@ -1154,7 +1276,7 @@ JS = r"""
     dragging = false;
   });
   document.querySelector('main').addEventListener('click', e => {
-    const it = e.target.closest('.row,.wcard'); if (it) openPanel(it);
+    const it = e.target.closest('.row,.wcard,.frow'); if (it) openPanel(it);
   });
   $('close').addEventListener('click', () => closePanel());
   document.addEventListener('keydown', e => {
@@ -1178,7 +1300,9 @@ JS = r"""
   function render() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     document.body.dataset.scope = scope;
-    const isWorld = scope === 'world', isBrief = scope === 'brief', isFlow = scope === 'flow' || isBrief;
+    const isFx = scope === 'fx';
+    $('foreign').hidden = !isFx;
+    const isWorld = scope === 'world' || isFx, isBrief = scope === 'brief', isFlow = scope === 'flow' || isBrief;
     wrap.classList.toggle('open', scope !== 'flow'); panel.hidden = scope === 'flow';
     list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
     $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief;
@@ -1191,7 +1315,11 @@ JS = r"""
       $('shown').textContent = ''; $('empty').hidden = true; newBtn.hidden = true;
       setBarH(); return;
     }
-    if (isWorld) {
+    if (isFx) {
+      worldBox.hidden = true;
+      visible = frows.filter(r => words.every(w => r.dataset.search.includes(w)));
+      frows.forEach(r => r.hidden = !visible.includes(r));
+    } else if (isWorld) {
       visible = cards.filter(c => words.every(w => c.dataset.search.includes(w)));
       cards.forEach(c => c.hidden = !visible.includes(c));
     } else {
@@ -1224,12 +1352,33 @@ JS = r"""
     setBarH();
   }
 
+  // ---- 2단 탭: 국내 ▾ / 해외 ▾ / 브리핑 / 복기 ----
+  const GROUP = { rel: 'kr', mom: 'kr', dom: 'kr', watch: 'kr', fx: 'fx', world: 'fx' };
+  const lastSub = load('mn_sub', { kr: 'rel', fx: 'fx' });
+  function closeMenus() { document.querySelectorAll('.gmenu').forEach(m => m.hidden = true); document.querySelectorAll('.grp').forEach(g => g.classList.remove('open')); }
+  function setScope(sc) {
+    scope = sc;
+    const g = GROUP[sc];
+    if (g) { lastSub[g] = sc; save('mn_sub', lastSub); }
+    document.querySelectorAll('#scope .gbtn').forEach(b => b.classList.toggle('on', (b.dataset.group || b.dataset.scope) === (g || sc)));
+    document.querySelectorAll('#scope .gmenu button').forEach(b => b.classList.toggle('on', b.dataset.scope === sc));
+    document.querySelectorAll('#scope .grp').forEach(grp => {
+      const cur = grp.querySelector(`.gmenu button[data-scope="${lastSub[grp.dataset.group]}"]`);
+      grp.querySelector('.gsub').textContent = cur ? cur.firstChild.textContent.trim() : '';
+    });
+    closeMenus(); render();
+  }
   $('scope').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    scope = b.dataset.scope;
-    $('scope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    render();
+    if (b.dataset.scope) return setScope(b.dataset.scope);
+    // 그룹 버튼: 이미 그 그룹이면 메뉴 열기/닫기, 아니면 마지막으로 보던 세부 보기로 이동 후 메뉴 열기
+    const grp = b.closest('.grp'), g = b.dataset.group, menu = grp.querySelector('.gmenu');
+    const wasOpen = !menu.hidden;
+    if (GROUP[scope] !== g) setScope(lastSub[g]);
+    closeMenus();
+    if (!wasOpen) { menu.hidden = false; grp.classList.add('open'); }
   });
+  document.addEventListener('click', e => { if (!e.target.closest('#scope')) closeMenus(); });
   catsel.addEventListener('change', () => {
     cat = catsel.value; render();
   });
@@ -1290,7 +1439,7 @@ JS = r"""
   sessionStorage.removeItem('mn_view');
   if (view) {
     scope = view.scope || scope; sort.value = view.sort || sort.value; q.value = view.q || ''; cat = view.cat || '';
-    $('scope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.scope === scope));
+    setScope(scope);
     catsel.value = cat;
   }
   render();
