@@ -111,8 +111,8 @@ def _parse(content: str, valid: set[str]) -> dict[str, dict]:
     out = {}
     for line in content.splitlines():
         cells = [c.strip() for c in line.strip().strip("`").split("|")]
-        if len(cells) < 5 or cells[0] not in valid or not cells[1]:
-            continue
+        if len(cells) < 5 or cells[0] not in valid or not re.search(r"[가-힣]", cells[1]):
+            continue   # 한국어 제목이 아니면(영어 그대로 돌려준 경우) 버리고 다음 실행에서 다시 번역
         try:
             rel, imp = bool(int(cells[3] or 0)), max(0, min(3, int(cells[4] or 0)))
         except ValueError:
