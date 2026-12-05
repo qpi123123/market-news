@@ -78,37 +78,16 @@ def change_html(q: Quote) -> str:
 # ---------------------------------------------------------------------------
 # 시장 지표 (접힘)
 # ---------------------------------------------------------------------------
-def fmt_eok(v: float) -> str:
-    """억원 → '−1조 2,682억' / '+3,499억'."""
-    sign = "+" if v > 0 else "−" if v < 0 else ""
-    v = abs(round(v))
-    jo, eok = divmod(v, 10000)
-    return f"{sign}{jo}조 {eok:,}억" if jo else f"{sign}{eok:,}억"
+def render_flow_link() -> str:
+    """투자자별 매매동향: 무료 공식 API가 없어 직접 수집하지 않고 한국거래소 공식 화면으로 연결."""
+    return ('<div class="mcard mflow"><h3>투자자별 매매동향</h3>'
+            '<a class="fl-link" href="https://data.krx.co.kr/" target="_blank" rel="noopener">'
+            '한국거래소 정보데이터시스템에서 보기 ↗</a>'
+            '<p class="note">외국인·기관·개인 순매수는 무료 공식 API가 없어 직접 표시하지 않음. '
+            '정보데이터시스템 → 주식 → 거래실적 → 투자자별 거래실적</p></div>')
 
 
-def render_flows(flows: dict) -> str:
-    """투자자별 순매수 카드 (마감시황 기사 기준)."""
-    if not flows:
-        return ('<div class="mcard"><h3>투자자별 순매수</h3>'
-                '<p class="note">아직 기록 없음 — 장 마감 기사가 나온 뒤 표시</p></div>')
-    rows, sources = [], []
-    for key, label in (("kospi", "코스피"), ("kosdaq", "코스닥")):
-        f = flows.get(key)
-        if not f:
-            continue
-        cells = "".join(
-            f'<span class="fv {"up" if f.get(n, 0) > 0 else "down" if f.get(n, 0) < 0 else ""}">'
-            f'<small>{n}</small>{fmt_eok(f[n]) if n in f else "–"}</span>'
-            for n in ("외국인", "기관", "개인"))
-        rows.append(f'<div class="fl-row"><span class="fl-m">{label}</span>{cells}</div>')
-        src = f'{f["date"][5:7]}/{f["date"][8:10]} {f.get("time", "")} {f["outlet"]}'
-        sources.append(f'<a href="{escape(safe_url(f["url"]))}" target="_blank" rel="noopener" '
-                       f'title="{escape(f.get("title", ""))}">{label}: {escape(src)}</a>')
-    return (f'<div class="mcard mflow"><h3>투자자별 순매수 <small>마감 기준</small></h3>{"".join(rows)}'
-            f'<p class="note fl-src">출처 · {" · ".join(sources)}<br>마감시황 기사 숫자. 매체·시점마다 조금씩 다를 수 있음</p></div>')
-
-
-def render_market(quotes: list[Quote], now: datetime, flows: dict | None = None) -> str:
+def render_market(quotes: list[Quote], now: datetime) -> str:
     groups: dict[str, list[Quote]] = {}
     for q in quotes:
         groups.setdefault(q.group, []).append(q)
@@ -124,10 +103,10 @@ def render_market(quotes: list[Quote], now: datetime, flows: dict | None = None)
             rows.append(f'<div class="{cls}"><span>{escape(q.name)}</span><b class="mv">{fmt_number(q.price)}</b>'
                         f'{change_html(q)}<small>{as_of}</small></div>')
         cards.append(f'<div class="mcard"><h3>{escape(group)}</h3>{"".join(rows)}</div>')
-    cards.insert(1, render_flows(flows or {}))   # '국내' 지수 바로 다음
+    cards.insert(1, render_flow_link())   # '국내' 지수 바로 다음
     return (f'<section id="market" hidden><div class="mgrid">{"".join(cards)}</div>'
             f'<p class="note">등락은 직전 거래일 종가 대비 · 오른쪽은 기준일(오늘이면 KST 시각) · '
-            f'흐린 값은 오래된 값 · 출처: Yahoo Finance(시세), 한국은행 ECOS(국고채, 일별), 마감시황 기사(투자자별 순매수) · 두바이유는 무료 API 없음</p></section>')
+            f'흐린 값은 오래된 값 · 출처: Yahoo Finance(시세), 한국은행 ECOS(국고채, 일별), 두바이유는 무료 API 없음</p></section>')
 
 
 def market_button(quotes: list[Quote]) -> str:
@@ -331,7 +310,7 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
 def render_page(stories: list[Story], quotes: list[Quote], statuses: list[SourceStatus],
                 n_articles: int, n_ai: int, now: datetime, window_hours: int,
                 stock_list: list[dict] | None = None, theme_log: dict | None = None,
-                archive_dates: list[str] | None = None, flows: dict | None = None,
+                archive_dates: list[str] | None = None,
                 mode: str = "full", summaries: dict | None = None, moves: dict | None = None) -> str:
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related][:STAR_N]}
@@ -405,7 +384,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
   <div class="bar-row sub" id="chiprow"><div class="chips">{chips}</div><span id="shown" class="shown"></span></div>
 </header>
 
-{render_market(quotes, now, flows)}
+{render_market(quotes, now)}
 
 <div id="watchbox" class="watchbox" hidden>
   <div class="wb-in">
@@ -513,7 +492,8 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 .fl-m{font-weight:600}
 .fv{font-weight:700;text-align:right;white-space:nowrap}
 .fv small{display:block;font-size:10.5px;font-weight:500;color:var(--faint)}
-.fl-src a{color:var(--faint)}
+.fl-link{display:inline-block;margin:4px 0 2px;color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+.fl-link:hover{text-decoration:underline}
 .fl-src a:hover{color:var(--accent)}
 
 /* 관심종목 설정 */

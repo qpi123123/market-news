@@ -10,7 +10,6 @@
 - data/stocks.json   : 상장 종목 목록 캐시 (7일마다 갱신)
 - data/themes.json   : 날짜별 테마 건수 (테마 흐름)
 - data/ai_cache.json : AI 판별 결과 저장 (14일, 같은 사건은 다시 보내지 않음)
-- data/flows.json    : 투자자별 순매수 마지막 값 (주말·휴일에도 표시)
 - data/summary_cache.json : 기사 AI 요약 저장 (14일)
 - data/archive/      : 날짜별 상위 뉴스 기록 → docs/archive/*.html
 - docs/articles.json : 이번 수집 기사 전체 (빠른 갱신이 이어받음, 커밋 안 함)
@@ -32,7 +31,6 @@ from ai import classify  # noqa: E402
 from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
-from flows import collect_flows  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
@@ -90,8 +88,6 @@ def main() -> None:
     moves, move_status = stock_moves(stories, stock_markets)
     statuses.append(move_status)
     statuses.append(fill_leads(stories))
-    flows, flow_status = collect_flows(now, ROOT / "data" / "flows.json")
-    statuses.append(flow_status)
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
     if quick:
@@ -102,7 +98,7 @@ def main() -> None:
     archive_dates = build_archive_pages(ROOT / "data" / "archive", ROOT / "docs" / "archive")
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
-                       theme_log, archive_dates, flows, mode="quick" if quick else "full", summaries=summaries, moves=moves)
+                       theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves)
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
