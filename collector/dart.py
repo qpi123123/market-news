@@ -93,6 +93,7 @@ def _won(text: str) -> int | None:
 
 def parse_amount(text: str) -> dict:
     """공시 원문에서 계약(거래)금액·최근 매출액·매출액 대비 % 추출."""
+    text = re.sub(r"(?is)<style[^>]*>.*?</style>", " ", text)
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).replace("&nbsp;", " ")
     out = {}
     m = re.search(r"(?:계약금액|확정 계약금액|계약금액 총액|거래금액|취득금액|양수금액)\s*(?:\(원\))?\s*:?\s*([\d,]{7,})", t)
@@ -131,7 +132,7 @@ def add_amounts(items: list[dict], key: str, cache_path: Path, limit: int) -> in
         if d["type"] not in AMOUNT_TYPES:
             continue
         rc = d.get("rcpt", "")
-        if (rc not in cache or (cache[rc].get("v") != 2 and not cache[rc].get("amt"))) and fetched < limit:
+        if (rc not in cache or (cache[rc].get("v") != 3 and not cache[rc].get("amt"))) and fetched < limit:
             fetched += 1
             try:
                 raw = http_get(f"{DOC}?{urllib.parse.urlencode({'crtfc_key': key, 'rcept_no': rc})}", timeout=20, retries=1)
@@ -139,9 +140,12 @@ def add_amounts(items: list[dict], key: str, cache_path: Path, limit: int) -> in
                 with zipfile.ZipFile(io.BytesIO(raw)) as z:
                     for n in z.namelist()[:3]:
                         b = z.read(n)
-                        text += b.decode("utf-8", "replace") if b[:200].lower().find(b"euc-kr") < 0 else b.decode("euc-kr", "replace")
+                        try:
+                            text += b.decode("utf-8")
+                        except UnicodeDecodeError:   # 거래소 공시 원문은 EUC-KR(CP949)
+                            text += b.decode("cp949", "replace")
                 got = parse_amount(text)
-                cache[rc] = {**got, "date": d["date"], "v": 2}
+                cache[rc] = {**got, "date": d["date"], "v": 3}
                 if not got:   # 형식 확인용: 금액 근처 원문 조금 (공개 공시 문서)
                     plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text))
                     i = max(plain.find("금액"), 0)
