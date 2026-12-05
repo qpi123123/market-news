@@ -165,6 +165,8 @@ def main() -> None:
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
+    import render as _render
+    (ROOT / "docs" / "detail.json").write_text(_render.LAST_DETAIL, encoding="utf-8")
 
     # 아이콘·홈 화면 설정 파일 복사
     for f in (ROOT / "collector" / "static").iterdir():

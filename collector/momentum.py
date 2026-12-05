@@ -176,6 +176,7 @@ def price_checks(stories: list[Story], moves: dict, priced_pct: float) -> int:
             claim = float(t.group(1)) * (-1 if t.group(2) in ("급락", "하락", "내림", "내려", "↓", "약세", "빠") else 1) if t else float(u.group(1))
             if claim * pct < 0 or abs(claim - pct) >= max(10.0, abs(claim) * 0.7):
                 s.mom_mismatch = f"제목 {claim:+.0f}% · 시세 {pct:+.1f}% ({m.get('at', '')} 기준)"
+                s.score -= 6   # 믿기 어려운 기사 → 시장 영향 순위도 내림
                 s.momentum = 0.0
                 s.mom_reasons = []
                 cut += 1

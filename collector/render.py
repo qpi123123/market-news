@@ -49,10 +49,11 @@ def story_id(s: Story) -> str:
     return hashlib.md5(s.lead.url.encode()).hexdigest()[:10]
 
 
-def short_time(dt: datetime, now: datetime) -> str:
-    """오늘 기사는 '14:24', 그 전 기사는 '1일 전'·'2일 전' (날짜 기준). 어제 14시를 오늘 14시로 착각하지 않게."""
-    days = (now.date() - dt.date()).days
-    return f"{dt:%H:%M}" if days <= 0 else f"{days}일 전"
+def short_time(dt: datetime, now: datetime, stacked: bool = True) -> str:
+    """오늘 기사는 '14:24', 그 전 기사는 날짜+시각 '12/5 17:50' (목록 칸에서는 날짜를 위에 작게 두 줄로)."""
+    if (now.date() - dt.date()).days <= 0:
+        return f"{dt:%H:%M}"
+    return f"<small>{dt.month}/{dt.day}</small>{dt:%H:%M}" if stacked else f"{dt.month}/{dt.day} {dt:%H:%M}"
 
 
 def session_of(dt: datetime) -> tuple[str, str]:
@@ -157,7 +158,7 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
                + (" rel" if s.stock_related else "") + (" world" if s.is_world else "")
                + (" mom" if s.momentum >= MOM_MIN else ""))
     return (
-        f'<div class="{classes}" {common_attrs(s, sid)} data-score="{s.score:.1f}" data-mom="{s.momentum:.1f}" '
+        f'<div class="{classes}" {common_attrs(s, sid)} data-score="{s.score:.1f}" data-buzz="{s.buzz:.1f}" data-mom="{s.momentum:.1f}" '
         f'data-bucket="{bucket_key}" data-label="{escape(bucket_label)}">'
         f'<span class="tm{" ago" if (now.date() - s.first_published.date()).days > 0 else ""}" title="첫 보도 {md(s.first_published)} {s.first_published:%H:%M}">{short_time(s.first_published, now)}</span>'
         f'<span class="st">{"★" if starred else ""}</span>'
@@ -176,7 +177,7 @@ def render_world_card(s: Story, sid: str, now: datetime, rank: int) -> str:
     return (
         f'<article class="wcard" {common_attrs(s, sid)} data-score="{s.world_score:.1f}">'
         f'<div class="wtop"><span class="wrank">{rank}</span><span class="wcat c-{escape(cat)}">{escape(cat)}</span>'
-        f'<span class="wmeta">{short_time(s.first_published, now)} · {len(s.outlets)}곳</span></div>'
+        f'<span class="wmeta">{short_time(s.first_published, now, stacked=False)} · {len(s.outlets)}곳</span></div>'
         f'<h3>{escape(s.lead.title)}</h3>{lead_html}</article>'
     )
 
@@ -318,13 +319,17 @@ BRIEF_BOARD = [
 ]
 # 간밤 해외 가격 → 국내 업종 시그널 (부호: +1 같은 방향, -1 반대 방향)
 SECTOR_SIGNALS = [
-    ("반도체", [("반도체(SOX)", 1), ("엔비디아", 1), ("마이크론", 1)]),
-    ("2차전지·전기차", [("테슬라", 1)]),
-    ("바이오", [("바이오 ETF(XBI)", 1)]),
-    ("인터넷·게임·SW", [("나스닥", 1)]),
+    ("반도체", [("반도체(SOX)", 1)]),
+    ("2차전지·전기차", [("2차전지(LIT)", 1)]),
+    ("바이오", [("바이오(XBI)", 1)]),
+    ("인터넷·게임·SW", [("기술(XLK)", 1)]),
+    ("방산", [("방산(ITA)", 1)]),
+    ("원전", [("원전·우라늄(URA)", 1)]),
+    ("로봇", [("로봇·AI(BOTZ)", 1)]),
+    ("은행·증권", [("금융(XLF)", 1)]),
     ("국내 증시 전반", [("MSCI 한국(EWY)", 1)]),
     ("수출주(자동차·조선)", [("원/달러", 1)]),
-    ("정유·화학", [("WTI", 1)]),
+    ("정유·화학", [("WTI", 1), ("에너지(XLE)", 1)]),
     ("항공·운송", [("WTI", -1)]),
     ("전선·비철금속", [("구리", 1)]),
     ("가상자산 관련주", [("비트코인", 1)]),
@@ -564,11 +569,18 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
     from datetime import timedelta
     today = now.date()
     days = [today - timedelta(days=i) for i in range(13, -1, -1)]          # 최근 14일
-    week = [d.isoformat() for d in days[7:]]                                # 최근 7일
-    prev = [d.isoformat() for d in days[:7]]                                # 그 전 7일
+    # 주간 비교는 다 모인 날만: 어제까지 7일 vs 그 전 7일 (요일 구성이 같음). 오늘은 수집 중이라 뺌
+    end = today - timedelta(days=1)
+    wk_days = [end - timedelta(days=i) for i in range(6, -1, -1)]
+    pv_days = [end - timedelta(days=i) for i in range(13, 6, -1)]
+    week = [d.isoformat() for d in wk_days if d.isoformat() in log]
+    prev = [d.isoformat() for d in pv_days if d.isoformat() in log]
+    full = len(week) == 7 and len(prev) == 7       # 둘 다 7일이 차면 합계, 아니면 하루 평균으로 비교
+    rng = lambda ds: f"{ds[0].month}/{ds[0].day}~{ds[-1].month}/{ds[-1].day}"
 
     def total(theme, keys):
-        return sum(log.get(k, {}).get(theme, 0) for k in keys)
+        v = sum(log.get(k, {}).get(theme, 0) for k in keys)
+        return v if full or not keys else round(v / len(keys))
 
     themes = sorted({t for k in (week + prev) for t in log.get(k, {})},
                     key=lambda t: (-total(t, week), -total(t, prev), t))
@@ -586,12 +598,12 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
             if not rows:
                 return '<p class="fl-none">해당 없음</p>'
             return "".join(
-                f'<div class="fb" title="{escape(t)}: 이번 주 {w}건 · 지난주 {p}건">'
+                f'<div class="fb" title="{escape(t)}: {rng(wk_days)} {w}건 · {rng(pv_days)} {p}건{"" if full else " (하루 평균)"}">'
                 f'<span class="fb-n">{escape(t)}</span><span class="fb-track"><span class="fb-bar {cls}" '
                 f'style="width:{max(4, abs(d) / scale * 100):.0f}%"></span></span>'
                 f'<span class="fb-v">{"+" if d > 0 else "−"}{abs(d)}</span><span class="fb-sub">{p}→{w}</span></div>'
                 for t, d, w, p in rows)
-        weekly = (f'<div class="fl-cols"><div><h3>뜨는 테마 <small>이번 주 − 지난주 건수</small></h3>{bars(ups, "up")}</div>'
+        weekly = (f'<div class="fl-cols"><div><h3>뜨는 테마 <small>{rng(wk_days)} − {rng(pv_days)} {"건수" if full else "하루 평균 건수"} · 오늘은 수집 중이라 제외</small></h3>{bars(ups, "up")}</div>'
                   f'<div><h3>지는 테마</h3>{bars(downs, "down")}</div></div>')
     else:
         top = [(t, total(t, week)) for t in themes[:10]]
@@ -672,6 +684,9 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
 # ---------------------------------------------------------------------------
 # 페이지
 # ---------------------------------------------------------------------------
+LAST_DETAIL = ""   # render_page가 만든 기사 상세 JSON (main이 docs/detail.json으로 저장)
+
+
 def render_page(stories: list[Story], quotes: list[Quote], statuses: list[SourceStatus],
                 n_articles: int, n_ai: int, now: datetime, window_hours: int,
                 stock_list: list[dict] | None = None, theme_log: dict | None = None,
@@ -725,11 +740,13 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
     brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, set(panel), extras.get("calendar"))
-    data = json.dumps(panel, ensure_ascii=False).replace("</", "<\\/")
+    # 기사 상세(패널) 데이터는 페이지에 넣지 않고 docs/detail.json으로 따로 씀 → 첫 화면 용량 절반 이하
+    global LAST_DETAIL
+    LAST_DETAIL = json.dumps(panel, ensure_ascii=False, separators=(",", ":"))
     names = json.dumps(sorted({s["name"] for s in (stock_list or [])}), ensure_ascii=False).replace("</", "<\\/")
 
     used_themes = sorted({t for s in stories for t in s.themes})
-    cats = '<option value="">분야 전체</option>' + "".join(
+    cats = '<option value="">분야</option>' + "".join(
         f'<option value="{key}">{escape(label)}</option>' for key, (label, _) in kw.CATEGORIES.items()
     )
     themes = '<option value="">테마</option>' + "".join(f'<option>{escape(t)}</option>' for t in used_themes)
@@ -779,9 +796,10 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     </nav>
     <div class="ctl">
       <label class="search"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="q" type="search" placeholder="종목·키워드 검색"></label>
+      <button id="filterbtn" class="icon-btn" type="button" title="정렬·분야·테마" aria-label="정렬·분야·테마 필터" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg></button>
       <select id="catsel" title="분야">{cats}</select>
       <select id="theme" title="테마">{themes}</select>
-      <select id="sort" title="정렬"><option value="score">중요도순</option><option value="time">최신순</option></select>
+      <select id="sort" title="정렬"><option value="score" title="지수·업종·종목에 닿는 정도">영향순</option><option value="buzz" title="몇 곳이 보도했나">보도순</option><option value="time">최신순</option></select>
       <button id="newonly" class="pill new" type="button" hidden>NEW <span id="newcount"></span></button>
       <span id="shown" class="shown"></span>
       <button id="watchbtn" class="icon-btn" type="button" title="관심종목 설정" aria-label="관심종목 설정">☆</button>
@@ -825,7 +843,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     <div id="pbody"></div>
   </aside>
 </div>
-<script>const GENERATED = {json.dumps(now.isoformat())}; const DATA = {data}; const STOCK_NAMES = {names};{JS}</script>
+<script>const GENERATED = {json.dumps(now.isoformat())}; const DATA = {{}}; const DETAIL_URL = {json.dumps("detail.json?v=" + now.strftime("%Y%m%d%H%M%S"))}; const STOCK_NAMES = {names};{JS}</script>
 </body>
 </html>"""
 
@@ -1588,6 +1606,23 @@ body{background-image:none}
 .gbtn:active,.pill:active,.icon-btn:active,.mk:active,.fbb:active,.empty button:active,.p-src a.open:active{transform:scale(.95)}
 .pill,.icon-btn,.mk,.fbb,.p-src a.open{transition:transform .2s var(--ease),background-color .2s}
 #live{transition:background-color .2s}
+/* 휴대폰 필터 버튼: 540px 이하에서만. 정렬·분야·테마는 버튼을 눌렀을 때 둘째 줄로 */
+#filterbtn{display:none;position:relative}
+#filterbtn.on::before{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@media (max-width:540px){
+  #filterbtn{display:inline-flex;align-items:center;justify-content:center}
+  .ctl #sort,.ctl #catsel,.ctl #theme{display:none!important}
+  body.filters-open .ctl{flex-wrap:wrap!important;row-gap:8px}
+  body.filters-open .ctl::after{content:"";order:15;flex:0 0 100%;height:0}   /* 선택 상자는 항상 둘째 줄로 */
+  body.filters-open .ctl #sort,body.filters-open .ctl #catsel,body.filters-open .ctl #theme{display:block!important;order:20;flex:1 1 0!important;min-width:0!important;width:0}
+  body.filters-open #filterbtn{background:var(--ink);color:#fff}
+  body.filters-open[data-scope="mom"] .ctl #sort{display:none!important}   /* 모멘텀 보기는 항상 점수순 */
+  body.filters-open #filterbtn.on::before{background:#fff}
+}
+/* 화면 밖 기사 줄은 그리기 생략 (긴 목록 스크롤·첫 화면 속도) */
+#list .row,#fxlist .row{content-visibility:auto;contain-intrinsic-size:auto 44px}
+/* 지난 기사 시각: 날짜를 위에 작게, 시각은 아래 (칸 폭 그대로) */
+.tm small{display:block;font-size:10.5px;line-height:1.15;color:var(--faint);letter-spacing:-.01em}
 /* 시세 불일치: 칩 안 작은 '확인' 표시 + 패널 안내 (애플식: 옅은 면, 진한 글씨) */
 .sk.warn{box-shadow:inset 0 0 0 1px #d9a23a}
 .skw{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#8a5a00;margin-left:2px}
@@ -1604,6 +1639,10 @@ body{background-image:none}
 .row.sel .ti{color:var(--ink)!important}
 .wcard.sel{box-shadow:0 0 0 2px var(--ink)!important}
 .row,.wcard{scroll-margin-top:calc(var(--bar-h,92px) + 40px);scroll-margin-bottom:24px}
+/* 진하게 칠해진 줄 위의 종목 칩은 흰 바탕으로 (회색 위 회색이면 등락률 글자가 흐려짐) */
+#list .row.sel .sk,#fxlist .row.sel .sk{background:#fff}
+@media (hover:hover){ #list .row:hover .sk,#fxlist .row:hover .sk{background:#fff} }
+
   /* 휴대폰은 당겨서 새로고침이 있으니 검색창에 자리 양보 */
 /* ---- 기사 목록: 묶음 목록 (흰 그릇 하나 + 가는 구분선) ---- */
 #list,#fxlist{padding:6px 16px 22px}
@@ -1682,6 +1721,10 @@ JS = r"""
   let cat = '', scope = 'rel', newOnly = false, selected = null, visible = [];
   const catsel = $('catsel');
 
+  // 기사 상세는 페이지가 뜬 뒤 따로 받음 (누르기 전에 대부분 도착)
+  let detailLoaded = false;
+  const dataReady = fetch(DETAIL_URL).then(r => r.json()).then(j => { Object.assign(DATA, j); detailLoaded = true; })
+    .catch(() => { detailLoaded = true; });
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const el = (tag, attrs = {}, text) => {
@@ -1824,7 +1867,7 @@ JS = r"""
   }
   function openPanel(item) {
     const id = item.dataset.id, d = DATA[id];
-    if (!d) return;
+    if (!d) { if (!detailLoaded) dataReady.then(() => DATA[id] && openPanel(item)); return; }
     if (d.fx) {
       selected?.classList.remove('sel'); selected = item; item.classList.add('sel'); markRead(id);
       openFxPanel(item, d);
@@ -2146,6 +2189,15 @@ JS = r"""
   q.addEventListener('input', render);
   theme.addEventListener('change', render);
   sort.addEventListener('change', render);
+  // ---- 휴대폰: 정렬·분야·테마를 필터 버튼 하나로 접음 (누르면 둘째 줄에 펼침) ----
+  const fbtn = $('filterbtn');
+  const markFilter = () => fbtn.classList.toggle('on', !!(catsel.value || theme.value || sort.value !== 'score'));
+  fbtn.addEventListener('click', () => {
+    const open = !document.body.classList.contains('filters-open');
+    document.body.classList.toggle('filters-open', open); fbtn.setAttribute('aria-expanded', open); setBarH();
+  });
+  [catsel, theme, sort].forEach(e => e.addEventListener('change', markFilter));
+  setTimeout(markFilter);   // 이전 화면 상태를 되살린 뒤 표시
 
   function setBarH() {
     document.documentElement.style.setProperty('--bar-h', document.querySelector('.bar').offsetHeight + 'px');
@@ -2162,6 +2214,7 @@ JS = r"""
     try {
       const v = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
       if (!v.generated || v.generated === GENERATED) return false;
+      await dataReady;
       const n = v.ids.filter(id => !(id in DATA)).length;
       liveBtn.textContent = n ? `새 기사 ${n}건 · 새로고침` : '업데이트됨 · 새로고침';
       liveBtn.hidden = false;

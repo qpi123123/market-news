@@ -35,7 +35,8 @@ class Story:
     latest_published: datetime
     categories: list[str] = field(default_factory=list)  # keywords.CATEGORIES 키
     themes: list[str] = field(default_factory=list)
-    score: float = 0.0
+    score: float = 0.0                                    # 시장 영향 점수 (기본 정렬·★)
+    buzz: float = 0.0                                     # 보도량 점수 (매체 수·최신)
     stock_related: bool = False  # 주식 관련 판별 결과
     stocks: list[tuple[str, str, str]] = field(default_factory=list)  # (종목명, 종목코드, 업종)
     ai: dict | None = None       # AI 판별 결과 {"rel", "imp", "wcat", "mom"}
@@ -267,15 +268,23 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     title_text = " ".join(a.title for a in s.articles[:5])
     hours_since = (now - s.latest_published).total_seconds() / 3600
 
+    fresh = max(0.0, 6.0 - hours_since / 4)                       # 최신일수록 가산
+    old = 4.0 if s.days_old >= OLD_NEWS_DAYS else 0.0              # 오래된 재료 감점
+    market_cats = [c for c in s.categories if c != "issue"]
+    # 보도량: 몇 곳이 다뤘나 (사회 이슈도 크게 다루면 높음)
+    s.buzz = round(3.0 * min(len(s.outlets), 8) + fresh - old, 1)
+    # 시장 영향: 지수·업종·종목에 닿는 정도. 보도량은 작게만 반영 (기름값·개인정보 유출이 맨 위로 오지 않게)
     s.score = (
-        3.0 * min(len(s.outlets), 8)                               # 여러 매체가 다룰수록 중요
-        + 2.0 * len(kw.find(title_text, kw.INDEX_MOVERS))         # 지수 영향 단어
+        3.0 * len(kw.find(title_text, kw.INDEX_MOVERS))           # 지수 영향 단어
         + 2.0 * bool(kw.find(title_text, kw.SURGE_WORDS))         # 급등락
-        + 0.5 * len(s.themes)
-        + 1.0 * min(len(s.stocks), 2)                           # 종목이 거론됨
+        + 1.5 * min(len(market_cats), 3)                         # 시황·미국장·금리환율·정책·기업 분야
+        + 1.0 * min(len(s.themes), 3)
+        + 2.0 * min(len(s.stocks), 2)                           # 종목이 거론됨
         + 2.0 * any(a.targeted for a in s.articles)              # 시장 검색어로 찾은 사건
-        + max(0.0, 6.0 - hours_since / 4)                         # 최신일수록 가산
-        - (4.0 if s.days_old >= OLD_NEWS_DAYS else 0.0)           # 오래된 재료 감점
+        + 0.8 * min(len(s.outlets), 8)                           # 보도량은 작게
+        + 0.5 * fresh
+        - (4.0 if not market_cats and not s.stocks and not s.themes else 0.0)   # 사회 이슈만
+        - old
     )
 
 
