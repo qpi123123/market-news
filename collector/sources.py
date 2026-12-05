@@ -310,11 +310,46 @@ def fetch_naver(since: datetime) -> tuple[list[Article], list[SourceStatus]]:
 # ---------------------------------------------------------------------------
 # 시세
 # ---------------------------------------------------------------------------
+def fetch_ecos(q: Quote, code: str) -> Quote:
+    """한국은행 ECOS 일별 통계 (예: 817Y002/010200000 = 국고채 3년). 최근 두 영업일 값으로 변화폭 계산."""
+    key = os.environ.get("ECOS_API_KEY", "")
+    if not key:
+        q.note = "ECOS_API_KEY 없음"
+        return q
+    table, item = code.split("/")
+    end = datetime.now(KST).date()
+    start = end - timedelta(days=14)
+    url = (f"https://ecos.bok.or.kr/api/StatisticSearch/{urllib.parse.quote(key)}/json/kr/1/20/"
+           f"{table}/D/{start:%Y%m%d}/{end:%Y%m%d}/{item}")
+    try:
+        data = json.loads(http_get(url, timeout=20, retries=1))
+        rows = data.get("StatisticSearch", {}).get("row", [])
+        if not rows:
+            msg = data.get("RESULT", {}).get("MESSAGE", "자료 없음")
+            q.note = f"확인 못 함 (ECOS: {msg[:30]})"
+            return q
+        rows.sort(key=lambda r: r["TIME"])
+        last = float(rows[-1]["DATA_VALUE"])
+        q.price = last
+        q.as_of = datetime.strptime(rows[-1]["TIME"], "%Y%m%d").replace(hour=16, tzinfo=KST)
+        if len(rows) >= 2:
+            prev = float(rows[-2]["DATA_VALUE"])
+            q.change = last - prev
+            q.pct = (last - prev) / prev * 100 if prev else None
+        if datetime.now(KST) - q.as_of > timedelta(days=5):
+            q.flags.append("stale")
+    except Exception as e:
+        q.note = f"확인 못 함 ({str(e)[:40]})"
+    return q
+
+
 def fetch_quote(group: str, name: str, symbol: str | None, scale: float, unit: str) -> Quote:
     q = Quote(group=group, name=name, unit=unit)
     if symbol is None:
-        q.note = "확인 못 함 (무료 소스 없음)"
+        q.note = "무료 API 없음"
         return q
+    if symbol.startswith("ecos:"):
+        return fetch_ecos(q, symbol[5:])
     try:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
         result = json.loads(http_get(url))["chart"]["result"][0]
@@ -363,25 +398,28 @@ def fetch_quotes() -> list[Quote]:
 # ---------------------------------------------------------------------------
 # 전체 수집
 # ---------------------------------------------------------------------------
-def collect(now: datetime) -> tuple[list[Article], list[SourceStatus], list[Quote]]:
+def collect(now: datetime, quick: bool = False) -> tuple[list[Article], list[SourceStatus], list[Quote], list[SourceStatus]]:
+    """반환: (기사, 소스 상태, 시세, 검색 소스 상태)
+    quick=True(빠른 갱신): 언론사 RSS와 시세만. 구글·네이버 검색은 건너뜀."""
     since = now - timedelta(hours=config.WINDOW_HOURS)
     articles: list[Article] = []
     statuses: list[SourceStatus] = []
+    search_statuses: list[SourceStatus] = []
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         rss_jobs = [pool.submit(fetch_rss, o, s, u, since) for o, s, u in config.RSS_FEEDS]
         rss_jobs += [pool.submit(fetch_rss, o, s, u, since, True) for o, s, u in config.WORLD_FEEDS]
-        search_jobs = [pool.submit(fetch_google, since), pool.submit(fetch_naver, since)]
+        search_jobs = [] if quick else [pool.submit(fetch_google, since), pool.submit(fetch_naver, since)]
         quotes_job = pool.submit(fetch_quotes)
 
         for job in search_jobs:
             found, status = job.result()
             articles += found
-            statuses += status
+            search_statuses += status
         for job in rss_jobs:
             found, status = job.result()
             articles += found
             statuses.append(status)
         quotes = quotes_job.result()
 
-    return articles, statuses, quotes
+    return articles, search_statuses + statuses, quotes, search_statuses

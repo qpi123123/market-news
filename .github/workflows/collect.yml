@@ -1,4 +1,4 @@
-name: 아침 뉴스 수집
+name: 뉴스 수집
 
 on:
   schedule:                  # 시각은 UTC (KST -9시간). GitHub 사정으로 5~30분 늦을 수 있음
@@ -6,7 +6,16 @@ on:
     - cron: "0 23 * * 0-4"   # 평일 08:00 KST — 장 시작 전
     - cron: "0 3 * * 1-5"    # 평일 12:00 KST — 점심
     - cron: "40 6 * * 1-5"   # 평일 15:40 KST — 장 마감 직후
+    # 빠른 갱신 (언론사 RSS·시세만): 평일 08:15~15:45 KST, 15분마다
+    - cron: "15,30,45 23 * * 0-4"
+    - cron: "*/15 0-6 * * 1-5"
   workflow_dispatch:         # Actions 탭에서 수동 실행 버튼
+    inputs:
+      mode:
+        description: "full = 전체 수집, quick = 빠른 갱신"
+        type: choice
+        options: [full, quick]
+        default: full
 
 permissions:
   contents: write            # 기록(data/)을 저장소에 커밋
@@ -36,7 +45,10 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
           TZ: Asia/Seoul
+          # 15분 예약이면 빠른 갱신, 나머지 예약은 전체 수집, 수동 실행은 선택한 값
+          COLLECT_MODE: ${{ (github.event.schedule == '15,30,45 23 * * 0-4' || github.event.schedule == '*/15 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode || 'full') }}
         run: python collector/main.py
 
       # 기록(작은 JSON)만 커밋. 페이지(docs/)는 커밋하지 않고 바로 게시 → 저장소 용량이 거의 늘지 않음

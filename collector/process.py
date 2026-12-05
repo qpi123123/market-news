@@ -17,6 +17,10 @@ from sources import KST, Article
 # (2026-11-22 실측: 같은 사건은 7개 이상·30~64% 겹침, 다른 사건은 3개 이하)
 MIN_SHARED = 6
 MIN_OVERLAP = 0.35
+# 며칠 전 사건과 같은지(= 'N일 전 재료') 판정은 훨씬 엄격하게. 매일 비슷한 문구로 나오는 기사
+# (환율 기준가, 마감, 사이드카, 기름값 N주째 등)가 예전 사건으로 잘못 이어지는 것 방지.
+HISTORY_MIN_SHARED = 10
+HISTORY_MIN_OVERLAP = 0.8
 HISTORY_DAYS = 14        # 첫 보도 기록 보관 기간
 OLD_NEWS_DAYS = 2        # 이 이상 지난 재료는 '오래된 재료'로 표시
 BIG_ISSUE_OUTLETS = 5    # 시장 키워드가 없어도 이만큼 많은 언론사가 다루면 주식 관련으로 봄
@@ -103,18 +107,19 @@ class SimilarIndex:
             self.index[g].append(idx)
         return self.keys[idx]
 
-    def best_match(self, grams: frozenset[str]) -> int | None:
+    def best_match(self, grams: frozenset[str], min_shared: int = MIN_SHARED,
+                   min_overlap: float = MIN_OVERLAP) -> int | None:
         """가장 비슷한 제목이 속한 그룹 번호. 없으면 None."""
-        if len(grams) < MIN_SHARED:
+        if len(grams) < min_shared:
             return None
         shared: dict[int, int] = defaultdict(int)
         for g in grams:
             for idx in self.index.get(g, ()):
                 shared[idx] += 1
-        best, best_overlap = None, MIN_OVERLAP
+        best, best_overlap = None, min_overlap
         for idx, n in shared.items():
             overlap = n / min(len(grams), len(self.grams[idx]))
-            if n >= MIN_SHARED and overlap >= best_overlap:
+            if n >= min_shared and overlap >= best_overlap:
                 best, best_overlap = self.keys[idx], overlap
         return best
 
@@ -130,8 +135,10 @@ def is_ai_written(a: Article) -> bool:
 
 def group_stories(articles: list[Article]) -> list[Story]:
     # 같은 URL(네이버·RSS 양쪽에서 받은 기사) 제거
-    unique = {a.url: a for a in sorted(articles, key=lambda a: a.published, reverse=True)}
-    ordered = sorted(unique.values(), key=lambda a: a.published)  # 오래된 것부터 → 묶음 대표 = 첫 보도
+    unique = {a.url: a for a in sorted(articles, key=lambda a: (a.published, a.url), reverse=True)}
+    # 오래된 것부터 → 묶음 대표 = 첫 보도. 같은 시각이면 언론사 직접 링크 → 주소 순으로 정해
+    # 실행할 때마다 대표 기사(= 사건 id)가 바뀌지 않게 함 (AI 판별·요약 저장, 읽음·NEW 표시가 이 id 기준)
+    ordered = sorted(unique.values(), key=lambda a: (a.published, a.via == "구글", a.url))
 
     index = SimilarIndex()
     groups: list[list[Article]] = []
@@ -158,7 +165,7 @@ def apply_history(stories: list[Story], path: Path, now: datetime) -> None:
         index.add(bigrams(r["title"]))
 
     for s in stories:
-        match = index.best_match(bigrams(s.lead.title))
+        match = index.best_match(bigrams(s.lead.title), HISTORY_MIN_SHARED, HISTORY_MIN_OVERLAP)
         if match is not None:
             earlier = datetime.fromisoformat(records[match]["first"])
             if earlier < s.first_published:

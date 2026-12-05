@@ -93,6 +93,7 @@ def render_archive_page(snap: dict) -> str:
     themes = "".join(f"<span>{escape(t)} {n}</span>" for t, n in snap["themes"].items())
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>증시 뉴스 기록 · {snap['date']}</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{ARCHIVE_CSS}</style></head><body><div class="wrap">
 <a class="back" href="../index.html">← 오늘 페이지</a>

@@ -125,7 +125,7 @@ def render_market(quotes: list[Quote], now: datetime, flows: dict | None = None)
     cards.insert(1, render_flows(flows or {}))   # '국내' 지수 바로 다음
     return (f'<section id="market" hidden><div class="mgrid">{"".join(cards)}</div>'
             f'<p class="note">등락은 직전 거래일 종가 대비 · 오른쪽은 기준일(오늘이면 KST 시각) · '
-            f'흐린 값은 4일 이상 갱신 안 됨 · 국고채·두바이유는 무료 소스 없음</p></section>')
+            f'흐린 값은 오래된 값 · 출처: Yahoo Finance(시세), 한국은행 ECOS(국고채, 일별), 마감시황 기사(투자자별 순매수) · 두바이유는 무료 API 없음</p></section>')
 
 
 def market_button(quotes: list[Quote]) -> str:
@@ -309,7 +309,7 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
         f'(AI 작성 {n_ai}건 제외) → 사건 {len(stories):,}개, 그중 주식 관련 {n_rel:,}개 · 언론사 {n_outlets}곳 · {health}</summary>'
         f'<p>주식 관련: AI 판별(Groq)이 된 기사는 그 결과, 안 된 기사는 키워드 규칙(시장 검색어·종목·테마·시장 키워드·언론사 5곳 이상). '
         f'★ = 주식 관련 중 중요도 상위 {STAR_N}건. 해외 = 여러 언론사 보도 + 분쟁·테러·정치·외교·경제 키워드 + AI 중요도 상위 {config.WORLD_TOP_N}건. '
-        f'시각 = 첫 보도 시각(KST). AI는 분류만 하고 기사·요약은 쓰지 않음.</p>'
+        f'시각 = 첫 보도 시각(KST). AI는 분류만 하고 기사·요약은 쓰지 않음. 평일 장중 15분마다 빠른 갱신(언론사 RSS·시세), 하루 4번 전체 수집.</p>'
         f'<table><thead><tr><th></th><th>소스</th><th>건수</th><th>비고</th></tr></thead><tbody>{rows}</tbody></table>'
         f'<p>자동 수집 결과. 투자 판단 전 원문 확인.</p></details>'
     )
@@ -321,7 +321,8 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
 def render_page(stories: list[Story], quotes: list[Quote], statuses: list[SourceStatus],
                 n_articles: int, n_ai: int, now: datetime, window_hours: int,
                 stock_list: list[dict] | None = None, theme_log: dict | None = None,
-                archive_dates: list[str] | None = None, flows: dict | None = None) -> str:
+                archive_dates: list[str] | None = None, flows: dict | None = None,
+                mode: str = "full", summaries: dict | None = None) -> str:
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related][:STAR_N]}
     ids = {id(s): story_id(s) for s in stories}
@@ -332,7 +333,11 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     world = sorted([s for s in stories if s.is_world], key=lambda s: s.world_score, reverse=True)[:config.WORLD_TOP_N]
     world_cards = "".join(render_world_card(s, ids[id(s)], now, i + 1) for i, s in enumerate(world))
 
-    data = json.dumps({ids[id(s)]: panel_data(s) for s in stories}, ensure_ascii=False).replace("</", "<\\/")
+    panel = {ids[id(s)]: panel_data(s) for s in stories}
+    for sid, bullets in (summaries or {}).items():
+        if sid in panel:
+            panel[sid]["ai_sum"] = bullets
+    data = json.dumps(panel, ensure_ascii=False).replace("</", "<\\/")
     names = json.dumps(sorted({s["name"] for s in (stock_list or [])}), ensure_ascii=False).replace("</", "<\\/")
 
     used_themes = sorted({t for s in stories for t in s.themes})
@@ -349,6 +354,10 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <title>증시 뉴스 · {md(now)} {now:%H:%M}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS}</style>
@@ -371,7 +380,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
       <select id="sort"><option value="score">중요도순</option><option value="time">최신순 (장 시간 구분)</option></select>
       <button id="newonly" class="pill new" type="button" hidden>NEW <span id="newcount"></span></button>
       <button id="watchbtn" class="pill" type="button">관심종목 설정</button>
-      <span class="updated" title="수집 시각">{md(now)} {now:%H:%M} 갱신</span>
+      <button id="live" class="pill live" type="button" hidden></button>
+      <span class="updated" title="{"빠른 갱신: 언론사 RSS·시세만 새로 받음" if mode == "quick" else "전체 수집"}">{md(now)} {now:%H:%M} 갱신{" · 빠른" if mode == "quick" else ""}</span>
     </div>
   </div>
   <div class="bar-row sub" id="chiprow"><div class="chips">{chips}</div><span id="shown" class="shown"></span></div>
@@ -449,6 +459,8 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 .pill:hover{background:var(--soft)}
 .pill.new{color:var(--new);font-weight:700;border-color:#ffd6da}
 .pill.new.on{background:var(--new);color:#fff}
+.pill.live{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;animation:pulse 2s ease-in-out 3}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--accent-soft)}}
 .updated,.shown{color:var(--faint);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;padding:3px 12px;font-size:12.5px;cursor:pointer}
@@ -584,6 +596,11 @@ main{min-width:0}
 .p-meta{font-size:12.5px;color:var(--faint);margin-bottom:18px}
 .p-meta b{color:var(--sub);font-weight:600}
 .p-meta .oldb{margin-left:6px}
+.p-sum{background:linear-gradient(180deg,#f3f8ff,#fff);border:1px solid #d6e6ff;border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.p-sum h3{color:var(--accent)!important;margin:0 0 6px!important}
+.p-sum h3 small{color:var(--faint);font-weight:400;margin-left:8px}
+.p-sum ul{margin:0;padding-left:18px}
+.p-sum li{font-size:14.5px;line-height:1.7;color:#333d4b;margin:2px 0}
 .p-lead{font-size:15.5px;line-height:1.8;margin:0 0 20px;color:#333d4b}
 .p-none{font-size:13.5px;color:var(--faint);margin:0 0 20px;background:var(--soft);border-radius:10px;padding:12px 14px}
 .p-box{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 20px}
@@ -726,6 +743,17 @@ JS = r"""
     if (d.old) meta.append(el('span', { class: 'oldb' }, `${d.old}일 전 재료 — 이미 반영됐을 수 있음`));
 
     const parts = [tags, el('h2', {}, d.title), meta];
+    if (d.ai_sum && d.ai_sum.length) {
+      const box = el('div', { class: 'p-sum' });
+      const h = el('h3', {}, 'AI 요약');
+      h.append(el('small', {}, '기사 본문 기반 · 참고용 · 정확한 내용은 원문 확인'));
+      box.append(h);
+      const ul = el('ul');
+      d.ai_sum.forEach(t => ul.append(el('li', {}, t)));
+      box.append(ul);
+      parts.push(box);
+      if (d.lead) parts.push(el('h3', {}, '기사 앞부분'));
+    }
     parts.push(d.lead ? el('p', { class: 'p-lead' }, d.lead)
                       : el('p', { class: 'p-none' }, '이 기사는 수집 소스에서 본문 요약을 제공하지 않음. 아래 원문에서 확인.'));
 
@@ -880,6 +908,34 @@ JS = r"""
   setMarket(load('mn_market', false));
   applyWatch();
   emptyPanel();
+
+  // ---- 새 버전 확인: 열어둔 페이지가 3분마다 version.json을 보고, 새 기사가 있으면 안내 ----
+  const liveBtn = $('live');
+  async function checkLive() {
+    try {
+      const v = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      if (!v.generated || v.generated === GENERATED) return;
+      const n = v.ids.filter(id => !(id in DATA)).length;
+      liveBtn.textContent = n ? `새 기사 ${n}건 · 새로고침` : '업데이트됨 · 새로고침';
+      liveBtn.hidden = false;
+    } catch {}
+  }
+  liveBtn.addEventListener('click', () => {
+    // 보던 보기·정렬·검색·스크롤 위치를 기억했다가 새로고침 후 복원
+    sessionStorage.setItem('mn_view', JSON.stringify({ scope, sort: sort.value, q: q.value, cat, y: window.scrollY }));
+    location.reload();
+  });
+  setInterval(checkLive, 180000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLive(); });
+
+  const view = (() => { try { return JSON.parse(sessionStorage.getItem('mn_view')); } catch { return null; } })();
+  sessionStorage.removeItem('mn_view');
+  if (view) {
+    scope = view.scope || scope; sort.value = view.sort || sort.value; q.value = view.q || ''; cat = view.cat || '';
+    $('scope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.scope === scope));
+    document.querySelectorAll('.chips .chip').forEach(x => x.classList.toggle('on', x.dataset.cat === cat));
+  }
   render();
+  if (view) requestAnimationFrame(() => window.scrollTo(0, view.y || 0));
 })();
 """
