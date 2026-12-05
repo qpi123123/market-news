@@ -1,9 +1,11 @@
 """모멘텀 성과 추적 — '모멘텀 점수가 실제로 맞았나'를 숫자로 확인.
 
-- 매일 마지막 전체 수집 때 모멘텀 상위 10개 재료의 종목(재료당 1개)과 그때 가격(직전 종가)을 data/picks/날짜.json에 기록.
-  같은 날 여러 번 돌면 마지막 실행으로 덮어씀 (평일은 15:40 장 마감 후 실행이 기준).
-- 이후 실행마다 아직 결과가 없는 기록에 '다음 거래일 종가', '3거래일 뒤 종가' 수익률과
-  같은 기간 코스닥 지수 수익률(초과수익 계산용)을 채움.
+- 전체 수집 때 모멘텀 상위 10개 재료의 종목(종목당 1건, 기사에 직접 나온 종목만)을 data/picks/거래일.json에 기록.
+- 매수 시점 = 뉴스를 보고 처음 살 수 있는 가격 (모두 첫 보도 시각보다 뒤):
+  · 거래일 장중(15:30 전) 첫 보도 → 그날 종가
+  · 장 마감 후·주말·휴장일 첫 보도 → 다음 거래일 시가
+  주말·휴장일에 만든 기록은 다음 거래일 파일에 합침 (같은 종목은 점수 높은 쪽).
+- 결과: 매수 후 첫 번째·세 번째 종가 수익률. 같은 시점 기준 지수 수익률(코스피 종목은 코스피, 코스닥 종목은 코스닥)로 초과수익.
 - 페이지 '복기' 탭에 적중률·평균 수익률·촉매별 성과를 보여줌. 매수 추천 아님, 지표 검증용.
 """
 
@@ -11,15 +13,34 @@ from __future__ import annotations
 
 import json
 import urllib.parse
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from briefing import is_trading_day
 from process import Story
-from sources import KST, SourceStatus, http_get
+from sources import SourceStatus, http_get
 
 TOP_N = 10
-MAX_EVAL_CODES = 40     # 한 실행에 종가를 조회할 최대 종목 수 (Yahoo 요청 제한 대비)
-BENCH = "^KQ11"         # 코스닥 지수
+MAX_EVAL_CODES = 40     # 한 실행에 시세를 조회할 최대 종목 수 (Yahoo 요청 제한 대비)
+BENCH = {"코스피": "^KS11", "코스닥": "^KQ11"}
+
+
+def entry_point(first: datetime) -> tuple[date, str]:
+    """첫 보도 시각 → (매수일, 'close' 그날 종가 | 'open' 그날 시가)."""
+    d = first.date()
+    if is_trading_day(d) and (first.hour, first.minute) < (15, 30):
+        return d, "close"
+    d += timedelta(days=1)
+    while not is_trading_day(d):
+        d += timedelta(days=1)
+    return d, "open"
+
+
+def _record_day(now: datetime) -> date:
+    d = now.date()
+    while not is_trading_day(d):
+        d += timedelta(days=1)
+    return d
 
 
 def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, markets: dict[str, str]) -> int:
@@ -34,14 +55,12 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
         name, code = target
         if code in codes:   # 같은 종목은 하루 1건만
             continue
-        m = moves.get(code)
-        if not m or m.get("price") is None:
-            continue
+        day, kind = entry_point(s.first_published)
         picks.append({
-            "title": s.lead.title, "name": name, "code": code, "market": markets.get(code, ""),
-            "related": not s.stocks, "mom": s.momentum,
+            "title": s.lead.title, "name": name, "code": code, "market": markets.get(code, ""), "mom": s.momentum,
             "catalysts": next((r[4:].split(", ") for r in s.mom_reasons if r.startswith("촉매: ")), []),
-            "entry": m["price"], "entry_at": m.get("at", ""),
+            "first": s.first_published.isoformat(timespec="minutes"),
+            "entry_day": day.isoformat(), "entry_type": kind,   # 가격은 그날 시세가 나온 뒤 evaluate가 채움
             "priced": any(r.startswith("이미 반영") for r in s.mom_reasons),
         })
         codes.add(code)
@@ -49,28 +68,52 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
             break
     if not picks:
         return 0
+    rec = _record_day(now)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{now.date().isoformat()}.json").write_text(
-        json.dumps({"date": now.date().isoformat(), "saved": now.strftime("%H:%M"), "picks": picks}, ensure_ascii=False, indent=0),
-        encoding="utf-8")
+    f = folder / f"{rec.isoformat()}.json"
+    if f.exists() and rec != now.date():   # 주말·휴장일 기록 → 다음 거래일 파일에 합침
+        old = json.loads(f.read_text(encoding="utf-8")).get("picks", [])
+        merged = {p["code"]: p for p in old}
+        for p in picks:
+            if p["code"] not in merged or p["mom"] > merged[p["code"]]["mom"]:
+                merged[p["code"]] = p
+        picks = sorted(merged.values(), key=lambda p: -p["mom"])[:TOP_N]
+    elif f.exists() and rec == now.date():   # 거래일 당일: 주말에 쌓인 기록은 남기고 오늘 실행 결과로 갱신
+        old = [p for p in json.loads(f.read_text(encoding="utf-8")).get("picks", [])
+               if date.fromisoformat(p["first"][:10]) < rec]
+        merged = {p["code"]: p for p in old}
+        for p in picks:
+            if p["code"] not in merged or p["mom"] > merged[p["code"]]["mom"]:
+                merged[p["code"]] = p
+        picks = sorted(merged.values(), key=lambda p: -p["mom"])[:TOP_N]
+    f.write_text(json.dumps({"date": rec.isoformat(), "saved": now.strftime("%m-%d %H:%M"), "picks": picks},
+                            ensure_ascii=False, indent=0), encoding="utf-8")
     return len(picks)
 
 
-def _closes(symbol: str) -> list[tuple[date, float]]:
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1mo&interval=1d"
+def _candles(symbol: str) -> list[tuple[date, float | None, float]]:
+    """(날짜, 시가, 종가) 최근 3개월."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=3mo&interval=1d"
     r = json.loads(http_get(url, timeout=10, retries=1))["chart"]["result"][0]
     off = timedelta(seconds=r["meta"].get("gmtoffset", 32400))
+    q = r["indicators"]["quote"][0]
     out = []
-    for t, c in zip(r.get("timestamp", []), r["indicators"]["quote"][0]["close"]):
+    for t, o, c in zip(r.get("timestamp", []), q.get("open", []), q["close"]):
         if c is not None:
-            out.append(((datetime.utcfromtimestamp(t) + off).date(), c))
+            out.append(((datetime.fromtimestamp(t, timezone.utc) + off).date(), o, c))
     return out
 
 
-def _after(closes: list[tuple[date, float]], day: date, n: int) -> float | None:
-    """day 다음 n번째 거래일 종가."""
-    later = [c for d, c in closes if d > day]
-    return later[n - 1] if len(later) >= n else None
+def _path(candles: list, day: date, kind: str) -> tuple[float | None, list[float]]:
+    """매수가와 그 뒤 종가들. open: 그날 시가 → 그날 종가부터, close: 그날 종가 → 다음 날 종가부터."""
+    for i, (d, o, c) in enumerate(candles):
+        if d == day:
+            if kind == "open":
+                return o, [x[2] for x in candles[i:]]
+            return c, [x[2] for x in candles[i + 1:]]
+        if d > day:   # 그날 시세가 없음 (거래정지 등) → 다음 날 시가
+            return o, [x[2] for x in candles[i:]]
+    return None, []
 
 
 def evaluate(folder: Path, now: datetime) -> SourceStatus:
@@ -78,40 +121,37 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
     todo = []
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
-        if date.fromisoformat(data["date"]) >= now.date():
-            continue
-        if any("ret3" not in p for p in data["picks"]):
+        if any("ret3" not in p and "entry_day" in p and date.fromisoformat(p["entry_day"]) <= now.date()
+               for p in data["picks"]):
             todo.append((f, data))
-    codes = list(dict.fromkeys(p["code"] + (".KQ" if p["market"] == "코스닥" else ".KS")
-                               for _, d in todo for p in d["picks"] if "ret3" not in p))[:MAX_EVAL_CODES]
+    sym = lambda p: p["code"] + (".KQ" if p["market"] == "코스닥" else ".KS")
+    codes = list(dict.fromkeys(sym(p) for _, d in todo for p in d["picks"] if "ret3" not in p and "entry_day" in p))[:MAX_EVAL_CODES]
     cache: dict[str, list] = {}
-    for sym in codes + [BENCH]:
+    for s_ in codes + list(BENCH.values()):
         try:
-            cache[sym] = _closes(sym)
+            cache[s_] = _candles(s_)
         except Exception:
             pass
     filled = 0
     for f, data in todo:
-        day = date.fromisoformat(data["date"])
-        bench = cache.get(BENCH, [])
-        b0 = next((c for d, c in reversed(bench) if d <= day), None)
         for p in data["picks"]:
-            sym = p["code"] + (".KQ" if p["market"] == "코스닥" else ".KS")
-            closes = cache.get(sym)
-            if not closes:
+            if "entry_day" not in p or "ret3" in p:
                 continue
+            day = date.fromisoformat(p["entry_day"])
+            entry, after = _path(cache.get(sym(p), []), day, p["entry_type"])
+            if not entry:
+                continue
+            p["entry"] = round(entry, 2)
+            b_entry, b_after = _path(cache.get(BENCH.get(p["market"], "^KQ11"), []), day, p["entry_type"])
             for n, key in ((1, "ret1"), (3, "ret3")):
-                if key in p:
+                if key in p or len(after) < n:
                     continue
-                c = _after(closes, day, n)
-                b = _after(bench, day, n)
-                if c is not None:
-                    p[key] = round((c / p["entry"] - 1) * 100, 2)
-                    if b is not None and b0:
-                        p[key + "_bench"] = round((b / b0 - 1) * 100, 2)
-                    filled += 1
+                p[key] = round((after[n - 1] / entry - 1) * 100, 2)
+                if b_entry and len(b_after) >= n:
+                    p[key + "_bench"] = round((b_after[n - 1] / b_entry - 1) * 100, 2)
+                filled += 1
         f.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
-    return SourceStatus("모멘텀 성과 추적 (Yahoo 종가)", True, filled, f"결과 대기 {len(todo)}일치 · 이번에 {filled}건 채움")
+    return SourceStatus("모멘텀 성과 추적 (Yahoo 시가·종가)", True, filled, f"결과 대기 {len(todo)}일치 · 이번에 {filled}건 채움")
 
 
 def summary(folder: Path, days: int = 30) -> dict:
@@ -121,7 +161,8 @@ def summary(folder: Path, days: int = 30) -> dict:
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8"))
         for p in d["picks"]:
-            rows.append({**p, "date": d["date"]})
+            if "entry_day" in p:   # 예전 방식(저장 시점 시세로 매수가) 기록은 빼고 집계
+                rows.append({**p, "date": d["date"]})
 
     def stats(key: str, items: list[dict]) -> dict | None:
         vals = [r[key] for r in items if key in r]

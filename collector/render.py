@@ -495,14 +495,15 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 def render_perf(perf: dict | None) -> str:
     perf = perf or {}
     if not perf.get("days"):
-        return ('<div class="fl-card"><h2>모멘텀 성과</h2><p class="fl-note">아직 기록 없음 — 매일 장 마감 후 모멘텀 상위 10개 재료의 '
-                '종목과 가격을 기록하고, 다음 거래일·3거래일 뒤 수익률을 채움.</p></div>')
+        return ('<div class="fl-card"><h2>모멘텀 성과</h2><p class="fl-note">아직 기록 없음 — 모멘텀 상위 10개 재료의 종목을 기록하고, '
+                '뉴스를 보고 처음 살 수 있는 가격(장중 뉴스는 그날 종가, 장 마감 후·주말 뉴스는 다음 거래일 시가)에서 '
+                '첫 번째·세 번째 종가까지의 수익률을 채움.</p></div>')
 
     def stat(label, st):
         if not st:
             return f'<div class="pf"><small>{label}</small><b>결과 대기</b></div>'
         cls = "up" if st["avg"] > 0 else "down" if st["avg"] < 0 else ""
-        ex = f'<span>코스닥 대비 {st["excess"]:+.2f}%p</span>' if st.get("excess") is not None else ""
+        ex = f'<span>지수 대비 {st["excess"]:+.2f}%p</span>' if st.get("excess") is not None else ""
         return (f'<div class="pf"><small>{label}</small><b class="{cls}">{st["avg"]:+.2f}%</b>'
                 f'<span>적중률 {st["hit"]}% · {st["n"]}건</span>{ex}</div>')
     cats = "".join(f'<tr><td>{escape(c)}</td><td class="num">{st["n"]}</td>'
@@ -514,13 +515,13 @@ def render_perf(perf: dict | None) -> str:
         + "".join(f'<td class="num {"up" if r.get(k, 0) > 0 else "down" if r.get(k, 0) < 0 else ""}">'
                   f'{(f"{r[k]:+.1f}%") if k in r else "–"}</td>' for k in ("ret1", "ret3")) + "</tr>"
         for r in perf.get("recent", [])[:20])
-    return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}일 · 장 마감 후 상위 10개 재료 · 매수 추천 아님, 지표 검증용</small></h2>'
-            f'<div class="pf-row">{stat("다음 거래일", perf.get("ret1"))}{stat("3거래일 뒤", perf.get("ret3"))}</div>'
-            + (f'<h3 class="pf-h">이미 반영 표시별 다음 거래일 성과 <small>급등·상한가 기사, 또는 거론 종목이 이미 크게 오른 재료</small></h3>'
+    return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}거래일 · 상위 10개 재료 · 매수가는 첫 보도 뒤 처음 살 수 있는 가격 · 코스피·코스닥 종목은 각 지수와 비교 · 매수 추천 아님</small></h2>'
+            f'<div class="pf-row">{stat("매수 후 첫 종가", perf.get("ret1"))}{stat("세 번째 종가", perf.get("ret3"))}</div>'
+            + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>급등·상한가 기사, 또는 거론 종목이 이미 크게 오른 재료</small></h3>'
                f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
                if perf.get("fresh") or perf.get("priced") else "")
-            + (f'<h3 class="pf-h">촉매별 다음 거래일 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
-            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">+1일</th><th class="num">+3일</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
+            + (f'<h3 class="pf-h">촉매별 첫 종가 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
+            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">첫 종가</th><th class="num">셋째 종가</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
             + '</div>')
 
 
