@@ -139,7 +139,7 @@ def stock_chip(name: str, code: str, moves: dict) -> str:
 
 def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None) -> str:
     bucket_key, bucket_label = session_of(s.first_published)
-    stocks = "".join(stock_chip(st[0], st[1], moves or {}) for st in s.stocks[:2])
+    stocks = stock_chip(s.stocks[0][0], s.stocks[0][1], moves or {}) if s.stocks else ""   # 한 줄엔 대표 종목 1개
     if not s.stocks and s.related_stocks:   # 종목명 없는 테마 뉴스: 관련 종목 후보 (점선 칩)
         n, c = s.related_stocks[0]
         stocks = stock_chip(n, c, moves or {}).replace('class="sk"', 'class="sk cand" data-cand="후보"', 1)
@@ -156,7 +156,8 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
         f'<span class="st">{"★" if starred else ""}</span>'
         f'{f"<span class=mscore style=--h:{min(1, max(0, (s.momentum - 8) / 12)):.2f}>{s.momentum:.0f}</span>" if s.momentum >= MOM_MIN else ""}'
         f'<span class="ti">{escape(s.lead.title)}</span>'
-        f'<span class="meta">{cat_tag}{stocks}'
+        # 칸 고정: [종목·등락률] [촉매] [보도 수] — 값이 없어도 칸을 비워 두어 위아래 줄이 맞게
+        f'<span class="meta"><span class="m-stock">{stocks}</span><span class="m-cat">{cat_tag}</span>'
         f'<span class="n">{len(s.outlets)}곳</span></span></div>'
     )
 
@@ -617,11 +618,14 @@ main{min-width:0}
 .row.read .ti{color:var(--faint);font-weight:400}
 .row.old .ti{color:var(--faint)}
 .row.new .tm::after{content:"NEW";display:block;font-size:9.5px;font-weight:800;color:var(--new);margin-top:1px}
-.meta{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.meta{display:grid;grid-template-columns:154px 64px 34px;gap:8px;align-items:center;white-space:nowrap}
+.m-stock{display:flex;justify-content:flex-end;min-width:0;overflow:hidden}
+.m-stock .sk{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.m-cat{display:flex;justify-content:flex-start;min-width:0;overflow:hidden}
 .sk{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:6px;font-weight:600}
 .n{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums;min-width:32px;text-align:right}
 .oldb{font-size:11.5px;color:#c77400;font-weight:600}
-.wrap.open .meta .sk + .sk{display:none}
+
 
 /* 해외 핵심 */
 #world{padding:16px 20px 8px}
@@ -696,7 +700,8 @@ main{min-width:0}
 .p-meta{font-size:12.5px;color:var(--faint);margin-bottom:18px}
 .p-meta b{color:var(--sub);font-weight:600}
 .p-meta .oldb{margin-left:6px}
-.cat{font-size:12px;color:#c2410c;background:#fff1e6;padding:1px 8px;border-radius:6px;font-weight:700}
+.cat{font-size:12px;color:#c2410c;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.cat::before{content:"● ";font-size:7px;vertical-align:2px}
 .sk i{font-style:normal;font-weight:700;margin-left:2px}
 .p-mom{background:linear-gradient(180deg,#fff7ed,#fff);border:1px solid #fed7aa;border-radius:12px;padding:12px 16px;margin:0 0 14px}
 .p-mom h3{color:#c2410c!important;margin:0 0 6px!important}
@@ -804,7 +809,7 @@ main{min-width:0}
 .row.sel{background:var(--accent-soft)}
 .row.sel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
 .div{font-size:11.5px;letter-spacing:.02em;color:var(--faint);background:#fafbfc}
-.sk,.cat{border-radius:999px;padding:1px 9px}
+.sk{border-radius:999px;padding:1px 9px}
 .n{font-size:11.5px}
 /* 모멘텀 점수 배지: 모멘텀 보기에서만 */
 .mscore{display:none}
@@ -828,6 +833,9 @@ body[data-scope="mom"] .mscore{display:inline-flex;align-items:center;justify-co
   body[data-scope="mom"] .row{grid-template-columns:38px 30px minmax(0,1fr) auto}
   .logo::before{display:none}
   .search{flex:1 1 110px;min-width:96px}
+  .meta{grid-template-columns:auto 28px;gap:6px}
+  .m-cat{display:none}
+  .m-stock .sk{max-width:118px}
   .ti{font-size:14.5px}
 }
 
