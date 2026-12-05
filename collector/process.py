@@ -17,6 +17,7 @@ from sources import KST, Article
 # (2026-11-22 실측: 같은 사건은 7개 이상·30~64% 겹침, 다른 사건은 3개 이하)
 MIN_SHARED = 6
 MIN_OVERLAP = 0.35
+STRONG_SHARED, STRONG_OVERLAP = 8, 0.6   # 이만큼 겹치면 주어가 달라도 같은 사건
 # 며칠 전 사건과 같은지(= 'N일 전 재료') 판정은 훨씬 엄격하게. 매일 비슷한 문구로 나오는 기사
 # (환율 기준가, 마감, 사이드카, 기름값 N주째 등)가 예전 사건으로 잘못 이어지는 것 방지.
 HISTORY_MIN_SHARED = 10
@@ -78,11 +79,42 @@ EN_STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "after", "o
 def bigrams(title: str) -> frozenset[str]:
     """제목 비교 단위. 한글 제목은 글자쌍, 영어 제목은 단어 (영어 글자쌍은 흔한 조합이 많아 오판이 잦음)."""
     t = re.sub(r"\[[^\]]*\]|【[^】]*】", "", title)      # [특징주] 같은 말머리 제거
+    t = re.sub(r"\s*[｜|]\s*[^｜|]*$", "", t)            # '｜Global Money Club' 같은 연재·매체 꼬리 제거
     if len(re.findall(r"[가-힣]", t)) < 3:
         words = re.findall(r"[a-z0-9]{3,}", t.lower())
         return frozenset(w for w in words if w not in EN_STOPWORDS)
     t = re.sub(r"[^0-9A-Za-z가-힣]", "", t).lower()
     return frozenset(t[i:i + 2] for i in range(len(t) - 1))
+
+
+_PARTICLE = re.compile(r"(?:으로|에서|까지|부터|[은는이가을를의에도서와과측])$")
+
+
+_GENERIC_SUBJ = {"매체", "외신", "정부", "당국", "국내", "업계", "증권가", "전문가", "시장", "속보", "단독", "종합", "오늘",
+                 "내일", "올해", "지난해", "현지", "외국인", "개인", "기관", "투자자", "이번", "결국", "사실상", "ai", "전국",
+                 "한국", "미국", "중국", "일본", "글로벌", "세계", "국제", "최대", "최초", "역대", "사상"}
+
+
+def subject(title: str) -> str:
+    """제목 맨 앞 주어(회사·기관명 등). '11번가서 …' → '11번', '개인정보위, …' → '개인정보위'. 한글 제목만."""
+    t = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)", " ", title)
+    t = re.sub(r"^[\s\"'“”‘’<《「]*(?:(?:美|中|日|韓|北|英|獨|佛|EU)\s*)?", "", t)
+    m = re.match(r"[0-9A-Za-z가-힣·&]+", t)
+    if not m or len(re.findall(r"[가-힣]", title)) < 3:
+        return ""
+    w = _PARTICLE.sub("", m.group(0)).lower()
+    if len(w) < 2 or w in _GENERIC_SUBJ or re.fullmatch(r"[0-9]+[년월일명개억만원조달러불배%]*", w):
+        return ""
+    return w
+
+
+def _subject_ok(subj: str, text: str) -> bool:
+    """'엔비디아·오픈ai' 처럼 여러 개면 하나만 있어도 됨."""
+    return any(p and p in text for p in re.split(r"[·&]", subj))
+
+
+def _norm(title: str) -> str:
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", title).lower()
 
 
 class SimilarIndex:
@@ -102,8 +134,8 @@ class SimilarIndex:
         return self.keys[idx]
 
     def best_match(self, grams: frozenset[str], min_shared: int = MIN_SHARED,
-                   min_overlap: float = MIN_OVERLAP) -> int | None:
-        """가장 비슷한 제목이 속한 그룹 번호. 없으면 None."""
+                   min_overlap: float = MIN_OVERLAP, accept=None) -> int | None:
+        """가장 비슷한 제목이 속한 그룹 번호. 없으면 None. accept(그룹 번호)가 False면 그 그룹은 건너뜀."""
         if len(grams) < min_shared:
             return None
         shared: dict[int, int] = defaultdict(int)
@@ -113,7 +145,7 @@ class SimilarIndex:
         best, best_overlap = None, min_overlap
         for idx, n in shared.items():
             overlap = n / min(len(grams), len(self.grams[idx]))
-            if n >= min_shared and overlap >= best_overlap:
+            if n >= min_shared and overlap >= best_overlap and (accept is None or accept(self.keys[idx])):
                 best, best_overlap = self.keys[idx], overlap
         return best
 
@@ -136,13 +168,21 @@ def group_stories(articles: list[Article]) -> list[Story]:
 
     index = SimilarIndex()
     groups: list[list[Article]] = []
+    texts: list[str] = []   # 그룹별 제목 전체 (주어 확인용)
     for a in ordered:
         grams = bigrams(a.title)
-        match = index.best_match(grams)
+        subj = subject(a.title)
+        # 주어가 다른 사건(예: '한전 개인정보 유출' vs '11번가 개인정보 유출')이 글자만 많이 겹쳐 묶이는 것 방지:
+        # 이 기사 제목의 주어가 그 묶음의 제목들 어디에도 없으면 같은 사건으로 보지 않음
+        match = index.best_match(grams, STRONG_SHARED, STRONG_OVERLAP)   # 거의 같은 제목은 주어 확인 없이
+        if match is None:
+            match = index.best_match(grams, accept=(lambda g: _subject_ok(subj, texts[g])) if subj else None)
         if match is None:
             match = len(groups)
             groups.append([])
+            texts.append("")
         groups[match].append(a)
+        texts[match] += " " + _norm(a.title)
         index.add(grams, key=match)  # 묶음 안 모든 제목과 비교되도록 전부 등록
 
     return [Story(articles=g, first_published=g[0].published, latest_published=g[-1].published) for g in groups]
