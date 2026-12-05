@@ -32,7 +32,7 @@ from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa
 from briefing import make_briefing, notify  # noqa: E402
 from carry import site_url  # noqa: E402
 from dart import fetch_disclosures  # noqa: E402
-from foreign import build as build_foreign, collect_foreign, translate  # noqa: E402
+from foreign import build as build_foreign, collect_foreign, fx_score, match_domestic, summarize_fx, translate  # noqa: E402
 from novelty import mark_rehash  # noqa: E402
 from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
@@ -124,9 +124,15 @@ def main() -> None:
     statuses += fx_statuses
     statuses.append(translate(fx_stories, fx_ids, data / "foreign_cache.json",
                               deadline=time.time() + (60 if quick else 150)))
+    match_domestic(fx_stories, stories)   # 국내(한국어) 보도와 대조 → 국내 미보도 / 국내보다 몇 분 빠른지
+    for s in fx_stories:
+        s.score = fx_score(s, now)
+    statuses.append(summarize_fx(fx_stories, fx_ids, data / "foreign_summary.json",
+                                 deadline=time.time() + (30 if quick else 120)))
 
     # 아침 브리핑 + 텔레그램
-    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick)
+    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick,
+                                                   fx_stories, fx_ids)
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))

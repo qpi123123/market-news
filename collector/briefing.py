@@ -22,28 +22,49 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-SYSTEM = """너는 증권사 아침 브리핑 작성자다. 주어진 뉴스 목록과 시장 숫자만 근거로 쓴다.
-문체: 개조식 단문, 명사형·'~임/~함/~음' 종결. 미사여구·연결어 금지. 한 문장에 사실 하나 또는 판단 하나.
-각 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 근거 없는 내용, 목록에 없는 숫자, 투자 권유·종목 추천은 쓰지 않는다.
-판단은 '~ 가능성' 수준으로만.
-출력 형식 (다른 말 없이):
-## 한 줄 요약
-- (오늘 장에서 가장 신경 쓸 포인트 한 문장)
-## 핵심 재료
-- (3~5개, 테마·종목 단기 모멘텀 위주)
-## 시장
-- (2~4개, 지수·금리·환율·해외 증시 큰 변동 위주)
-## 해외
-- (2~3개)"""
+BRIEF_VERSION = 2   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+
+SYSTEM = """너는 증권사 PB에게 아침마다 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
+주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
+문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 사실 하나와 그 의미(국내 영향) 하나. 미사여구 금지.
+각 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다 (숫자만 근거면 번호 생략 가능).
+출력 형식 (다른 말 없이, 제목 그대로):
+## 한 줄 결론
+- 오늘 국내 장에서 가장 중요한 포인트와 예상 분위기 한 문장 (예: '반도체 약세 출발 가능성, 실적 이벤트 대기')
+## 간밤 해외
+- 3~4개. 미국 증시 결과와 원인, 그게 국내 어느 업종에 어떤 영향인지까지
+## 오늘 국내 체크포인트
+- 3~5개. 오늘 장에서 지켜볼 업종·테마·재료와 이유. 해외 원문 중 국내 미보도 재료가 있으면 우선
+## 일정
+- 오늘~이번 주 예정된 발표·이벤트 (뉴스에 나온 것만, 없으면 '확인된 주요 일정 없음')
+## 리스크
+- 1~2개. 하락 요인·주의할 점"""
 
 
-def _items(stories: list[Story], ids: dict[int, str]) -> tuple[str, dict[int, str]]:
+SCHEDULE = re.compile(r"일정|예정|앞두고|발표 ?(?:날|일)|이번 ?주|다음 ?주|내주|FOMC|금통위|CPI|고용지표|실적 발표|청약|상장 ?(?:예정|첫날)|보호예수")
+
+
+def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = None,
+           fx_ids: dict[int, str] | None = None) -> tuple[str, dict[int, str]]:
     mom = sorted([s for s in stories if s.momentum > 0], key=lambda s: -s.momentum)[:8]
     taken = {id(s) for s in mom}
-    rel = sorted([s for s in stories if s.stock_related and id(s) not in taken and not s.is_world], key=lambda s: -s.score)[:7]
+    rel = sorted([s for s in stories if s.stock_related and id(s) not in taken and not s.is_world], key=lambda s: -s.score)[:8]
+    taken |= {id(s) for s in rel}
     world = sorted([s for s in stories if s.is_world], key=lambda s: -s.world_score)[:5]
+    sched = [s for s in sorted(stories, key=lambda s: -s.score) if id(s) not in taken and SCHEDULE.search(s.lead.title)][:6]
+    fxs = sorted([s for s in (fx or []) if s.ai and s.ai.get("ko")], key=lambda s: -s.score)[:8]
     lines, refs, n = [], {}, 1
-    for group, items in (("모멘텀 재료", mom), ("주요 국내", rel), ("해외", world)):
+    for s in fxs:   # 해외 원문: 국내 보도 여부를 함께 줌
+        dom = getattr(s, "dom", None)
+        tag = "국내 미보도" if dom is None else "국내 보도됨"
+        if n == 1:
+            lines.append("[해외 원문 (영문 기사 번역)]")
+        lines.append(f"{n}. {s.ai['ko']} ({', '.join(s.outlets[:3])} · {tag}){' / ' + s.ai['sum'] if s.ai.get('sum') else ''}")
+        refs[n] = fx_ids[id(s)]
+        n += 1
+    for group, items in (("국내 모멘텀 재료", mom), ("국내 주요 뉴스", rel), ("국내 언론의 해외 뉴스", world), ("일정 관련 기사", sched)):
+        if not items:
+            continue
         lines.append(f"[{group}]")
         for s in items:
             extra = "; ".join(s.mom_reasons[:2]) if s.mom_reasons else ""
@@ -65,17 +86,18 @@ def _quotes_text(quotes: list[Quote]) -> str:
 
 
 def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes: list[Quote],
-                  now: datetime, quick: bool) -> tuple[dict | None, SourceStatus, bool]:
+                  now: datetime, quick: bool, fx: list[Story] | None = None,
+                  fx_ids: dict[int, str] | None = None) -> tuple[dict | None, SourceStatus, bool]:
     """반환: (브리핑, 상태, 새로 만들었는지)"""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    fresh_today = saved and saved.get("date") == now.date().isoformat()
+    fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
     want = not quick and (now.hour in MORNING_HOURS or not fresh_today)
     key = os.environ.get("GROQ_API_KEY", "")
     if not want or not key or not config.AI_ENABLED:
         why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", True, 0, why), False
-    items, refs = _items(stories, ids)
-    payload = {"model": config.AI_MODELS[0], "temperature": 0.2, "max_tokens": 1500, "reasoning_effort": "low",
+    items, refs = _items(stories, ids, fx, fx_ids)
+    payload = {"model": config.AI_MODELS[0], "temperature": 0.2, "max_tokens": 2200, "reasoning_effort": "low",
                "messages": [{"role": "system", "content": SYSTEM},
                             {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n뉴스:\n{items}"}]}
     try:
@@ -98,7 +120,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 cur["lines"].append({"text": text, "refs": [refs[n] for n in nums if n in refs]})
     if not sections:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "형식 이상 — 이전 브리핑 유지"), False
-    brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections}
+    brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
     return brief, SourceStatus("AI 아침 브리핑 (Groq)", True, 1, f"{now:%H:%M} 생성"), True
