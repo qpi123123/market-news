@@ -1,0 +1,1 @@
+{"2026-12-05": {"classify|openai/gpt-oss-20b": {"calls": 1, "in": 1373, "out": 1610}, "fx|gemini-flash-lite-latest": {"calls": 10, "in": 8646, "out": 4460}}}
