@@ -1,1 +1,1 @@
-{"2026-12-05": {"classify|openai/gpt-oss-20b": {"calls": 2, "in": 2785, "out": 2709}, "fx|gemini-flash-lite-latest": {"calls": 15, "in": 11754, "out": 5362}, "summary|openai/gpt-oss-20b": {"calls": 1, "in": 567, "out": 286}}}
+{"2026-12-05": {"classify|openai/gpt-oss-20b": {"calls": 2, "in": 2785, "out": 2709}, "fx|gemini-flash-lite-latest": {"calls": 16, "in": 12276, "out": 5461}, "summary|openai/gpt-oss-20b": {"calls": 1, "in": 567, "out": 286}}}
