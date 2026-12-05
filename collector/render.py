@@ -1408,6 +1408,36 @@ body{letter-spacing:-.005em}
   #panel{background:var(--soft)}
   #sort,#catsel{padding-right:22px!important;background-position:right 7px center}
 }
+/* ===== 겹침 방지: 자리가 모자라면 겹치지 않고 다음 줄로 (PC·모바일 공통) ===== */
+html,body{max-width:100%;overflow-x:clip}
+.bar-row{flex-wrap:wrap!important}
+.seg{flex:0 0 auto!important;min-width:0}
+.ctl{flex:1 1 600px!important;min-width:0;flex-wrap:nowrap!important;justify-content:flex-end}
+.ctl > *{flex-shrink:0}
+.search{flex:1 1 220px!important;min-width:150px!important;max-width:380px}
+.ctl input{min-width:0!important}
+.ctl select{flex:0 0 auto!important;max-width:none!important;width:auto;padding-left:12px!important;padding-right:30px!important;
+  background-position:right 11px center!important}
+.updated{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:761px) and (max-width:1300px){.updated{display:none}}
+.info{overflow-x:auto}
+.info table{table-layout:auto}
+.info td{overflow-wrap:anywhere}
+.pf-t,.b-cal,.sigt{max-width:100%}
+.hm-wrap,.pf-t{overflow-x:auto}
+@media (max-width:760px){
+  .bar-row{padding:8px 10px!important}
+  .seg{flex:1 1 100%!important;overflow-x:auto!important;scrollbar-width:none}
+  .ctl{flex:1 1 100%!important;gap:5px!important;justify-content:flex-start}
+  .search{flex:1 1 0!important;min-width:0!important;max-width:none}
+  .ctl select{font-size:12.5px!important;padding:6px 24px 6px 9px!important;background-position:right 8px center!important;height:32px}
+  #newonly{padding:4px 8px!important;font-size:12px}
+  .icon-btn{width:30px!important;height:30px!important}
+  #panel{max-width:100vw}
+  .pf-t .ti2{max-width:46vw}
+  .b-cal li{grid-template-columns:62px 42px minmax(0,1fr) auto}
+}
+@media (max-width:430px){ #catsel{display:none!important} }
 """
 
 JS = r"""
