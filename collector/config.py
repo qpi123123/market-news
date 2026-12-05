@@ -169,3 +169,6 @@ QUOTES = [
 
 # 이 기준 이상 움직이면 표에서 강조
 BIG_MOVE = {"index_pct": 2.0, "oil_pct": 3.0, "usdkrw_won": 10.0}
+
+# 모멘텀: 거론 종목이 이만큼(%) 이상 이미 올랐으면 '이미 반영' 표시
+PRICED_IN_PCT = 10.0

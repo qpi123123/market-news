@@ -23,14 +23,17 @@ BENCH = "^KQ11"         # 코스닥 지수
 
 
 def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, markets: dict[str, str]) -> int:
-    picks = []
+    picks, codes = [], set()
     for s in sorted(stories, key=lambda s: s.momentum, reverse=True):
         if s.momentum <= 0:
             break
-        target = (s.stocks[0][:2] if s.stocks else s.related_stocks[0] if s.related_stocks else None)
+        # 기사에 종목이 직접 나온 재료만 기록 (동반 언급으로 추정한 '후보'는 성과 검증을 흐려서 제외)
+        target = s.stocks[0][:2] if s.stocks else None
         if not target:
             continue
         name, code = target
+        if code in codes:   # 같은 종목은 하루 1건만
+            continue
         m = moves.get(code)
         if not m or m.get("price") is None:
             continue
@@ -39,7 +42,9 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
             "related": not s.stocks, "mom": s.momentum,
             "catalysts": next((r[4:].split(", ") for r in s.mom_reasons if r.startswith("촉매: ")), []),
             "entry": m["price"], "entry_at": m.get("at", ""),
+            "priced": any(r.startswith("이미 반영") for r in s.mom_reasons),
         })
+        codes.add(code)
         if len(picks) >= TOP_N:
             break
     if not picks:
@@ -132,4 +137,6 @@ def summary(folder: Path, days: int = 30) -> dict:
             by_cat.setdefault(c, []).append(r)
     cats = sorted(((c, stats("ret1", rs)) for c, rs in by_cat.items()), key=lambda kv: -(kv[1]["n"] if kv[1] else 0))
     return {"days": len(files), "ret1": stats("ret1", rows), "ret3": stats("ret3", rows),
+            "priced": stats("ret1", [r for r in rows if r.get("priced")]),
+            "fresh": stats("ret1", [r for r in rows if "priced" in r and not r["priced"]]),
             "cats": [(c, s) for c, s in cats if s][:8], "recent": rows[-30:][::-1]}

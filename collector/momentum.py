@@ -30,13 +30,24 @@ CATALYSTS = {
     "수혜": "정책 수혜", "국책": "국책과제", "선정": "선정", "지정": "지정", "예산": "예산",
     "인수": "M&A", "합병": "M&A", "M&A": "M&A", "지분 투자": "지분 투자", "MOU": "MOU", "공동개발": "공동개발",
     "흑자전환": "흑자전환", "어닝 서프라이즈": "어닝 서프라이즈", "최대 실적": "최대 실적", "무상증자": "무상증자",
-    "자사주 소각": "자사주 소각", "상한가": "상한가", "급등": "급등", "신고가": "신고가", "특징주": "특징주",
+    "자사주 소각": "자사주 소각", "매입·소각": "자사주 소각", "자사주 매입": "자사주 매입",
 }
+# 가격이 이미 움직였다는 단어 — 재료가 아니라 결과라서 촉매로 치지 않고 '이미 반영' 표시만 (점수 감점)
+PRICED_WORDS = ["상한가", "급등", "신고가", "특징주", "급상승"]
+# 악재: 감점이 아니라 모멘텀에서 제외. 단, 호재로 뒤집히는 조합은 예외
+EXCLUDE = re.compile(r"철회|해지|취소|무산|횡령|배임|거래정지|상장폐지|유상증자")
+EXCLUDE_OK = re.compile(r"유상증자\s*(?:철회|취소|무산)|거래정지\s*해제|상장폐지\s*(?:사유\s*)?해소|관리종목\s*해제|취소\s*소송\s*승소")
+# 약한 재료(행사·수상) — 진짜 촉매가 없으면 제외, 있으면 감점
+WEAK = re.compile(r"수상|표창|수출의\s*탑|기념|협약식|봉사|후원|시상|감사패|기부|캠페인")
+# 제목 속 등락률 ('26% 급등', '12% 상승', '7%↓')
+TITLE_UP = re.compile(r"주가\s*(\d+(?:\.\d+)?)\s*%\s*$")   # 특징주 제목 끝 '…주가 12%' (오름)
+TITLE_MOVE = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*(급등|상승|오름|올라|↑|강세|뛰|급락|하락|내림|내려|↓|약세|빠)")
 NEGATIVE = ["하한가", "급락", "유상증자", "횡령", "배임", "거래정지", "상장폐지", "감사의견", "불성실공시", "소송", "실패", "철회"]
 
 # 짧은 촉매 단어는 다른 단어 안에 든 경우 무시 ('무인수상정'의 '인수', '인수위', '자승인' 등)
 _BOUNDED = {"인수", "승인", "지정", "선정", "특허", "수주", "임상", "출시", "독점", "예산", "수혜", "납품", "양산"}
 _CAT_RE = {w: re.compile(rf"(?<![가-힣]){re.escape(w)}(?!위|인계|자)" if w in _BOUNDED else re.escape(w)) for w in CATALYSTS}
+_CAT_RE["국책"] = re.compile(r"국책(?!은행|연구)")   # '국책은행' '국책연구원'은 과제가 아님
 # 국내 종목 없이 미국 종목만 다룬 기사 (미국장 분야에서 보여주고, 국내 단기 모멘텀에서는 뺌)
 US_ONLY = re.compile(r"美\s*특징주|미국 ?특징주|\[GAM\]|뉴욕증시|개장\s?전|시간외|나스닥|월가")
 # 칼럼·사설·훈계형 제목
@@ -73,6 +84,11 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         if not s.stocks and US_ONLY.search(s.lead.title):
             continue
         text = " ".join(a.title for a in s.articles[:6])
+        head = " ".join(a.title for a in s.articles[:3])
+        if EXCLUDE.search(EXCLUDE_OK.sub("", head)):   # 철회·해지·횡령 등 악재 → 모멘텀 아님
+            continue
+        priced = kw.find(text, PRICED_WORDS)
+        weak = bool(WEAK.search(s.lead.title))
         cats = list(dict.fromkeys(label for word, label in CATALYSTS.items() if _CAT_RE[word].search(text)))
         negs = kw.find(text, NEGATIVE)
         hours = (now - s.first_published).total_seconds() / 3600
@@ -97,9 +113,13 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             + (0.5 if related else 0)                  # 종목명은 없지만 테마 관련 종목 후보가 있음 (추정이라 작게)
             - (4 if s.novelty else 0)                  # 며칠 전에 비슷한 재료가 이미 나옴
             + (3 if good_disc else 0) + (2 if big_disc else 0) - (2 if bad_disc else 0)
+            - (2 if priced else 0)                     # 이미 오른 뒤의 기사
+            - (3 if weak else 0)                       # 수상·행사성 기사
         )
         # 재료 근거(촉매 단어·테마 급증·AI 최고점(3)·호재 공시)가 하나도 없으면 모멘텀으로 보지 않음
         if not (cats or surge or ai_mom >= 3 or good_disc):
+            continue
+        if weak and not (cats or good_disc):   # 수상·표창만 있는 기사는 재료로 보지 않음
             continue
         s.momentum = round(score, 1)
         if cats:
@@ -116,6 +136,8 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             s.mom_reasons.append("테마 뉴스 급증: " + ", ".join(surge))
         if ai_mom:
             s.mom_reasons.append(f"AI 판단 단기 반응 가능성 {ai_mom}/3")
+        if priced:
+            s.mom_reasons.append("이미 반영: 기사에 " + ", ".join(priced[:2]) + " (가격이 먼저 움직임)")
         if negs:
             s.mom_reasons.append("주의 단어: " + ", ".join(negs[:3]))
         if bad_disc:
@@ -128,11 +150,39 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
     seen: set[tuple[str, str]] = set()
     for s in sorted((s for s in stories if s.momentum > 0), key=lambda s: (-len(s.outlets), -s.momentum)):
         cat = next((r[4:].split(",")[0].strip() for r in s.mom_reasons if r.startswith("촉매: ")), "")
-        keys = {(st[1], cat) for st in s.stocks[:2]} if cat and s.stocks else set()
+        codes = [st[1] for st in s.stocks[:2]] or [r[1] for r in s.related_stocks[:1]]
+        # 촉매가 같으면 같은 재료, 촉매가 없으면 종목만으로 같은 재료로 봄 (수상 기사 2건이 따로 뜨던 문제)
+        keys = {(c, cat) for c in codes} if cat else {(c, "") for c in codes}
         if keys & seen:
             s.momentum, s.mom_reasons = 0.0, []
             continue
-        seen |= keys
+        seen |= keys | {(c, "") for c in codes}
+
+
+def price_checks(stories: list[Story], moves: dict, priced_pct: float) -> int:
+    """등락률을 받은 뒤 점검: ① 제목의 '26% 급등'과 실제 등락률 방향이 반대면 '시세 불일치' → 모멘텀·브리핑에서 뺌
+    ② 거론 종목이 이미 priced_pct% 넘게 올랐으면 '이미 반영' 표시. 반환: 불일치로 뺀 건수."""
+    cut = 0
+    for s in stories:
+        if s.momentum <= 0 or not s.stocks:
+            continue
+        m = moves.get(s.stocks[0][1])
+        if not m or m.get("pct") is None:
+            continue
+        pct = m["pct"]
+        t = TITLE_MOVE.search(s.lead.title)
+        u = None if t else TITLE_UP.search(s.lead.title.strip())
+        if t or u:
+            claim = float(t.group(1)) * (-1 if t.group(2) in ("급락", "하락", "내림", "내려", "↓", "약세", "빠") else 1) if t else float(u.group(1))
+            if claim * pct < 0 or abs(claim - pct) >= max(10.0, abs(claim) * 0.7):
+                s.mom_mismatch = f"제목 {claim:+.0f}% · 시세 {pct:+.1f}% ({m.get('at', '')} 기준)"
+                s.momentum = 0.0
+                s.mom_reasons = []
+                cut += 1
+                continue
+        if pct >= priced_pct and not any(r.startswith("이미 반영") for r in s.mom_reasons):
+            s.mom_reasons.append(f"이미 반영: {s.stocks[0][0]} {pct:+.1f}% 상승 후")
+    return cut
 
 
 def _quote(code: str, market: str):

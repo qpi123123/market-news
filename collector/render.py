@@ -146,6 +146,10 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
     if not s.stocks and s.related_stocks:   # 종목명 없는 테마 뉴스: 관련 종목 후보 (점선 칩)
         n, c = s.related_stocks[0]
         stocks = stock_chip(n, c, moves or {}).replace('class="sk"', 'class="sk cand" data-cand="후보"', 1)
+    mm = getattr(s, "mom_mismatch", "")
+    if mm and stocks:   # 제목의 등락률과 실제 시세가 반대 → 칩에 '확인' 표시
+        stocks = stocks.replace('class="sk"', f'class="sk warn" title="시세 확인 필요 · {escape(mm)}"', 1).replace(
+            "</i></span>", '</i><b class="skw">확인</b></span>', 1)
     catalyst = next((r[4:].split(",")[0] for r in s.mom_reasons if r.startswith("촉매: ")), "")
     cat_tag = f'<span class="cat">{escape(catalyst)}</span>' if catalyst and s.momentum >= MOM_MIN else ""
     old = s.days_old >= OLD_NEWS_DAYS
@@ -512,6 +516,9 @@ def render_perf(perf: dict | None) -> str:
         for r in perf.get("recent", [])[:20])
     return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}일 · 장 마감 후 상위 10개 재료 · 매수 추천 아님, 지표 검증용</small></h2>'
             f'<div class="pf-row">{stat("다음 거래일", perf.get("ret1"))}{stat("3거래일 뒤", perf.get("ret3"))}</div>'
+            + (f'<h3 class="pf-h">이미 반영 표시별 다음 거래일 성과 <small>급등·상한가 기사, 또는 거론 종목이 이미 크게 오른 재료</small></h3>'
+               f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
+               if perf.get("fresh") or perf.get("priced") else "")
             + (f'<h3 class="pf-h">촉매별 다음 거래일 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
             + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">+1일</th><th class="num">+3일</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
             + '</div>')
@@ -700,6 +707,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
         d = panel[ids[id(s)]]
         d["mom"] = s.momentum if s.momentum >= MOM_MIN else 0
         d["mom_reasons"] = s.mom_reasons if s.momentum >= MOM_MIN else []
+        if getattr(s, "mom_mismatch", ""):
+            d["mismatch"] = s.mom_mismatch
         codes = [c for _, c, _ in s.stocks] + [c for _, c in s.related_stocks]
         d["moves"] = {c: (moves or {})[c] for c in codes if c in (moves or {})}
         d["cands"] = [[n, c] for n, c in s.related_stocks]
@@ -1577,7 +1586,12 @@ body{background-image:none}
 /* 누를 때 살짝 작아짐 */
 .gbtn:active,.pill:active,.icon-btn:active,.mk:active,.fbb:active,.empty button:active,.p-src a.open:active{transform:scale(.95)}
 .pill,.icon-btn,.mk,.fbb,.p-src a.open{transition:transform .2s var(--ease),background-color .2s}
-#live{transition:background-color .2s}  /* 떠 있는 버튼 위치(transform)는 즉시 바뀌게 */
+#live{transition:background-color .2s}
+/* 시세 불일치: 칩 안 작은 '확인' 표시 + 패널 안내 (애플식: 옅은 면, 진한 글씨) */
+.sk.warn{box-shadow:inset 0 0 0 1px #d9a23a}
+.skw{flex:0 0 auto;font-size:10.5px;font-weight:700;color:#8a5a00;margin-left:2px}
+.p-warn{display:flex;flex-direction:column;gap:2px;background:#fff8e8;border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.p-warn b{color:#8a5a00;font-size:13px}  /* 떠 있는 버튼 위치(transform)는 즉시 바뀌게 */
 @media (max-width:400px){ #refresh{display:none!important} }
 /* 마우스를 올린 줄·키보드로 고른 줄이 바로 보이게 (흰 바탕에서 옅은 회색은 안 보였음) */
 @media (hover:hover){
@@ -1829,6 +1843,11 @@ JS = r"""
     if (d.old) meta.append(el('span', { class: 'oldb' }, `${d.old}일 전 재료 — 이미 반영됐을 수 있음`));
 
     const parts = [tags, el('h2', {}, d.title), meta];
+    if (d.mismatch) {
+      const w = el('div', { class: 'p-warn' });
+      w.append(el('b', {}, '시세 확인 필요'), el('span', {}, d.mismatch + ' — 제목의 등락과 실제 등락 방향이 달라 모멘텀·브리핑에서 뺐음. 옛 기사 재게재이거나 시세 기준 시점이 다를 수 있음.'));
+      parts.push(w);
+    }
     if (d.mom) {
       const box = el('div', { class: 'p-mom' });
       const h = el('h3', {}, `단기 모멘텀 ${d.mom}점`);

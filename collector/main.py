@@ -42,7 +42,7 @@ from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
-from momentum import score_momentum, stock_moves  # noqa: E402
+from momentum import price_checks, score_momentum, stock_moves  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
@@ -110,6 +110,9 @@ def main() -> None:
     stock_markets = {st["code"]: st["market"] for st in stock_list}
     score_momentum(stories, prev_log, stock_markets, now, disclosures)
     moves, move_status = stock_moves(stories, stock_markets, disclosures)
+    n_mismatch = price_checks(stories, moves, config.PRICED_IN_PCT)
+    if n_mismatch:
+        move_status.error = (move_status.error + f' · 제목·시세 불일치 {n_mismatch}건 모멘텀 제외').strip(' ·')
     statuses.append(move_status)
     # 모멘텀 성과 추적: 지난 기록 채점(전체 수집 때) + 오늘 상위 10개 기록
     if not quick:
