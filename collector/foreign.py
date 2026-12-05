@@ -45,9 +45,11 @@ GROQ = "https://api.groq.com/openai/v1/chat/completions"
 BATCH = 15
 PAUSE = 15.0
 CACHE_DAYS = 14
+VERSION = 2   # 번역 지침이 바뀌면 올림 → 예전 번역은 다시 번역
 
 SYSTEM = """너는 증권사 해외 뉴스 데스크다. 영문 뉴스 제목(과 짧은 소개문)을 한국 투자자용으로 번역·분류한다.
-- ko: 한국어 제목. 기사 제목체로 간결하게, 고유명사·숫자 정확히. 의역 금지.
+- ko: 한국어 제목. 국내 경제신문 기사 제목체로 간결하게. 숫자 정확히, 원문에 없는 내용 금지.
+  영어 단어를 남기지 말 것: 회사·인물·지명은 국내 언론 표기로 (Nvidia→엔비디아, Jensen Huang→젠슨 황, Fed→연준, Treasury yields→미 국채 금리, S&P 500→S&P500, Wall Street→뉴욕증시). 종목 티커·약어(AI, FDA, ETF)는 그대로.
 - sum: 소개문이 있으면 그 내용만 한국어 한 문장으로. 없으면 빈칸. 원문에 없는 내용 추가 금지.
 - rel: 한국 증시(코스피·코스닥, 국내 업종·종목, 환율·금리)에 영향을 줄 수 있으면 1, 아니면 0.
 - imp: 시장 중요도 0~3 (3=연준 결정·주요국 정책 급변·빅테크 실적 쇼크·전쟁 등).
@@ -125,7 +127,8 @@ def _parse(content: str, valid: set[str]) -> dict[str, dict]:
 def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadline: float) -> SourceStatus:
     now = datetime.now().astimezone()
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-    cache = {k: v for k, v in cache.items() if datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
+    cache = {k: v for k, v in cache.items()
+             if v.get("v") == VERSION and datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
     for s in stories:
         s.ai = cache.get(ids[id(s)])
     key = os.environ.get("GROQ_API_KEY", "")
@@ -158,7 +161,7 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
             for s in batch:
                 r = res.get(ids[id(s)])
                 if r:
-                    cache[ids[id(s)]] = {**r, "at": now.isoformat()}
+                    cache[ids[id(s)]] = {**r, "at": now.isoformat(), "v": VERSION}
                     s.ai = cache[ids[id(s)]]
                     done += 1
     cache_path.parent.mkdir(parents=True, exist_ok=True)
