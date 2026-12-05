@@ -116,7 +116,7 @@ AI_ENABLED = True
 AI_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
 # Groq 무료 한도는 모델마다 따로 → 작업별로 먼저 쓰는 모델을 나눠 서로 한도를 잡아먹지 않게
 BRIEF_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"]   # 아침 브리핑: 하루 1번, 품질 우선
-FX_MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "llama-3.3-70b-versatile"]     # 해외 번역·요약
+FX_MODELS = ["openai/gpt-oss-20b", "llama-3.3-70b-versatile", "openai/gpt-oss-120b"]     # 해외 번역·요약
 # 한 실행에서 AI(판별+요약)에 쓰는 최대 시간(초). 넘으면 남은 건 다음 실행에서 이어서.
 # Groq 무료 '분당 토큰' 한도 때문에 요청 사이를 쉬어야 해서, 상한이 없으면 실행이 너무 길어짐.
 AI_TIME_BUDGET = {"full": 420, "quick": 120}
