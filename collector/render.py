@@ -136,7 +136,8 @@ def stock_chip(name: str, code: str, moves: dict) -> str:
         return f'<span class="sk">{escape(name)}</span>'
     pct = m["pct"]
     cls = "up" if pct > 0 else "down" if pct < 0 else ""
-    return f'<span class="sk" title="{escape(m.get("at", ""))} 기준 등락률">{escape(name)} <i class="{cls}">{pct:+.1f}%</i></span>'
+    return (f'<span class="sk" title="{escape(name)} · {escape(m.get("at", ""))} 기준 등락률"><span class="skn">{escape(name)}</span>'
+            f' <i class="{cls}">{pct:+.1f}%</i></span>')
 
 
 def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None) -> str:
@@ -505,8 +506,8 @@ def render_perf(perf: dict | None) -> str:
         for r in perf.get("recent", [])[:20])
     return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}일 · 장 마감 후 상위 10개 재료 · 매수 추천 아님, 지표 검증용</small></h2>'
             f'<div class="pf-row">{stat("다음 거래일", perf.get("ret1"))}{stat("3거래일 뒤", perf.get("ret3"))}</div>'
-            + (f'<h3 class="pf-h">촉매별 다음 거래일 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th>건</th><th>평균</th><th>적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
-            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th>+1일</th><th>+3일</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
+            + (f'<h3 class="pf-h">촉매별 다음 거래일 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
+            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">+1일</th><th class="num">+3일</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
             + '</div>')
 
 
@@ -524,7 +525,7 @@ def render_lead(lead: dict) -> str:
     return (f'<div class="fl-card"><h2>원문 선행 기록 <small>최근 7일 · 국내 기사보다 먼저 나온 해외 원문 · 매매 복기용</small></h2>'
             f'<div class="pf-row"><div class="pf"><small>선행 재료</small><b>{lead["n"]}건</b><span>국내 보도 {lead["covered"]} · 끝내 미보도 {lead["never"]}</span></div>'
             f'<div class="pf"><small>국내 보도까지 (중앙값)</small><b>{med}</b><span>{themes}</span></div></div>'
-            f'<table class="pf-t rec"><thead><tr><th>날짜</th><th>원문 (번역)</th><th>테마</th><th>국내까지</th></tr></thead>'
+            f'<table class="pf-t rec"><thead><tr><th>날짜</th><th>원문 (번역)</th><th>테마</th><th class="num">국내까지</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 
@@ -540,7 +541,7 @@ def render_usage(usage: list) -> str:
         rows.append(f'<tr><td>{u["date"][5:].replace("-", "/")}</td><td class="num">{u["total"] / 1000:,.1f}k</td>'
                     f'<td class="num">{gem}</td><td class="ti2">{tasks}</td></tr>')
     return ('<div class="fl-card"><h2>AI 토큰 사용량 <small>최근 7일 · 입력+출력 · k=천 토큰 · 무료 한도 관리용</small></h2>'
-            '<table class="pf-t rec"><thead><tr><th>날짜</th><th>합계</th><th>Gemini</th><th>작업별</th></tr></thead>'
+            '<table class="pf-t rec"><thead><tr><th>날짜</th><th class="num">합계</th><th class="num">Gemini</th><th>작업별</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -768,7 +769,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
       <button id="newonly" class="pill new" type="button" hidden>NEW <span id="newcount"></span></button>
       <span id="shown" class="shown"></span>
       <button id="watchbtn" class="icon-btn" type="button" title="관심종목 설정" aria-label="관심종목 설정">☆</button>
-      <button id="live" class="pill live" type="button" hidden></button>
+      <button id="live" class="pill live" type="button" aria-live="polite" aria-label="새 기사 불러오기" hidden></button>
       <button id="refresh" class="icon-btn" type="button" title="새로고침 (새 수집 결과 확인)" aria-label="새로고침">↻</button>
       <span class="updated" title="{"빠른 갱신: 언론사 RSS·시세만 새로 받음" if mode == "quick" else "전체 수집"}">{md(now)} {now:%H:%M} 갱신{" · 빠른" if mode == "quick" else ""}</span>
     </div>
@@ -782,7 +783,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     <input id="watchin" list="stocknames" placeholder="종목명 입력 후 Enter (예: 삼성전자)">
     <datalist id="stocknames"></datalist>
     <div id="watchlist" class="wb-list"></div>
-    <p class="note">관심종목이 거론된 뉴스는 파란 막대로 표시되고 '관심' 보기에 모임. 이 브라우저에만 저장.</p>
+    <p class="note">관심종목이 나온 뉴스는 왼쪽에 진한 막대로 표시되고 '관심 종목' 보기에 모임 · 이 브라우저에만 저장</p>
   </div>
 </div>
 
@@ -1437,10 +1438,66 @@ html,body{max-width:100%;overflow-x:clip}
   .pf-t .ti2{max-width:46vw}
   .b-cal li{grid-template-columns:62px 42px minmax(0,1fr) auto}
 }
-@media (max-width:430px){ #catsel{display:none!important} }
+@media (max-width:540px){ #catsel{display:none!important} }
 .fl-cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
 .bboard{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
 @media (max-width:400px){.fb{grid-template-columns:76px minmax(0,1fr) 34px 58px;gap:6px}}
+/* ===== 디테일 점검 반영 (Vercel 인터페이스 가이드·WCAG 2.2·Apple HIG 기준) ===== */
+/* 글자 대비: 보조 글씨도 4.5:1 이상 */
+:root{--faint:#736b5f;--sub:#544e45;--up:#c2303a;--down:#2a5fb4}
+.tm.ago{color:var(--faint)}
+.st,.top .ti::before{color:#8a6416}
+.gbtn:not(.on) .gsub,.gcaret{color:var(--sub)}
+.row.read .ti,.row.old .ti{color:#6f685c}
+/* 키보드 포커스 표시 */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.row:focus-visible{outline-offset:-2px;border-radius:11px}
+input:focus-visible,select:focus-visible{outline-offset:0}
+/* 터치: 두 번 탭 확대 막기, 누를 때 반응 */
+button,a,select,.row,.wcard{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.row:active,.wcard:active{background:#f4efe4}
+.gbtn:active,.pill:active,.icon-btn:active,.ref:active{transform:translateY(1px)}
+/* 작은 버튼은 보이는 크기는 두고 누르는 영역만 넓힘 */
+.ref{position:relative}
+.ref::after{content:"";position:absolute;inset:-8px -4px}
+/* 패널 스크롤이 뒤 목록으로 새지 않게 */
+#panel{overscroll-behavior:contain}
+/* 제목 줄바꿈 균형 */
+#panel h2,.b-concl p,.wcard h3{text-wrap:balance}
+.p-lead,.b-sec li{text-wrap:pretty}
+/* 빈 결과에서 바로 되돌리기 */
+.empty button{display:inline-block;margin-top:10px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;
+  padding:8px 16px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+/* 움직임 줄이기 설정 존중 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* 모바일: 손가락 기준 44px, 입력 글자 16px(아이폰 확대 방지), 아이폰 하단 안전 영역 */
+@media (max-width:760px){
+  .ctl input,.ctl select,.wb-in input{font-size:16px!important;height:40px!important}
+  .ctl select{padding:6px 24px 6px 9px!important}
+  .icon-btn{width:40px!important;height:40px!important;position:relative}
+  .icon-btn::after,.gbtn::after,.mk::after{content:"";position:absolute;inset:-3px}
+  .gbtn{position:relative;min-height:40px}
+  .mk{position:relative;min-height:38px}
+  #newonly{min-height:40px}
+  .row{min-height:52px}
+  .arch a{padding:12px 14px}
+  .ref::after{inset:-14px -8px}
+  .ctl .search{height:40px}
+  .fbb,#fbexport{min-height:44px}
+  #live{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+  #panel{padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}
+}
+/* 표: 숫자 오른쪽 정렬·머리줄 정렬 일치(NN/g), 머리줄 구분 */
+.pf-t th{font-weight:600;color:var(--sub);font-size:12px;border-bottom:1px solid var(--line2)}
+.pf-t th.num,.pf-t td.num{text-align:right}
+.pf-t td{font-variant-numeric:tabular-nums}
+.pf-t tbody tr:hover{background:var(--soft)}
+/* 종목 칩: 이름이 길면 이름만 줄이고 등락률은 항상 보이게 */
+.sk{display:inline-flex;align-items:baseline;gap:3px;min-width:0;white-space:nowrap}
+.skn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sk i{flex:0 0 auto}
+@media (max-width:350px){ .m-stock .sk{max-width:96px!important} .row{column-gap:8px!important;padding:0 8px!important} }
+@media (max-width:360px){ body[data-scope="mom"] .m-stock .sk{max-width:80px!important} }
 /* 태블릿·좁은 PC: 오른쪽 정보 칸 줄이기 */
 @media (min-width:761px) and (max-width:1100px){
   .shown{display:none}
@@ -1452,16 +1509,19 @@ html,body{max-width:100%;overflow-x:clip}
   .frow .m-stock{display:none}
 }
 /* '새 기사 n건' 버튼: 좁은 화면에서는 아래쪽에 떠 있는 버튼으로 (상단 줄을 밀어내지 않게) */
-@media (max-width:900px){
+@media (max-width:1100px){
   .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f7f4ed!important}  /* 흐림 효과가 있으면 떠 있는 버튼이 바 안에 갇힘 */
   #live{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;padding:9px 18px;font-size:13.5px;
     box-shadow:0 6px 20px rgba(46,42,37,.25);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:480px){
-  .m-stock .sk{max-width:92px!important}
+  .m-stock .sk{max-width:118px!important}
   #newonly{padding:4px 7px!important}
 }
-@media (max-width:380px){ body[data-scope="mom"] .m-stock .sk{max-width:70px!important} }
+@media (max-width:380px){ body[data-scope="mom"] .m-stock .sk{max-width:96px!important} }
+@media (max-width:350px){ .m-stock .sk{max-width:96px!important} .row{column-gap:8px!important;padding:0 8px!important} }
+@media (max-width:360px){ body[data-scope="mom"] .m-stock .sk{max-width:80px!important} }
+@media (max-width:350px){ #sort{display:none!important} }
 """
 
 JS = r"""
@@ -1858,7 +1918,15 @@ JS = r"""
     $('shown').textContent = visible.length.toLocaleString() + '건';
     $('empty').hidden = visible.length > 0;
     if (scope === 'watch' && !watch.length) { $('empty').hidden = false; $('empty').textContent = '관심종목 설정에서 종목을 추가하면 여기에 모임'; }
-    else $('empty').textContent = '조건에 맞는 뉴스 없음';
+    else {
+      const filtered = q.value.trim() || cat || theme.value || newOnly;
+      $('empty').replaceChildren(document.createTextNode(filtered ? '조건에 맞는 뉴스 없음' : '아직 뉴스 없음 — 다음 수집 때 채워짐'));
+      if (filtered) {
+        const b = el('button', { type: 'button' }, '검색어·필터 모두 지우기');
+        b.addEventListener('click', () => { q.value = ''; cat = ''; catsel.value = ''; theme.value = ''; newOnly = false; newBtn.classList.remove('on'); render(); q.focus(); });
+        $('empty').append(document.createElement('br'), b);
+      }
+    }
 
     const nNew = rows.filter(r => r.classList.contains('new') && (scope !== 'rel' || r.classList.contains('rel'))
                                   && (scope !== 'mom' || r.classList.contains('mom'))).length;
@@ -1941,7 +2009,7 @@ JS = r"""
     }
   });
   function toast(msg) {
-    const t = el('div', { class: 'toast' }, msg);
+    const t = el('div', { class: 'toast', role: 'status' }, msg);
     document.body.append(t);
     setTimeout(() => t.classList.add('out'), 1600);
     setTimeout(() => t.remove(), 2000);
