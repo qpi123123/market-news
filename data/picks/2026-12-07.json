@@ -1,0 +1,62 @@
+{
+"date": "2026-12-07",
+"saved": "12-06 02:59",
+"picks": [
+{
+"title": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\"",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 13.0,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-05T07:16+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "지놈앤컴퍼니 파트너 엘립시스파마 상장 추진…수혜 기대 포인트는",
+"name": "지놈앤컴퍼니",
+"code": "314130",
+"market": "코스닥",
+"mom": 12.5,
+"catalysts": [
+"정책 수혜"
+],
+"first": "2026-12-05T07:41+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "[임상 업데이트] 올릭스, 탈모치료제 2a상 첫 환자 투여 완료",
+"name": "올릭스",
+"code": "226950",
+"market": "코스닥",
+"mom": 11.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-05T07:01+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "HD현대, 릴레이 가스운반선 수주",
+"name": "HD현대",
+"code": "267250",
+"market": "유가",
+"mom": 10.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-05T15:00+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+}
+]
+}
