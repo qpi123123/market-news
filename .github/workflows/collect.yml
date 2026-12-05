@@ -35,6 +35,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # 대기했다 시작하는 실행도 항상 최신 코드·기록으로
 
       - uses: actions/setup-python@v5
         with:
@@ -53,13 +55,21 @@ jobs:
 
       # 기록(작은 JSON)만 커밋. 페이지(docs/)는 커밋하지 않고 바로 게시 → 저장소 용량이 거의 늘지 않음
       - name: 기록 커밋
+        continue-on-error: true   # 실패해도 페이지 게시는 계속
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
-          git pull --rebase -q || true
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -q -m "기록 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          # 다른 실행이 먼저 기록을 올렸으면: 이번 실행의 기록을 우선해 합치고 다시 시도
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs -q origin main && git push -q origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "::warning::기록 커밋 실패 — 다음 실행에서 다시 저장됨"
+          exit 1
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
