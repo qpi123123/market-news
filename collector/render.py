@@ -391,7 +391,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                 archive_dates: list[str] | None = None,
                 mode: str = "full", summaries: dict | None = None, moves: dict | None = None,
                 theme_map: dict | None = None, disclosures: list | None = None, perf: dict | None = None,
-                brief: dict | None = None) -> str:
+                brief: dict | None = None, foreign: list | None = None) -> str:
+    # foreign(해외 원문 번역)은 수집·번역까지만 연결됨 — 해외 탭 화면은 다음 작업에서 추가
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related][:STAR_N]}
     ids = {id(s): story_id(s) for s in stories}

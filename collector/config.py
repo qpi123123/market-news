@@ -26,10 +26,7 @@ RSS_FEEDS = [
     ("아시아경제", "증권", "https://www.asiae.co.kr/rss/stock.htm"),
     ("헤럴드경제", "경제", "https://biz.heraldcorp.com/rss/google/economy"),
     ("머니투데이", "전체", "https://rss.mt.co.kr/mt_news.xml"),  # EUC-KR (자동 처리)
-    # ---- 해외 (world=True로 표시되는 소스는 아래 WORLD_FEEDS) ----
-    ("CNBC", "Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"),
-    ("CNBC", "Markets", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
-    ("CNBC", "Finance", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"),
+    # 영문 해외 원문(CNBC·MarketWatch·WSJ 등)은 collector/foreign.py 에서 따로 수집 (국내 목록과 분리)
 ]
 
 # 해외 뉴스 칸 소스 (한국어 위주). 여기서 온 기사는 '해외'로 분류

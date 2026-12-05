@@ -90,10 +90,12 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         if line.startswith("##"):
             cur = {"title": line.lstrip("# ").strip(), "lines": []}
             sections.append(cur)
-        elif line.startswith(("-", "•")) and cur is not None:
-            body = line.lstrip("-• ").strip()
+        elif line and cur is not None and not line.startswith(("#", "```")):   # '-' 없이 쓴 줄도 받음
+            body = line.lstrip("-•* ").strip()
             nums = [int(x) for x in re.findall(r"\[(\d+)\]", body)]
-            cur["lines"].append({"text": re.sub(r"\s*\[\d+\]", "", body), "refs": [refs[n] for n in nums if n in refs]})
+            text = re.sub(r"\s*\[[^\]]*\]", "", body).strip()   # [3], [시장 숫자] 같은 표시 제거
+            if text:
+                cur["lines"].append({"text": text, "refs": [refs[n] for n in nums if n in refs]})
     if not sections:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "형식 이상 — 이전 브리핑 유지"), False
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections}

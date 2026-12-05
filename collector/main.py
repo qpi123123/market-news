@@ -32,6 +32,7 @@ from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa
 from briefing import make_briefing, notify  # noqa: E402
 from carry import site_url  # noqa: E402
 from dart import fetch_disclosures  # noqa: E402
+from foreign import build as build_foreign, collect_foreign, translate  # noqa: E402
 from novelty import mark_rehash  # noqa: E402
 from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
@@ -111,6 +112,19 @@ def main() -> None:
         statuses.append(evaluate(data / "picks", now))
         save_picks(data / "picks", now, stories, moves, stock_markets)
     perf = picks_summary(data / "picks")
+    # 해외 원문 (국내와 분리): 빠른 갱신 때는 영문 검색 기사를 직전 결과에서 이어받음
+    foreign_json = ROOT / "docs" / "foreign.json"
+    fx_articles, fx_statuses = collect_foreign(now, quick)
+    if quick:
+        prev_fx, _, _ = load_previous(foreign_json, now - timedelta(hours=config.WINDOW_HOURS))
+        seen_urls = {a.url for a in fx_articles}
+        fx_articles += [a for a in prev_fx if a.url not in seen_urls]
+    fx_stories = build_foreign(fx_articles)
+    fx_ids = {id(s): story_id(s) for s in fx_stories}
+    statuses += fx_statuses
+    statuses.append(translate(fx_stories, fx_ids, data / "foreign_cache.json",
+                              deadline=time.time() + (60 if quick else 150)))
+
     # 아침 브리핑 + 텔레그램
     brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick)
     statuses.append(brief_status)
@@ -127,7 +141,7 @@ def main() -> None:
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
-                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief)
+                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories)
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
@@ -138,6 +152,7 @@ def main() -> None:
 
     # 다음 빠른 갱신이 이어받을 기사 + 열려 있는 페이지가 확인할 버전 정보
     save_articles(articles_json, articles, meta)
+    save_articles(foreign_json, fx_articles, {})
     (ROOT / "docs" / "version.json").write_text(json.dumps(
         {"generated": now.isoformat(), "mode": "quick" if quick else "full",
          "ids": [ids[id(s)] for s in stories if s.stock_related or s.is_world]}), encoding="utf-8")

@@ -38,12 +38,13 @@ def save_articles(path: Path, articles: list[Article], meta: dict) -> None:
 
 
 def load_previous(local: Path, since: datetime) -> tuple[list[Article], dict, str]:
-    """(지난 기사 중 수집 기간 안의 것, meta, 출처 설명). 게시 사이트 → 로컬 파일 순으로 시도."""
+    """(지난 기사 중 수집 기간 안의 것, meta, 출처 설명). 게시 사이트 → 로컬 파일 순으로 시도.
+    파일 이름은 local 경로의 이름과 같게 게시됨 (articles.json, foreign.json)."""
     raw, where = None, ""
     url = site_url()
     if url:
         try:
-            raw, where = http_get(f"{url}/articles.json", timeout=20, retries=1), "게시 사이트"
+            raw, where = http_get(f"{url}/{local.name}", timeout=20, retries=1), "게시 사이트"
         except Exception:
             raw = None
     if raw is None and local.exists():
