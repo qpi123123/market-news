@@ -154,6 +154,7 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
         f'data-bucket="{bucket_key}" data-label="{escape(bucket_label)}">'
         f'<span class="tm{" ago" if (now.date() - s.first_published.date()).days > 0 else ""}" title="첫 보도 {md(s.first_published)} {s.first_published:%H:%M}">{short_time(s.first_published, now)}</span>'
         f'<span class="st">{"★" if starred else ""}</span>'
+        f'{f"<span class=mscore style=--h:{min(1, max(0, (s.momentum - 8) / 12)):.2f}>{s.momentum:.0f}</span>" if s.momentum >= MOM_MIN else ""}'
         f'<span class="ti">{escape(s.lead.title)}</span>'
         f'<span class="meta">{cat_tag}{stocks}'
         f'<span class="n">{len(s.outlets)}곳</span></span></div>'
@@ -415,8 +416,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     names = json.dumps(sorted({s["name"] for s in (stock_list or [])}), ensure_ascii=False).replace("</", "<\\/")
 
     used_themes = sorted({t for s in stories for t in s.themes})
-    chips = '<button class="chip on" data-cat="">전체</button>' + "".join(
-        f'<button class="chip" data-cat="{key}">{escape(label)}</button>' for key, (label, _) in kw.CATEGORIES.items()
+    cats = '<option value="">분야 전체</option>' + "".join(
+        f'<option value="{key}">{escape(label)}</option>' for key, (label, _) in kw.CATEGORIES.items()
     )
     themes = '<option value="">테마</option>' + "".join(f'<option>{escape(t)}</option>' for t in used_themes)
     n_rel = sum(s.stock_related for s in stories)
@@ -443,26 +444,27 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     <span class="logo">증시 뉴스</span>
     <button id="mk" class="mk" type="button" title="시장 지표 펼치기">{market_button(quotes)}</button>
     <nav class="seg" id="scope">
-      <button class="on" data-scope="mom" type="button" title="테마주 단기 모멘텀 재료 (촉매·신선도·종목·테마 급증·AI 판단)">모멘텀<span>{n_mom:,}</span></button>
+      <button class="on" data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
+      <button data-scope="mom" type="button" title="테마주 단기 모멘텀 재료 (촉매·신선도·종목·테마 급증·AI 판단)">모멘텀<span>{n_mom:,}</span></button>
       <button data-scope="brief" type="button" title="AI 아침 브리핑 (수집 기사 기반)">브리핑</button>
-      <button data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
       <button data-scope="dom" type="button">국내 전체<span>{n_dom:,}</span></button>
       <button data-scope="world" type="button">해외 핵심<span>{len(world)}</span></button>
       <button data-scope="watch" type="button">관심<span id="watchcount">0</span></button>
       <button data-scope="flow" type="button" title="모멘텀 성과·테마 흐름·지난 날짜">복기</button>
     </nav>
     <div class="ctl">
-      <input id="q" type="search" placeholder="종목·키워드·언론사 검색">
-      <select id="theme">{themes}</select>
-      <select id="sort"><option value="score">중요도순</option><option value="time">최신순 (장 시간 구분)</option></select>
+      <label class="search"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="q" type="search" placeholder="종목·키워드 검색"></label>
+      <select id="catsel" title="분야">{cats}</select>
+      <select id="theme" title="테마">{themes}</select>
+      <select id="sort" title="정렬"><option value="score">중요도순</option><option value="time">최신순</option></select>
       <button id="newonly" class="pill new" type="button" hidden>NEW <span id="newcount"></span></button>
-      <button id="watchbtn" class="pill" type="button">관심종목 설정</button>
+      <span id="shown" class="shown"></span>
+      <button id="watchbtn" class="icon-btn" type="button" title="관심종목 설정" aria-label="관심종목 설정">☆</button>
       <button id="live" class="pill live" type="button" hidden></button>
       <button id="refresh" class="icon-btn" type="button" title="새로고침 (새 수집 결과 확인)" aria-label="새로고침">↻</button>
       <span class="updated" title="{"빠른 갱신: 언론사 RSS·시세만 새로 받음" if mode == "quick" else "전체 수집"}">{md(now)} {now:%H:%M} 갱신{" · 빠른" if mode == "quick" else ""}</span>
     </div>
   </div>
-  <div class="bar-row sub" id="chiprow"><div class="chips">{chips}</div><span id="shown" class="shown"></span></div>
 </header>
 
 {render_market(quotes, now)}
@@ -516,7 +518,16 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 /* 상단 바 */
 .bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line)}
-.bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 20px}
+.bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 20px}
+@media (min-width:1101px){
+  .bar-row{flex-wrap:nowrap}
+  .seg{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .ctl{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+  .ctl input{flex:1 1 120px;min-width:90px}
+  .ctl select{flex:0 0 auto;max-width:118px}
+  .updated{font-size:11.5px}
+}
+@media (min-width:1101px) and (max-width:1380px){ .logo,.updated{display:none} .seg button span{display:none} }
 .bar-row.sub{padding:0 20px 8px}
 .logo{font-weight:800;font-size:16px;letter-spacing:-.03em;margin-right:4px}
 .mk{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;
@@ -532,6 +543,7 @@ button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 .seg button span{color:var(--faint);font-size:11.5px;margin-left:5px;font-variant-numeric:tabular-nums}
 .seg button.on{background:var(--bg);color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(0,27,55,.1)}
 .ctl{display:flex;gap:6px;align-items:center;flex:1 1 360px;justify-content:flex-end}
+#catsel,#theme,#sort{cursor:pointer}
 .ctl input,.ctl select{font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .ctl input{flex:0 1 230px;min-width:0}
 .ctl input:focus,.ctl select:focus,.wb-in input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
@@ -765,14 +777,68 @@ main{min-width:0}
 .info .num{text-align:right;font-variant-numeric:tabular-nums}
 .info tr.fail td{color:var(--up)}
 
+
+/* ---------- 디자인 다듬기 ---------- */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#d7dce2;border-radius:9px;border:2px solid #fff}
+::-webkit-scrollbar-thumb:hover{background:#b9c0c9}
+.logo{display:flex;align-items:center;gap:7px}
+.logo::before{content:"";width:22px;height:22px;border-radius:6px;background:url(icon.svg) center/cover}
+.mk{border-radius:999px}
+.seg{padding:3px;border-radius:12px}
+.seg button{border-radius:9px;padding:5px 12px;transition:background .12s,color .12s}
+.seg button:hover:not(.on){color:var(--text)}
+.seg button.on{box-shadow:0 1px 2px rgba(0,27,55,.08),0 2px 8px rgba(0,27,55,.06)}
+.search{position:relative;display:flex;align-items:center;flex:1 1 150px;min-width:0;color:var(--faint)}
+.search svg{position:absolute;left:10px;pointer-events:none}
+.search input{width:100%;padding-left:31px!important}
+.ctl input,.ctl select{border-radius:999px;padding:6px 12px;height:32px;transition:border-color .12s}
+.ctl select{appearance:none;-webkit-appearance:none;padding-right:28px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b95a1' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+.ctl select:hover,.ctl input:hover{border-color:#cfd5dc}
+.ctl select:disabled{opacity:.4;cursor:default}
+.icon-btn{width:32px;height:32px}
+/* 목록 */
+.row{min-height:42px;column-gap:12px}
+.ti{font-size:15px;letter-spacing:-.015em}
+.row:hover{background:#f8fafc}
+.row.sel{background:var(--accent-soft)}
+.row.sel::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.div{font-size:11.5px;letter-spacing:.02em;color:var(--faint);background:#fafbfc}
+.sk,.cat{border-radius:999px;padding:1px 9px}
+.n{font-size:11.5px}
+/* 모멘텀 점수 배지: 모멘텀 보기에서만 */
+.mscore{display:none}
+body[data-scope="mom"] .row{grid-template-columns:42px 34px minmax(0,1fr) auto}
+body[data-scope="mom"] .st{display:none}
+body[data-scope="mom"] .mscore{display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:7px;
+  font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+  color:hsl(24 90% calc(55% - var(--h) * 20%));background:hsl(28 100% calc(96% - var(--h) * 10%))}
+/* 패널 */
+#panel{padding:30px 32px 40px}
+#panel h2{font-size:22px;margin-bottom:10px}
+.p-box,.p-mom,.p-sum{border-radius:14px}
+.p-empty-ic{color:#c9d2dc;opacity:1}
+.p-empty p{font-weight:500}
+.p-src a.open{border-radius:999px;padding:9px 20px}
+/* 해외 카드·복기 카드 */
+.wcard,.fl-card,.b-sec{border-radius:16px}
+.wcard:hover{transform:translateY(-1px)}
+.wcard{transition:box-shadow .12s,border-color .12s,transform .12s}
+@media (max-width:760px){
+  body[data-scope="mom"] .row{grid-template-columns:38px 30px minmax(0,1fr) auto}
+  .logo::before{display:none}
+  .search{flex:1 1 110px;min-width:96px}
+  .ti{font-size:14.5px}
+}
+
 /* 모바일 */
 @media (max-width:760px){
   /* 상단 바: 검색·정렬·관심·새로고침을 한 줄로 */
   .ctl{flex-wrap:nowrap!important}
   .ctl input{flex:1 1 auto!important;min-width:0}
   #theme{display:none}
-  #watchbtn{font-size:0;width:30px;height:30px;padding:0;flex:0 0 auto}
-  #watchbtn::before{content:"☆";font-size:15px}
+  #catsel{flex:0 0 auto;max-width:96px;padding:6px 4px}
+  .shown{display:none}
   #newonly{padding:4px 8px;flex:0 0 auto}
   #sort{flex:0 0 auto;max-width:92px;padding:6px 4px}
   #refresh{flex:0 0 auto}
@@ -827,7 +893,8 @@ JS = r"""
   const cards = [...worldBox.querySelectorAll('.wcard')];
   const items = [...rows, ...cards];
   const q = $('q'), theme = $('theme'), sort = $('sort'), newBtn = $('newonly');
-  let cat = '', scope = 'mom', newOnly = false, selected = null, visible = [];
+  let cat = '', scope = 'rel', newOnly = false, selected = null, visible = [];
+  const catsel = $('catsel');
 
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -1034,7 +1101,9 @@ JS = r"""
   const isMobile = () => window.matchMedia('(max-width:760px)').matches;
   function emptyPanel() {
     const box = el('div', { class: 'p-empty' });
-    box.append(el('div', { class: 'p-empty-ic' }, '📰'),
+    const ic = el('div', { class: 'p-empty-ic' });
+    ic.innerHTML = '<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="30" rx="6"/><path d="M14 18h20M14 24h20M14 30h12"/></svg>';
+    box.append(ic,
                el('p', {}, '왼쪽에서 기사를 선택하면 여기에 내용이 표시됨'),
                el('small', {}, '↑ ↓ 키로 기사 이동 · Esc 선택 해제'));
     pbody.replaceChildren(box);
@@ -1099,12 +1168,13 @@ JS = r"""
   }
   function render() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    document.body.dataset.scope = scope;
     const isWorld = scope === 'world', isBrief = scope === 'brief', isFlow = scope === 'flow' || isBrief;
     wrap.classList.toggle('open', scope !== 'flow'); panel.hidden = scope === 'flow';
     list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
     $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
-    $('chiprow').hidden = isWorld || isFlow;
+    catsel.disabled = isWorld || isFlow;
     theme.disabled = isWorld || isFlow; sort.disabled = isWorld || isFlow || scope === 'mom'; q.disabled = isFlow;
 
     if (isFlow) {
@@ -1151,10 +1221,9 @@ JS = r"""
     $('scope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     render();
   });
-  document.querySelectorAll('.chips .chip').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.chips .chip').forEach(x => x.classList.toggle('on', x === b));
-    cat = b.dataset.cat; render();
-  }));
+  catsel.addEventListener('change', () => {
+    cat = catsel.value; render();
+  });
   newBtn.addEventListener('click', () => { newOnly = !newOnly; newBtn.classList.toggle('on', newOnly); render(); });
   q.addEventListener('input', render);
   theme.addEventListener('change', render);
@@ -1213,7 +1282,7 @@ JS = r"""
   if (view) {
     scope = view.scope || scope; sort.value = view.sort || sort.value; q.value = view.q || ''; cat = view.cat || '';
     $('scope').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.scope === scope));
-    document.querySelectorAll('.chips .chip').forEach(x => x.classList.toggle('on', x.dataset.cat === cat));
+    catsel.value = cat;
   }
   render();
   if (view) requestAnimationFrame(() => window.scrollTo(0, view.y || 0));
