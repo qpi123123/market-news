@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
+import groq
 from process import Story
 from sources import SourceStatus, Quote, http_get
 
@@ -97,13 +98,12 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", True, 0, why), False
     items, refs = _items(stories, ids, fx, fx_ids)
-    payload = {"model": config.AI_MODELS[0], "temperature": 0.2, "max_tokens": 2200, "reasoning_effort": "low",
-               "messages": [{"role": "system", "content": SYSTEM},
-                            {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n뉴스:\n{items}"}]}
+    messages = [{"role": "system", "content": SYSTEM},
+                {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n뉴스:\n{items}"}]
     try:
-        raw = http_get(GROQ, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                       data=json.dumps(payload).encode(), timeout=90, retries=2)
-        text = json.loads(raw)["choices"][0]["message"]["content"] or ""
+        text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2)
+    except groq.AllLimited:
+        return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
     except Exception as e:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
     sections, cur = [], None

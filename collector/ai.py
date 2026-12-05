@@ -127,7 +127,7 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
                                                        key=lambda kv: (not kv[1].stock_related, -kv[1].score))
                if sid not in cache]
     key = os.environ.get("GROQ_API_KEY", "")
-    models = list(config.AI_MODELS)
+    models = [config.AI_MODELS[0]]   # 120b는 아침 브리핑·해외 번역 몫으로 남겨둠 (Groq 한도는 모델별)
     done, error, bad_batches, waits = 0, "", 0, 0
     low_reasoning = True
     if pending and not key:

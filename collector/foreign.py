@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
+import groq
 import process as P
 from process import Story
 from sources import Article, SourceStatus, decode, fetch_rss, http_get, parse_date, clean_text, _tag
@@ -149,15 +150,15 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
             for s in batch:
                 snippet = (s.lead_text or s.summary or "")[:200].replace("|", " ").replace("\n", " ")
                 lines.append(f"{ids[id(s)]}\t{s.lead.title.replace('|', ' ')}" + (f"\t{snippet}" if snippet else ""))
-            payload = {"model": config.AI_MODELS[0], "temperature": 0, "max_tokens": 3500, "reasoning_effort": "low",
-                       "messages": [{"role": "system", "content": SYSTEM},
-                                    {"role": "user", "content": "기사(id<TAB>제목<TAB>소개문):\n" + "\n".join(lines)}]}
+            messages = [{"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": "기사(id<TAB>제목<TAB>소개문):\n" + "\n".join(lines)}]
             try:
-                raw = http_get(GROQ, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                               data=json.dumps(payload).encode(), timeout=90, retries=0)
-                res = _parse(json.loads(raw)["choices"][0]["message"]["content"] or "", {ids[id(s)] for s in batch})
+                res = _parse(groq.chat(messages, config.FX_MODELS, max_tokens=3500), {ids[id(s)] for s in batch})
+            except groq.AllLimited:
+                error = "사용량 한도 초과 — 다음 실행에서 이어서"
+                break
             except urllib.error.HTTPError as e:
-                error = "사용량 한도 초과 — 다음 실행에서 이어서" if e.code == 429 else f"Groq 오류 HTTP {e.code}"
+                error = f"Groq 오류 HTTP {e.code}"
                 break
             except Exception:
                 continue
@@ -386,15 +387,15 @@ def summarize_fx(stories: list[Story], ids: dict[int, str], cache_path: Path, de
                 continue
             if done:
                 time.sleep(PAUSE)
-            payload = {"model": config.AI_MODELS[0], "temperature": 0, "max_tokens": 900, "reasoning_effort": "low",
-                       "messages": [{"role": "system", "content": SUM_SYSTEM},
-                                    {"role": "user", "content": f"제목: {art.title}\n\n본문:\n{body}"}]}
+            messages = [{"role": "system", "content": SUM_SYSTEM},
+                        {"role": "user", "content": f"제목: {art.title}\n\n본문:\n{body}"}]
             try:
-                raw = http_get(GROQ, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                               data=json.dumps(payload).encode(), timeout=90, retries=0)
-                content = json.loads(raw)["choices"][0]["message"]["content"] or ""
+                content = groq.chat(messages, config.FX_MODELS, max_tokens=900)
+            except groq.AllLimited:
+                error = "사용량 한도 초과"
+                break
             except urllib.error.HTTPError as e:
-                error = "사용량 한도 초과" if e.code == 429 else f"HTTP {e.code}"
+                error = f"HTTP {e.code}"
                 break
             except Exception:
                 continue
