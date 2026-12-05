@@ -105,6 +105,9 @@ def attach_related(stories: list[Story], m: dict, limit: int = 3) -> None:
         s.related_stocks = []
         if s.stocks or not s.themes:
             continue
+        # 지정학·사회 이슈로만 분류된 기사(북한 통신사 행사, 유조선 피격 등)엔 종목 후보를 붙이지 않음
+        if set(s.categories) <= {"geo", "issue"}:
+            continue
         pool: dict[str, list] = {}
         for t in s.themes:
             if t in BROAD_THEMES:

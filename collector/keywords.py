@@ -44,7 +44,15 @@ INDEX_MOVERS = ["코스피", "외국인", "반도체", "엔비디아", "금리",
 SURGE_WORDS = CATEGORIES["surge"][1]
 
 
+# 다른 말 안에 든 경우를 빼야 하는 단어 ('조선중앙통신', '유조선', '조선일보'는 조선업이 아님)
+_SPECIAL = {
+    "조선": re.compile(r"(?<![가-힣])조선(?!중앙|일보|비즈|에듀|시대|왕조|왕|족|인민|노동당|민주주의|총련|신보|호텔|팰리스|소설|의)"),
+}
+
+
 def _pattern(word: str) -> re.Pattern:
+    if word in _SPECIAL:
+        return _SPECIAL[word]
     # 영문 키워드는 단어 경계로 매칭 (예: "AI"가 "SAID"에 걸리지 않게)
     if re.fullmatch(r"[A-Za-z&]+", word):
         return re.compile(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])")

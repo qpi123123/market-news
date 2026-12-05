@@ -154,6 +154,16 @@ class SimilarIndex:
 # 단계별 처리
 # ---------------------------------------------------------------------------
 PHOTO = re.compile(r"^\s*[\[【(](?:포토|사진|화보|영상|포토뉴스|카드뉴스|그래픽)[^\]】)]*[\]】)]")
+# 사진 설명이 제목으로 들어온 경우: '출처=아산시', '(사진=페르소나AI)', '사진제공', '자료=' 또는 긴 서술문('~했다.')
+CAPTION = re.compile(r"출처\s*=|사진\s*=|\(사진|사진\s*제공|자료\s*=|제공\s*=|\[사진")
+
+
+def is_caption(title: str) -> bool:
+    t = title.strip()
+    # 제목은 마침표로 끝나지 않음 → 40자 넘는 '~다.' 서술문은 사진 설명으로 봄
+    if t.startswith(("(보도설명)", "(설명)", "[보도설명]", "(해명)")):   # 정부 해명자료는 서술문이어도 뉴스
+        return False
+    return bool(CAPTION.search(t)) or (len(t) >= 40 and t.endswith("다."))
 NOISE = re.compile(
     r"^\s*[\[【](?:부고|인사|부음|게시판|오늘의 ?운세|운세|날씨|내주날씨|주말날씨|오늘 날씨|알림|사고|정정|바로잡습니다)[\]】]"
     r"|V리그|K리그|KBO|KBL|KOVO|프로야구|프로농구|프로배구|\d+연승|\d+연패|진땀승|완승|역전승|홈런|LPGA|PGA투어|EPL|챔피언스리그"
@@ -165,6 +175,8 @@ def is_noise(s: "Story") -> bool:
     titles = [a.title for a in s.articles[:5]]
     if all(PHOTO.search(t) for t in titles):
         return not s.stocks
+    if all(is_caption(t) for t in titles):   # 사진 설명만 있는 사건은 종목이 있어도 뺌
+        return True
     return bool(NOISE.search(s.lead.title)) and not s.stocks
 
 
