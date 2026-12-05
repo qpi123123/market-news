@@ -38,6 +38,7 @@ from carry import site_url  # noqa: E402
 from dart import fetch_disclosures  # noqa: E402
 from foreign import build as build_foreign, collect_foreign, fx_score, match_domestic, summarize_fx, translate  # noqa: E402
 from novelty import mark_rehash  # noqa: E402
+import pb  # noqa: E402
 from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
@@ -109,7 +110,7 @@ def main() -> None:
     prev_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
     stock_markets = {st["code"]: st["market"] for st in stock_list}
     score_momentum(stories, prev_log, stock_markets, now, disclosures)
-    moves, move_status = stock_moves(stories, stock_markets, disclosures)
+    moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
     n_mismatch = price_checks(stories, moves, config.PRICED_IN_PCT)
     if n_mismatch:
         move_status.error = (move_status.error + f' · 제목·시세 불일치 {n_mismatch}건 모멘텀 제외').strip(' ·')
@@ -147,6 +148,10 @@ def main() -> None:
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
+    # PB 뷰: 가상 고객 보유 종목에 닿는 기사 + 고객 설명 문장
+    pb_view, pb_status = pb.build(ROOT / "collector" / "clients.json", data / "pb_cache.json", stories, ids, moves,
+                                  disclosures, calendar, quotes, now, quick, deadline=time.time() + 60)
+    statuses.append(pb_status)
     statuses.append(groq.save_usage(data / "ai_usage.json", now))
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
@@ -161,7 +166,7 @@ def main() -> None:
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories,
                        extras={"calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now)})
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

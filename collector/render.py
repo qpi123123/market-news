@@ -497,6 +497,57 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     return f'<section id="brief" class="brief" hidden>{body}</section>'
 
 
+def render_pb(pb: list | None, now: datetime, valid: set) -> str:
+    """PB 뷰: 가상 고객별 보유 종목에 닿는 뉴스 — 무슨 일 / 영향 경로 / 고객 설명 한 문장 / 더 확인할 것."""
+    if not pb:
+        return ('<section id="pb" class="pb" hidden><div class="b-head"><h2>고객 포트폴리오</h2></div>'
+                '<p class="fl-note">고객 설정(collector/clients.json)이 없음</p></section>')
+    kind_ko = {"direct": "직접", "factor": "변수", "theme": "업종"}
+    kind_tip = {"direct": "기사에 보유 종목이 직접 나옴", "factor": "보유 종목이 민감한 변수(금리·환율 등) 기사",
+                "theme": "보유 종목과 같은 업종 기사"}
+    pick, bodies = [], []
+    for i, c in enumerate(pb):
+        on = " on" if i == 0 else ""
+        pick.append(f'<button class="pb-c{on}" type="button" role="tab" aria-selected="{"true" if not i else "false"}" '
+                    f'data-client="{escape(c["id"])}"><b>{escape(c["name"])}</b><small>{escape(c["type"])}</small>'
+                    f'<i>{len(c["items"])}</i></button>')
+        hold = []
+        for h in c["holdings"]:
+            m = h.get("move")
+            pct = (f'<b class="{"up" if m["pct"] > 0 else "down" if m["pct"] < 0 else ""}">{m["pct"]:+.1f}%</b>'
+                   if m and m.get("pct") is not None else "")
+            hold.append(f'<li><span>{escape(h["name"])}</span><em>{h["weight"]}%</em>{pct}</li>')
+        items = []
+        for it in c["items"]:
+            link = safe_url(it["url"])
+            title = (f'<a href="{escape(link)}" target="_blank" rel="noopener">{escape(it["title"])}</a>'
+                     if link else escape(it["title"]))
+            ref = (f'<button class="ref link sm" type="button" data-ref="{escape(it["id"])}">상세</button>'
+                   if it["id"] in valid else "")
+            outlets = escape(it["outlets"][0]) + (f" 외 {it['n_out'] - 1}곳" if it["n_out"] > 1 else "")
+            say_tag = ('<small class="pb-ai" title="AI가 근거 기사 제목·앞부분으로 쓴 문장 · 권유 표현·근거에 없는 숫자 검사 통과">AI</small>'
+                       if it["say_ai"] else '<small class="pb-ai rule" title="AI 문장이 없거나 검사에서 빠져 규칙으로 만든 문장">규칙</small>')
+            checks = "".join(f"<li>{escape(x)}</li>" for x in it["checks"])
+            items.append(
+                f'<article class="pb-item"><div class="pb-top"><span class="pb-k k-{it["kind"]}" title="{kind_tip[it["kind"]]}">{kind_ko[it["kind"]]}</span>'
+                f'<span class="pb-meta">{escape(", ".join(it["holdings"][:3]))} · {outlets} · {short_time(it["first"], now, stacked=False)}</span>{ref}</div>'
+                f'<dl class="pb-dl"><dt>무슨 일</dt><dd class="pb-t">{title}</dd>'
+                f'<dt>경로</dt><dd>{escape(it["path"])}</dd>'
+                f'<dt>설명</dt><dd class="pb-say">{escape(it["say"])} {say_tag}</dd>'
+                f'<dt>확인</dt><dd><ul class="pb-chk">{checks}</ul></dd></dl></article>')
+        empty = '<p class="fl-note">지금 수집된 기사 중 이 고객의 보유 종목·업종·민감 변수에 닿는 뉴스 없음</p>'
+        bodies.append(f'<div class="pb-client" data-client="{escape(c["id"])}"{"" if not i else " hidden"}>'
+                      f'<div class="pb-prof"><p>{escape(c["profile"])}</p><ul class="pb-hold">{"".join(hold)}</ul></div>'
+                      f'<div class="pb-list">{"".join(items) or empty}</div></div>')
+    head = ('<div class="b-head"><h2>고객 포트폴리오 <span>가상 고객 ' + str(len(pb)) + '명</span></h2>'
+            '<p>보유 종목·업종·민감 변수에 닿는 뉴스만 · 연결은 규칙 계산 · 설명 문장은 근거 기사가 있는 것만 · 투자 권유 아님</p></div>')
+    note = ('<p class="fl-note pb-note">연습용 가상 고객 (실제 고객 정보 아님) · <b>직접</b> 기사에 보유 종목이 나옴 · '
+            '<b>변수</b> 보유 종목이 민감한 금리·환율·유가·관세 등 · <b>업종</b> 같은 업종 기사 · '
+            '설명 문장의 <b>AI</b>는 권유 표현·근거에 없는 숫자 검사를 통과한 AI 문장, <b>규칙</b>은 규칙으로 만든 문장</p>')
+    return (f'<section id="pb" class="pb" hidden>{head}<div class="pb-pick" role="tablist" aria-label="고객 선택">{"".join(pick)}</div>'
+            f'{"".join(bodies)}{note}</section>')
+
+
 def render_perf(perf: dict | None) -> str:
     perf = perf or {}
     if not perf.get("days"):
@@ -792,6 +843,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
         </div>
       </div>
       <button class="gbtn" data-scope="brief" type="button" title="AI 아침 브리핑 (수집 기사 기반)">브리핑</button>
+      <button class="gbtn" data-scope="pb" type="button" title="가상 고객 포트폴리오에 닿는 뉴스 (PB 연습용)">고객</button>
       <button class="gbtn" data-scope="flow" type="button" title="모멘텀 성과·테마 흐름·지난 날짜">복기</button>
     </nav>
     <div class="ctl">
@@ -825,6 +877,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
   <main>
     {render_disclosures(disclosures or [], moves or {})}
     {brief_html}
+    {render_pb(extras.get("pb"), now, set(panel))}
     <div id="list">{rows}</div>
     <div id="foreign" hidden>
       <p class="wnote">로이터·블룸버그·WSJ·CNBC 등 영문 원문을 AI가 번역 · 국내 언론 기사와 대조해 <b>국내 미보도</b>·<b>국내보다 N분↑</b>(먼저 나온 시간)을 표시{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}. 유료 매체는 제목만 번역.</p>
@@ -1707,6 +1760,57 @@ body[data-scope="mom"] .mscore{background:rgba(29,29,31,calc(.06 + var(--h) * .2
 .fl-card,.b-sec{min-width:0;overflow-x:auto}
 @media (max-width:400px){ .fl-card,.b-sec{padding:14px 12px} }
 @media (max-width:480px){ body[data-scope="mom"] #sort{display:none!important} }  /* 모멘텀 보기는 항상 점수순이라 정렬 상자가 쓸모없음 */
+/* 탭 5개(국내·해외·브리핑·고객·복기)가 좁은 휴대폰에서 한 줄에 들어가게: 세부 보기 이름은 메뉴에서만 */
+@media (max-width:440px){ .gsub{display:none} .seg .gbtn{padding-left:9px;padding-right:9px} }
+/* ---- PB 뷰 ---- */
+.pb{padding:18px 20px 40px;max-width:980px}
+.pb-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--fill);margin:0 0 12px}
+.pb-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;padding:8px 34px 8px 12px;border:0;border-radius:11px;
+  background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.pb-c b{font-size:14px;font-weight:600}
+.pb-c small{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pb-c i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.pb-c.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.04)}
+@media (hover:hover){.pb-c:not(.on):hover{background:rgba(255,255,255,.55)}}
+.pb-c:active{transform:scale(.97)}
+.pb-c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.pb-prof{background:#fff;border-radius:16px;box-shadow:var(--card-shadow);padding:12px 16px;margin-bottom:12px}
+.pb-prof p{margin:0 0 8px;font-size:13px;color:var(--sub)}
+.pb-hold{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pb-hold li{display:inline-flex;align-items:baseline;gap:6px;padding:4px 10px;border-radius:9px;background:var(--soft);font-size:13px;color:var(--ink);max-width:100%;min-width:0}
+.pb-hold span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pb-hold em{font-style:normal;color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}
+.pb-hold b{font-weight:600;font-size:12px;font-variant-numeric:tabular-nums}
+.pb-list{background:#fff;border-radius:16px;box-shadow:var(--card-shadow);overflow:hidden}
+.pb-list>.fl-note{padding:16px}
+.pb-item{padding:14px 16px;background-image:linear-gradient(var(--line),var(--line));background-size:calc(100% - 32px) 1px;background-position:center top;background-repeat:no-repeat;min-width:0}
+.pb-item:first-child{background-image:none}
+.pb-top{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:8px}
+.pb-k{flex:none;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;line-height:1.5}
+.k-direct{background:var(--ink);color:#fff}.k-factor{background:var(--fill2);color:var(--ink)}.k-theme{background:var(--fill);color:var(--ink2)}
+.pb-meta{flex:1;min-width:0;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-top .ref{flex:none}
+.pb-dl{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 12px;margin:0}
+.pb-dl dt{font-size:12px;color:var(--faint);font-weight:500;padding-top:2px;white-space:nowrap}
+.pb-dl dd{margin:0;font-size:14px;line-height:1.6;color:var(--ink2);min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
+.pb-t a{color:var(--ink);font-weight:600;text-decoration:none}
+@media (hover:hover){.pb-t a:hover{text-decoration:underline;text-underline-offset:3px}}
+.pb-say{color:var(--ink)!important}
+.pb-ai{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:5px;background:var(--fill);color:var(--sub);vertical-align:1px;margin-left:2px}
+.pb-chk{list-style:none;margin:0;padding:0}
+.pb-chk li{position:relative;padding-left:12px;font-size:13px;color:var(--sub);line-height:1.6}
+.pb-chk li::before{content:"";position:absolute;left:2px;top:.75em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.pb-note{margin-top:12px}
+.pb-note b{font-weight:600;color:var(--sub)}
+@media (max-width:540px){
+  .pb{padding:14px 12px 32px}
+  .pb-pick{grid-template-columns:1fr}
+  .pb-c{flex-direction:row;align-items:baseline;gap:8px}
+  .pb-dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .pb-dl dd{margin-bottom:6px}
+  .pb-item{padding:12px 14px}
+  .pb-prof{padding:12px 14px}
+}
 """
 
 JS = r"""
@@ -2070,10 +2174,10 @@ JS = r"""
     document.body.dataset.scope = scope;
     const isFx = scope === 'fx';
     $('foreign').hidden = !isFx;
-    const isWorld = scope === 'world' || isFx, isBrief = scope === 'brief', isFlow = scope === 'flow' || isBrief;
+    const isWorld = scope === 'world' || isFx, isBrief = scope === 'brief', isPb = scope === 'pb', isFlow = scope === 'flow' || isBrief || isPb;
     wrap.classList.toggle('open', scope !== 'flow'); panel.hidden = scope === 'flow';
     list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
-    $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief;
+    $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
     catsel.disabled = isWorld || isFlow;
     theme.disabled = isWorld || isFlow; sort.disabled = isWorld || isFlow || scope === 'mom'; q.disabled = isFlow;
@@ -2198,6 +2302,19 @@ JS = r"""
   });
   [catsel, theme, sort].forEach(e => e.addEventListener('change', markFilter));
   setTimeout(markFilter);   // 이전 화면 상태를 되살린 뒤 표시
+
+  // ---- PB 뷰: 고객 고르기 (이 브라우저에 기억) ----
+  const pbPick = document.querySelector('.pb-pick');
+  function setClient(id) {
+    if (!pbPick || !pbPick.querySelector(`[data-client="${id}"]`)) return;
+    pbPick.querySelectorAll('.pb-c').forEach(b => { const on = b.dataset.client === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.pb-client').forEach(d => d.hidden = d.dataset.client !== id);
+    save('mn_pbc', id);
+  }
+  if (pbPick) {
+    pbPick.addEventListener('click', e => { const b = e.target.closest('.pb-c'); if (b) setClient(b.dataset.client); });
+    setClient(load('mn_pbc', pbPick.querySelector('.pb-c').dataset.client));
+  }
 
   function setBarH() {
     document.documentElement.style.setProperty('--bar-h', document.querySelector('.bar').offsetHeight + 'px');

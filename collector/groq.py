@@ -21,6 +21,7 @@ GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completio
 GEMINI_MODELS = {
     "brief": ["gemini-2.5-flash", "gemini-flash-latest"],
     "fx": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
+    "pb": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
 }
 DAYS_KEPT = 30
 
@@ -96,7 +97,7 @@ def chat(messages: list[dict], models: list[str], max_tokens: int, temperature: 
     raise AllLimited()
 
 
-TASK_KO = {"classify": "판별", "summary": "국내 요약", "fx": "해외 번역·요약", "brief": "브리핑", "기타": "기타"}
+TASK_KO = {"classify": "판별", "summary": "국내 요약", "fx": "해외 번역·요약", "brief": "브리핑", "pb": "PB 설명", "기타": "기타"}
 
 
 def save_usage(path: Path, now: datetime) -> SourceStatus:

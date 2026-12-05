@@ -195,8 +195,8 @@ def _quote(code: str, market: str):
 
 
 def stock_moves(stories: list[Story], stock_markets: dict[str, str],
-                disclosures: list[dict] | None = None) -> tuple[dict, SourceStatus]:
-    """모멘텀 상위 사건에 거론된 종목(+관련 종목 후보, 호재 공시 종목)의 등락률."""
+                disclosures: list[dict] | None = None, extra: list[str] | None = None) -> tuple[dict, SourceStatus]:
+    """모멘텀 상위 사건에 거론된 종목(+관련 종목 후보, 호재 공시 종목, extra: PB 고객 보유 종목)의 등락률."""
     codes = []
     for s in sorted(stories, key=lambda s: s.momentum, reverse=True):
         for code in [st[1] for st in s.stocks[:2]] + [r[1] for r in s.related_stocks[:1]]:
@@ -207,6 +207,9 @@ def stock_moves(stories: list[Story], stock_markets: dict[str, str],
     for d in (disclosures or [])[:12]:
         if d["code"] not in codes:
             codes.append(d["code"])
+    for c in extra or []:
+        if c not in codes:
+            codes.append(c)
     with ThreadPoolExecutor(max_workers=4) as pool:
         moves = {c: m for c, m in pool.map(lambda c: _quote(c, stock_markets.get(c, "")), codes) if m}
     return moves, SourceStatus("거론 종목 등락률 (Yahoo, 지연 시세)", bool(moves) or not codes, len(moves),
