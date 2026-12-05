@@ -1,34 +1,136 @@
-"""Groq 호출 공통 — 무료 사용량 한도는 모델마다 따로라서, 한도 초과(429)면 다음 모델로 넘어감."""
+"""AI 호출 공통 — Groq + (키가 있으면) Google Gemini, 그리고 토큰 사용량 기록.
+
+- Groq 무료 한도는 모델마다 따로라서, 한도 초과(429)면 다음 모델로 넘어감.
+- GEMINI_API_KEY가 있으면 브리핑·해외 번역·해외 요약은 Gemini를 먼저 쓰고, 막히면 Groq로 (Groq 한도를 판별·요약에 남김).
+- 호출마다 응답의 usage(입력·출력 토큰)를 모아 data/ai_usage.json에 날짜별로 쌓음 → '복기' 탭에 표시.
+"""
 
 from __future__ import annotations
 
 import json
 import os
 import urllib.error
+from datetime import datetime
+from pathlib import Path
 
-from sources import http_get
+from sources import SourceStatus, http_get
 
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+# 작업 → Gemini 모델 순서 (이름이 바뀌어 404가 나면 다음 이름으로)
+GEMINI_MODELS = {
+    "brief": ["gemini-2.5-flash", "gemini-flash-latest"],
+    "fx": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
+}
+DAYS_KEPT = 30
+
+USAGE: dict[str, dict] = {}   # "작업|모델" → {calls, in, out}
 
 
 class AllLimited(Exception):
     """모든 모델이 사용량 한도 초과."""
 
 
+def record(task: str, model: str, raw: bytes | dict) -> None:
+    """응답 JSON의 usage를 작업·모델별로 누적."""
+    try:
+        u = (raw if isinstance(raw, dict) else json.loads(raw)).get("usage") or {}
+    except Exception:
+        u = {}
+    d = USAGE.setdefault(f"{task}|{model}", {"calls": 0, "in": 0, "out": 0})
+    d["calls"] += 1
+    d["in"] += int(u.get("prompt_tokens") or 0)
+    d["out"] += int(u.get("completion_tokens") or 0)
+
+
+def _post(url: str, key: str, payload: dict, timeout: int) -> dict:
+    raw = http_get(url, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                   data=json.dumps(payload).encode(), timeout=timeout, retries=0)
+    return json.loads(raw)
+
+
+def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float, timeout: int) -> str | None:
+    key = os.environ.get("GEMINI_API_KEY", "")
+    if not key or task not in GEMINI_MODELS:
+        return None
+    for model in GEMINI_MODELS[task]:
+        payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
+                   "reasoning_effort": "low" if task == "brief" else "none"}   # '생각' 토큰 최소화
+        for _ in range(2):
+            try:
+                data = _post(GEMINI, key, payload, timeout)
+                record(task, model, data)
+                text = data["choices"][0]["message"].get("content") or ""
+                if text.strip():
+                    return text
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 400 and "reasoning_effort" in payload:   # 이 모델이 설정을 모름 → 빼고 재시도
+                    payload.pop("reasoning_effort")
+                    continue
+                break   # 429(한도)·404(모델명 바뀜)·기타 → 다음 모델
+            except Exception:
+                break
+    return None
+
+
 def chat(messages: list[dict], models: list[str], max_tokens: int, temperature: float = 0.0,
-         timeout: int = 90) -> str:
-    """models 순서대로 시도. 429면 다음 모델, 다른 오류는 그대로 올림."""
+         timeout: int = 90, task: str = "") -> str:
+    """(Gemini 먼저, 키 있을 때) → Groq models 순서대로. 429·404면 다음 모델, 다른 오류는 그대로 올림."""
+    text = _gemini(task, messages, max_tokens, temperature, timeout)
+    if text is not None:
+        return text
     key = os.environ.get("GROQ_API_KEY", "")
     for model in models:
         payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
         if model.startswith("openai/gpt-oss"):
             payload["reasoning_effort"] = "low"   # '생각' 토큰을 줄여 한도 절약
         try:
-            raw = http_get(ENDPOINT, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                           data=json.dumps(payload).encode(), timeout=timeout, retries=0)
+            data = _post(ENDPOINT, key, payload, timeout)
         except urllib.error.HTTPError as e:
             if e.code in (429, 404):   # 한도 초과 또는 모델 없어짐 → 다음 모델
                 continue
             raise
-        return json.loads(raw)["choices"][0]["message"]["content"] or ""
+        record(task or "기타", model, data)
+        return data["choices"][0]["message"]["content"] or ""
     raise AllLimited()
+
+
+TASK_KO = {"classify": "판별", "summary": "국내 요약", "fx": "해외 번역·요약", "brief": "브리핑", "기타": "기타"}
+
+
+def save_usage(path: Path, now: datetime) -> SourceStatus:
+    """이번 실행 사용량을 날짜별 누적에 더함."""
+    log = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    day = log.setdefault(now.date().isoformat(), {})
+    for k, v in USAGE.items():
+        d = day.setdefault(k, {"calls": 0, "in": 0, "out": 0})
+        for f in ("calls", "in", "out"):
+            d[f] += v[f]
+    log = dict(sorted(log.items())[-DAYS_KEPT:])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(log, ensure_ascii=False), encoding="utf-8")
+    tin, tout = sum(v["in"] for v in USAGE.values()), sum(v["out"] for v in USAGE.values())
+    calls = sum(v["calls"] for v in USAGE.values())
+    return SourceStatus("AI 토큰 사용량 (이번 실행)", True, calls, f"입력 {tin:,} · 출력 {tout:,} 토큰")
+
+
+def usage_summary(path: Path) -> list[dict]:
+    """복기 탭용: 최근 7일, 날짜별 작업 합계."""
+    if not path.exists():
+        return []
+    log = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+    for date, items in sorted(log.items())[-7:][::-1]:
+        tasks: dict[str, dict] = {}
+        gem = 0
+        for k, v in items.items():
+            task, model = k.split("|", 1)
+            t = tasks.setdefault(TASK_KO.get(task, task), {"in": 0, "out": 0, "calls": 0})
+            for f in ("in", "out", "calls"):
+                t[f] += v[f]
+            if model.startswith("gemini"):
+                gem += v["in"] + v["out"]
+        total = sum(t["in"] + t["out"] for t in tasks.values())
+        out.append({"date": date, "tasks": tasks, "total": total, "gemini": gem})
+    return out

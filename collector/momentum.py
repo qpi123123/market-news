@@ -80,7 +80,9 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         surge = [t for t in s.themes if t in hot]
         ai_mom = (s.ai or {}).get("mom", 0)
         related = [r[0] for r in s.related_stocks] if not s.stocks else []
-        good_disc = [(st[0], d["type"]) for st in s.stocks for d in disc.get(st[1], []) if d["sign"] > 0]
+        good_disc = [(st[0], d["type"] + (f"({d['amt']})" if d.get("amt") else "")) for st in s.stocks
+                     for d in disc.get(st[1], []) if d["sign"] > 0]
+        big_disc = any((d.get("ratio") or 0) >= 10 for st in s.stocks for d in disc.get(st[1], []) if d["sign"] > 0)
         bad_disc = [(st[0], d["type"]) for st in s.stocks for d in disc.get(st[1], []) if d["sign"] < 0]
 
         score = (
@@ -94,7 +96,7 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             - 1.5 * len(negs)
             + (0.5 if related else 0)                  # 종목명은 없지만 테마 관련 종목 후보가 있음 (추정이라 작게)
             - (4 if s.novelty else 0)                  # 며칠 전에 비슷한 재료가 이미 나옴
-            + (3 if good_disc else 0) - (2 if bad_disc else 0)
+            + (3 if good_disc else 0) + (2 if big_disc else 0) - (2 if bad_disc else 0)
         )
         # 재료 근거(촉매 단어·테마 급증·AI 최고점(3)·호재 공시)가 하나도 없으면 모멘텀으로 보지 않음
         if not (cats or surge or ai_mom >= 3 or good_disc):

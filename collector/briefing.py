@@ -37,7 +37,7 @@ SYSTEM = """너는 증권사 PB에게 아침마다 시황 메일을 쓰는 리�
 ## 오늘 국내 체크포인트
 - 3~5개. 오늘 장에서 지켜볼 업종·테마·재료와 이유. 해외 원문 중 국내 미보도 재료가 있으면 우선
 ## 일정
-- 오늘~이번 주 예정된 발표·이벤트 (뉴스에 나온 것만, 없으면 '확인된 주요 일정 없음')
+- 주어진 '공식 일정'과 뉴스에 나온 국내 일정 중 오늘~이번 주 시장에 중요한 것 2~4개와 왜 중요한지 (없으면 '확인된 주요 일정 없음')
 ## 리스크
 - 1~2개. 하락 요인·주의할 점"""
 
@@ -76,6 +76,16 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
     return "\n".join(lines), refs
 
 
+def _calendar_text(calendar: list[dict] | None, now: datetime) -> str:
+    """공식 일정(한국 시간) 중 중요도 2 이상, 4일 이내 → 프롬프트 몇 줄."""
+    rows = [e for e in (calendar or []) if e["imp"] >= 2 and e["at"] <= now + timedelta(days=4)][:8]
+    if not rows:
+        return ""
+    wd = "월화수목금토일"
+    return "공식 일정(한국 시간):\n" + "\n".join(
+        f"- {e['at'].month}/{e['at'].day}({wd[e['at'].weekday()]}) {e['at']:%H:%M} {e['ko']}" for e in rows) + "\n\n"
+
+
 def _quotes_text(quotes: list[Quote]) -> str:
     out = []
     for q in quotes:
@@ -88,7 +98,8 @@ def _quotes_text(quotes: list[Quote]) -> str:
 
 def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes: list[Quote],
                   now: datetime, quick: bool, fx: list[Story] | None = None,
-                  fx_ids: dict[int, str] | None = None) -> tuple[dict | None, SourceStatus, bool]:
+                  fx_ids: dict[int, str] | None = None,
+                  calendar: list[dict] | None = None) -> tuple[dict | None, SourceStatus, bool]:
     """반환: (브리핑, 상태, 새로 만들었는지)"""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
@@ -99,9 +110,9 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", True, 0, why), False
     items, refs = _items(stories, ids, fx, fx_ids)
     messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n뉴스:\n{items}"}]
+                {"role": "user", "content": f"시장 숫자: {_quotes_text(quotes)}\n\n{_calendar_text(calendar, now)}뉴스:\n{items}"}]
     try:
-        text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2)
+        text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
         return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
     except Exception as e:

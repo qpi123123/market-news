@@ -30,6 +30,10 @@ import config  # noqa: E402
 from ai import classify  # noqa: E402
 from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa: E402
 from briefing import make_briefing, notify  # noqa: E402
+from calendar_us import update_calendar  # noqa: E402
+import groq  # noqa: E402
+import leadlog  # noqa: E402
+from foreign import KEY_MIN  # noqa: E402
 from carry import site_url  # noqa: E402
 from dart import fetch_disclosures  # noqa: E402
 from foreign import build as build_foreign, collect_foreign, fx_score, match_domestic, summarize_fx, translate  # noqa: E402
@@ -130,12 +134,17 @@ def main() -> None:
     statuses.append(summarize_fx(fx_stories, fx_ids, data / "foreign_summary.json",
                                  deadline=time.time() + (30 if quick else 120)))
 
+    leadlog.update(data / "fx_lead.json", fx_stories, fx_ids, KEY_MIN, now)   # 원문 선행 기록 (복기용)
+    calendar, cal_status = update_calendar(data / "us_calendar.json", now, quick)
+    statuses.append(cal_status)
+
     # 아침 브리핑 + 텔레그램
     brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick,
-                                                   fx_stories, fx_ids)
+                                                   fx_stories, fx_ids, calendar)
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
+    statuses.append(groq.save_usage(data / "ai_usage.json", now))
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
     if quick:
@@ -147,7 +156,9 @@ def main() -> None:
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
-                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories)
+                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories,
+                       extras={"calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
+                               "lead": leadlog.summary(data / "fx_lead.json", now)})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

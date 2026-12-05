@@ -21,6 +21,7 @@ import config
 from ai import ENDPOINT, MAX_WAIT, _retry_after
 from process import Story
 from sources import KST, SourceStatus, http_get
+import groq
 
 TOP_FULL, TOP_QUICK, WORLD_FULL = 15, 5, 8
 PAUSE = 20.0          # 분당 토큰 한도 대비
@@ -63,6 +64,7 @@ def _call(key: str, model: str, title: str, body: str, low_reasoning: bool = Tru
         payload["reasoning_effort"] = "low"
     raw = http_get(ENDPOINT, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                    data=json.dumps(payload).encode(), timeout=90, retries=0)
+    groq.record("summary", model, raw)
     content = json.loads(raw)["choices"][0]["message"]["content"] or ""
     bullets = [re.sub(r"^[-•*·]\s*", "", l).strip() for l in content.splitlines() if re.match(r"^\s*[-•*·]\s+\S", l)]
     return [b for b in bullets if b][:4]

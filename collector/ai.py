@@ -18,6 +18,7 @@ from pathlib import Path
 import config
 from process import Story, is_noise
 from sources import KST, SourceStatus, http_get
+import groq
 
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 BATCH = 25            # 요청 1회에 보내는 제목 수
@@ -89,6 +90,7 @@ def _call(key: str, model: str, batch: list[tuple[str, str]], low_reasoning: boo
         payload["reasoning_effort"] = "low"
     raw = http_get(ENDPOINT, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                    data=json.dumps(payload).encode(), timeout=90, retries=0)
+    groq.record("classify", model, raw)
     try:
         content = json.loads(raw)["choices"][0]["message"]["content"] or ""
     except Exception:
@@ -123,9 +125,10 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
             reused += 1
 
     # 중요도 높은 새 사건부터 판별
-    pending = [(sid, s.lead.title) for sid, s in sorted(by_sid.items(),
-                                                       key=lambda kv: (not kv[1].stock_related, -kv[1].score))
-               if sid not in cache]
+    pending = [(sid, s.lead.title[:90]) for sid, s in sorted(by_sid.items(),
+                                                            key=lambda kv: (not kv[1].stock_related, -kv[1].score))
+               if sid not in cache and not is_noise(s)]
+    skipped = sum(1 for sid, s in by_sid.items() if sid not in cache and is_noise(s))
     key = os.environ.get("GROQ_API_KEY", "")
     models = [config.AI_MODELS[0]]   # 120b는 아침 브리핑·해외 번역 몫으로 남겨둠 (Groq 한도는 모델별)
     done, error, bad_batches, waits = 0, "", 0, 0
@@ -180,7 +183,7 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
     left = len(pending) - done
-    note = f"저장된 결과 {reused}건 재사용 · 새로 {done}건 판별"
+    note = f"저장된 결과 {reused}건 재사용 · 새로 {done}건 판별 · 규칙상 잡음 {skipped}건은 AI 생략"
     if left > 0:
         note += f" · 미판별 {left}건(키워드 규칙, 다음 실행에서 이어서)"
     if bad_batches:

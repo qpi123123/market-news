@@ -294,7 +294,8 @@ def render_disclosures(disclosures: list[dict], moves: dict) -> str:
             cls = "up" if m["pct"] > 0 else "down" if m["pct"] < 0 else ""
             pct = f'<i class="{cls}">{m["pct"]:+.1f}%</i>'
         sign = {1: "pos", -1: "neg", 0: "neu"}[d["sign"]]
-        return (f'<li><span class="dt {sign}">{escape(d["type"])}</span><b>{escape(d["name"])}</b>{pct}'
+        amt = f'<span class="amt">{escape(d["amt"])}</span>' if d.get("amt") else ""
+        return (f'<li><span class="dt {sign}">{escape(d["type"])}</span><b>{escape(d["name"])}</b>{pct}{amt}'
                 f'<a href="{escape(safe_url(d["url"]))}" target="_blank" rel="noopener">{escape(d["title"])}</a>'
                 f'<small>{d["date"][4:6]}/{d["date"][6:]} · {escape(d["market"])}</small></li>')
     cols = "".join(f'<div><h3>{t}</h3><ul>{"".join(li(d) for d in ds)}</ul></div>'
@@ -378,9 +379,26 @@ def render_sector_signals(quotes: list[Quote]) -> str:
             f'<table class="sigt"><tbody>{"".join(rows)}</tbody></table></div>')
 
 
+def render_calendar(calendar: list, now: datetime) -> str:
+    """미국 경제지표·FOMC 공식 일정 (한국 시간) — 규칙 표시, AI 안 거침."""
+    rows = [e for e in calendar if e["imp"] >= 1][:10]
+    if not rows:
+        return ""
+    wd = "월화수목금토일"
+    items = []
+    for e in rows:
+        at = e["at"]
+        day = "오늘" if at.date() == now.date() else f"{at.month}/{at.day}({wd[at.weekday()]})"
+        stars = "●" * e["imp"] + "○" * (3 - e["imp"])
+        items.append(f'<li class="i{e["imp"]}"><span class="cd">{day}</span><span class="ct">{at:%H:%M}</span>'
+                     f'<b>{escape(e["ko"])}</b><span class="ci" title="시장 영향 {e["imp"]}/3">{stars}</span></li>')
+    return ('<div class="b-sec"><h3>미국 지표·이벤트 일정 <small>한국 시간 · 미 경제분석국·인구조사국·연준 공식 일정표 · 8일 이내</small></h3>'
+            f'<ul class="b-cal">{"".join(items)}</ul></div>')
+
+
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
-                 valid: set | None = None) -> str:
+                 valid: set | None = None, calendar: list | None = None) -> str:
     """증권사 모닝 브리핑 구성: 결론 → 숫자판 → 업종 시그널 → 간밤 해외 → 국내 체크포인트 → 오늘의 재료 → 공시 → 일정 → 리스크.
     mom: [(id, 제목, 종목, 촉매, 등락률)], fx_hot: [(id, 번역 제목, 국내 대비 표시)]."""
     quotes = quotes or []
@@ -445,7 +463,8 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
         def li(d, cls):
             link = safe_url(d.get("url", ""))
             name = f'<a href="{escape(link)}" target="_blank" rel="noopener">{escape(d["name"])}</a>' if link else escape(d["name"])
-            return f'<li><span class="dn">{name}</span><span class="dt {cls}">{escape(d["type"])}</span><em>{escape(d["title"][:40])}</em></li>'
+            what = d["amt"] if d.get("amt") else d["title"][:40]
+            return f'<li><span class="dn">{name}</span><span class="dt {cls}">{escape(d["type"])}</span><em>{escape(what)}</em></li>'
         disc_html = ('<div class="b-sec"><h3>공시 하이라이트 <small>전자공시(DART) 최근 · 호재성 / 주의</small></h3><ul class="b-disc">'
                      + "".join(li(d, "up") for d in good) + "".join(li(d, "down") for d in bad) + "</ul></div>")
 
@@ -453,7 +472,8 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
                               'Groq 키가 있으면 아침 전체 수집 때 만들어짐.</p>')
     body = (head + concl_html + board_html + render_sector_signals(quotes) + us_html
             + ai_sec("오늘 국내 체크포인트") + mom_html + disc_html
-            + ai_sec("일정", "기사에 나온 것만") + ai_sec("리스크") + empty)
+            + render_calendar(calendar or [], now) + ai_sec("일정", "AI가 고른 핵심 · 기사·공식 일정 근거")
+            + ai_sec("리스크") + empty)
     # 예전 형식(v1) 브리핑 섹션도 보여줌
     for title in sections:
         if title not in ("한 줄 결론", "간밤 해외", "오늘 국내 체크포인트", "일정", "리스크"):
@@ -490,7 +510,42 @@ def render_perf(perf: dict | None) -> str:
             + '</div>')
 
 
-def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None) -> str:
+def render_lead(lead: dict) -> str:
+    """원문 선행 기록 — 매매 복기용."""
+    if not lead or not lead.get("n"):
+        return ('<div class="fl-card"><h2>원문 선행 기록 <small>매매 복기용</small></h2><p class="fl-note">아직 기록 없음 — '
+                "'지금 볼 것'에 뜬 해외 원문이 국내 기사보다 얼마나 먼저였는지 쌓임.</p></div>")
+    med = f'{_lag_text(lead["median"])}' if lead.get("median") is not None else "–"
+    themes = " · ".join(f"{escape(t)} {n}" for t, n in lead.get("themes", [])) or "–"
+    rows = "".join(
+        f'<tr><td>{v["d"][5:].replace("-", "/")}</td><td class="ti2" title="{escape(v["t"])}">{escape(v["t"])}</td>'
+        f'<td>{escape(v["th"] or "")}</td><td class="num">{_lag_text(v["lag"]) if v["lag"] is not None else "미보도"}</td></tr>'
+        for v in lead["rows"])
+    return (f'<div class="fl-card"><h2>원문 선행 기록 <small>최근 7일 · 국내 기사보다 먼저 나온 해외 원문 · 매매 복기용</small></h2>'
+            f'<div class="pf-row"><div class="pf"><small>선행 재료</small><b>{lead["n"]}건</b><span>국내 보도 {lead["covered"]} · 끝내 미보도 {lead["never"]}</span></div>'
+            f'<div class="pf"><small>국내 보도까지 (중앙값)</small><b>{med}</b><span>{themes}</span></div></div>'
+            f'<table class="pf-t rec"><thead><tr><th>날짜</th><th>원문 (번역)</th><th>테마</th><th>국내까지</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
+def render_usage(usage: list) -> str:
+    """AI 토큰 사용량 — 날짜별, 작업별."""
+    if not usage:
+        return ""
+    rows = []
+    for u in usage:
+        tasks = " · ".join(f'{escape(k)} {(v["in"] + v["out"]) / 1000:,.1f}k' for k, v in
+                           sorted(u["tasks"].items(), key=lambda kv: -(kv[1]["in"] + kv[1]["out"])))
+        gem = f'{u["gemini"] / 1000:,.1f}k' if u["gemini"] else "–"
+        rows.append(f'<tr><td>{u["date"][5:].replace("-", "/")}</td><td class="num">{u["total"] / 1000:,.1f}k</td>'
+                    f'<td class="num">{gem}</td><td class="ti2">{tasks}</td></tr>')
+    return ('<div class="fl-card"><h2>AI 토큰 사용량 <small>최근 7일 · 입력+출력 · k=천 토큰 · 무료 한도 관리용</small></h2>'
+            '<table class="pf-t rec"><thead><tr><th>날짜</th><th>합계</th><th>Gemini</th><th>작업별</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None, extras: dict | None = None) -> str:
+    extras = extras or {}
     from datetime import timedelta
     today = now.date()
     days = [today - timedelta(days=i) for i in range(13, -1, -1)]          # 최근 14일
@@ -561,7 +616,7 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None)
             f'<span class="hm-k">· 0건</span><span class="hm-k"><i class="nd"></i> 기록 없음</span></div>')
 
     archive = "".join(f'<a href="archive/{d}.html">{d[5:7]}/{d[8:10]}</a>' for d in dates[:60]) or "아직 없음"
-    return (f'<section id="flow" hidden>{render_perf(perf)}'
+    return (f'<section id="flow" hidden>{render_perf(perf)}{render_lead(extras.get("lead") or {})}'
             f'<div class="fl-card"><h2>내 피드백 <small>기사 패널의 👍/👎 — 판별 기준 개선용</small></h2>'
             f'<p class="fl-note" id="fbcount">아직 없음</p><button id="fbexport" class="pill" type="button">피드백 파일 내려받기</button>'
             f'<p class="fl-note">내려받은 파일을 Claude에게 주면 AI 판별·모멘텀 기준을 고치는 데 씀. 이 브라우저에만 저장됨.</p></div>'
@@ -569,7 +624,8 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None)
             f'(하루 마지막 수집 기준). 테마는 키워드 사전 기준. 칸에 마우스를 올리면 건수 표시.</p>'
             f'<div class="fl-card"><h2>이번 주 테마 변화</h2>{weekly}</div>'
             f'<div class="fl-card"><h2>최근 14일 테마 흐름</h2>{heat}</div>'
-            f'<div class="fl-card"><h2>지난 날짜 페이지</h2><div class="arch">{archive}</div></div></section>')
+            f'<div class="fl-card"><h2>지난 날짜 페이지</h2><div class="arch">{archive}</div></div>'
+            f'{render_usage(extras.get("usage") or [])}</section>')
 
 
 # ---------------------------------------------------------------------------
@@ -607,7 +663,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                 archive_dates: list[str] | None = None,
                 mode: str = "full", summaries: dict | None = None, moves: dict | None = None,
                 theme_map: dict | None = None, disclosures: list | None = None, perf: dict | None = None,
-                brief: dict | None = None, foreign: list | None = None) -> str:
+                brief: dict | None = None, foreign: list | None = None, extras: dict | None = None) -> str:
+    extras = extras or {}
     # foreign(해외 원문 번역)은 수집·번역까지만 연결됨 — 해외 탭 화면은 다음 작업에서 추가
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related][:STAR_N]}
@@ -650,7 +707,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                      key=lambda f: -f.score)
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
-    brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, set(panel))
+    brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, set(panel), extras.get("calendar"))
     data = json.dumps(panel, ensure_ascii=False).replace("</", "<\\/")
     names = json.dumps(sorted({s["name"] for s in (stock_list or [])}), ensure_ascii=False).replace("</", "<\\/")
 
@@ -672,9 +729,11 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ed">
 <title>증시 뉴스 · {md(now)} {now:%H:%M}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
@@ -741,7 +800,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
       <p class="wnote">여러 언론사가 다룬 해외 뉴스 중 분쟁·테러·정치·외교·경제 비중과 AI 중요도로 고른 상위 {len(world)}건. 요약은 언론사 기사 앞부분.</p>
       <div class="wgrid">{world_cards}</div>
     </div>
-    {render_flow(theme_log or {}, archive_dates or [], now, perf)}
+    {render_flow(theme_log or {}, archive_dates or [], now, perf, extras)}
     <p class="empty" id="empty" hidden>조건에 맞는 뉴스 없음</p>
     {render_info(statuses, n_articles, n_ai, stories, now, window_hours)}
   </main>
@@ -1225,61 +1284,126 @@ body[data-scope="mom"] .mscore{display:inline-flex;align-items:center;justify-co
   #world{padding:12px}
 }
 
-/* ===== 무채색 테마: 차콜 상단 바 · 흰 목록 · 회색 패널 (색은 등락 빨강·파랑과 NEW만) ===== */
-:root{--ink:#1d2026;--ink2:#2a2e35;--ink3:#3b4048;--line:#e5e7eb;--soft:#f4f5f7;--soft2:#eceef1;--canvas:#f1f2f4;
-  --accent:#2a2e35;--accent-soft:#e6e8eb;--sub:#4a5059;--faint:#868c95;--big:#eceef1}
+/* ===== 종이 테마: 따뜻한 미색 바탕 · 종이 카드 · 먹색 글씨 (색은 등락 빨강·파랑과 NEW만) ===== */
+:root{--paper:#fbf9f4;--canvas:#f3efe6;--canvas2:#ebe6da;--ink:#2e2a25;--ink2:#4a443c;--text:#2b2824;--sub:#5d574e;--faint:#968e82;
+  --line:#e4ded2;--line2:#d6cebf;--soft:#f6f2ea;--soft2:#ece7dc;--bg:var(--paper);
+  --accent:#3a352f;--accent-soft:#ece6da;--up:#d23c45;--down:#2f6bc8;--big:#f1e7d3;--new:#d23c45;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --card-shadow:0 1px 0 rgba(60,50,35,.04),0 1px 3px rgba(60,50,35,.05)}
 html,body{background:var(--canvas)}
-main{background:var(--bg)}
-/* 상단 바 */
-.bar{background:var(--ink);border-bottom:1px solid #000;backdrop-filter:none}
-.logo{color:#f4f5f7}
-.mk{background:var(--ink2);border-color:var(--ink3);color:#eceef1}
-.mk:hover{background:#343941}
-.mk .mk-l,.caret{color:#a3a9b1}
-.bar .up{color:#ff7a84}.bar .down{color:#7eb0ff}
-.bigc{background:#3b4048;color:#f4f5f7}
-.seg{background:var(--ink2)}
-.gbtn{color:#b4b9c0}
-.gbtn:hover:not(.on){color:#fff}
-.gbtn:not(.on) .gsub{color:#e4e6e9}
-.gbtn.on{background:#f4f5f7;color:var(--ink);box-shadow:none}
-.gcaret{opacity:.7}
-.ctl input,.ctl select{background-color:var(--ink2);border-color:var(--ink3);color:#eceef1}
-.ctl input::placeholder{color:#8a9099}
-.ctl select:hover,.ctl input:hover{border-color:#5a6069}
-.ctl input:focus,.ctl select:focus{outline:2px solid #5a6069;border-color:#7a808a}
-.ctl select option{background:#fff;color:#1d2026}
-.search{color:#a3a9b1}
-.pill,.icon-btn{background:var(--ink2);border-color:var(--ink3);color:#d3d7dc}
-.pill:hover,.icon-btn:hover{background:#343941}
-.pill.new{color:#ff8f98;border-color:#5b3a3f}
-.pill.new.on{background:var(--new);border-color:var(--new);color:#fff}
-.updated,.shown{color:#9aa0a8}
-.bar .chip{background:var(--ink2);border-color:var(--ink3);color:#d3d7dc}
-.bar .chip.on{background:#f4f5f7;border-color:#f4f5f7;color:var(--ink)}
-#market{background:var(--soft2);border-bottom:1px solid #d9dce1}
-/* 목록 */
-.div,.fx-h{background:var(--soft2);color:#3a3f47;border-bottom:1px solid #dcdfe3}
-.row:hover{background:#f6f7f8}
-.row.sel{background:#eceef1}
-.row.sel::after,.row.watch::before{background:var(--ink)}
-.sk{color:#30353c;background:#eceef1;font-weight:600}
-.sk.cand{background:#fff;color:var(--sub);border:1px dashed #c4c8ce}
-.cat{color:#30353c}
-body[data-scope="mom"] .mscore{color:var(--ink);background:rgba(29,32,38,calc(.08 + var(--h) * .26))}
-/* 오른쪽 패널: 회색 바탕 + 흰 상자 */
-#panel{background:var(--canvas);border-left:1px solid #d9dce1;box-shadow:none}
-.p-box,.p-sum,.p-mom,.p-dom{background:#fff;border:1px solid #e1e4e8}
-.p-sum h3,.p-mom h3{color:var(--text)!important}
-.p-tags span{background:#e4e6ea;color:#30353c}
-.p-tags .rel,.p-tags .key{background:var(--ink)!important;color:#fff!important}
-.p-src a.open{background:var(--ink);color:#fff}
-.close{background:#e4e6ea}
-/* 브리핑·해외 카드·복기: 회색 바탕 + 흰 카드 */
-#brief,#world,#flow,#disc{background:var(--canvas)}
-.b-sec,.wcard,.fl-card{background:#fff;border:1px solid #e1e4e8}
-.wcard:hover{border-color:#c4c8ce;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.gmenu button.on{background:#eceef1;color:var(--ink)}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{background:transparent}
+::-webkit-scrollbar-thumb{background:#d3cbbb;border-color:var(--canvas)}
+::-webkit-scrollbar-thumb:hover{background:#b9af9c}
+/* 상단 바: 신문 머리 — 밝은 종이 + 이중 괘선 */
+.bar{background:rgba(247,244,237,.97);border-bottom:3px double var(--line2);backdrop-filter:blur(6px)}
+.logo{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
+.mk{background:var(--paper);border-color:var(--line2);color:var(--text)}
+.mk:hover{background:#fff}
+.bigc{background:var(--big);color:#8a5a12}
+.seg{background:var(--canvas2);border:1px solid var(--line)}
+.gbtn{color:var(--sub)}
+.gbtn:hover:not(.on){color:var(--ink)}
+.gbtn.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(60,50,35,.12)}
+.gsub{color:var(--ink)}.gbtn:not(.on) .gsub{color:var(--faint)}
+.gmenu{background:var(--paper);border-color:var(--line2);box-shadow:0 10px 28px rgba(60,50,35,.14)}
+.gmenu button:hover{background:var(--soft)}
+.gmenu button.on{background:var(--soft2);color:var(--ink)}
+.ctl input,.ctl select{background-color:var(--paper);border-color:var(--line2);color:var(--text)}
+.ctl input::placeholder{color:var(--faint)}
+.ctl select:hover,.ctl input:hover{border-color:#bfb5a3}
+.ctl input:focus,.ctl select:focus,.wb-in input:focus{outline:2px solid var(--soft2);border-color:var(--ink2)}
+.pill,.icon-btn{background:var(--paper);border-color:var(--line2);color:var(--sub)}
+.pill:hover,.icon-btn:hover{background:#fff}
+.pill.new{color:var(--new);border-color:#efc9c9}
+.pill.live{background:var(--ink);border-color:var(--ink)}
+.chip{background:var(--paper);border-color:var(--line2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#market{background:var(--canvas2);border-bottom:1px solid var(--line2)}
+.mcard{background:var(--paper);box-shadow:var(--card-shadow);border:1px solid var(--line)}
+.toast{background:var(--ink);color:var(--paper)}
+.watchbox{background:var(--canvas2)}
+.wb-list span{background:var(--soft2);color:var(--ink)}
+.wb-list button{color:var(--ink)}
+/* 목록: 기사 한 줄 = 둥근 종이 카드 */
+#list,#fxlist{padding:4px 14px 18px}
+.div,.fx-h{position:sticky;top:var(--bar-h,92px);z-index:2;background:var(--canvas);border:0;
+  padding:12px 6px 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--faint)}
+.fx-h{position:static;color:var(--ink);font-size:13px;letter-spacing:0;padding:14px 6px 6px}
+.row{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:0 0 6px;padding:0 14px;
+  box-shadow:var(--card-shadow);transition:border-color .1s,background .1s}
+.row:hover{background:#fffdf8;border-color:var(--line2)}
+.row.sel{background:#fffdf8;border-color:var(--ink2);box-shadow:0 0 0 1px var(--ink2)}
+.row.sel::after{display:none}
+.row.watch::before{left:-1px;top:8px;bottom:8px;width:3px;background:var(--ink)}
+.row.read{background:var(--soft)}
+.tm.ago{color:#b6ad9f}
+.ti{color:var(--text)}
+.sk{color:var(--ink2);background:var(--soft2);font-weight:600}
+.sk.cand{background:transparent;color:var(--sub);border:1px dashed var(--line2)}
+.cat{color:var(--ink2)}
+.st{color:#b8862b}
+.top .ti::before{color:#b8862b}
+.row.new .tm::after{color:var(--new)}
+body[data-scope="mom"] .mscore{color:var(--ink);background:rgba(58,53,47,calc(.07 + var(--h) * .22))}
+.lag.new{color:var(--ink)}.lag.new::before{background:var(--new)}
+/* 오른쪽 패널: 종이 바탕 + 카드 */
+#panel{background:var(--soft);border-left:1px solid var(--line2);box-shadow:none}
+#panel h2{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.p-box,.p-sum,.p-mom,.p-dom{background:var(--paper);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.p-sum h3,.p-mom h3{color:var(--ink)!important}
+.p-lead{color:#3a352f}
+.p-none{background:var(--soft2)}
+.p-tags span{background:var(--soft2);color:var(--ink2)}
+.p-tags .rel,.p-tags .key{background:var(--ink)!important;color:var(--paper)!important}
+.p-why{background:var(--canvas2);color:var(--text);border-left:3px solid var(--ink)}
+.p-why small{color:var(--faint)}
+.p-src a.url{color:var(--ink2)}
+.p-src a.open{background:var(--ink);color:var(--paper)}
+.p-src a.open:hover{background:#000}
+.p-stocks a{background:var(--paper)}
+.p-stocks a:hover{border-color:var(--ink2);color:var(--ink)}
+.close{background:var(--soft2)}
+.fbb{background:var(--paper)}.fbb.on{background:var(--soft2);border-color:var(--ink2);color:var(--ink)}
+/* 브리핑·해외 카드·복기·공시: 종이 카드 */
+#brief,#world,#flow,#disc{background:transparent}
+.disc{border-bottom:1px solid var(--line2)}
+.b-sec,.wcard,.fl-card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.wcard:hover{border-color:var(--line2);box-shadow:0 3px 12px rgba(60,50,35,.08)}
+.wcard.sel{border-color:var(--ink2);box-shadow:0 0 0 1px var(--ink2)}
+.wrank{color:var(--ink)}
+.wcard h3,.fl-card h2,.b-sec h3,.b-head h2,.disc h2{font-family:var(--serif);color:var(--ink)}
+.b-head h2{font-size:21px}
+.b-concl{background:var(--paper);color:var(--text);border:1px solid var(--line);border-left:4px solid var(--ink);box-shadow:var(--card-shadow)}
+.b-concl small{color:var(--faint)}
+.b-concl p{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink)}
+.bcol,.pf{background:var(--soft)}
+.b-sec li{color:#3a352f}
+.ref{background:var(--soft2);color:var(--sub)}
+.ref:hover{background:var(--ink);color:var(--paper)}
+.ref.link:hover{background:none;color:var(--ink)}
+.sig.flat{background:var(--soft2)}
+.b-cal{list-style:none;margin:0;padding:0}
+.b-cal li{display:grid;grid-template-columns:74px 48px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 0;
+  border-top:1px dotted var(--line2);font-size:13.5px;font-variant-numeric:tabular-nums}
+.b-cal li:first-child{border-top:0}
+.b-cal .cd{color:var(--sub);font-weight:600}.b-cal .ct{color:var(--faint)}
+.b-cal li.i1 b{font-weight:500;color:var(--sub)}
+.b-cal .ci{font-size:9px;letter-spacing:1px;color:var(--ink2)}
+.disc .amt,.b-disc em .amt{font-size:12px;font-weight:700;color:var(--ink);background:var(--soft2);border-radius:5px;padding:0 6px}
+.dt.neu{background:var(--soft2)}
+.hm td.z{background:var(--soft);color:#c9c0b1}
+.hm thead th.today{color:var(--ink)}
+.fb-bar.seq{background:var(--ink2)}
+.arch a:hover{border-color:var(--ink2);color:var(--ink)}
+.info{color:var(--faint)}
+@media (max-width:760px){
+  #list,#fxlist{padding:2px 8px 14px}
+  .row{padding:0 10px;margin-bottom:5px;border-radius:10px}
+  .div{padding:10px 4px 5px}
+  #panel{background:var(--soft)}
+  #sort,#catsel{padding-right:22px!important;background-position:right 7px center}
+}
 """
 
 JS = r"""

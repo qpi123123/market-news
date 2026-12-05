@@ -33,7 +33,16 @@ FEEDS = [
     ("CNBC", "Markets", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
     ("CNBC", "Technology", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
     ("Federal Reserve", "Press", "https://www.federalreserve.gov/feeds/press_all.xml"),
+    ("Federal Reserve", "Speeches", "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("USTR", "Press", "https://ustr.gov/rss.xml"),   # 미국무역대표부 — 관세·무역협상 1차 발표
 ]
+# SEC 8-K (미국 상장사 중요사항 공시) — SEC는 연락처가 적힌 User-Agent를 요구 → SEC_USER_AGENT가 있을 때만
+SEC_CIKS = {"NVIDIA": 1045810, "Micron": 723125, "Tesla": 1318605, "Apple": 320193, "Microsoft": 789019, "AMD": 2488,
+            "Broadcom": 1730168, "Meta": 1326801, "Alphabet": 1652044, "Amazon": 1018724, "Intel": 50863,
+            "Qualcomm": 804328, "Applied Materials": 6951, "Lam Research": 707549, "Oracle": 1341439}
+SEC_ITEMS = {"1.01": "material agreement", "1.05": "cybersecurity incident", "2.01": "acquisition or sale completed",
+             "2.02": "quarterly results", "2.05": "restructuring costs", "2.06": "impairment", "3.01": "delisting notice",
+             "5.02": "executive or director change", "7.01": "Regulation FD disclosure", "8.01": "other material event"}
 QUERIES = ["stock market", "Wall Street stocks", "Nvidia", "semiconductor chips", "Federal Reserve", "Treasury yields",
            "oil prices", "China economy", "tariffs", "FDA approval", "OpenAI", "Apple", "Tesla", "Samsung Electronics",
            "SK Hynix", "Bitcoin", "earnings beat", "acquisition deal", "Middle East", "Japan yen"]
@@ -42,7 +51,7 @@ OUTLETS = {
     "marketwatch.com": "MarketWatch", "apnews.com": "AP", "nytimes.com": "NYT", "barrons.com": "Barron's",
     "investors.com": "IBD", "asia.nikkei.com": "Nikkei Asia",   # Yahoo Finance는 종목 분석 광고성 글이 많아 제외
     "economist.com": "Economist", "axios.com": "Axios", "theinformation.com": "The Information",
-    "federalreserve.gov": "Federal Reserve", "scmp.com": "SCMP", "techcrunch.com": "TechCrunch",
+    "federalreserve.gov": "Federal Reserve", "ustr.gov": "USTR", "sec.gov": "SEC", "scmp.com": "SCMP", "techcrunch.com": "TechCrunch",
 }
 GROQ = "https://api.groq.com/openai/v1/chat/completions"
 BATCH = 15
@@ -110,7 +119,38 @@ def collect_foreign(now: datetime, quick: bool) -> tuple[list[Article], list[Sou
         articles += found
         statuses.append(SourceStatus(f"구글 뉴스 영문 검색 (검색어 {len(QUERIES)}개)", failed < len(QUERIES), len(found),
                                      f"검색어 {failed}개 실패" if failed else ""))
+    found, st = _sec_8k(since)
+    articles += found
+    statuses.append(st)
     return articles, statuses
+
+
+def _sec_8k(since: datetime) -> tuple[list[Article], SourceStatus]:
+    """주요 빅테크·반도체 15곳의 8-K 공시 (EDGAR 공식 피드). SEC_USER_AGENT(이름+이메일) 없으면 건너뜀."""
+    ua = os.environ.get("SEC_USER_AGENT", "")
+    label = "SEC 8-K 공시 (미국 빅테크·반도체 15곳)"
+    if not ua:
+        return [], SourceStatus(label, True, 0, "SEC_USER_AGENT 없음 — 건너뜀 (SEC는 연락처 기재 요구)")
+    out, failed = [], 0
+    for name, cik in SEC_CIKS.items():
+        try:
+            raw = http_get(f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=8-K"
+                           "&dateb=&owner=include&count=5&output=atom", headers={"User-Agent": ua}, timeout=15, retries=1)
+            time.sleep(0.25)   # SEC 권장: 초당 10회 이하
+        except Exception:
+            failed += 1
+            continue
+        text = decode(raw)
+        for entry in re.findall(r"<entry>(.*?)</entry>", text, re.S):
+            when = parse_date(_tag(entry, "updated") or "")
+            link = re.search(r'<link[^>]*href="([^"]+)"', entry)
+            if not when or when < since or not link:
+                continue
+            items = re.findall(r"\b(\d\.\d{2})\b", clean_text(_tag(entry, "summary") or ""))
+            what = ", ".join(SEC_ITEMS[i] for i in dict.fromkeys(items) if i in SEC_ITEMS) or "material event"
+            out.append(Article(title=f"{name} files 8-K: {what}", summary="", url=link.group(1), outlet="SEC",
+                               published=when, via="SEC", world=True))
+    return out, SourceStatus(label, failed < len(SEC_CIKS), len(out), f"{failed}곳 실패" if failed else "")
 
 
 def _parse(content: str, valid: set[str]) -> dict[str, dict]:
@@ -153,7 +193,7 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
             messages = [{"role": "system", "content": SYSTEM},
                         {"role": "user", "content": "기사(id<TAB>제목<TAB>소개문):\n" + "\n".join(lines)}]
             try:
-                res = _parse(groq.chat(messages, config.FX_MODELS, max_tokens=3500), {ids[id(s)] for s in batch})
+                res = _parse(groq.chat(messages, config.FX_MODELS, max_tokens=3500, task="fx"), {ids[id(s)] for s in batch})
             except groq.AllLimited:
                 error = "사용량 한도 초과 — 다음 실행에서 이어서"
                 break
@@ -267,7 +307,7 @@ def fx_score(s: Story, now: datetime) -> float:
         + 1.5 * min(len(s.outlets), 5)
         + 3.0 * bool(KOREA.search(text)) + 2.0 * bool(MACRO.search(text)) + 1.5 * bool(BIGTECH.search(text))
         + 1.0 * bool(SHOCK.search(text))
-        + 2.0 * ("Federal Reserve" in s.outlets)
+        + 2.0 * ("Federal Reserve" in s.outlets) + 2.0 * ("USTR" in s.outlets) + 1.5 * ("SEC" in s.outlets)
         + (3.0 if hours < 3 else 1.5 if hours < 8 else 0.0), 1)
 
 
@@ -339,7 +379,7 @@ def match_domestic(fx_stories: list[Story], domestic: list[Story]) -> None:
 # ---------------------------------------------------------------------------
 # 원문 본문 AI 요약 — 무료로 열리는 매체(CNBC·AP·연준·MarketWatch 등)의 핵심 기사만
 # ---------------------------------------------------------------------------
-OPEN_OUTLETS = {"CNBC", "AP", "Federal Reserve", "TechCrunch", "Axios", "SCMP"}   # MarketWatch는 직접 접근 차단(401)
+OPEN_OUTLETS = {"CNBC", "AP", "Federal Reserve", "TechCrunch", "Axios", "SCMP", "USTR"}   # MarketWatch는 직접 접근 차단(401)
 SUM_MAX = 8            # 한 실행에 새로 요약할 최대 건수 (Groq 무료 한도)
 SUM_SYSTEM = """너는 증권사 해외 데스크다. 영문 기사 본문만 근거로 한국 투자자용 핵심을 한국어로 요약한다.
 - 개조식 3줄: 무슨 일인지 / 핵심 숫자·발언 / 시장 반응·배경. 숫자·고유명사 정확히, 본문에 없는 내용 금지.
@@ -390,7 +430,7 @@ def summarize_fx(stories: list[Story], ids: dict[int, str], cache_path: Path, de
             messages = [{"role": "system", "content": SUM_SYSTEM},
                         {"role": "user", "content": f"제목: {art.title}\n\n본문:\n{body}"}]
             try:
-                content = groq.chat(messages, config.FX_MODELS, max_tokens=900)
+                content = groq.chat(messages, config.FX_MODELS, max_tokens=900, task="fx")
             except groq.AllLimited:
                 error = "사용량 한도 초과"
                 break
