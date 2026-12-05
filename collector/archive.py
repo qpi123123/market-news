@@ -65,17 +65,17 @@ def save_snapshot(folder: Path, now: datetime, stories: list[Story]) -> None:
 
 ARCHIVE_CSS = """
 @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap");
-*{box-sizing:border-box}body{margin:0;background:#f3efe6;color:#2b2824;font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-size:14.5px;line-height:1.55;letter-spacing:-.01em}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#1d1d1f;font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-size:14.5px;line-height:1.55;letter-spacing:-.01em}
 .wrap{max-width:920px;margin:0 auto;padding:24px 20px 60px}
-a{color:inherit}.back{color:#3182f6;text-decoration:none;font-size:13px}
-h1{font-size:22px;margin:8px 0 4px}.sub{color:#8b95a1;font-size:13px;margin:0 0 20px}
+a{color:inherit}.back{color:#1d1d1f;text-decoration:none;font-size:13px}
+h1{font-size:22px;margin:8px 0 4px}.sub{color:#636368;font-size:13px;margin:0 0 20px}
 h2{font-size:15px;margin:28px 0 8px}
-.th{display:flex;flex-wrap:wrap;gap:6px}.th span{background:#e8f3ff;color:#3182f6;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:600}
-ol{margin:0;padding:0;list-style:none;border-top:1px solid #eceef1}
-li{padding:9px 0;border-bottom:1px solid #eceef1}
-li a{text-decoration:none;font-weight:600}li a:hover{color:#3182f6}
-.m{color:#8b95a1;font-size:12px;margin-top:2px}.m b{color:#6a4bd8;font-weight:600}
-.l{color:#4e5968;font-size:13px;margin-top:3px}
+.th{display:flex;flex-wrap:wrap;gap:6px}.th span{background:rgba(118,118,128,.12);color:#1d1d1f;border-radius:6px;padding:2px 9px;font-size:12.5px;font-weight:600}
+ol{margin:0;padding:0 16px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.045)}
+li{padding:11px 0;border-top:1px solid #e3e3e8}li:first-child{border-top:0}
+li a{text-decoration:none;font-weight:600}li a:hover{text-decoration:underline}
+.m{color:#636368;font-size:12px;margin-top:2px}.m b{color:#3a3a3c;font-weight:600}
+.l{color:#424245;font-size:13px;margin-top:3px}
 """
 
 

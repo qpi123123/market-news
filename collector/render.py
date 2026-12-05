@@ -606,7 +606,7 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
                 cells.append(f'<td class="z" title="{escape(t)} · {d.month}/{d.day} · 0건">·</td>')
                 continue
             step = min(len(HEAT) - 1, max(0, round(v / vmax * (len(HEAT) - 1))))
-            ink = "#fff" if step >= 4 else "#191f28"
+            ink = "#fff" if step >= 6 else "#1d1d1f"   # 글자 대비 4.5:1 이상
             cells.append(f'<td style="background:{HEAT[step]};color:{ink}" '
                          f'title="{escape(t)} · {d.month}/{d.day} · 주식 관련 뉴스 {v}건">{v}</td>')
         body.append(f'<tr><th class="rt">{escape(t)}</th>{"".join(cells)}</tr>')
@@ -730,7 +730,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7f4ed">
+<meta name="theme-color" content="#f5f5f7">
 <title>증시 뉴스 · {md(now)} {now:%H:%M}</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap">
@@ -741,7 +741,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
   <div class="bar-row">
     <span class="logo">증시 뉴스</span>
     <button id="mk" class="mk" type="button" title="시장 지표 펼치기">{market_button(quotes)}</button>
-    <nav class="seg" id="scope">
+    <nav class="seg" id="scope"><span class="seg-thumb" aria-hidden="true"></span>
       <div class="grp" data-group="kr">
         <button class="gbtn on" type="button" data-group="kr">국내 <b class="gsub">주식 관련</b><i class="gcaret">▾</i></button>
         <div class="gmenu" hidden>
@@ -950,8 +950,8 @@ main{min-width:0}
 .wtop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .wrank{font-weight:800;color:var(--accent);font-size:14px;min-width:18px}
 .wcat{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft2);color:var(--sub)}
-.c-분쟁·전쟁{background:#ffeef0;color:#d22030}.c-테러·안보{background:#fff1e6;color:#c25400}
-.c-정치{background:#f0edff;color:#5b3fd6}.c-외교{background:#e9f7f1;color:#12835a}.c-경제{background:var(--accent-soft);color:var(--accent)}
+.c-분쟁·전쟁{background:#ffeef0;color:#d22030}.c-테러·안보{background:#fff1e6;color:#a34600}
+.c-정치{background:#f0edff;color:#5b3fd6}.c-외교{background:#e9f7f1;color:#0e6b49}.c-경제{background:var(--accent-soft);color:var(--accent)}
 .wmeta{color:var(--faint);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
 .wcard h3{margin:0;font-size:16px;line-height:1.45;font-weight:700}
 .wl{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;
@@ -979,7 +979,7 @@ main{min-width:0}
 .hm thead th{text-align:center;line-height:1.2}
 .hm thead th small{display:block;font-weight:400}
 .hm thead th.today{color:var(--accent)}
-.hm thead th.we{color:#b0b8c1}
+.hm thead th.we{color:var(--faint)}
 .hm th.rt{text-align:right;color:var(--sub);font-size:12.5px;padding-right:8px}
 .hm td{width:40px;min-width:40px;height:28px;text-align:center;font-size:12px;font-weight:600;border-radius:4px;cursor:default}
 .hm td:hover{outline:2px solid var(--text);outline-offset:-1px}
@@ -1510,7 +1510,7 @@ button,a,select,.row,.wcard{touch-action:manipulation;-webkit-tap-highlight-colo
 }
 /* '새 기사 n건' 버튼: 좁은 화면에서는 아래쪽에 떠 있는 버튼으로 (상단 줄을 밀어내지 않게) */
 @media (max-width:1100px){
-  .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f7f4ed!important}  /* 흐림 효과가 있으면 떠 있는 버튼이 바 안에 갇힘 */
+  .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f5f5f7!important}  /* 흐림 효과가 있으면 떠 있는 버튼이 바 안에 갇힘 */
   #live{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;padding:9px 18px;font-size:13.5px;
     box-shadow:0 6px 20px rgba(46,42,37,.25);max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 }
@@ -1522,6 +1522,120 @@ button,a,select,.row,.wcard{touch-action:manipulation;-webkit-tap-highlight-colo
 @media (max-width:350px){ .m-stock .sk{max-width:96px!important} .row{column-gap:8px!important;padding:0 8px!important} }
 @media (max-width:360px){ body[data-scope="mom"] .m-stock .sk{max-width:80px!important} }
 @media (max-width:350px){ #sort{display:none!important} }
+/* ===== 애플 라이트 테마 (2026-12-06): 애플 기본 회색 바탕 · 흰 묶음 목록 · 괘선 없음 · 부드러운 움직임 ===== */
+:root{--ease:cubic-bezier(.32,.72,0,1);
+  --paper:#fff;--canvas:#f5f5f7;--canvas2:#ebebf0;--ink:#1d1d1f;--ink2:#3a3a3c;--text:#1d1d1f;--sub:#424245;--faint:#636368;--new:#b02a33;
+  --line:#e3e3e8;--line2:#d2d2d7;--soft:#f5f5f7;--soft2:#ececf0;--bg:#fff;--accent:#1d1d1f;--accent-soft:#ececf0;
+  --big:#ececf0;--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.18);
+  --card-shadow:0 0 0 1px rgba(0,0,0,.045),0 1px 2px rgba(0,0,0,.04)}
+html,body{background:#f5f5f7}
+body{background-image:none}
+::-webkit-scrollbar-thumb{background:#c7c7cc;border-color:#f5f5f7}
+::-webkit-scrollbar-thumb:hover{background:#aeaeb2}
+/* 상단 바: 반투명 유리 + 가는 선 하나 */
+.bar{background:rgba(245,245,247,.78);border-bottom:1px solid rgba(0,0,0,.08);
+  backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px)}
+.logo{font-size:18px;letter-spacing:-.03em}
+.mk{background:var(--fill);border-color:transparent;border-radius:999px}
+.mk:hover{background:var(--fill2)}
+.bigc{color:var(--ink)}
+/* 탭: 회색 홈 + 미끄러지는 흰 판 */
+.seg{position:relative;background:var(--fill);border:0;border-radius:10px;padding:2px}
+.seg-thumb{position:absolute;top:2px;left:0;width:0;height:0;border-radius:8px;background:#fff;pointer-events:none;
+  box-shadow:0 1px 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.08);transition:transform .38s var(--ease),width .38s var(--ease),height .2s}
+.seg-thumb.still{transition:none}
+.seg .grp,.seg>.gbtn{position:relative;z-index:1}
+.gbtn,.gbtn.on{background:transparent!important;box-shadow:none!important}
+.gbtn{border-radius:8px;transition:color .25s var(--ease),transform .2s var(--ease)}
+.gbtn.on{color:var(--ink)}
+.gmenu{background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:0;border-radius:12px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.14);transform-origin:top left}
+.gmenu:not([hidden]){animation:mn-pop .22s var(--ease)}
+@keyframes mn-pop{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.gmenu button:hover{background:var(--fill)}
+.gmenu button.on{background:var(--fill2)}
+/* 검색·선택·버튼: 테두리 대신 옅은 회색 면 */
+.ctl input,.ctl select{background-color:var(--fill);border-color:transparent;border-radius:10px}
+.ctl select:hover,.ctl input:hover{border-color:transparent;background-color:var(--fill2)}
+.ctl input:focus,.ctl select:focus,.wb-in input:focus{outline:3px solid rgba(0,0,0,.12);border-color:transparent;background-color:#fff}
+.pill,.icon-btn{background:var(--fill);border-color:transparent;color:var(--sub)}
+.pill:hover,.icon-btn:hover{background:var(--fill2)}
+.pill.new{color:var(--new);border-color:transparent}
+.pill.live{background:var(--ink);color:#fff}
+.chip{background:var(--fill);border-color:transparent}
+.chip.on{background:var(--ink);color:#fff}
+#market,.watchbox{background:#ebebf0;border-bottom:1px solid rgba(0,0,0,.06)}
+.mcard{background:#fff;border:0;border-radius:14px;box-shadow:var(--card-shadow)}
+.toast{background:rgba(29,29,31,.92);color:#fff;border-radius:999px;backdrop-filter:blur(12px)}
+.wb-list span{background:#fff;box-shadow:var(--card-shadow)}
+/* 누를 때 살짝 작아짐 */
+.gbtn:active,.pill:active,.icon-btn:active,.mk:active,.fbb:active,.empty button:active,.p-src a.open:active{transform:scale(.95)}
+.pill,.icon-btn,.mk,.fbb,.p-src a.open{transition:transform .2s var(--ease),background-color .2s}
+#live{transition:background-color .2s}  /* 떠 있는 버튼 위치(transform)는 즉시 바뀌게 */
+@media (max-width:400px){ #refresh{display:none!important} }  /* 휴대폰은 당겨서 새로고침이 있으니 검색창에 자리 양보 */
+/* ---- 기사 목록: 묶음 목록 (흰 그릇 하나 + 가는 구분선) ---- */
+#list,#fxlist{padding:6px 16px 22px}
+.div,.fx-h{background:#f5f5f7;border:0;padding:16px 8px 7px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--faint)}
+.fx-h{color:var(--ink);font-size:13px}
+.row{background-color:#fff;border:0;border-radius:0;margin:0;box-shadow:none;transition:background-color .18s var(--ease)}
+#list .row,#fxlist .row{background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;background-size:calc(100% - 58px) 1px;background-position:right top}
+/* 묶음의 첫 줄: 위쪽 둥글게, 구분선 없음 */
+#list .row.g1,#fxlist .row.g1{border-top-left-radius:14px;border-top-right-radius:14px;background-image:none}
+/* 묶음의 끝 줄: 아래쪽 둥글게 */
+#list .row.gN,#fxlist .row.gN{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+.row:hover{background-color:#f9f9fb;border-color:transparent}
+.row:active{background-color:#ececf0}
+.row.sel{background-color:#ececf0;border-color:transparent;box-shadow:none}
+.row.sel::after{display:none}
+.row.read{background-color:#fff}
+.row.read .ti,.row.old .ti{color:#636368}
+.row.watch::before{left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--ink)}
+.row:focus-visible{border-radius:10px}
+.sk{background:var(--fill);color:var(--ink2)}
+.sk.cand{background:transparent;border:1px dashed var(--line2)}
+.tm.ago{color:var(--faint)}
+body[data-scope="mom"] .mscore{background:rgba(29,29,31,calc(.06 + var(--h) * .2))}
+/* ---- 오른쪽 패널: 회색 바탕 위 흰 상자, 옆에서 부드럽게 들어옴 ---- */
+#panel{background:#f5f5f7;border-left:1px solid rgba(0,0,0,.06)}
+.p-box,.p-sum,.p-mom,.p-dom{background:#fff;border:0;border-radius:14px;box-shadow:var(--card-shadow)}
+.p-why{background:#fff;border-left:0;border-radius:14px;box-shadow:var(--card-shadow)}
+.p-none{background:var(--fill)}
+.p-tags span{background:var(--fill)}
+.close{background:var(--fill)}
+.close:hover{background:var(--fill2)}
+.p-src a.open{border-radius:12px}
+.p-src a.open:hover{background:#000}
+.p-stocks a{background:#fff;border-color:transparent;box-shadow:var(--card-shadow)}
+.fbb{background:#fff;border-color:transparent;box-shadow:var(--card-shadow)}
+.fbb.on{background:var(--ink);color:#fff;box-shadow:none}
+#pbody.pin{animation:mn-slide .45s var(--ease)}
+@keyframes mn-slide{from{opacity:0;transform:translateX(18px)}}
+/* ---- 브리핑·해외 카드·복기·공시: 흰 상자, 테두리 대신 아주 옅은 윤곽 ---- */
+.disc{background:transparent;border-bottom:1px solid rgba(0,0,0,.06)}
+.b-sec,.wcard,.fl-card{background:#fff;border:0;border-radius:16px;box-shadow:var(--card-shadow)}
+.wcard{transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.wcard:hover{box-shadow:0 0 0 1px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.07)}
+.wcard:active{transform:scale(.99);background:#fff}
+.wcard.sel{box-shadow:0 0 0 2px var(--ink)}
+.b-concl{background:#fff;border:0;border-radius:16px;box-shadow:var(--card-shadow)}
+.bcol,.pf{background:#f5f5f7;border-radius:12px}
+.ref{background:var(--fill)}
+.sig.flat,.dt.neu{background:var(--fill)}
+.disc .amt,.b-disc em .amt{background:var(--fill)}
+.b-cal li{border-top:1px solid var(--line)}
+.hm td.z{background:#f5f5f7;color:var(--faint)}
+.arch a{border-color:transparent;background:#fff;box-shadow:var(--card-shadow);border-radius:999px}
+.empty button{background:#fff;border-color:transparent;box-shadow:var(--card-shadow)}
+.pf-t tbody tr:hover{background:#f5f5f7}
+@media (max-width:760px){
+  #list,#fxlist{padding:2px 10px 16px}
+  #list .row,#fxlist .row{background-size:calc(100% - 50px) 1px}
+  #panel{background:#f5f5f7}
+}
+@media (max-width:1100px){ .bar{background:#f5f5f7!important;border-bottom:1px solid rgba(0,0,0,.08)} }
+.fl-card,.b-sec{min-width:0;overflow-x:auto}
+@media (max-width:400px){ .fl-card,.b-sec{padding:14px 12px} }
+@media (max-width:480px){ body[data-scope="mom"] #sort{display:none!important} }  /* 모멘텀 보기는 항상 점수순이라 정렬 상자가 쓸모없음 */
 """
 
 JS = r"""
@@ -1682,7 +1796,7 @@ JS = r"""
     if (d.fx) {
       selected?.classList.remove('sel'); selected = item; item.classList.add('sel'); markRead(id);
       openFxPanel(item, d);
-      $('close').hidden = false; panel.scrollTop = 0;
+      $('close').hidden = false; panel.scrollTop = 0; replayPanel();
       if (isMobile() && !document.body.classList.contains('panel-on')) { document.body.classList.add('panel-on'); history.pushState({ panel: 1 }, ''); }
       return;
     }
@@ -1797,7 +1911,7 @@ JS = r"""
     parts.push(fbBox);
 
     pbody.replaceChildren(...parts);
-    $('close').hidden = false; panel.scrollTop = 0;
+    $('close').hidden = false; panel.scrollTop = 0; replayPanel();
     if (isMobile() && !document.body.classList.contains('panel-on')) {
       document.body.classList.add('panel-on');   // 모바일: 전체 화면으로 열림
       history.pushState({ panel: 1 }, '');         // 휴대폰 '뒤로' 버튼으로도 닫히게
@@ -1892,7 +2006,7 @@ JS = r"""
     if (isFx) {
       worldBox.hidden = true;
       visible = frows.filter(r => words.every(w => r.dataset.search.includes(w)));
-      frows.forEach(r => r.hidden = !visible.includes(r));
+      frows.forEach(r => r.hidden = !visible.includes(r)); markGroups($('fxlist'));
     } else if (isWorld) {
       visible = cards.filter(c => words.every(w => c.dataset.search.includes(w)));
       cards.forEach(c => c.hidden = !visible.includes(c));
@@ -1913,7 +2027,7 @@ JS = r"""
         }
         frag.append(r);
       }
-      list.replaceChildren(frag);
+      list.replaceChildren(frag); markGroups(list);
     }
     $('shown').textContent = visible.length.toLocaleString() + '건';
     $('empty').hidden = visible.length > 0;
@@ -1937,6 +2051,32 @@ JS = r"""
   // ---- 2단 탭: 국내 ▾ / 해외 ▾ / 브리핑 / 복기 ----
   const GROUP = { rel: 'kr', mom: 'kr', dom: 'kr', watch: 'kr', fx: 'fx', world: 'fx' };
   const lastSub = load('mn_sub', { kr: 'rel', fx: 'fx' });
+
+  // ---- 탭 선택 표시: 선택된 탭 아래로 흰 판이 미끄러짐 ----
+  const thumb = document.querySelector('#scope .seg-thumb');
+  const placeThumb = (instant) => {
+    if (!thumb) return;
+    const on = document.querySelector('#scope .gbtn.on'); if (!on) return;
+    thumb.classList.toggle('still', !!instant);
+    thumb.style.width = on.offsetWidth + 'px'; thumb.style.height = on.offsetHeight + 'px';
+    const seg = thumb.parentElement, a = on.getBoundingClientRect(), b = seg.getBoundingClientRect();
+    thumb.style.transform = `translate(${a.left - b.left + seg.scrollLeft - seg.clientLeft}px, ${a.top - b.top - seg.clientTop - 2}px)`;
+  };
+  window.addEventListener('resize', () => placeThumb(true));
+  document.fonts && document.fonts.ready.then(() => placeThumb(true));
+  // 묶음 목록: 제목줄 사이 보이는 줄 중 첫 줄(g1)·끝 줄(gN) 표시 → 모서리 둥글게, 첫 줄 구분선 없음
+  const markGroups = box => {
+    let first = true, last = null;
+    for (const c of box.children) {
+      if (!c.classList.contains('row')) { if (last) last.classList.add('gN'); first = true; last = null; continue; }
+      c.classList.remove('g1', 'gN');
+      if (c.hidden) continue;
+      if (first) { c.classList.add('g1'); first = false; }
+      last = c;
+    }
+    if (last) last.classList.add('gN');
+  };
+  const replayPanel = () => { pbody.classList.remove('pin'); void pbody.offsetWidth; pbody.classList.add('pin'); };
   function closeMenus() { document.querySelectorAll('.gmenu').forEach(m => m.hidden = true); document.querySelectorAll('.grp').forEach(g => g.classList.remove('open')); }
   function setScope(sc) {
     scope = sc;
@@ -1944,6 +2084,7 @@ JS = r"""
     if (g) { lastSub[g] = sc; save('mn_sub', lastSub); }
     document.querySelectorAll('#scope .gbtn').forEach(b => b.classList.toggle('on', (b.dataset.group || b.dataset.scope) === (g || sc)));
     document.querySelectorAll('#scope .gmenu button').forEach(b => b.classList.toggle('on', b.dataset.scope === sc));
+    requestAnimationFrame(() => placeThumb(false));
     document.querySelectorAll('#scope .grp').forEach(grp => {
       const cur = grp.querySelector(`.gmenu button[data-scope="${lastSub[grp.dataset.group]}"]`);
       grp.querySelector('.gsub').textContent = cur ? cur.firstChild.textContent.trim() : '';

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>디자인 시안 v2 · 애플식 정돈 + 신문 색</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ease:cubic-bezier(.32,.72,0,1);--serif:"Noto Serif KR","Nanum Myeongjo",serif}
+body{margin:0;font-family:var(--serif);background:#e9e9e6;color:#1a1a1a;-webkit-font-smoothing:antialiased}
+.page{max-width:1400px;margin:0 auto;padding:28px 24px 60px}
+.page>h1{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.page>p{margin:0 0 18px;color:#555;font-size:14px;line-height:1.6}
+.pick{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0 0 18px}
+.pick b{font-size:13px;color:#555;font-weight:600;margin-right:2px}
+/* 시안 선택용 세그먼트 (애플식: 선택 표시가 미끄러짐) */
+.sg{position:relative;display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px}
+.sg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:8px;cursor:pointer;color:#444;transition:color .25s var(--ease)}
+.sg button.on{color:#111;font-weight:700}
+.sg .thumb{position:absolute;top:2px;bottom:2px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.06);transition:left .35s var(--ease),width .35s var(--ease)}
+.desc{font-size:13px;color:#555;line-height:1.6;margin:-6px 0 18px;min-height:42px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:24px;align-items:start}
+@media (max-width:1100px){.stage{grid-template-columns:1fr}}
+.cap{font-size:12px;color:#666;margin:0 0 6px;font-weight:600}
+
+/* ===== 앱 (시안) ===== */
+.app{--bg:#f6f5f2;--surface:#fff;--ink:#141414;--sub:#4d4c49;--faint:#74726d;--line:rgba(0,0,0,.085);--fill:rgba(0,0,0,.05);--fill2:rgba(0,0,0,.08);
+  --up:#c8302f;--down:#1f5fbf;--bar:rgba(246,245,242,.78);--rule:#141414;
+  background:var(--bg);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.10);
+  font-size:14.5px;letter-spacing:-.01em;transition:background .4s var(--ease),color .4s var(--ease);position:relative}
+.app.B{--bg:#edece9;--surface:#fafaf8;--ink:#1a1a1a;--sub:#4a4946;--faint:#6d6b66;--bar:rgba(237,236,233,.8)}
+.app.C{--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--sub:#424245;--faint:#6e6e73;--line:rgba(60,60,67,.12);--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.18);--bar:rgba(245,245,247,.8);--rule:#d2d2d7}
+.app *{transition:background-color .4s var(--ease),border-color .4s var(--ease),color .3s var(--ease)}
+/* 상단 바: 반투명 + 신문식 가는 괘선 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+  border-bottom:1px solid var(--line)}
+.app.A .bar,.app.B .bar{box-shadow:inset 0 -3px 0 -2px var(--rule)}
+.row1{display:flex;align-items:center;gap:12px;padding:12px 20px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+.app.A .logo,.app.B .logo{font-size:20px}
+.mk{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;background:var(--fill);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk i{font-style:normal;color:var(--down)}
+.seg{position:relative;display:inline-flex;background:var(--fill);border-radius:10px;padding:2px}
+.seg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:13.5px;padding:6px 13px;border-radius:8px;color:var(--sub);cursor:pointer;white-space:nowrap}
+.seg button.on{color:var(--ink);font-weight:700}
+.seg .thumb{position:absolute;top:2px;bottom:2px;border-radius:8px;background:var(--surface);box-shadow:0 1px 1px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.08);transition:left .38s var(--ease),width .38s var(--ease)}
+.sp{flex:1}
+.search{display:flex;align-items:center;gap:7px;background:var(--fill);border-radius:10px;padding:7px 12px;color:var(--faint);font-size:13.5px;min-width:200px}
+.btn{border:0;background:var(--fill);color:var(--sub);border-radius:999px;height:32px;min-width:32px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer;
+  transition:transform .2s var(--ease),background-color .2s}
+.btn:active{transform:scale(.94)}
+.btn.new{color:var(--up);font-weight:700}
+.upd{font-size:12px;color:var(--faint);white-space:nowrap}
+/* 본문 */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 0px;transition:grid-template-columns .5s var(--ease)}
+.app.open .body{grid-template-columns:minmax(0,1fr) 360px}
+.list{padding:14px 18px 22px;min-width:0}
+.sec{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.04em;padding:10px 8px 6px}
+.app.A .sec,.app.B .sec{color:var(--ink);letter-spacing:0;font-size:13px;border-bottom:1px solid var(--rule);margin:0 4px 8px;padding:10px 0 5px}
+/* 묶음 목록 (inset grouped): 한 그릇 + 가는 구분선 */
+.grp{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.03)}
+.it{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;cursor:pointer;
+  transition:background-color .2s var(--ease),transform .25s var(--ease)}
+.it+.it::before{content:"";position:absolute;top:0;left:64px;right:0;height:1px;background:var(--line)}
+.it:hover{background:var(--fill)}
+.it:active{transform:scale(.995);background:var(--fill2)}
+.it.sel{background:var(--fill2)}
+.tm{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ti{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px}
+.it.read .ti{color:var(--faint);font-weight:500}
+.meta{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip{display:inline-flex;gap:4px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--fill);color:var(--sub);font-weight:600}
+.chip i{font-style:normal;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.n{font-size:12px;color:var(--faint);min-width:30px;text-align:right}
+.chev{color:var(--faint);opacity:.5;font-size:13px}
+/* 카드형 (비교용) */
+.app.cards .grp{background:none;box-shadow:none;border-radius:0;overflow:visible}
+.app.cards .it{background:var(--surface);border-radius:12px;margin-bottom:6px;box-shadow:0 0 0 1px var(--line)}
+.app.cards .it+.it::before{display:none}
+/* 오른쪽 패널: 미끄러져 들어옴 */
+.panel{overflow:hidden;border-left:1px solid var(--line);background:var(--surface)}
+.pin{width:360px;padding:22px 22px 30px;opacity:0;transform:translateX(24px);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.app.open .pin{opacity:1;transform:none}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--ink);color:var(--surface);margin-bottom:10px}
+.pin h2{font-size:21px;line-height:1.42;margin:0 0 8px;letter-spacing:-.025em;text-wrap:balance}
+.pm{font-size:12.5px;color:var(--faint);margin-bottom:16px}
+.box{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.box h4{margin:0 0 6px;font-size:12px;color:var(--faint);font-weight:700}
+.box ul{margin:0;padding-left:18px}.box li{font-size:14px;line-height:1.7;color:var(--sub)}
+.open-btn{display:block;text-align:center;background:var(--ink);color:var(--surface);border-radius:12px;padding:11px;font-size:14px;font-weight:700;text-decoration:none;
+  transition:transform .2s var(--ease),opacity .2s}
+.open-btn:active{transform:scale(.97);opacity:.85}
+/* 브리핑 미리보기 (신문 1면 느낌) */
+.brief{margin:18px 4px 0}
+.concl{background:var(--surface);border-radius:14px;padding:16px 18px;box-shadow:0 0 0 1px var(--line)}
+.app.A .concl,.app.B .concl{border-radius:0;box-shadow:none;background:none;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:12px 2px}
+.concl small{font-size:11.5px;color:var(--faint);font-weight:700;letter-spacing:.04em}
+.concl p{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+/* 모바일 프레임 */
+.phone{width:390px;height:780px;border-radius:44px;padding:12px;background:#1d1d1f;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.phone .app{height:100%;border-radius:34px;overflow-y:auto;scrollbar-width:none}
+.phone .row1{flex-wrap:wrap;padding:46px 14px 10px;gap:8px}
+.phone .logo{display:none}
+.phone .seg{width:100%;display:flex}.phone .seg button{flex:1;padding:7px 4px}
+.phone .search{flex:1;min-width:0;padding:9px 12px;font-size:16px}
+.phone .btn{height:38px;min-width:38px}
+.phone .list{padding:10px 12px}
+.phone .it{grid-template-columns:44px minmax(0,1fr) auto;padding:12px 14px;min-height:56px}
+.phone .ti{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.42;font-size:15px}
+.phone .it+.it::before{left:58px}
+.phone .n,.phone .chev{display:none}
+.phone .chip{font-size:11.5px;padding:2px 7px}
+.phone .body{display:block}
+.phone .panel{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.notes{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.note{background:#fff;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.7;color:#333;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.note h3{margin:0 0 6px;font-size:14px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+</style></head><body>
+<div class="page">
+<h1>디자인 시안 v2 — 애플식 정돈 · 신문 색</h1>
+<p>아래 버튼으로 <b>색 3가지</b>와 <b>목록 모양 2가지</b>를 바꿔 보세요. 기사 줄을 누르면 오른쪽 패널이 열리고, 탭을 누르면 선택 표시가 미끄러집니다. 글꼴은 지금처럼 명조로 통일했습니다. 미리보기용이라 사이트에는 올라가지 않습니다.</p>
+<div class="pick">
+  <b>색</b><div class="sg" id="pal"><span class="thumb"></span><button class="on" data-v="A">① 신문 백지</button><button data-v="B">② 신문 회지</button><button data-v="C">③ 애플 라이트</button></div>
+  <b>목록</b><div class="sg" id="shape"><span class="thumb"></span><button class="on" data-v="grp">묶음 목록 (애플식)</button><button data-v="cards">카드 (지금 방식)</button></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+  <div><div class="cap">PC</div><div class="app A" id="pc"></div></div>
+  <div><div class="cap">휴대폰 (390 × 844)</div><div class="phone"><div class="app A" id="mb"></div></div></div>
+</div>
+<div class="notes">
+  <div class="note"><h3>공통으로 바뀌는 점 (애플식)</h3>
+  · 상단 바가 반투명 유리처럼 비침 (스크롤하면 아래 글이 흐리게 보임)<br>
+  · 탭 선택 표시가 미끄러져 이동, 버튼은 누르면 살짝 작아짐<br>
+  · 기사 목록은 <b>둥근 그릇 하나 + 가는 구분선</b> (줄마다 테두리 없음 → 훨씬 덜 복잡)<br>
+  · 패널은 옆에서 부드럽게 밀려 들어옴, 감속 곡선 통일<br>
+  · 테두리 대신 아주 옅은 면(회색 채움)으로 구분, 그림자 최소화</div>
+  <div class="note"><h3>색 비교</h3>
+  <span class="sw" style="background:#f6f5f2"></span><b>① 신문 백지</b> — 노란 기 뺀 흰 신문지. 바탕 #f6f5f2, 먹색 #141414, 상단·섹션에 신문식 검은 괘선<br>
+  <span class="sw" style="background:#edece9"></span><b>② 신문 회지</b> — 조금 더 회색인 신문 갱지. 대비가 가장 차분함<br>
+  <span class="sw" style="background:#f5f5f7"></span><b>③ 애플 라이트</b> — 애플 기본 회색 바탕. 괘선 없이 가장 매끈함, 신문 느낌은 약함</div>
+  <div class="note"><h3>지금과 비교</h3>
+  · 지금 바탕 #f3efe6(누런 미색) → 노란 기 제거<br>
+  · 지금은 기사마다 카드 테두리 → 묶음 목록으로 선 수 대폭 감소<br>
+  · 대비 기준(4.5:1)과 터치 44px, 전수 검사 기준은 그대로 유지</div>
+</div>
+</div>
+<script>
+const rows=[["06:01","[속보][뉴욕증시] AI 매도세 속 나스닥 2.4% 급락…엔비디아 7.8%↓","","21곳"],
+["07:16","\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\"","삼성전자|-6.1","9곳"],
+["1일 전","\"SK하이닉스, 美 뉴욕주 450억달러 낸드 공장 계획 철회\"","SK하이닉스|-6.3","11곳"],
+["11:58","트럼프 \"각국 관세에 美 타격…美에 공장 안 지으면 300% 관세\"","","10곳"],
+["17:31","웅진씽크빅 해킹…학부모·자녀 개인정보 유출","웅진씽크빅|-0.3","10곳"],
+["17:08","[단독] 11번가, 개인정보 유출 사고…개인정보위·KISA 신고 완료","","19곳"],
+["04:18","비트코인, 투매 지속에 5만달러선 위태…2년여 만에 최저","","12곳"],
+["05:58","\"中 연계 해커들, AI 활용해 美 CIA·FBI 등 잇따라 해킹\"","","7곳"]];
+const desc={A:"① 신문 백지 — 노란 기를 뺀 흰 신문지 색. 먹색 글씨와 신문식 검은 괘선(상단 이중선, 섹션 밑줄)으로 '신문' 느낌을 살리고, 나머지는 애플식으로 매끈하게.",
+B:"② 신문 회지 — 바탕이 한 톤 더 회색. 흰 목록이 또렷하게 떠 보이고 오래 봐도 눈이 편함. 괘선은 ①과 같음.",
+C:"③ 애플 라이트 — 애플 기본 회색(#f5f5f7)과 흰 목록. 괘선 없이 가장 깔끔하지만 신문 느낌은 가장 약함."};
+function chip(s){if(!s)return"";const[n,p]=s.split("|");return`<span class="chip">${n}<i class="${+p<0?'down':'up'}">${(+p>0?'+':'')+p}%</i></span>`}
+function app(el,mobile){
+ el.innerHTML=`<div class="bar"><div class="row1"><span class="logo">증시 뉴스</span>
+  <span class="mk">코스피 <b>5,241.55</b><i>▼5.01%</i></span>
+  <div class="seg"><span class="thumb"></span><button class="on">국내</button><button>해외 속보</button><button>브리핑</button><button>복기</button></div>
+  ${mobile?'':'<span class="sp"></span>'}<span class="search">⌕ 종목·키워드 검색</span>
+  <button class="btn new">NEW 19</button><button class="btn" aria-label="관심종목">☆</button>${mobile?'':'<span class="upd">12/6 02:09 갱신</span>'}</div></div>
+  <div class="body"><div class="list"><div class="sec">오늘 · 주식 관련</div><div class="grp">
+  ${rows.map((r,i)=>`<div class="it${i==5?' read':''}"><span class="tm">${r[0]}</span><span class="ti">${r[1]}</span><span class="meta">${chip(r[2])}<span class="n">${r[3]}</span><span class="chev">›</span></span></div>`).join("")}
+  </div>${mobile?'':`<div class="brief"><div class="concl"><small>모닝 브리핑 · 한 줄 결론</small><p>반도체 약세 출발 가능성, 엔비디아 실적 우려와 FOMC 대기</p></div></div>`}</div>
+  <div class="panel"><div class="pin"><span class="tag">주식 관련</span><h2>"삼성전자, 美 냉각업체 모덱서스 인수 막바지"</h2>
+  <div class="pm">첫 보도 12/5 07:16 · 9곳 보도</div>
+  <div class="box"><h4>AI 요약</h4><ul><li>삼성전자가 미국 데이터센터 냉각 업체 인수 협상 막바지 단계</li><li>AI 서버 냉각 수요 확대에 대응하는 포석</li></ul></div>
+  <div class="box"><h4>단기 모멘텀</h4><ul><li>촉매: M&amp;A · 13점</li><li>삼성전자 -6.1% (12/4 종가)</li></ul></div>
+  <a class="open-btn" href="#">원문 보기</a></div></div></div>`;
+ el.querySelectorAll('.seg').forEach(wire);
+ el.querySelectorAll('.it').forEach(it=>it.addEventListener('click',()=>{
+   const was=it.classList.contains('sel'); el.querySelectorAll('.it').forEach(x=>x.classList.remove('sel'));
+   if(!was){it.classList.add('sel');el.classList.add('open')}else el.classList.remove('open');}));
+}
+function place(sg){const on=sg.querySelector('button.on'),t=sg.querySelector('.thumb');if(!on||!t)return;t.style.left=on.offsetLeft+'px';t.style.width=on.offsetWidth+'px'}
+function wire(sg,cb){sg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');place(sg);cb&&cb(b.dataset.v)}));requestAnimationFrame(()=>place(sg))}
+const pc=document.getElementById('pc'),mb=document.getElementById('mb');app(pc,false);app(mb,true);
+let pal='A',shape='grp';
+function apply(){for(const a of[pc,mb]){a.classList.remove('A','B','C','cards');a.classList.add(pal);if(shape==='cards')a.classList.add('cards')}document.getElementById('desc').textContent=desc[pal]}
+wire(document.getElementById('pal'),v=>{pal=v;apply()});wire(document.getElementById('shape'),v=>{shape=v;apply()});apply();
+document.fonts.ready.then(()=>document.querySelectorAll('.sg,.seg').forEach(place));
+setTimeout(()=>pc.querySelectorAll('.it')[1].click(),400);
+</script>
+</body></html>
