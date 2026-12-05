@@ -33,11 +33,12 @@ MAX_FETCH = 8
 
 # 금액: '1조2682억원', '3,499억원', '2조3159억9900만원', '1조원'
 AMT = r"(?:\d[\d,]*\s*조\s*)?(?:\d[\d,]*\s*억\s*)?(?:\d[\d,]*\s*만\s*)?원"
-SUBJ = r"(외국인(?:과|와|·|,\s*)\s*기관|기관(?:과|와|·|,\s*)\s*외국인|외국인(?:과|와)\s*개인|외국인|기관(?:계)?|개인)"
-CLAUSE = re.compile(
-    SUBJ + r"\s*(?:투자자)?[은는이가]?\s*(?:유가증권시장에서|코스닥(?:시장)?에서)?\s*(?:각각\s*)?"
-    r"((?:" + AMT + r")(?:\s*(?:,|와|과)\s*" + AMT + r")?)"
-    r"\s*(?:어치)?\s*[를을]?\s*(?:각각\s*)?(순매수|순매도|사들|팔|매수|매도)")
+WHO = r"(외국인|기관(?:계)?|개인)"
+VERB = re.compile(r"순매수|순매도|사들|팔(?:았|아|고|며)|매수 우위|매도 우위")
+# '외국인과 기관은 각각 A, B' / '개인과 외국인이 각각 A, B'
+PAIR = re.compile(WHO + r"\s*(?:과|와|·|,)\s*" + WHO + r"[^\d]{0,20}?각각\s*(" + AMT + r")\s*(?:,|와|과)\s*(" + AMT + r")")
+# '외국인이 9579억원' / '기관만 4633억원' / '개인은 1조6182억원어치'
+SINGLE = re.compile(WHO + r"(?:\s*투자자)?\s*(?:은|는|이|가|만|도|으로는)?\s*(?:(?!외국인|기관|개인)[^\d,.]){0,12}?(" + AMT + r")")
 
 
 def parse_amount(text: str) -> float | None:
@@ -50,13 +51,32 @@ def parse_amount(text: str) -> float | None:
     return jo * 10000 + eok + man / 10000
 
 
-def _subjects(s: str) -> list[str]:
-    s = s.replace("기관계", "기관")
-    if "외국인" in s and "기관" in s:
-        return ["외국인", "기관"] if s.index("외국인") < s.index("기관") else ["기관", "외국인"]
-    if "외국인" in s and "개인" in s:
-        return ["외국인", "개인"]
-    return [s]
+def _norm(who: str) -> str:
+    return "기관" if who.startswith("기관") else who
+
+
+def parse_segment(seg: str) -> list[tuple[str, float]]:
+    """동사 하나 앞의 구간 → [(투자자, 금액)] (등장 순서대로).
+    '각각' 묶음은 순서대로 짝짓고, 나머지는 '주어 + 금액' 쌍을 찾음. '외국인과 기관이 1조원'(합계)은 버림."""
+    pairs: list[tuple[int, str, float]] = []
+    used: list[tuple[int, int]] = []
+    for m in PAIR.finditer(seg):
+        w1, w2, a1, a2 = m.groups()
+        v1, v2 = parse_amount(a1), parse_amount(a2)
+        if v1 is not None and v2 is not None:
+            pairs += [(m.start(), _norm(w1), v1), (m.start() + 1, _norm(w2), v2)]
+            used.append(m.span())
+    for m in SINGLE.finditer(seg):
+        if any(a <= m.start() < b for a, b in used):
+            continue
+        # '외국인과 기관이 1조원' 처럼 주어 둘에 금액 하나 → 합계라 버림
+        before = seg[max(0, m.start() - 6):m.start()]
+        if re.search(r"(외국인|기관|개인)\s*(?:과|와|·)\s*$", before):
+            continue
+        v = parse_amount(m.group(2))
+        if v is not None:
+            pairs.append((m.start(), _norm(m.group(1)), v))
+    return [(w, v) for _, w, v in sorted(pairs)]
 
 
 def parse_flows(text: str, default_market: str) -> dict[str, dict[str, float]]:
@@ -68,17 +88,12 @@ def parse_flows(text: str, default_market: str) -> dict[str, dict[str, float]]:
             market = "kosdaq"
         elif re.search(r"유가증권|코스피", sent):
             market = "kospi"
-        for m in CLAUSE.finditer(sent):
-            subj, amounts, verb = m.groups()
-            sign = 1 if verb in ("순매수", "사들", "매수") else -1
-            values = [parse_amount(a) for a in re.findall(AMT, amounts)]
-            values = [v for v in values if v is not None]
-            names = _subjects(subj)
-            if len(names) == 2 and len(values) == 1:   # '외국인과 기관이 1조원을 순매도' → 합계라 무시
-                continue
-            for name, v in zip(names, values):
-                if name in INVESTORS:
-                    out.setdefault(market, {}).setdefault(name, round(sign * v, 1))
+        start = 0
+        for vm in VERB.finditer(sent):          # 동사 단위로 끊어서 그 앞 구간의 주어·금액에 부호를 붙임
+            sign = 1 if vm.group(0) in ("순매수", "사들", "매수 우위") else -1
+            for who, v in parse_segment(sent[start:vm.start()]):
+                out.setdefault(market, {}).setdefault(who, round(sign * v, 1))
+            start = vm.end()
     return {k: v for k, v in out.items() if len(v) >= 2}
 
 

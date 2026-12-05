@@ -45,7 +45,7 @@ def _story_record(s: Story) -> dict:
     return {
         "title": s.lead.title, "url": direct.url, "outlet": direct.outlet,
         "first": s.first_published.strftime("%m/%d %H:%M"), "outlets": len(s.outlets),
-        "themes": s.themes, "sectors": s.sectors, "stocks": [st[0] for st in s.stocks],
+        "themes": s.themes, "stocks": [st[0] for st in s.stocks],
         "lead": (s.lead_text or s.summary)[:200], "world": s.world_cats[:1],
     }
 
@@ -83,7 +83,7 @@ def render_archive_page(snap: dict) -> str:
     def items(records: list[dict], show_lead: bool) -> str:
         out = []
         for r in records:
-            tags = " · ".join(r["world"] + r["sectors"] + r["stocks"][:2])
+            tags = " · ".join(r["world"] + r.get("themes", [])[:1] + r["stocks"][:2])
             lead = f'<div class="l">{escape(r["lead"])}</div>' if show_lead and r["lead"] else ""
             out.append(f'<li><a href="{escape(r["url"])}" target="_blank" rel="noopener">{escape(r["title"])}</a>'
                        f'<div class="m">{escape(r["first"])} 첫 보도 · {r["outlets"]}곳 · {escape(r["outlet"])}'

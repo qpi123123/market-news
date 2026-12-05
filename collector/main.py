@@ -33,6 +33,7 @@ from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 from flows import collect_flows  # noqa: E402
+from momentum import score_momentum, stock_moves  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
@@ -81,12 +82,18 @@ def main() -> None:
                              deadline=time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"] * 2 / 3))
     summaries, sum_status = summarize(stories, ids, ROOT / "data" / "summary_cache.json", quick, deadline=ai_deadline)
     statuses.append(sum_status)
+    # 단기 모멘텀 (테마 급증은 지난 기록과 비교) + 거론 종목 등락률
+    themes_path = ROOT / "data" / "themes.json"
+    prev_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
+    stock_markets = {st["code"]: st["market"] for st in stock_list}
+    score_momentum(stories, prev_log, stock_markets, now)
+    moves, move_status = stock_moves(stories, stock_markets)
+    statuses.append(move_status)
     statuses.append(fill_leads(stories))
     flows, flow_status = collect_flows(now, ROOT / "data" / "flows.json")
     statuses.append(flow_status)
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
-    themes_path = ROOT / "data" / "themes.json"
     if quick:
         theme_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
     else:
@@ -95,7 +102,7 @@ def main() -> None:
     archive_dates = build_archive_pages(ROOT / "data" / "archive", ROOT / "docs" / "archive")
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
-                       theme_log, archive_dates, flows, mode="quick" if quick else "full", summaries=summaries)
+                       theme_log, archive_dates, flows, mode="quick" if quick else "full", summaries=summaries, moves=moves)
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

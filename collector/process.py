@@ -37,19 +37,11 @@ class Story:
     score: float = 0.0
     stock_related: bool = False  # 주식 관련 판별 결과
     stocks: list[tuple[str, str, str]] = field(default_factory=list)  # (종목명, 종목코드, 업종)
-    ai: dict | None = None       # AI 판별 결과 {"rel", "sector", "dir", "imp", "wcat"}
+    ai: dict | None = None       # AI 판별 결과 {"rel", "imp", "wcat", "mom"}
+    momentum: float = 0.0                                 # 단기 모멘텀 점수 (momentum.py)
+    mom_reasons: list[str] = field(default_factory=list)  # 모멘텀 근거
     world_cats: list[str] = field(default_factory=list)  # 해외 뉴스 분류
     world_score: float = 0.0
-
-    @property
-    def sectors(self) -> list[str]:
-        """영향 섹터: AI 판별 업종 → 테마 키워드 → 거론 종목의 거래소 업종 순."""
-        out = []
-        if self.ai and self.ai.get("sector"):
-            out.append(self.ai["sector"])
-        out += self.themes
-        out += [ind for _, _, ind in self.stocks if ind]
-        return list(dict.fromkeys(out))[:3]
 
     @property
     def is_world(self) -> bool:
