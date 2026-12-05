@@ -127,13 +127,13 @@ def _parse(content: str, valid: set[str]) -> dict[str, dict]:
 def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadline: float) -> SourceStatus:
     now = datetime.now().astimezone()
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-    cache = {k: v for k, v in cache.items()
-             if v.get("v") == VERSION and datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
+    cache = {k: v for k, v in cache.items() if datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
     for s in stories:
-        s.ai = cache.get(ids[id(s)])
+        s.ai = cache.get(ids[id(s)])   # 예전 지침 번역도 새 번역이 나올 때까지는 그대로 보여줌
     key = os.environ.get("GROQ_API_KEY", "")
-    pending = [s for s in sorted(stories, key=lambda s: (-len(s.outlets), -s.latest_published.timestamp()))
-               if ids[id(s)] not in cache]
+    # 번역 순서: 아예 없는 것 → 예전 지침 번역(재번역), 각각 보도 많은 순·최신순
+    pending = [s for s in sorted(stories, key=lambda s: (ids[id(s)] in cache, -len(s.outlets), -s.latest_published.timestamp()))
+               if cache.get(ids[id(s)], {}).get("v") != VERSION]
     done, error = 0, ""
     if pending and key and config.AI_ENABLED:
         for n in range(0, len(pending), BATCH):
@@ -166,7 +166,7 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
                     done += 1
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    left = sum(1 for s in stories if not s.ai)
+    left = sum(1 for s in stories if not s.ai or s.ai.get("v") != VERSION)
     note = f"새로 {done}건 번역 · 번역 대기 {left}건" + (f" · {error}" if error else "") + ("" if key else " · GROQ_API_KEY 없음")
     return SourceStatus("해외 원문 번역 (Groq)", not error or done > 0, done, note)
 
