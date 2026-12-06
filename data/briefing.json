@@ -1,26 +1,28 @@
 {
  "date": "2026-12-06",
- "at": "16:05",
+ "at": "17:00",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피와 코스닥이 각각 5.01%, 5.92% 급락하고 필라델피아 반도체 지수도 6.40% 하락했습니다.",
+     "text": "코스피·코스닥 급락, 전일 대비 각각 -5.01%·-5.92% 하락",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "엔비디아의 내부 통제 약점 및 보고서 지연 사태와 AI 거품 논란이 기술주 전반의 투자 심리를 위축시켰습니다.",
+     "text": "미국 주요 지수 연속 하락과 연준 금리 인상 기대감이 투자 심리 위축으로 작용",
      "refs": [
-      "013acffe07"
+      "40d591e1fa",
+      "b59226ff3f"
      ]
     },
     {
-     "text": "다음 거래일에는 엔비디아 리스크 지속 여부와 이번 주 예정된 미국 FOMC 금리 결정을 주시해야 합니다.",
+     "text": "다음 거래일(12/07) 연준 금리 결정 전후 변동성 확대와 AI·반도체 관련 기업 실적 주시 필요",
      "refs": [
-      "df190f0c21"
+      "e7a4a9debc",
+      "09a1fc3ad5"
      ]
     }
    ]
@@ -29,51 +31,35 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "반도체 대형주가 왜 이렇게 크게 빠졌나요?",
+     "text": "코스피가 왜 이렇게 크게 떨어졌나요?",
      "refs": []
     },
     {
-     "text": "비트코인은 왜 급락하고 있는 건가요?",
+     "text": "연준 금리 결정이 우리 시장에 어떤 영향을 줄까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "반도체 대형주가 왜 이렇게 크게 빠졌나요?",
+     "q": "코스피가 왜 이렇게 크게 떨어졌나요?",
      "a": [
       {
-       "text": "엔비디아의 내부 통제 약점 노출과 분기 보고서 제출 연기로 AI 및 반도체 업종 전반에 불안감이 확산된 영향입니다.",
+       "text": "미국 증시 전반적인 하락과 연준의 금리 인상 지속 기대가 위험 회피 심리를 강화했기 때문입니다.",
        "refs": [
-        "013acffe07"
-       ]
-      },
-      {
-       "text": "필라델피아 반도체 지수 또한 6.40% 급락하며 대형 기술주에 매도세가 집중되었습니다.",
-       "refs": [
-        "@시세"
+        "40d591e1fa",
+        "b59226ff3f"
        ]
       }
      ]
     },
     {
-     "q": "비트코인은 왜 급락하고 있는 건가요?",
+     "q": "연준 금리 결정이 우리 시장에 어떤 영향을 줄까요?",
      "a": [
       {
-       "text": "인공지능 발전으로 인한 기존 암호체계의 취약성 공포와 대규모 물량 이동이 복합적으로 작용한 결과입니다.",
+       "text": "금리 인상 가능성이 높아지면 원화 약세와 해외 자금 유출 압력이 커질 수 있어 단기 변동성이 확대될 전망입니다.",
        "refs": [
-        "13c60fe9ed"
-       ]
-      },
-      {
-       "text": "비트코인 시세는 43,549.57달러 선으로 3.99% 하락하며 약세를 나타냈습니다.",
-       "refs": [
-        "@시세"
-       ]
-      },
-      {
-       "text": "오픈AI와 앤스로픽의 양자내성암호 조기 전환 소식 등 보안 위협 이슈가 가상자산 시장의 변동성을 키우고 있습니다.",
-       "refs": [
-        "742c48ab9f"
+        "40d591e1fa",
+        "e7a4a9debc"
        ]
       }
      ]
@@ -84,25 +70,13 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "지난 미국장에서 필라델피아 반도체 지수가 6.40% 급락함에 따라 국내 반도체 대형주에 하방 압력으로 작용할 가능성이 있음.",
+     "text": "VIX 17.39포인트 상승, 시장 불확실성 확대가 투자 위축을 초래함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "엔비디아가 내부 회계 통제의 중대한 약점으로 분기 보고서 제출을 연기하며 기술주 투자 심리를 냉각시켰음.",
-     "refs": [
-      "013acffe07"
-     ]
-    },
-    {
-     "text": "연준의 인플레이션 점검 및 주택 판매 보고서 속 금리 정책 업데이트 발표가 예정되어 증시 내 경계감이 유지됨.",
-     "refs": [
-      "b59226ff3f"
-     ]
-    },
-    {
-     "text": "나스닥이 2.37% 밀리고 VIX 변동성 지수가 17.39% 급등하여 국내 기술주 및 성장주 전반의 변동성을 자극할 수 있음.",
+     "text": "원/달러 1,322.70으로 0.48% 상승, 원화 약세가 진행 중임을 시사",
      "refs": [
       "@시세"
      ]
@@ -113,33 +87,24 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "엔비디아의 내부 통제 이슈와 CEO 질의 회피 논란에 따른 국내 반도체 소부장 및 대형주 수급 변화 여부.",
+     "text": "AI·반도체 관련 업종: 연준 금리 인상과 AI 투자 둔화 논란이 지속될 경우 변동성 확대 가능성",
      "refs": [
-      "c1c9992ec8"
+      "e1561bea39",
+      "3204b60814"
      ]
     },
     {
-     "text": "삼성전자의 10조 원 규모 열 관리 기업 M&A 추진 소식에 따른 냉각 및 열관리 관련 테마 형성 가능성.",
+     "text": "방산·우라늄(ITA·URA): 글로벌 지정학 리스크(호르무즈 전투기 사고 등)와 연관해 주목",
      "refs": [
-      "7c91cefb82"
+      "6bf0a5ecae"
      ]
     },
     {
-     "text": "오픈AI와 앤스로픽의 양자내성암호 조기 전환 추진에 따른 국내 보안 및 양자암호 테마주 반응 점검.",
+     "text": "신세계·우리로·지아이이노베이션 등 신규 수주·M&A 소식이 있는 기업: 단기 매수·매도 타이밍 판단에 활용 가능",
      "refs": [
-      "742c48ab9f"
-     ]
-    },
-    {
-     "text": "한화시스템의 SAR 군집 위성 개발 사업 수주 및 미군-중국 간 우주 무기 이슈에 따른 방산·우주항공 섹터 흐름.",
-     "refs": [
-      "51f1d01257"
-     ]
-    },
-    {
-     "text": "원/달러 환율이 1,322.70원으로 원화 약세를 나타내고 있어 외국인 수급 이탈 지속 여부 확인 필요.",
-     "refs": [
-      "@시세"
+      "2bea61bfde",
+      "bd30da1002",
+      "00d3842dc0"
      ]
     }
    ]
@@ -148,79 +113,81 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "엔비디아의 실적 발표 불가 및 보고서 연기 사태 장기화 시 글로벌 기술주 전반의 추가 조정 가능성.",
+     "text": "연준 금리 인상 지속 가능성: 원화 약세와 해외 자금 유출 압력으로 코스피 추가 하락 위험",
      "refs": [
-      "87d82ebf9e"
+      "40d591e1fa",
+      "e7a4a9debc"
      ]
     },
     {
-     "text": "코스피 급락과 함께 공매도 잔고가 증가하고 VIX 지수가 급등해 단기 하방 압력 심화 위험.",
+     "text": "AI·반도체 투자 심리 위축: 기업 실적 부진과 투자 전환 가능성에 따른 급락 위험",
      "refs": [
-      "4a96038e88"
+      "e1561bea39",
+      "3204b60814"
      ]
     }
    ]
   }
  ],
- "v": 8,
+ "v": 9,
  "off": true,
  "next": "2026-12-07",
  "dropped": {
   "권유 표현": 0,
   "입력에 없는 날짜": 0,
-  "입력에 없는 숫자": 0,
-  "근거 없음": 1
+  "입력에 없는 숫자": 1,
+  "근거 없음": 0
  },
  "src": {
+  "40d591e1fa": {
+   "o": "MarketWatch",
+   "t": "연준, 월스트리트 경고에도 금리 인상 강행할 듯",
+   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnRlTUNNYmpULXFCYjJuLUpkVFJra1RtSDc3NlpoamVGZE5kcDg1ZkQyNF9jM0ZSUnVsOWQ2QjAyS1ZmYTNjaFl3bS1fT3VEcDA3MWpJanRJSC1kWVpLaVVTaXRGRTdqaHlmNVpQVUx6SkNRZDBFTTFWMnJmcHMwZGhkXzBmc2wwZi0zdFFlU3MxaXlCbVBnYTZISlpLVXJPX2xLdHcxZEFRaXFXMC1wSGV6SXdwekg2R0E?oc=5"
+  },
   "b59226ff3f": {
    "o": "AP",
    "t": "연준, 이번 주 인플레이션 및 주택 판매 보고서 속 금리 정책 업데이트 예정",
    "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEJERGFtMkVESU1rUzBhSWJSU251NExlMVFXNGMzcTB4dVZHQWxjdTJhWWZLZk02NGliVVBIVDg5MTJ1T2NzMkNFWjMwdmREZjZkQzRrcTNsV05oTnBkWmR0bElXY0hPVFE0ZVRZRVlHNm5CX0NQUnJleTFJNmJDVlE5Qy1MNzhpZWdUWS04c3Z0QzhBUzQ3OWFlMm1lS0Vh?oc=5"
   },
-  "c1c9992ec8": {
-   "o": "Reuters",
-   "t": "엔비디아 CEO, 의원 질의에 다수 답변 회피",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaU1uWXhhSjVCWWUtdXpQa2NOUDQzZUFReUQ5bTZSM0pjM1BEU2V2VTI1akV5QXRUSVJHM013WUxHaGtEaWRwdm9tRWhFMk5GNUxMUVhqb2VYTlNzRlJDa3ZyalZ6eWw5Z2EwTGhsQmJTLUhlUzBSaDQxb3FsbXJFekRHeXdlMHhISHNUVGpuQVpSak5rekZ6b0lqVGgtRjBFcTVzQTIwQzVMRm9DcEIyUnZn?oc=5"
+  "2bea61bfde": {
+   "o": "조선비즈",
+   "t": "[Why] 적자 기업 지투지바이오, ‘영업익 211억’ 메타바이오메드 인수 나선 까닭",
+   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2RxYU9tMER2ODlPdXNxYjdaWFY2RUFKS0ZXRkVrM2RrTmlRQ3NPNUpUV2dOaVdma3RpWEFFZ3ZZUUIwQUZjUzVfLTBQUDBrMU1OazZ1djhaaFNxdjE0Q3JuaUVlYzdwNG5ITDA5OTZmcUhFVG9OZmZaQVF2aHVZcWU2TnNMLXfSAZsBQVVfeXFMUHljMEdaa2Q2bTVsSTUxTGMzaDV4ZXlXMU1mc2ZMZnJnaktfSjM5UkMyM1VFdmxXT2NyWjFaUkp4V1hhekJfN2NiY2Z1ZzFVT1hBYl9LWHd4ODhTakVKdExpY3c0VVN1QjNLLXpLZE0wWU5PNGZ6czFBVFVkYTBZdFZnbUJUMEFfQ0hKbXFnSTdiSWk3YUhVQ0Y5bzg?oc=5"
   },
-  "87d82ebf9e": {
-   "o": "Economist",
-   "t": "엔비디아 실적 발표 '불가' 등 세계 주요 뉴스 요약",
-   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTS1HbTR6MkdqWHdaUlVHVHhFT3BSTzh2Nlh3LW9mMDFUWGZTUUxvSUFPeVN3WldUNzRGQ3NqN3p1RkRsdWhBRjA0SkwwT29LbDVPZ3hBN1d3d0N4cDJVRWRRblJnam5VSmdPMEFCVVY3X2JaVVhPVHdkekgyOGhtMmEyME1wMjhvdHJwLTdCX0NzdEJoSmI0?oc=5"
+  "bd30da1002": {
+   "o": "전자신문",
+   "t": "[ET특징주] 우리로, '지난해 매출 절반 규모' 228억원 광반도체 수주… 주가 16% 급등",
+   "u": "https://news.google.com/rss/articles/CBMi-gZBVV95cUxNZnBLeWJFS2V0S3JnYnU3clJjdm1keUM1WU1ERU1UVENNWlp6UXIyY2UyNW9nUGRsSFlLeG03aDZaWFMtUUpGNmd3SE10R3I0cTY3ZFMtVnc4WWxEdFFFRlRxTkFtSnU5cC1aRTdZNDFrTUYxUXFXUVo5RHNWZHhCWVJSTHRzTkRiYm0yV0ZqOUh5aVlicmtwUnVacFAyUnR6cS1UNVJHSkJ3S1Yxd19WUTh0Z1ROUTliRU1rd3FpV3FFMVFIYmV5Rzc0RzFUQUFNMkVQNWJNUy15Y0J6UExSekdUXzNwajBYM19zRWV1UjlwTUdUQjNSQlJLT1BmTy1uZXFiSVZmZ3plSmtocjlScGdpcG9kMWdlbUtqdXFsWEJvZWExaFJVaDdoR3k1cnZEdEtzOTZLcTZVMEIyLVFLLVZqY2tSdHF6WmJQSFJSdXc1bTZXendiS211anBZRWJUei1GSVU0LVFqNEpHMktMY0NyQzk3UGtEMloxU012TWR5cTJWQWkzU1AwR2x2N1pWZ3F5TTh5Wkc3aHV6TGNkME1MNTdOaUNGcWU3MnRwVXhMZ1VDdm4tY1FfSHM1LXhSYmM2TDVOeENRUUcwQ1R2ZVVWVFJQMzRldnZPTnJ6anBjRTluNHdtcHpqTVVFaW5kOTMzUEJTMTNuUEVpbXEtandTWmZ2MFA5cGl2RnMzMzFFUzVQcE5McmRHVGQ0RW4xU0ZSQ2I4SEVFb0w5cnlHcVpBWC15ZDhGdWlidVlFQkpDanU5YXdpaHB5Y1ZoSmRhdDNwcl9nWUlLeFdkclBGT09weHhFSHJhNmtlY0xwdjdyZm5UVE9MSEJFNkRSWEd3UmJJTGRpdjBMcFJ6MUtCOHZHMG5uSXFObElHRy1rMXBINnZadUhyZWZheFdYTlZEeGhYenpMRFN3UC1FYVU2YmdsSG1BWmJrQm9ZMUpqUGNiUWZiTzA2RGpvVms1d3FUQ0VISXZKX3ZjM2VKWE94RXh5M2pOMl90QmVyMURBTHQxTXNIVzlVRHhBLU9WMmpXdVpSMmc3Z2RxYVVDRy1mM2loMFpydDZNWDBYQkh6aDZkeHlyMFgzZXNpc3J2N0dGV0ZuOWNlamlMdXpNR1RqS2JJbGdMN1hUTjBzRlo5c1pBemRXR19PRE9zU25CM0Y3Rk02dkE5X1dyUQ?oc=5"
   },
-  "013acffe07": {
-   "o": "The Information",
-   "t": "엔비디아, 내부 통제 약점 이유로 분기 보고서 제출 연기",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOFBaTEF3UGVIckJKMmQwZFQ1ajdJVnFPakJ4Z1RIV1hNZnBHZVluS281RGdZOGRISENzQnk0VzdHMXRjS0JOLW5DWEwxNU51akowRDlqYVFGUnZLMEk1aGlEdGxJMWlOMUJ2SGFCRUpNT19NdV9hd2xCb0t6X3ZRVDRMdVl6VDlqNHg4Ty1kUzNhbXlVOHFEUjFuR3A2cWstOWNfZjhBR1lISU9DT0owRlczWEtMQQ?oc=5"
+  "00d3842dc0": {
+   "o": "조선비즈",
+   "t": "지아이이노베이션, 호주 항노화 임상 설계 변경…대상자 2배 확대",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRjYwTU9IUzJiLUdVM1RqajAzSUZSRzFfTkpYVWdJVDJUaFZZZzAwNTEyQUtQdGpHUUNmeUI5eGw4YlZwa3RKS0p5d20wdkxxRFRfbG1wdWM0Nnk2T1BfejFqa2Y4SU9lVmpBWjhZTFlld1VSY2UzS0FkXzlySmdkeThFTHdmMlJLTndWVlkxem5odEo4a3RTelBxNNIBmwFBVV95cUxNRjYwTU9IUzJiLUdVM1RqajAzSUZSRzFfTkpYVWdJVDJUaFZZZzAwNTEyQUtQdGpHUUNmeUI5eGw4YlZwa3RKS0p5d20wdkxxRFRfbG1wdWM0Nnk2T1BfejFqa2Y4SU9lVmpBWjhZTFlld1VSY2UzS0FkXzlySmdkeThFTHdmMlJLTndWVlkxem5odEo4a3RTelBxNA?oc=5"
   },
-  "7c91cefb82": {
-   "o": "조선일보",
-   "t": "삼성전자, 10조원 넘는 '역대 최대 빅딜' 눈앞…이번엔 '열' 잡는 기업",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FX2pRa0tzSENoXzgyOEsxRXVNT0JpZ0JBUHlMLXFDLVFQZU9CV1dLUXF3dHB1aXZfdXNuU0QxTUppbXBhOTNpWThlRlhhQ1VEVEpSMlduNzVoUWNPSlk5eXZqREhBSFN4ZDU4?oc=5"
+  "e1561bea39": {
+   "o": "뉴시스",
+   "t": "삼전·닉스가 흔들리는 진짜 이유…AI 거품 정말 터진 걸까",
+   "u": "https://www.newsis.com/view/NISX20261204_0003895772"
   },
-  "51f1d01257": {
-   "o": "디일렉",
-   "t": "한화시스템, SAR 군집 위성 개발 사업 수주",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14SVIwRVh2YTBROEo5NU0ySnBVNG5nX3dzTXJYeV9wT0ZqdDF3Y3hOVjRxNm1pUWdvZTZFMS1sRHU0clNOdWlRLW5wTzI5Xzh4Ty0wMG82WVBfRXpCZGE1dkFvY1BBdw?oc=5"
-  },
-  "742c48ab9f": {
-   "o": "연합뉴스",
-   "t": "오픈AI·앤스로픽, '양자내성암호' 내년 상반기 조기 전환…AI 보안 위협 고조",
-   "u": "https://www.yna.co.kr/view/AKR20261206005700091"
-  },
-  "4a96038e88": {
-   "o": "연합뉴스",
-   "t": "최근 코스피 상승에도 하락장 베팅 늘어…공매도 잔고 증가",
-   "u": "https://www.yna.co.kr/view/AKR20261205024200008"
-  },
-  "13c60fe9ed": {
-   "o": "한국경제",
-   "t": "'양자컴 공포' 비트코인 추락…바이낸스, 보안 위협 대응 131억 지원",
-   "u": "https://www.hankyung.com/article/2026120514307"
-  },
-  "df190f0c21": {
+  "3204b60814": {
    "o": "이데일리",
-   "t": "엔비디아 하루 새 529조원 증발…이번 주 '운명의 마감' 줄줄이",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObjR4M1IwT1IxSVVRajE3dU1abURPVjBhQVhlQ0w0bDMxQ3JIa2VZZEZ6S3RabDRFc3JoVGdpd05Ibjh5bjRZS3EwMzlCWlVsdFJhdHlVOU4yYlhpbFo4emlxM1FBQXRrSkNFekhkVV9GTGpwdmgteWhGdGkwV0tnZQ?oc=5"
+   "t": "SK하이닉스·TSMC, 엔비디아 의존 줄이기…젠슨 황 사태 여파",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tMmRrNDBkOXNmTVR0N0V2UWtPOUYwTjZZc2M2UEFucUd0bjRWTDBCcTZiNHo2ZnRkaVVmUm5OVzlhWDB3bzFXZDlraVdteDM5UmpYWVBpai1oS0hxbjk1TjJMVTNzaTNmbTZlc1lHZXljZlE?oc=5"
+  },
+  "6bf0a5ecae": {
+   "o": "연합뉴스",
+   "t": "호르무즈서 美 전투기 추락…\"격추\"·\"오인사격\" 엇갈려(종합)",
+   "u": "https://www.yna.co.kr/view/AKR20261205027251009"
+  },
+  "e7a4a9debc": {
+   "o": "연합뉴스",
+   "t": "[뉴욕증시-주간전망] 소문난 올해 마지막 FOMC와 미래 가늠자 CPI",
+   "u": "https://www.yna.co.kr/view/AKR20261206006100009"
+  },
+  "09a1fc3ad5": {
+   "o": "뉴시스",
+   "t": "오픈AI·엔비디아 쇼크 딛고 다시 산타랠리?…FOMC·브로드컴 '분수령'[주간증시전망]",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wQUs2Z2o1aU5NbEpEVlNFSU5ReENxMnN6QzNMMGhDNlZYMk12cDd6b2lBcnBWeDdJb1ZnUG85dE9YbnctZS1oMG5ObkdrYXZFUGNJbC00YmxfeHdndF9DQtIBeEFVX3lxTE0tSG54MC1USndlYmVXejgyazRHdGJtOXdFa1hONDJrVXZ2ZTM2ZzRzdlhaenNwa3N6VS1JanlMajdCVkdtY1gwR3dRWnhVQk9mRXA1OVBBUDFsRUwxeWdsaXJKY1Ntc0xHbF9OTkhKS3dDc0dSeFRndQ?oc=5"
   }
  }
 }
