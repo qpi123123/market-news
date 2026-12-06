@@ -6,12 +6,15 @@
   · 장 마감 후·주말·휴장일 첫 보도 → 다음 거래일 시가
   주말·휴장일에 만든 기록은 다음 거래일 파일에 합침 (같은 종목은 점수 높은 쪽).
 - 결과: 매수 후 첫 번째·세 번째 종가 수익률. 같은 시점 기준 지수 수익률(코스피 종목은 코스피, 코스닥 종목은 코스닥)로 초과수익.
-- 페이지 '복기' 탭에 적중률·평균 수익률·촉매별 성과를 보여줌. 매수 추천 아님, 지표 검증용.
+- 대조군: 같은 날 주식 관련 기사에 직접 나왔지만 모멘텀 재료가 아닌 종목 10개(날짜로 고정한 무작위 추출).
+  같은 매수 규칙으로 수익률을 채워, '모멘텀 점수가 아무 종목 고르기보다 나은가'를 비교.
+- 페이지 '복기' 탭에 적중률·평균 수익률·촉매별 성과·대조군 비교를 보여줌. 매수 추천 아님, 지표 검증용.
 """
 
 from __future__ import annotations
 
 import json
+import random
 import urllib.parse
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -71,6 +74,8 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
     rec = _record_day(now)
     folder.mkdir(parents=True, exist_ok=True)
     f = folder / f"{rec.isoformat()}.json"
+    old_data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    control = _control(stories, codes, markets, rec, old_data.get("control", []))
     if f.exists() and rec != now.date():   # 주말·휴장일 기록 → 다음 거래일 파일에 합침
         old = json.loads(f.read_text(encoding="utf-8")).get("picks", [])
         merged = {p["code"]: p for p in old}
@@ -86,9 +91,30 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
             if p["code"] not in merged or p["mom"] > merged[p["code"]]["mom"]:
                 merged[p["code"]] = p
         picks = sorted(merged.values(), key=lambda p: -p["mom"])[:TOP_N]
-    f.write_text(json.dumps({"date": rec.isoformat(), "saved": now.strftime("%m-%d %H:%M"), "picks": picks},
+    f.write_text(json.dumps({"date": rec.isoformat(), "saved": now.strftime("%m-%d %H:%M"), "picks": picks, "control": control},
                             ensure_ascii=False, indent=0), encoding="utf-8")
     return len(picks)
+
+
+def _control(stories: list[Story], taken: set, markets: dict[str, str], rec: date, old: list[dict]) -> list[dict]:
+    """대조군: 기사에 직접 나온 종목 중 모멘텀 재료가 아닌 것 TOP_N개. 이미 뽑아 둔 대조군은 유지(결과가 바뀌지 않게)."""
+    keep = [c for c in old if c["code"] not in taken][:TOP_N]
+    have = {c["code"] for c in keep} | taken
+    pool = {}
+    for s in stories:
+        if not s.stock_related or s.momentum > 0 or not s.stocks:
+            continue
+        name, code = s.stocks[0][:2]
+        if code not in have and code not in pool:
+            pool[code] = (name, s)
+    codes = sorted(pool)
+    random.Random(rec.isoformat()).shuffle(codes)   # 날짜로 고정 → 다시 돌려도 같은 대조군
+    for code in codes[:max(0, TOP_N - len(keep))]:
+        name, s = pool[code]
+        day, kind = entry_point(s.first_published)
+        keep.append({"title": s.lead.title, "name": name, "code": code, "market": markets.get(code, ""),
+                     "first": s.first_published.isoformat(timespec="minutes"), "entry_day": day.isoformat(), "entry_type": kind})
+    return keep
 
 
 def _candles(symbol: str) -> list[tuple[date, float | None, float]]:
@@ -122,10 +148,11 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
         if any("ret3" not in p and "entry_day" in p and date.fromisoformat(p["entry_day"]) <= now.date()
-               for p in data["picks"]):
+               for p in data["picks"] + data.get("control", [])):
             todo.append((f, data))
     sym = lambda p: p["code"] + (".KQ" if p["market"] == "코스닥" else ".KS")
-    codes = list(dict.fromkeys(sym(p) for _, d in todo for p in d["picks"] if "ret3" not in p and "entry_day" in p))[:MAX_EVAL_CODES]
+    codes = list(dict.fromkeys(sym(p) for _, d in todo for p in d["picks"] + d.get("control", [])
+                               if "ret3" not in p and "entry_day" in p))[:MAX_EVAL_CODES]
     cache: dict[str, list] = {}
     for s_ in codes + list(BENCH.values()):
         try:
@@ -134,7 +161,7 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
             pass
     filled = 0
     for f, data in todo:
-        for p in data["picks"]:
+        for p in data["picks"] + data.get("control", []):
             if "entry_day" not in p or "ret3" in p:
                 continue
             day = date.fromisoformat(p["entry_day"])
@@ -157,12 +184,13 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
 def summary(folder: Path, days: int = 30) -> dict:
     """복기 탭용 요약: 최근 days일 기록."""
     files = sorted(folder.glob("*.json"))[-days:] if folder.exists() else []
-    rows = []
+    rows, ctrl = [], []
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8"))
         for p in d["picks"]:
             if "entry_day" in p:   # 예전 방식(저장 시점 시세로 매수가) 기록은 빼고 집계
                 rows.append({**p, "date": d["date"]})
+        ctrl += [{**p, "date": d["date"]} for p in d.get("control", [])]
 
     def stats(key: str, items: list[dict]) -> dict | None:
         vals = [r[key] for r in items if key in r]
@@ -178,6 +206,7 @@ def summary(folder: Path, days: int = 30) -> dict:
             by_cat.setdefault(c, []).append(r)
     cats = sorted(((c, stats("ret1", rs)) for c, rs in by_cat.items()), key=lambda kv: -(kv[1]["n"] if kv[1] else 0))
     return {"days": len(files), "ret1": stats("ret1", rows), "ret3": stats("ret3", rows),
+            "ctrl1": stats("ret1", ctrl), "ctrl3": stats("ret3", ctrl),
             "priced": stats("ret1", [r for r in rows if r.get("priced")]),
             "fresh": stats("ret1", [r for r in rows if "priced" in r and not r["priced"]]),
             "cats": [(c, s) for c, s in cats if s][:8], "recent": rows[-30:][::-1]}

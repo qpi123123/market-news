@@ -186,6 +186,7 @@ def main() -> None:
     out.write_text(page, encoding="utf-8")
     import render as _render
     (ROOT / "docs" / "detail.json").write_text(_render.LAST_DETAIL, encoding="utf-8")
+    (ROOT / "docs" / "detail-old.json").write_text(_render.LAST_DETAIL_OLD, encoding="utf-8")
 
     # 아이콘·홈 화면 설정 파일 복사
     for f in (ROOT / "collector" / "static").iterdir():

@@ -42,6 +42,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 규칙 회귀 테스트 (tests/) — 실패해도 수집·게시는 계속하되 실행 기록에 실패로 남김
+      - name: 규칙 테스트
+        continue-on-error: true
+        run: python -m unittest discover -s tests
+
       - name: 수집 및 페이지 생성
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}

@@ -17,20 +17,6 @@
 "priced": false
 },
 {
-"title": "지놈앤컴퍼니 파트너 엘립시스파마 상장 추진…수혜 기대 포인트는",
-"name": "지놈앤컴퍼니",
-"code": "314130",
-"market": "코스닥",
-"mom": 12.5,
-"catalysts": [
-"정책 수혜"
-],
-"first": "2026-12-05T07:41+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "open",
-"priced": false
-},
-{
 "title": "지아이이노베이션, 호주 항노화 임상 설계 변경…대상자 2배 확대",
 "name": "지아이이노베이션",
 "code": "358570",
@@ -59,20 +45,6 @@
 "priced": false
 },
 {
-"title": "\"일주일 새 65% 폭등\"…SK하닉 레버리지 ETF 수익률 싹쓸이[펀드와치]",
-"name": "SK하이닉스",
-"code": "000660",
-"market": "유가",
-"mom": 11.0,
-"catalysts": [
-"자사주 매입"
-],
-"first": "2026-12-06T08:51+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "open",
-"priced": false
-},
-{
 "title": "HD현대, 릴레이 가스운반선 수주",
 "name": "HD현대",
 "code": "267250",
@@ -82,34 +54,6 @@
 "수주"
 ],
 "first": "2026-12-05T15:00+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "두산밥캣·CJ제일제당 사례로 배우는 국경 넘은 M&A성공 전략",
-"name": "두산밥캣",
-"code": "241560",
-"market": "유가",
-"mom": 10.0,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-06T09:35+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "대한항공, 美 여행 전문지 선정 ‘올해의 항공사’…기내식·서비스도 3관왕",
-"name": "대한항공",
-"code": "003490",
-"market": "유가",
-"mom": 10.0,
-"catalysts": [
-"선정"
-],
-"first": "2026-12-06T06:48+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "open",
 "priced": false

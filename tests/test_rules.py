@@ -1,0 +1,157 @@
+"""규칙 회귀 테스트 — 실제로 잘못 잡혔던 기사 제목을 고정해 두고, 규칙을 고칠 때 다시 깨지지 않는지 확인.
+
+실행: python -m unittest discover -s tests
+(외부 패키지·네트워크 없이 돌아감. GitHub Actions에서도 수집 전에 실행)
+"""
+
+import sys
+import unittest
+from datetime import datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collector"))
+
+from sources import KST, Article  # noqa: E402
+from process import Story  # noqa: E402
+import momentum  # noqa: E402
+import briefing  # noqa: E402
+import pb  # noqa: E402
+import picks  # noqa: E402
+
+NOW = datetime(2026, 12, 7, 8, 0, tzinfo=KST)
+
+
+def story(title: str, stocks=(), outlets=1, hours=2) -> Story:
+    t = NOW - timedelta(hours=hours)
+    arts = [Article(title=title, summary="", url=f"https://example.com/{i}", outlet=f"언론{i}", published=t, via="RSS")
+            for i in range(outlets)]
+    s = Story(articles=arts, first_published=t, latest_published=t, stock_related=True)
+    s.stocks = [(n, c, "") for n, c in stocks]
+    return s
+
+
+def mom(s: Story) -> float:
+    momentum.score_momentum([s], {}, {}, NOW)
+    return s.momentum
+
+
+class MomentumNotCatalyst(unittest.TestCase):
+    """12/07 복기 기록에 들어갔던, 촉매가 아닌 기사들 → 모멘텀 0."""
+
+    def test_no_stock(self):
+        self.assertEqual(mom(story("이산화탄소를 에탄올로…KIST, 생산 효율 2배 높인 촉매 개발")), 0)
+
+    def test_stats_patent(self):
+        self.assertEqual(mom(story("한·중·일, AI 특허심사 공동 연구한다")), 0)
+        self.assertEqual(mom(story("K-뷰티 특허 세계 정상…뷰티 특허등록 한국 1위", [("아모레퍼시픽", "090430")])), 0)
+
+    def test_award_selection(self):
+        self.assertEqual(mom(story("대한항공, 美 여행 전문지 선정 ‘올해의 항공사’…기내식·서비스도 3관왕", [("대한항공", "003490")])), 0)
+
+    def test_vague_benefit(self):
+        self.assertEqual(mom(story("지놈앤컴퍼니 파트너 엘립시스파마 상장 추진…수혜 기대 포인트는", [("지놈앤컴퍼니", "314130")])), 0)
+
+    def test_case_study(self):
+        self.assertEqual(mom(story("두산밥캣·CJ제일제당 사례로 배우는 국경 넘은 M&A성공 전략", [("두산밥캣", "241560")])), 0)
+
+    def test_fund(self):
+        self.assertEqual(mom(story("\"일주일 새 65% 폭등\"…SK하닉 레버리지 ETF 수익률 싹쓸이[펀드와치]", [("SK하이닉스", "000660")])), 0)
+
+
+class MomentumRealCatalyst(unittest.TestCase):
+    """진짜 재료는 계속 잡혀야 함."""
+
+    def test_order(self):
+        self.assertGreater(mom(story("HD현대, 릴레이 가스운반선 수주", [("HD현대", "267250")])), 0)
+
+    def test_trial(self):
+        self.assertGreater(mom(story("[임상 업데이트] 올릭스, 탈모치료제 2a상 첫 환자 투여 완료", [("올릭스", "226950")])), 0)
+
+    def test_ma(self):
+        self.assertGreater(mom(story("삼성전자, 美 데이터센터 냉각업체 인수 막바지 협상… 역대 최대 ‘빅딜’", [("삼성전자", "005930")])), 0)
+
+    def test_business_selection(self):
+        self.assertGreater(mom(story("한화시스템, 국방 위성 사업 우선협상대상자 선정", [("한화시스템", "272210")])), 0)
+
+    def test_policy_benefit(self):
+        self.assertGreater(mom(story("원전株, 정부 원전 확대 정책 수혜 기대…한전기술 강세", [("한전기술", "052690")])), 0)
+
+
+class BriefConnective(unittest.TestCase):
+    """앞 문장이 빠져 '여기에 미국 연준의…'처럼 접속어로 시작하던 문제."""
+
+    def test_strip(self):
+        self.assertEqual(briefing.strip_connective("여기에 미국 연준의 추가 금리 인상 전망이 겹쳤습니다."),
+                         "미국 연준의 추가 금리 인상 전망이 겹쳤습니다.")
+        self.assertEqual(briefing.strip_connective("이에 따라 반도체 지수가 6.40% 급락했습니다."), "반도체 지수가 6.40% 급락했습니다.")
+
+    def test_keep_normal(self):
+        for t in ("이에스티 주가가 올랐습니다.", "또한", "한편의 드라마 같은 하루였습니다."):
+            self.assertEqual(briefing.strip_connective(t), t)
+
+    def test_in_briefing(self):
+        """AI 답의 첫 문장이 근거 없음으로 빠지면 둘째 문장의 접속어를 뗌."""
+        import groq
+        from sources import Quote
+        fake = "\n".join(["## 오늘 시장 3줄 요약", "- 코스피가 5.01% 내렸음 [시세]", "## 고객 질문", "Q: 계속 밀릴까요?",
+                          "A: 코스피가 3.33% 더 빠질 수 있습니다 [시세]. 여기에 연준의 금리 인상 전망이 보도됐습니다 [1]."])
+        old_chat, old_items = groq.chat, briefing._items
+        groq.chat = lambda *a, **k: fake
+        briefing._items = lambda *a, **k: ("1. 연준 금리 인상 전망", {1: "id1"}, {"id1": {"o": "언론", "t": "연준 금리 인상 전망", "u": ""}})
+        try:
+            import os, tempfile
+            os.environ.setdefault("GROQ_API_KEY", "x")
+            with tempfile.TemporaryDirectory() as d:
+                b, _, _ = briefing.make_briefing(Path(d) / "b.json", [], {}, [Quote("국내", "코스피", "", 5241.55, None, -5.01)],
+                                                 NOW, False)
+        finally:
+            groq.chat, briefing._items = old_chat, old_items
+        qa = next(s for s in b["sections"] if "qa" in s)["qa"][0]["a"]
+        self.assertTrue(qa[0]["text"].startswith("연준의"), qa)
+
+
+class PbDirection(unittest.TestCase):
+    """고객 탭: 방향(+/−)이 없는 기사는 빼고, 같은 변수·같은 방향은 1건만."""
+
+    CLIENT = {"id": "t", "holdings": [
+        {"name": "KB금융", "code": "105560", "themes": ["금융"], "factors": {"금리": [1, "예대마진"]}},
+        {"name": "알테오젠", "code": "196170", "themes": ["바이오"], "factors": {"금리": [-1, "할인율"]}}]}
+
+    def _items(self, titles):
+        ss = [story(t) for t in titles]
+        ids = {id(s): f"s{i}" for i, s in enumerate(ss)}
+        return pb._match(self.CLIENT, ss, ids)
+
+    def test_factor_direction(self):
+        it = self._items(["美 연준, 내년 3차례 금리 인상 가능성"])[0]
+        signs = {h["name"]: sg for h, sg, _ in it["effects"]}
+        self.assertEqual(signs, {"KB금융": 1, "알테오젠": -1})
+        self.assertIn("유리", pb._fallback(it)); self.assertIn("부담", pb._fallback(it))
+
+    def test_no_direction_dropped(self):
+        self.assertEqual(self._items(["FOMC 앞두고 시장 관망"]), [])
+
+    def test_same_factor_once(self):
+        got = self._items(["연준 금리 인상 시사", "파월, 추가 금리 인상 가능성 언급", "FOMC 위원들 긴축 기조 유지"])
+        self.assertEqual(len(got), 1)
+
+    def test_ai_sentence_needs_direction(self):
+        self.assertFalse(pb._ok("금리 관련 소식이라 흐름을 지켜보겠습니다.", ""))
+        self.assertTrue(pb._ok("금리가 오르면 예대마진이 커져 KB금융에는 유리할 수 있습니다.", ""))
+
+
+class PicksControl(unittest.TestCase):
+    def test_control_group(self):
+        ss = [story(f"회사{i} 신임 대표 선임", [(f"회사{i}", f"{i:06d}")]) for i in range(20)]
+        for s in ss:
+            s.momentum = 0
+        from datetime import date
+        a = picks._control(ss, {"000001"}, {}, date(2026, 12, 7), [])
+        b = picks._control(ss, {"000001"}, {}, date(2026, 12, 7), [])
+        self.assertEqual(len(a), picks.TOP_N)
+        self.assertEqual([x["code"] for x in a], [x["code"] for x in b])   # 날짜로 고정
+        self.assertNotIn("000001", [x["code"] for x in a])                 # 모멘텀 종목은 빠짐
+
+
+if __name__ == "__main__":
+    unittest.main()

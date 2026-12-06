@@ -23,7 +23,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 7   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 8   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -38,7 +38,9 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 - 정확히 3개. ① 지수·업종 흐름 ② 그 원인 ③ 다음 거래일에 볼 점. 고객에게 바로 읽어 줄 수 있는 쉬운 말
 ## 고객 질문
 Q: 고객이 실제로 물어볼 말투의 질문 (예: '삼성전자 왜 빠졌어요?', '환율 오르면 제 수출주는요?')
-A: 2~3문장 존댓말(~습니다) 답. 문장마다 끝에 근거 번호. 사실과 원인만, 사라·팔라·전망 단정 금지
+A: 2~3문장 존댓말(~습니다) 답. 문장마다 끝에 근거 번호. 사라·팔라·전망 단정 금지
+  첫 문장은 질문에 바로 답한다: '왜?' → 원인 한 줄, '어떻게 보나요?/계속 밀릴까요?' → '단기적으로는 ○○가 부담이고 ○○가 변수입니다'처럼
+  판단의 기준을 먼저. 둘째 문장부터 근거 사실. 모든 문장은 앞 문장 없이도 읽히게 쓰고 '여기에', '이에 따라' 같은 접속어로 시작하지 않는다
 - 질문은 2~3개. 뉴스 목록에서 보도가 많거나 시세가 크게 움직인 소재로
 ## 간밤 해외
 - 3~4개. 미국 증시 결과와 원인, 그게 국내 어느 업종에 어떤 영향인지까지
@@ -88,6 +90,15 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
 
 
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
+# 앞 문장에 기대는 접속어 — 앞 문장이 빠졌거나 답의 첫 문장이면 떼어냄 ('여기에 미국 연준의…'로 시작하던 문제)
+CONNECTIVE = re.compile(r"^(?:여기에|이에\s*따라|따라서|또한|한편|이로\s*인해|이로써|그\s*결과|더불어|아울러|게다가|그러나|하지만|반면)(?:\s*,\s*|\s+)")
+
+
+def strip_connective(t: str) -> str:
+    out = CONNECTIVE.sub("", t, count=1)
+    return out if len(out) >= 8 else t
+
+
 BRIEF_KEEP = 90   # 날짜별 보관 일수
 
 
@@ -228,7 +239,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 donor = next((q for q in parts[:i][::-1] if q[1] or q[2]), None) or next((q for q in parts[i + 1:] if q[1] or q[2]), None)
                 if donor:
                     part[1], part[2] = donor[1], donor[2]
-        out = []
+        out, prev_kept = [], False
         for t, r, quote in parts:
             t_nums = [x.replace(",", "") for x in NUM.findall(t)]
             if not r:
@@ -244,7 +255,12 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             elif not r and not quote:
                 dropped["근거 없음"] += 1
             else:
+                if not prev_kept:   # 이 줄의 첫 문장이거나 바로 앞 문장이 빠짐 → 접속어 떼기
+                    t = strip_connective(t)
                 out.append({"text": t, "refs": r + (["@시세"] if quote else [])})
+                prev_kept = True
+                continue
+            prev_kept = False
         return out
 
     sections, cur = [], None
