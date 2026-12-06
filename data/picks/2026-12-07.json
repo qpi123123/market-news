@@ -1,17 +1,17 @@
 {
 "date": "2026-12-07",
-"saved": "12-06 02:59",
+"saved": "12-06 11:39",
 "picks": [
 {
-"title": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\"",
+"title": "삼성전자, 美 데이터센터 냉각업체 인수 막바지 협상… 역대 최대 ‘빅딜’",
 "name": "삼성전자",
 "code": "005930",
 "market": "유가",
-"mom": 13.0,
+"mom": 17.0,
 "catalysts": [
 "M&A"
 ],
-"first": "2026-12-05T07:16+09:00",
+"first": "2026-12-05T11:42+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "open",
 "priced": false
@@ -54,6 +54,62 @@
 "수주"
 ],
 "first": "2026-12-05T15:00+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까",
+"name": "SK하이닉스",
+"code": "000660",
+"market": "유가",
+"mom": 10.0,
+"catalysts": [
+"자사주 매입"
+],
+"first": "2026-12-06T08:55+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "두산밥캣·CJ제일제당 사례로 배우는 국경 넘은 M&A성공 전략",
+"name": "두산밥캣",
+"code": "241560",
+"market": "유가",
+"mom": 10.0,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-06T09:35+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "대한항공, 美 여행 전문지 선정 ‘올해의 항공사’…기내식·서비스도 3관왕",
+"name": "대한항공",
+"code": "003490",
+"market": "유가",
+"mom": 10.0,
+"catalysts": [
+"선정"
+],
+"first": "2026-12-06T06:48+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "신세계百, VIP 서비스 결합한 '기프트카드' 출시",
+"name": "신세계",
+"code": "004170",
+"market": "유가",
+"mom": 10.0,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-06T06:00+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "open",
 "priced": false
