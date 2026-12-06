@@ -1,26 +1,26 @@
 {
  "date": "2026-12-06",
- "at": "15:21",
+ "at": "16:05",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "직전 거래일 국내 증시는 코스피 -5.01%, 코스닥 -5.92%로 급락하며 마감함.",
+     "text": "코스피와 코스닥이 각각 5.01%, 5.92% 급락하고 필라델피아 반도체 지수도 6.40% 하락했습니다.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "엔비디아의 내부 통제 약점 및 보고서 지연 사태와 AI 거품 논란으로 글로벌 반도체 및 기술주가 폭락한 영향임.",
+     "text": "엔비디아의 내부 통제 약점 및 보고서 지연 사태와 AI 거품 논란이 기술주 전반의 투자 심리를 위축시켰습니다.",
      "refs": [
       "013acffe07"
      ]
     },
     {
-     "text": "다음 거래일은 미 연준의 추가 긴축 우려 및 12월 10일 FOMC 금리 결정을 앞둔 경계 심리와 국내 대형 기술주의 낙폭 진정 여부를 관찰할 필요가 있음.",
+     "text": "다음 거래일에는 엔비디아 리스크 지속 여부와 이번 주 예정된 미국 FOMC 금리 결정을 주시해야 합니다.",
      "refs": [
-      "fced978196"
+      "df190f0c21"
      ]
     }
    ]
@@ -29,40 +29,51 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "엔비디아 악재 때문에 삼성전자랑 SK하이닉스가 크게 빠졌는데 어떻게 보나요?",
+     "text": "반도체 대형주가 왜 이렇게 크게 빠졌나요?",
      "refs": []
     },
     {
-     "text": "환율이 원화 약세로 가고 코스피에 공매도도 늘었다는데 시장이 계속 밀릴까요?",
+     "text": "비트코인은 왜 급락하고 있는 건가요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "엔비디아 악재 때문에 삼성전자랑 SK하이닉스가 크게 빠졌는데 어떻게 보나요?",
+     "q": "반도체 대형주가 왜 이렇게 크게 빠졌나요?",
      "a": [
       {
-       "text": "엔비디아가 내부 통제 약점으로 분기 보고서 제출을 연기하고 CEO의 의회 청문회 답변 회피 등이 겹쳐 미국 반도체 지수가 -6.40% 급락했습니다.",
+       "text": "엔비디아의 내부 통제 약점 노출과 분기 보고서 제출 연기로 AI 및 반도체 업종 전반에 불안감이 확산된 영향입니다.",
        "refs": [
-        "013acffe07",
+        "013acffe07"
+       ]
+      },
+      {
+       "text": "필라델피아 반도체 지수 또한 6.40% 급락하며 대형 기술주에 매도세가 집중되었습니다.",
+       "refs": [
         "@시세"
        ]
       }
      ]
     },
     {
-     "q": "환율이 원화 약세로 가고 코스피에 공매도도 늘었다는데 시장이 계속 밀릴까요?",
+     "q": "비트코인은 왜 급락하고 있는 건가요?",
      "a": [
       {
-       "text": "여기에 미국 연준의 추가 금리 인상 전망과 FOMC 경계감까지 겹쳐 단기 변동성 확대 요인이 자리 잡고 있습니다.",
+       "text": "인공지능 발전으로 인한 기존 암호체계의 취약성 공포와 대규모 물량 이동이 복합적으로 작용한 결과입니다.",
        "refs": [
-        "fced978196"
+        "13c60fe9ed"
        ]
       },
       {
-       "text": "다음 거래일에는 12월 10일 예정된 FOMC 회의를 앞두고 외국인 수급의 방향성이 어떻게 형성되는지 관찰하는 것이 중요합니다.",
+       "text": "비트코인 시세는 43,549.57달러 선으로 3.99% 하락하며 약세를 나타냈습니다.",
        "refs": [
-        "fced978196"
+        "@시세"
+       ]
+      },
+      {
+       "text": "오픈AI와 앤스로픽의 양자내성암호 조기 전환 소식 등 보안 위협 이슈가 가상자산 시장의 변동성을 키우고 있습니다.",
+       "refs": [
+        "742c48ab9f"
        ]
       }
      ]
@@ -73,28 +84,27 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "지난 미국 증시는 엔비디아의 내부 통제 결함 및 실적 발표 차질로 기술주가 무너지며 나스닥이 -2.37% 하락해 국내 IT·기술주 전반에 하방 압력으로 작용함.",
-     "refs": [
-      "013acffe07",
-      "@시세"
-     ]
-    },
-    {
-     "text": "필라델피아 반도체 지수가 -6.40% 폭락하고 VIX 지수가 +17.39% 급등해 다음 거래일 국내 대형 반도체주 및 기술주 투자심리에 부담을 줄 가능성이 있음.",
+     "text": "지난 미국장에서 필라델피아 반도체 지수가 6.40% 급락함에 따라 국내 반도체 대형주에 하방 압력으로 작용할 가능성이 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미 연준의 추가 긴축 및 주택·인플레이션 보고서 발표를 앞두고 증시 과열을 경계하는 기류가 유입되어 성장주 중심의 밸류에이션 부담이 지속될 수 있음.",
+     "text": "엔비디아가 내부 회계 통제의 중대한 약점으로 분기 보고서 제출을 연기하며 기술주 투자 심리를 냉각시켰음.",
+     "refs": [
+      "013acffe07"
+     ]
+    },
+    {
+     "text": "연준의 인플레이션 점검 및 주택 판매 보고서 속 금리 정책 업데이트 발표가 예정되어 증시 내 경계감이 유지됨.",
      "refs": [
       "b59226ff3f"
      ]
     },
     {
-     "text": "호르무즈 해협 미군 전투기 추락 및 이란 외무장관의 충돌 경고 등 중동 지정학적 위기 고조로 국제 안보 우려가 발생함.",
+     "text": "나스닥이 2.37% 밀리고 VIX 변동성 지수가 17.39% 급등하여 국내 기술주 및 성장주 전반의 변동성을 자극할 수 있음.",
      "refs": [
-      "6bf0a5ecae"
+      "@시세"
      ]
     }
    ]
@@ -103,27 +113,33 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "미국발 인플레이션 보고서 및 금리 정책 업데이트 예고에 따른 통화정책 경계감이 국내 증시 유동성에 미치는 영향.",
+     "text": "엔비디아의 내부 통제 이슈와 CEO 질의 회피 논란에 따른 국내 반도체 소부장 및 대형주 수급 변화 여부.",
      "refs": [
-      "b59226ff3f"
+      "c1c9992ec8"
      ]
     },
     {
-     "text": "오픈AI와 앤스로픽의 양자내성암호(PQC) 조기 전환 발표로 촉발된 AI 보안 위협 및 국내 보안 관련 테마의 반응 가능성.",
-     "refs": [
-      "742c48ab9f"
-     ]
-    },
-    {
-     "text": "삼성전자의 열 관리 기업 대상 10조 원대 대규모 M&A 추진 보도에 따른 냉각·방열 관련 테마 형성 여부.",
+     "text": "삼성전자의 10조 원 규모 열 관리 기업 M&A 추진 소식에 따른 냉각 및 열관리 관련 테마 형성 가능성.",
      "refs": [
       "7c91cefb82"
      ]
     },
     {
-     "text": "배터리 완성품 부진 속 ESS 수주 관련 종목들의 차별화 흐름 및 KIST의 이산화탄소 에탄올 변환 촉매 개발 재료의 단기 부각 여부.",
+     "text": "오픈AI와 앤스로픽의 양자내성암호 조기 전환 추진에 따른 국내 보안 및 양자암호 테마주 반응 점검.",
      "refs": [
-      "929ca633ab"
+      "742c48ab9f"
+     ]
+    },
+    {
+     "text": "한화시스템의 SAR 군집 위성 개발 사업 수주 및 미군-중국 간 우주 무기 이슈에 따른 방산·우주항공 섹터 흐름.",
+     "refs": [
+      "51f1d01257"
+     ]
+    },
+    {
+     "text": "원/달러 환율이 1,322.70원으로 원화 약세를 나타내고 있어 외국인 수급 이탈 지속 여부 확인 필요.",
+     "refs": [
+      "@시세"
      ]
     }
    ]
@@ -132,13 +148,13 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "엔비디아의 분기 보고서 연기 및 청문회 여파와 비트코인 급락 등 글로벌 위험자산 회피 심리 심화.",
+     "text": "엔비디아의 실적 발표 불가 및 보고서 연기 사태 장기화 시 글로벌 기술주 전반의 추가 조정 가능성.",
      "refs": [
-      "013acffe07"
+      "87d82ebf9e"
      ]
     },
     {
-     "text": "미 연준의 내년 3월까지 추가 금리 인상 관측 및 코스피 하락 베팅(공매도 잔고 증가)에 따른 하방 변동성 확대 가능성.",
+     "text": "코스피 급락과 함께 공매도 잔고가 증가하고 VIX 지수가 급등해 단기 하방 압력 심화 위험.",
      "refs": [
       "4a96038e88"
      ]
@@ -146,20 +162,30 @@
    ]
   }
  ],
- "v": 7,
+ "v": 8,
  "off": true,
  "next": "2026-12-07",
  "dropped": {
   "권유 표현": 0,
   "입력에 없는 날짜": 0,
   "입력에 없는 숫자": 0,
-  "근거 없음": 3
+  "근거 없음": 1
  },
  "src": {
   "b59226ff3f": {
    "o": "AP",
    "t": "연준, 이번 주 인플레이션 및 주택 판매 보고서 속 금리 정책 업데이트 예정",
    "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEJERGFtMkVESU1rUzBhSWJSU251NExlMVFXNGMzcTB4dVZHQWxjdTJhWWZLZk02NGliVVBIVDg5MTJ1T2NzMkNFWjMwdmREZjZkQzRrcTNsV05oTnBkWmR0bElXY0hPVFE0ZVRZRVlHNm5CX0NQUnJleTFJNmJDVlE5Qy1MNzhpZWdUWS04c3Z0QzhBUzQ3OWFlMm1lS0Vh?oc=5"
+  },
+  "c1c9992ec8": {
+   "o": "Reuters",
+   "t": "엔비디아 CEO, 의원 질의에 다수 답변 회피",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaU1uWXhhSjVCWWUtdXpQa2NOUDQzZUFReUQ5bTZSM0pjM1BEU2V2VTI1akV5QXRUSVJHM013WUxHaGtEaWRwdm9tRWhFMk5GNUxMUVhqb2VYTlNzRlJDa3ZyalZ6eWw5Z2EwTGhsQmJTLUhlUzBSaDQxb3FsbXJFekRHeXdlMHhISHNUVGpuQVpSak5rekZ6b0lqVGgtRjBFcTVzQTIwQzVMRm9DcEIyUnZn?oc=5"
+  },
+  "87d82ebf9e": {
+   "o": "Economist",
+   "t": "엔비디아 실적 발표 '불가' 등 세계 주요 뉴스 요약",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTS1HbTR6MkdqWHdaUlVHVHhFT3BSTzh2Nlh3LW9mMDFUWGZTUUxvSUFPeVN3WldUNzRGQ3NqN3p1RkRsdWhBRjA0SkwwT29LbDVPZ3hBN1d3d0N4cDJVRWRRblJnam5VSmdPMEFCVVY3X2JaVVhPVHdkekgyOGhtMmEyME1wMjhvdHJwLTdCX0NzdEJoSmI0?oc=5"
   },
   "013acffe07": {
    "o": "The Information",
@@ -171,10 +197,10 @@
    "t": "삼성전자, 10조원 넘는 '역대 최대 빅딜' 눈앞…이번엔 '열' 잡는 기업",
    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FX2pRa0tzSENoXzgyOEsxRXVNT0JpZ0JBUHlMLXFDLVFQZU9CV1dLUXF3dHB1aXZfdXNuU0QxTUppbXBhOTNpWThlRlhhQ1VEVEpSMlduNzVoUWNPSlk5eXZqREhBSFN4ZDU4?oc=5"
   },
-  "929ca633ab": {
-   "o": "이데일리",
-   "t": "배터리株 부진 속 ESS 수주株 ‘들썩’…커지는 전력저장 시장",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYVlxckdVMncyYlJ5SXFXZWpBcVVKZ2w1NFE2aHpxQjlVejM0bEx0MXlHUVh2Vnc3eEdxakxGSi1ZQXk2MmNNZHRUOVlxSHRrVHlib29PNzhrVy1aOW8wOVl3SXd1MTk2NlY5bjJiTDNxT1I4WlNrLWIwajlBdU85YQ?oc=5"
+  "51f1d01257": {
+   "o": "디일렉",
+   "t": "한화시스템, SAR 군집 위성 개발 사업 수주",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE14SVIwRVh2YTBROEo5NU0ySnBVNG5nX3dzTXJYeV9wT0ZqdDF3Y3hOVjRxNm1pUWdvZTZFMS1sRHU0clNOdWlRLW5wTzI5Xzh4Ty0wMG82WVBfRXpCZGE1dkFvY1BBdw?oc=5"
   },
   "742c48ab9f": {
    "o": "연합뉴스",
@@ -186,15 +212,15 @@
    "t": "최근 코스피 상승에도 하락장 베팅 늘어…공매도 잔고 증가",
    "u": "https://www.yna.co.kr/view/AKR20261205024200008"
   },
-  "fced978196": {
-   "o": "연합뉴스",
-   "t": "美 연준 추가 긴축 전망…내년 3월까지 3차례 인상 관측도",
-   "u": "https://www.yna.co.kr/view/AKR20261206001000072"
+  "13c60fe9ed": {
+   "o": "한국경제",
+   "t": "'양자컴 공포' 비트코인 추락…바이낸스, 보안 위협 대응 131억 지원",
+   "u": "https://www.hankyung.com/article/2026120514307"
   },
-  "6bf0a5ecae": {
-   "o": "연합뉴스",
-   "t": "호르무즈서 美 전투기 추락…\"격추\"·\"오인사격\" 엇갈려(종합)",
-   "u": "https://www.yna.co.kr/view/AKR20261205027251009"
+  "df190f0c21": {
+   "o": "이데일리",
+   "t": "엔비디아 하루 새 529조원 증발…이번 주 '운명의 마감' 줄줄이",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxObjR4M1IwT1IxSVVRajE3dU1abURPVjBhQVhlQ0w0bDMxQ3JIa2VZZEZ6S3RabDRFc3JoVGdpd05Ibjh5bjRZS3EwMzlCWlVsdFJhdHlVOU4yYlhpbFo4emlxM1FBQXRrSkNFekhkVV9GTGpwdmgteWhGdGkwV0tnZQ?oc=5"
   }
  }
 }
