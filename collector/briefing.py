@@ -23,7 +23,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 4   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 5   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -31,7 +31,8 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 날짜: 맨 위 '오늘' 날짜를 기준으로 한다. 입력에 없는 날짜·요일은 절대 쓰지 않는다. 날짜를 모르면 쓰지 않는다.
 문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
-모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 시장 숫자만 근거인 문장은 [시세]를 붙인다. 근거 없는 문장은 쓰지 않는다.
+모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 뉴스 내용을 말하면 반드시 그 뉴스 번호, 시장 숫자(지수·환율·금리 등)만 말하면 [시세].
+근거 표시가 없는 문장은 자동으로 삭제되니 한 문장도 빼먹지 않는다.
 출력 형식 (다른 말 없이, 제목 그대로):
 ## 오늘 시장 3줄 요약
 - 정확히 3개. ① 지수·업종 흐름 ② 그 원인 ③ 다음 거래일에 볼 점. 고객에게 바로 읽어 줄 수 있는 쉬운 말
@@ -191,6 +192,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     allowed_m |= {m for m, _ in allowed_md}
     dropped = {"권유 표현": 0, "입력에 없는 날짜": 0, "입력에 없는 숫자": 0, "근거 없음": 0}
     known_nums = {n.replace(",", "") for n in NUM.findall(user)}
+    quote_nums = {n.replace(",", "") for n in NUM.findall(_quotes_text(quotes))}
     try:
         text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
@@ -198,22 +200,32 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     except Exception as e:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
     def sentences(body: str) -> list[dict]:
-        """한 줄을 문장으로 나눠 각 문장의 근거를 확인. 근거([n] 또는 [시세]) 없는 문장·입력에 없는 숫자·권유 표현은 버림."""
-        out = []
-        for piece in re.split(r"(?<=\])[.。]?\s+(?=\S)|(?<=[다요음함임]\.)\s+(?=\S)", body):
+        """한 줄을 문장으로 나눠 근거 확인. 같은 줄에서 근거 번호를 끝에 한 번만 단 경우 앞 문장도 그 근거로 봄.
+        버리는 문장: 줄 전체에 근거 없음 · [시세]인데 시세 숫자가 없음 · 입력에 없는 숫자·날짜 · 권유 표현."""
+        parts = []
+        for piece in re.split(r"(?<=\])[.。]?\s+(?=\S)|(?<=[다요음함임됨짐]\.)\s+(?=\S)", body):
             nums = [int(x) for x in re.findall(r"\[(\d+)\]", piece)]
             quote = bool(re.search(r"\[[^\]]*시세[^\]]*\]", piece))
             t = re.sub(r"\s*\[[^\]]*\]", "", piece).strip()
             if re.search(r"(?:습니다|입니다|니다|어요|에요|세요)$", t):
                 t += "."   # '[1].'처럼 근거 뒤에 있던 마침표를 문장 끝으로
-            if not t:
-                continue
-            r = [refs[n] for n in nums if n in refs]
+            if t:
+                parts.append([t, [refs[n] for n in nums if n in refs], quote])
+        for i, part in enumerate(parts):   # 근거 없는 문장 → 같은 줄 뒤(없으면 앞) 문장의 근거
+            if not part[1] and not part[2]:
+                donor = next((q for q in parts[i + 1:] if q[1] or q[2]), None) or next((q for q in parts[:i][::-1] if q[1] or q[2]), None)
+                if donor:
+                    part[1], part[2] = donor[1], donor[2]
+        out = []
+        for t, r, quote in parts:
+            t_nums = [x.replace(",", "") for x in NUM.findall(t)]
+            if quote and not r and not any(x in quote_nums for x in t_nums):
+                quote = False   # 시세 숫자 없이 [시세]만 단 문장은 근거 없음으로
             if BANNED.search(t):
                 dropped["권유 표현"] += 1
             elif _bad_date(t, allowed_md, allowed_m):
                 dropped["입력에 없는 날짜"] += 1
-            elif any(x.replace(",", "") not in known_nums for x in NUM.findall(t)):
+            elif any(x not in known_nums for x in t_nums):
                 dropped["입력에 없는 숫자"] += 1
             elif not r and not quote:
                 dropped["근거 없음"] += 1
