@@ -43,8 +43,8 @@ from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
-from momentum import price_checks, score_momentum, stock_moves  # noqa: E402
-from process import add_reaction, process  # noqa: E402
+from momentum import score_momentum, stock_moves  # noqa: E402
+from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
 from stocks import StockMatcher, load_stocks  # noqa: E402
@@ -111,10 +111,8 @@ def main() -> None:
     stock_markets = {st["code"]: st["market"] for st in stock_list}
     score_momentum(stories, prev_log, stock_markets, now, disclosures)
     moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
-    n_mismatch = price_checks(stories, moves, config.PRICED_IN_PCT)
-    add_reaction(stories, moves)   # 영향순 ④ 주가 반응
-    if n_mismatch:
-        move_status.error = (move_status.error + f' · 제목·시세 불일치 {n_mismatch}건 모멘텀 제외').strip(' ·')
+    # 지연 시세로 하는 판단(제목·시세 불일치, '이미 반영', 영향순 주가 반응)은 실시간 데이터를 받기 전까지 끔.
+    # 등락률은 아침 브리핑(장 마감 기준)에만 씀 — momentum.price_checks, process.add_reaction
     statuses.append(move_status)
     # 모멘텀 성과 추적: 지난 기록 채점(전체 수집 때) + 오늘 상위 10개 기록
     if not quick:
@@ -144,13 +142,14 @@ def main() -> None:
     statuses.append(cal_status)
 
     # 아침 브리핑 + 텔레그램
-    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, quotes, now, quick,
+    closed = [q for q in quotes if q.group != "가상자산"]   # 브리핑은 장 마감 시세만 (24시간 거래 비트코인 제외)
+    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
                                                    fx_stories, fx_ids, calendar)
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
     # PB 뷰: 가상 고객 보유 종목에 닿는 기사 + 고객 설명 문장
-    pb_view, pb_status = pb.build(ROOT / "collector" / "clients.json", data / "pb_cache.json", stories, ids, moves,
+    pb_view, pb_status = pb.build(ROOT / "collector" / "clients.json", data / "pb_cache.json", stories, ids, {},
                                   disclosures, calendar, quotes, now, quick, deadline=time.time() + 60)
     statuses.append(pb_status)
     statuses.append(groq.save_usage(data / "ai_usage.json", now))

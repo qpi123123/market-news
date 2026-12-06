@@ -269,7 +269,7 @@ def fx_panel_data(s: Story, theme_map: dict | None = None, dom_id: str | None = 
     }
 
 
-SORT_TIP = "영향순 = 보도 무게(언론사마다 통신사 1.5·경제지 1.2·기타 1.0·업계지 0.8, 최대 12) + 시장 범위(지수 단어·시장 분야·테마) + 종목 크기(대형주 3·코스피 1.5·코스닥 1) + 주가 반응(등락률 × 0.4, 최대 4) + AI 판단 + 신선도 − 감점(오래된 재료·제목과 시세 반대). 기사를 열면 점수 내역이 보임"
+SORT_TIP = "영향순 = 보도 무게(언론사마다 통신사 1.5·경제지 1.2·기타 1.0·업계지 0.8, 최대 12) + 시장 범위(지수 단어·시장 분야·테마) + 종목 크기(대형주 3·코스피 1.5·코스닥 1) + AI 판단 + 신선도 − 감점(오래된 재료·이슈성 기사). 기사를 열면 점수 내역이 보임"
 
 
 ARTS_MAX = 8     # 패널 '같은 사건 보도' 목록 최대
@@ -345,7 +345,7 @@ BRIEF_BOARD = [
     ("미국 증시", ["다우", "S&P500", "나스닥", "반도체(SOX)", "VIX"]),
     ("한국 관련", ["MSCI 한국(EWY)", "원/달러", "원/엔(100엔)", "달러인덱스"]),
     ("금리", ["미 국채 2년", "미 국채 10년", "국고채 3년", "국고채 10년"]),
-    ("원자재·코인", ["WTI", "금", "구리", "비트코인"]),
+    ("원자재", ["WTI", "금", "구리"]),   # 비트코인은 장 마감이 없어 브리핑에서 뺌
 ]
 # 간밤 해외 가격 → 국내 업종 시그널 (부호: +1 같은 방향, -1 반대 방향)
 SECTOR_SIGNALS = [
@@ -362,7 +362,6 @@ SECTOR_SIGNALS = [
     ("정유·화학", [("WTI", 1), ("에너지(XLE)", 1)]),
     ("항공·운송", [("WTI", -1)]),
     ("전선·비철금속", [("구리", 1)]),
-    ("가상자산 관련주", [("비트코인", 1)]),
 ]
 
 
@@ -858,6 +857,9 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                 theme_map: dict | None = None, disclosures: list | None = None, perf: dict | None = None,
                 brief: dict | None = None, foreign: list | None = None, extras: dict | None = None) -> str:
     extras = extras or {}
+    # 종목 등락률은 브리핑(아침에 보는 장 마감 기준)에만 씀. 목록·패널·공시·고객 탭에는 지연 시세를 보여주지 않음
+    # (실시간 데이터를 받기 전까지: 옛 가격으로 잘못 판단하지 않게)
+    brief_moves, moves = (moves or {}), {}
     # foreign(해외 원문 번역)은 수집·번역까지만 연결됨 — 해외 탭 화면은 다음 작업에서 추가
     stories = sorted(stories, key=lambda s: s.score, reverse=True)
     starred = {id(s) for s in [s for s in stories if s.stock_related and len(s.outlets) >= 2][:STAR_N]}   # 1곳만 쓴 기사는 ★ 없음
@@ -896,7 +898,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     for s in mom_top:
         st = s.stocks[0] if s.stocks else None
         cat = next((r[4:].split(",")[0].strip() for r in s.mom_reasons if r.startswith("촉매: ")), "")
-        mv = (moves or {}).get(st[1]) if st else None
+        mv = brief_moves.get(st[1]) if st else None
         brief_mom.append((ids[id(s)], s.lead.title, st[0] if st else "", cat, mv["pct"] if mv else None))
     fx_edge = sorted([f for f in fx if f.score >= KEY_MIN and (getattr(f, "dom", None) is None or _fx_lag(f) >= 10)],
                      key=lambda f: -f.score)
