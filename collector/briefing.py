@@ -23,7 +23,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 3   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 4   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -31,10 +31,14 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 날짜: 맨 위 '오늘' 날짜를 기준으로 한다. 입력에 없는 날짜·요일은 절대 쓰지 않는다. 날짜를 모르면 쓰지 않는다.
 문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
-각 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다 (숫자만 근거면 번호 생략 가능).
+모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 시장 숫자만 근거인 문장은 [시세]를 붙인다. 근거 없는 문장은 쓰지 않는다.
 출력 형식 (다른 말 없이, 제목 그대로):
-## 한 줄 결론
-- 오늘 국내 장에서 가장 중요한 포인트와 예상 분위기 한 문장 (예: '반도체 약세 출발 가능성, 실적 이벤트 대기')
+## 오늘 시장 3줄 요약
+- 정확히 3개. ① 지수·업종 흐름 ② 그 원인 ③ 다음 거래일에 볼 점. 고객에게 바로 읽어 줄 수 있는 쉬운 말
+## 고객 질문
+Q: 고객이 실제로 물어볼 말투의 질문 (예: '삼성전자 왜 빠졌어요?', '환율 오르면 제 수출주는요?')
+A: 2~3문장 존댓말(~습니다) 답. 문장마다 끝에 근거 번호. 사실과 원인만, 사라·팔라·전망 단정 금지
+- 질문은 2~3개. 뉴스 목록에서 보도가 많거나 시세가 크게 움직인 소재로
 ## 간밤 해외
 - 3~4개. 미국 증시 결과와 원인, 그게 국내 어느 업종에 어떤 영향인지까지
 ## 오늘 국내 체크포인트
@@ -57,6 +61,7 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
     sched = [s for s in sorted(stories, key=lambda s: -s.score) if id(s) not in taken and SCHEDULE.search(s.lead.title)][:6]
     fxs = sorted([s for s in (fx or []) if s.ai and s.ai.get("ko")], key=lambda s: -s.score)[:8]
     lines, refs, n = [], {}, 1
+    src: dict[str, dict] = {}   # 근거 기사 id → 언론사·제목·주소 (지난 브리핑에서도 원문으로 가게 저장)
     for s in fxs:   # 해외 원문: 국내 보도 여부를 함께 줌
         dom = getattr(s, "dom", None)
         tag = "국내 미보도" if dom is None else "국내 보도됨"
@@ -64,6 +69,7 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
             lines.append("[해외 원문 (영문 기사 번역)]")
         lines.append(f"{n}. {s.ai['ko']} ({', '.join(s.outlets[:3])} · {tag}){' / ' + s.ai['sum'] if s.ai.get('sum') else ''}")
         refs[n] = fx_ids[id(s)]
+        src[refs[n]] = {"o": s.outlets[0] if s.outlets else "", "t": s.ai["ko"], "u": s.lead.url}
         n += 1
     for group, items in (("국내 모멘텀 재료", mom), ("국내 주요 뉴스", rel), ("국내 언론의 해외 뉴스", world), ("일정 관련 기사", sched)):
         if not items:
@@ -74,8 +80,22 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
             lead = (s.lead_text or s.summary)[:120]
             lines.append(f"{n}. {s.lead.title} ({len(s.outlets)}곳 보도){' — ' + extra if extra else ''}{' / ' + lead if lead else ''}")
             refs[n] = ids[id(s)]
+            a = next((a for a in s.articles if a.via != "구글"), s.lead)   # 언론사 직접 주소 우선
+            src[refs[n]] = {"o": a.outlet, "t": s.lead.title, "u": a.url}
             n += 1
-    return "\n".join(lines), refs
+    return "\n".join(lines), refs, src
+
+
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
+BRIEF_KEEP = 90   # 날짜별 보관 일수
+
+
+def archive_brief(folder: Path, brief: dict) -> None:
+    """data/briefs/날짜.json — 그날 마지막으로 만든 브리핑. 지난 브리핑 페이지(docs/brief/)를 여기서 만듦."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{brief['date']}.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
+    for old in sorted(folder.glob("*.json"))[:-BRIEF_KEEP]:
+        old.unlink()
 
 
 # 한국거래소 휴장일 (주말 제외). 연초에 다음 해 날짜를 추가할 것.
@@ -162,48 +182,89 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     if not want or not key or not config.AI_ENABLED:
         why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
-    items, refs = _items(stories, ids, fx, fx_ids)
+    items, refs, src = _items(stories, ids, fx, fx_ids)
     user = f"{_today_text(now)}시장 숫자: {_quotes_text(quotes)}\n\n{_calendar_text(calendar, now)}뉴스:\n{items}"
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     allowed_md, allowed_m = _dates_in(user)
     for d in (now.date(), next_trading_day(now)):
         allowed_md.add((d.month, d.day)); allowed_m.add(d.month)
     allowed_m |= {m for m, _ in allowed_md}
-    dropped = {"권유 표현": 0, "입력에 없는 날짜": 0}
+    dropped = {"권유 표현": 0, "입력에 없는 날짜": 0, "입력에 없는 숫자": 0, "근거 없음": 0}
+    known_nums = {n.replace(",", "") for n in NUM.findall(user)}
     try:
         text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
     except Exception as e:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
+    def sentences(body: str) -> list[dict]:
+        """한 줄을 문장으로 나눠 각 문장의 근거를 확인. 근거([n] 또는 [시세]) 없는 문장·입력에 없는 숫자·권유 표현은 버림."""
+        out = []
+        for piece in re.split(r"(?<=\])[.。]?\s+(?=\S)|(?<=[다요음함임]\.)\s+(?=\S)", body):
+            nums = [int(x) for x in re.findall(r"\[(\d+)\]", piece)]
+            quote = bool(re.search(r"\[[^\]]*시세[^\]]*\]", piece))
+            t = re.sub(r"\s*\[[^\]]*\]", "", piece).strip()
+            if re.search(r"(?:습니다|입니다|니다|어요|에요|세요)$", t):
+                t += "."   # '[1].'처럼 근거 뒤에 있던 마침표를 문장 끝으로
+            if not t:
+                continue
+            r = [refs[n] for n in nums if n in refs]
+            if BANNED.search(t):
+                dropped["권유 표현"] += 1
+            elif _bad_date(t, allowed_md, allowed_m):
+                dropped["입력에 없는 날짜"] += 1
+            elif any(x.replace(",", "") not in known_nums for x in NUM.findall(t)):
+                dropped["입력에 없는 숫자"] += 1
+            elif not r and not quote:
+                dropped["근거 없음"] += 1
+            else:
+                out.append({"text": t, "refs": r + (["@시세"] if quote else [])})
+        return out
+
     sections, cur = [], None
     for line in text.splitlines():
         line = line.strip()
         if line.startswith("##"):
             cur = {"title": line.lstrip("# ").strip(), "lines": []}
+            if cur["title"] == "고객 질문":
+                cur["qa"] = []
             sections.append(cur)
-        elif line and cur is not None and not line.startswith(("#", "```")):   # '-' 없이 쓴 줄도 받음
-            body = line.lstrip("-•* ").strip()
-            nums = [int(x) for x in re.findall(r"\[(\d+)\]", body)]
-            text = re.sub(r"\s*\[[^\]]*\]", "", body).strip()   # [3], [시장 숫자] 같은 표시 제거
-            if text and cur["title"] == "일정":   # 일정은 공식 일정표로 코드가 직접 보여줌 → AI 문장 안 씀
+            continue
+        if not line or cur is None or line.startswith(("#", "```")) or cur["title"] == "일정":
+            continue   # 일정은 공식 일정표로 코드가 직접 보여줌
+        body = line.lstrip("-•* ").strip()
+        if "qa" in cur:
+            m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
+            if m:
+                q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
+                if BANNED.search(q):
+                    dropped["권유 표현"] += 1
+                    continue
+                cur["qa"].append({"q": q, "a": []})
                 continue
-            if text and BANNED.search(text):
-                dropped["권유 표현"] += 1
-                continue
-            if text and _bad_date(text, allowed_md, allowed_m):
-                dropped["입력에 없는 날짜"] += 1
-                continue
-            if text:
-                cur["lines"].append({"text": text, "refs": [refs[n] for n in nums if n in refs]})
+            m = re.match(r"^(A|답|답변)\s*[:.：]\s*(.+)$", body)
+            if cur["qa"]:
+                cur["qa"][-1]["a"] += sentences(m.group(2) if m else body)
+            continue
+        got = sentences(body)
+        if got:   # 한 줄 = 한 항목 (문장이 여러 개면 근거를 합침)
+            cur["lines"].append({"text": " ".join(g["text"] for g in got),
+                                 "refs": list(dict.fromkeys(r for g in got for r in g["refs"]))})
+    for sec in sections:
+        if "qa" in sec:
+            sec["qa"] = [x for x in sec["qa"] if x["a"]][:3]
+            sec["lines"] = [{"text": x["q"], "refs": []} for x in sec["qa"]]   # 빈 섹션 판정용
     if not sections:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "형식 이상 — 이전 브리핑 유지"), False
     sections = [sec for sec in sections if sec["lines"]]
     nd = next_trading_day(now)
+    used_ids = {r for sec in sections for l in sec["lines"] + [a for x in sec.get("qa", []) for a in x["a"]] for r in l["refs"]}
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
-             "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": dropped}
+             "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": dropped,
+             "src": {k: v for k, v in src.items() if k in used_ids}}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
+    archive_brief(path.parent / "briefs", brief)
     cut = " · ".join(f"{k} {v}문장 제외" for k, v in dropped.items() if v)
     return brief, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 1, f"{now:%H:%M} 생성" + (f" · {cut}" if cut else "")), True
 
@@ -232,7 +293,11 @@ def notify(sent_path: Path, brief: dict | None, brief_new: bool, stories: list[S
             parts = [f"📰 아침 브리핑 {brief['date'][5:].replace('-', '/')} {brief['at']}"]
             for sec in brief["sections"]:
                 parts.append(f"\n■ {sec['title']}")
-                parts += [f"- {l['text']}" for l in sec["lines"]]
+                if "qa" in sec:
+                    for x in sec["qa"]:
+                        parts += [f"Q. {x['q']}", "A. " + " ".join(a["text"] for a in x["a"])]
+                else:
+                    parts += [f"- {l['text']}" for l in sec["lines"]]
             parts.append(f"\n{site}")
             _send(token, chat, "\n".join(parts))
             n += 1

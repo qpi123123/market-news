@@ -420,9 +420,42 @@ def render_calendar(calendar: list, now: datetime) -> str:
             f'<ul class="b-cal">{"".join(items)}</ul></div>')
 
 
+def ref_chip(r: str, valid: dict, src: dict) -> str:
+    """브리핑 문장의 출처 표시: 언론사 이름 (문장에 붙어 '…가능성 근거'처럼 읽히지 않게).
+    지금 목록에 있는 기사 → 누르면 패널, 지난 기사 → 원문 링크, '@시세' → 시장 지표 열기."""
+    if r == "@시세":
+        return ' <button class="ref src" type="button" data-mk="1" title="시장 지표(지연 시세) 근거">시세</button>'
+    if r in valid:
+        return (f' <button class="ref src" type="button" data-ref="{escape(r)}" title="근거 기사: {escape(valid[r]["title"])}">'
+                f'{escape(valid[r]["outlet"])}</button>')
+    info = src.get(r)
+    link = safe_url(info["u"]) if info else ""
+    if link:
+        return (f' <a class="ref src" href="{escape(link)}" target="_blank" rel="noopener" title="근거 기사: {escape(info["t"])}">'
+                f'{escape(info["o"] or "원문")}</a>')
+    return ""
+
+
+def render_qa(sec: dict | None, chips) -> str:
+    """고객 질문과 답변 예시 (PB 연습용)."""
+    if not sec or not sec.get("qa"):
+        return ""
+    def answer(sents):
+        # 이어지는 문장이 같은 기사를 근거로 하면 출처 표시는 마지막 문장 뒤에 한 번만
+        out = []
+        for i, a in enumerate(sents):
+            nxt = sents[i + 1]["refs"] if i + 1 < len(sents) else None
+            out.append(escape(a["text"]) + ("" if nxt == a["refs"] else chips(a["refs"])))
+        return " ".join(out)
+    items = "".join('<div class="qa"><p class="qa-q">' + escape(x["q"]) + '</p><p class="qa-a">' + answer(x["a"]) + "</p></div>"
+                    for x in sec["qa"])
+    return ('<div class="b-sec b-qa"><h3>고객 질문 <small>예상 질문과 답변 예시 · 수집 기사·시세만 근거 · 투자 권유 아님</small></h3>'
+            + items + '</div>')
+
+
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
-                 valid: dict | None = None, calendar: list | None = None) -> str:
+                 valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None) -> str:
     """증권사 모닝 브리핑 구성: 결론 → 숫자판 → 업종 시그널 → 간밤 해외 → 국내 체크포인트 → 오늘의 재료 → 공시 → 일정 → 리스크.
     mom: [(id, 제목, 종목, 촉매, 등락률)], fx_hot: [(id, 번역 제목, 국내 대비 표시)]."""
     quotes = quotes or []
@@ -430,15 +463,13 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     when = f'{now.month}/{now.day} {"월화수목금토일"[now.weekday()]}'
     sections = {sec["title"]: sec["lines"] for sec in (brief or {}).get("sections", [])}
 
+    src = (brief or {}).get("src", {})
+
+    def chips(refs):
+        return "".join(ref_chip(r, valid, src) for r in refs[:2])
+
     def lines_html(lines):
-        out = []
-        for l in lines:
-            # 출처 표시: 문장에 붙어 '…가능성 근거'처럼 읽히지 않게, 근거 기사의 언론사 이름으로
-            refs = "".join(f' <button class="ref src" type="button" data-ref="{escape(r)}" title="근거 기사: {escape(valid[r]["title"])}"'
-                           f' aria-label="근거 기사 {escape(valid[r]["outlet"])}">{escape(valid[r]["outlet"])}</button>'
-                           for r in l["refs"][:2] if r in valid)
-            out.append(f'<li>{escape(l["text"])}{refs}</li>')
-        return "".join(out)
+        return "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in lines)
 
     def ai_sec(title, sub="", show=None):
         lines = sections.get(title)
@@ -456,12 +487,21 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     nxt = (brief or {}).get("next")
     nxt_txt = f'{int(nxt[5:7])}/{int(nxt[8:10])}' if nxt else ""
     title = "주말 정리" if off else "모닝 브리핑"
-    head = f'<div class="b-head"><h2>{title} <span>{when}</span></h2><p>{meta}</p></div>'
+    past = "".join(f'<option value="brief/{d}.html">{int(d[5:7])}/{int(d[8:10])} ({"월화수목금토일"[datetime.fromisoformat(d).weekday()]})</option>'
+                   for d in (past_dates or [])[::-1])
+    pick = ('<select class="b-past" aria-label="지난 브리핑 보기" onchange="if(this.value)location.href=this.value">'
+            f'<option value="">지난 브리핑</option>{past}</select>') if past else ""
+    head = f'<div class="b-head"><h2>{title} <span>{when}</span></h2><p>{meta}</p>{pick}</div>'
 
-    concl = sections.get("한 줄 결론")
+    summ = sections.get("오늘 시장 3줄 요약")
+    concl = sections.get("한 줄 결론")   # 예전 형식
     concl_html = ""
-    if concl:
+    if summ:
+        concl_html = ('<div class="b-concl"><small>오늘 시장 3줄 요약</small><ol class="b-three">'
+                      + "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in summ[:3]) + "</ol></div>")
+    elif concl:
         concl_html = f'<div class="b-concl"><small>한 줄 결론</small><p>{escape(concl[0]["text"])}</p></div>'
+    qa_html = render_qa(next((x for x in (brief or {}).get("sections", []) if "qa" in x), None), chips)
 
     board = render_brief_board(quotes)
     board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>직전 종가 대비 · 지연 시세</small></h3>{board}</div>' if board else ""
@@ -500,14 +540,14 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 
     empty = "" if brief else ('<p class="fl-note">AI 문장(결론·간밤 해외·체크포인트·리스크)은 아직 없음 — '
                               'Groq 키가 있으면 아침 전체 수집 때 만들어짐.</p>')
-    body = (head + concl_html + board_html + render_sector_signals(quotes) + us_html
+    body = (head + concl_html + qa_html + board_html + render_sector_signals(quotes) + us_html
             + ai_sec("오늘 국내 체크포인트", f"{nxt_txt} 장 기준" if off and nxt_txt else "",
                      show="다음 거래일 체크포인트" if off else None) + mom_html + disc_html
             + render_calendar(calendar or [], now)
             + ai_sec("리스크") + empty)
     # 예전 형식(v1) 브리핑 섹션도 보여줌
     for title in sections:
-        if title not in ("한 줄 결론", "간밤 해외", "오늘 국내 체크포인트", "일정", "리스크"):   # 예전 AI '일정'은 안 보임
+        if title not in ("한 줄 결론", "오늘 시장 3줄 요약", "고객 질문", "간밤 해외", "오늘 국내 체크포인트", "일정", "리스크"):   # 예전 AI '일정'은 안 보임
             body += ai_sec(title)
     return f'<section id="brief" class="brief" hidden>{body}</section>'
 
@@ -561,6 +601,39 @@ def render_pb(pb: list | None, now: datetime, valid: set) -> str:
             '설명 문장의 <b>AI</b>는 권유 표현·근거에 없는 숫자 검사를 통과한 AI 문장, <b>규칙</b>은 규칙으로 만든 문장</p>')
     return (f'<section id="pb" class="pb" hidden>{head}<div class="pb-pick" role="tablist" aria-label="고객 선택">{"".join(pick)}</div>'
             f'{"".join(bodies)}{note}</section>')
+
+
+def render_brief_page(brief: dict) -> str:
+    """docs/brief/날짜.html — 그날 AI 브리핑 (3줄 요약·질문 답변·해외·체크포인트·리스크, 근거는 원문 링크).
+    시세판·공시·일정은 그때 화면 기준이라 빠짐."""
+    d = datetime.fromisoformat(brief["date"])
+    sections = {sec["title"]: sec for sec in brief.get("sections", [])}
+    src = brief.get("src", {})
+
+    def chips(refs):
+        return "".join(ref_chip(r, {}, src) for r in refs[:2])
+
+    def sec(title, show=None):
+        x = sections.get(title)
+        if not x or not x["lines"]:
+            return ""
+        return (f'<div class="b-sec"><h3>{escape(show or title)}</h3><ul>'
+                + "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in x["lines"]) + "</ul></div>")
+    summ = sections.get("오늘 시장 3줄 요약") or sections.get("한 줄 결론")
+    top = ""
+    if summ:
+        top = ('<div class="b-concl"><small>' + escape(summ["title"]) + '</small><ol class="b-three">'
+               + "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in summ["lines"][:3]) + "</ol></div>")
+    body = (f'<p class="b-back"><a href="../index.html">← 오늘 화면</a></p>'
+            f'<div class="b-head"><h2>{"주말 정리" if brief.get("off") else "모닝 브리핑"} <span>{d.month}/{d.day} {"월화수목금토일"[d.weekday()]}</span></h2>'
+            f'<p>AI 작성 {brief.get("at", "")} · 수집한 기사·시세만 근거 · 투자 권유 아님 · 지난 브리핑 보관본</p></div>'
+            + top + render_qa(next((x for x in brief.get("sections", []) if "qa" in x), None), chips)
+            + sec("간밤 해외", "지난 미국장·해외" if brief.get("off") else None)
+            + sec("오늘 국내 체크포인트", "다음 거래일 체크포인트" if brief.get("off") else None) + sec("리스크"))
+    return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="color-scheme" content="light"><link rel="icon" href="../icon.svg" type="image/svg+xml">'
+            f'<title>브리핑 · {d.month}/{d.day}</title><style>{CSS}</style></head>'
+            f'<body class="brief-page"><main><section class="brief">{body}</section></main></body></html>')
 
 
 def render_perf(perf: dict | None) -> str:
@@ -806,7 +879,8 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                      key=lambda f: -f.score)
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
-    brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, panel, extras.get("calendar"))
+    brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, panel, extras.get("calendar"),
+                              extras.get("brief_dates"))
     # 기사 상세(패널) 데이터는 페이지에 넣지 않고 docs/detail.json으로 따로 씀 → 첫 화면 용량 절반 이하
     global LAST_DETAIL
     LAST_DETAIL = json.dumps(panel, ensure_ascii=False, separators=(",", ":"))
@@ -1780,6 +1854,18 @@ body[data-scope="mom"] .mscore{background:rgba(29,29,31,calc(.06 + var(--h) * .2
 .ref.src::before{content:"↗ ";opacity:.7}
 .p-chk{display:inline-block;font-size:11px;font-weight:600;color:#8a5a00;background:#fff3d6;border-radius:5px;padding:0 6px;vertical-align:1px;white-space:nowrap}
 .p-score{margin:-6px 0 14px;font-size:12px;color:var(--faint);line-height:1.6;font-variant-numeric:tabular-nums}
+/* 브리핑: 3줄 요약·고객 질문·지난 브리핑 */
+.b-three{margin:6px 0 0;padding-left:20px}
+.b-three li{font-size:15.5px;font-weight:600;line-height:1.65;color:var(--ink);margin:2px 0}
+.b-qa .qa{padding:10px 0;background-image:linear-gradient(var(--line),var(--line));background-size:100% 1px;background-repeat:no-repeat}
+.b-qa .qa:first-of-type{background-image:none;padding-top:2px}
+.qa-q{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.qa-q::before{content:"Q ";color:var(--faint);font-weight:700}
+.qa-a{margin:0;font-size:14px;line-height:1.7;color:var(--ink2)}
+.b-head .b-past{margin-left:auto;font:inherit;font-size:12.5px;color:var(--ink2);background:var(--fill);border:0;border-radius:9px;padding:5px 10px;cursor:pointer}
+a.ref.src{text-decoration:none;display:inline-block}
+.brief-page main{max-width:980px;margin:0 auto}
+.b-back{margin:0 0 8px;font-size:13px}.b-back a{color:var(--ink2);text-decoration:none}
 /* 종목 칩 기준일 ('12/4 종가') */
 .skd{font-size:10.5px;font-weight:500;color:var(--faint);letter-spacing:0}
 .meta{grid-template-columns:196px 64px 34px}
@@ -1919,6 +2005,8 @@ JS = r"""
       document.body.append(a); a.click(); a.remove();
     }
     const ref = e.target.closest('.ref');
+    if (ref && ref.dataset.mk) { setMarket(true); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (ref && ref.tagName === 'A') return;
     if (ref) {
       const it = items.find(x => x.dataset.id === ref.dataset.ref);
       if (it) openPanel(it); else toast('해당 기사는 지금 목록에 없음');

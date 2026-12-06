@@ -162,12 +162,25 @@ def main() -> None:
         theme_log = update_theme_log(themes_path, now, stories)
         save_snapshot(ROOT / "data" / "archive", now, stories)
     archive_dates = build_archive_pages(ROOT / "data" / "archive", ROOT / "docs" / "archive")
+    # 지난 브리핑: data/briefs/날짜.json → docs/brief/날짜.html (오늘 것은 브리핑 탭에 있으니 목록에서 뺌)
+    import render as _r
+    from briefing import archive_brief
+    if brief and not (data / "briefs" / f"{brief['date']}.json").exists():
+        archive_brief(data / "briefs", brief)   # 보관 기능 이전에 만든 오늘 브리핑도 넣어 둠
+    brief_dir = ROOT / "docs" / "brief"
+    brief_dir.mkdir(parents=True, exist_ok=True)
+    brief_dates = []
+    for f in sorted((data / "briefs").glob("*.json")):
+        b = json.loads(f.read_text(encoding="utf-8"))
+        (brief_dir / f"{f.stem}.html").write_text(_r.render_brief_page(b), encoding="utf-8")
+        if not brief or f.stem != brief["date"]:
+            brief_dates.append(f.stem)
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories,
                        extras={"calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view})
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "brief_dates": brief_dates})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
