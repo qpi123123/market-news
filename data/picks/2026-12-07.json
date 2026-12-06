@@ -1,6 +1,6 @@
 {
 "date": "2026-12-07",
-"saved": "12-06 11:39",
+"saved": "12-06 15:00",
 "picks": [
 {
 "title": "삼성전자, 美 데이터센터 냉각업체 인수 막바지 협상… 역대 최대 ‘빅딜’",
@@ -31,6 +31,20 @@
 "priced": false
 },
 {
+"title": "지아이이노베이션, 호주 항노화 임상 설계 변경…대상자 2배 확대",
+"name": "지아이이노베이션",
+"code": "358570",
+"market": "코스닥",
+"mom": 12.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-06T14:24+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "[임상 업데이트] 올릭스, 탈모치료제 2a상 첫 환자 투여 완료",
 "name": "올릭스",
 "code": "226950",
@@ -45,6 +59,20 @@
 "priced": false
 },
 {
+"title": "\"일주일 새 65% 폭등\"…SK하닉 레버리지 ETF 수익률 싹쓸이[펀드와치]",
+"name": "SK하이닉스",
+"code": "000660",
+"market": "유가",
+"mom": 11.0,
+"catalysts": [
+"자사주 매입"
+],
+"first": "2026-12-06T08:51+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "HD현대, 릴레이 가스운반선 수주",
 "name": "HD현대",
 "code": "267250",
@@ -54,20 +82,6 @@
 "수주"
 ],
 "first": "2026-12-05T15:00+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까",
-"name": "SK하이닉스",
-"code": "000660",
-"market": "유가",
-"mom": 10.0,
-"catalysts": [
-"자사주 매입"
-],
-"first": "2026-12-06T08:55+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "open",
 "priced": false
@@ -110,6 +124,20 @@
 "출시"
 ],
 "first": "2026-12-06T06:00+09:00",
+"entry_day": "2026-12-07",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "한화시스템, SAR 군집 위성 개발 사업 수주",
+"name": "한화시스템",
+"code": "272210",
+"market": "유가",
+"mom": 6.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-06T12:58+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "open",
 "priced": false
