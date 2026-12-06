@@ -199,6 +199,16 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
     except Exception as e:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
+    WORD = re.compile(r"[가-힣A-Za-z]{2,}")
+    STOP = {"관련", "전망", "시장", "투자", "확대", "지속", "가능성", "우려", "영향", "기대", "발표", "이후", "있습니다", "됩니다"}
+    titles = {rid: {w for w in WORD.findall(info.get("t", "")) if w not in STOP} for rid, info in src.items()}
+
+    def match_ref(t: str) -> list[str]:
+        """근거 번호를 빠뜨린 문장 → 제목 단어가 2개 이상 겹치는 기사 하나 (AI가 뉴스 내용에 [시세]를 단 경우 대비)."""
+        words = {w for w in WORD.findall(t) if w not in STOP}
+        best = max(((len(words & ws), rid) for rid, ws in titles.items()), default=(0, None))
+        return [best[1]] if best[0] >= 2 else []
+
     def sentences(body: str) -> list[dict]:
         """한 줄을 문장으로 나눠 근거 확인. 같은 줄에서 근거 번호를 끝에 한 번만 단 경우 앞 문장도 그 근거로 봄.
         버리는 문장: 줄 전체에 근거 없음 · [시세]인데 시세 숫자가 없음 · 입력에 없는 숫자·날짜 · 권유 표현."""
@@ -219,8 +229,10 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         out = []
         for t, r, quote in parts:
             t_nums = [x.replace(",", "") for x in NUM.findall(t)]
-            if quote and not r and not any(x in quote_nums for x in t_nums):
-                quote = False   # 시세 숫자 없이 [시세]만 단 문장은 근거 없음으로
+            if not r:
+                r = match_ref(t)
+            if quote and not any(x in quote_nums for x in t_nums):
+                quote = False   # 시세 숫자 없이 [시세]만 단 문장은 기사 근거가 있어야 남김
             if BANNED.search(t):
                 dropped["권유 표현"] += 1
             elif _bad_date(t, allowed_md, allowed_m):
