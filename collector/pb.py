@@ -30,7 +30,7 @@ MAX_ITEMS = 8          # 고객당 최대 항목
 MAX_FACTOR = 3         # 그중 변수(금리·환율…) 기사
 MAX_THEME = 3          # 그중 업종 기사
 CACHE_DAYS = 3
-CACHE_V = "v3"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
+CACHE_V = "v4"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
 
 # 변수 → (제목에서 찾을 말, 이름, 오를 때 말, 내릴 때 말, 오름 단어, 내림 단어)
 FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
@@ -52,7 +52,9 @@ FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
                 "미국 반도체 강세", "미국 반도체 약세",
                 re.compile(r"급등|상승|호실적|사상\s*최대|강세|서프라이즈|신고가"),
                 re.compile(r"급락|하락|부진|우려|약세|쇼크|연기|약점|폭락|논란")),
-    "주주환원": (re.compile(r"배당|자사주|밸류업|주주환원"), "주주환원", "주주환원 확대", "주주환원 축소",
+    # 다른 회사의 배당·자사주 기사는 고객 종목과 무관 → 제도·정책 기사만
+    "주주환원": (re.compile(r"밸류업|배당소득|분리과세|상법\s*개정|주주환원\s*(?:정책|제도|세제|촉진)|자사주\s*(?:의무\s*)?소각\s*(?:의무|법)"),
+              "주주환원 제도", "주주환원 제도 강화", "주주환원 제도 후퇴",
               re.compile(r"확대|도입|상향|소각|증액|역대|강화|늘"), re.compile(r"축소|중단|삭감|줄")),
     "지정학": (re.compile(r"우크라이나|러시아|중동|이스라엘|이란|북한|미사일|휴전|종전|나토|NATO|호르무즈"), "분쟁·안보",
             "안보 긴장 고조", "안보 긴장 완화",
@@ -62,7 +64,7 @@ FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
 # 직접 기사: 제목 단어 → (무슨 일, 부호). 위에서부터 먼저 맞는 것. 부호 0 = 기대와 부담 공존(±)
 DIRECT_RULES: list[tuple[re.Pattern, str, int]] = [
     (re.compile(r"철회|취소|무산|중단|보류"), "계획 철회·중단", -1),
-    (re.compile(r"적자|급락|하한가|신저가|부진|쇼크|하향|감소"), "실적·주가 부진", -1),
+    (re.compile(r"적자|급락|하한가|신저가|부진|쇼크|하향|감소|털썩|추락|하락세|곤두박질|폭락"), "실적·주가 부진", -1),
     (re.compile(r"소송|제재|과징금|조사|압수수색|해킹|유출|리콜|사고|화재"), "사건·규제", -1),
     (re.compile(r"인수|합병|M&A|빅딜"), "인수·합병", 0),
     (re.compile(r"증설|공장|착공|설비\s*투자|대규모\s*투자"), "설비 투자", 0),
@@ -110,13 +112,17 @@ def factor_dir(fk: str, title: str) -> int:
     return 1 if up and not down else -1 if down and not up else 0
 
 
+TAG = re.compile(r"\[[^\]]*\]?")   # [ET특징주] [급등주 분석] 같은 말머리 (잘린 것 포함)
+
+
 def direct_dir(title: str) -> tuple[str, int] | None:
-    return next(((what, sign) for pat, what, sign in DIRECT_RULES if pat.search(title)), None)
+    t = TAG.sub(" ", title)
+    return next(((what, sign) for pat, what, sign in DIRECT_RULES if pat.search(t)), None)
 
 
 def theme_dir(title: str, theme: str) -> int:
     """업종 이름이 들어 있는 구절에서만 방향을 봄 ('반도체·선박 호조, 자동차는 감소' → 반도체 +)."""
-    clause = next((c for c in re.split(r"[,…]|\.\.\.|\s-\s", title) if theme in c), "")
+    clause = next((c for c in re.split(r"[,…]|\.\.\.|\s-\s", TAG.sub(" ", title)) if theme in c), "")
     up, down = THEME_UP.search(clause), THEME_DOWN.search(clause)
     return 1 if up and not down else -1 if down and not up else 0
 
@@ -158,6 +164,7 @@ def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict
         if hs:
             th = next(t for t in s.themes if any(t in h.get("themes", []) for h in hs))
             d = theme_dir(title, th)
+            hs = [h for h in hs if th in h.get("themes", [])]
             if d:
                 found[sid] = {"kind": "theme", "s": s, "key": ("theme", th, d),
                               "what": f"{th} 업종 {'호재' if d > 0 else '악재'}",
@@ -225,24 +232,27 @@ def _fallback(it: dict) -> str:
     return f"{_ro(it['what'])}, 보유하신 " + ", ".join(parts) + "."
 
 
-def _ok(sentence: str, source: str) -> bool:
+def _ok(sentence: str, source: str, names: list[str] | None = None) -> bool:
     """권유 표현 없음 · 방향 단어 있음 · '지켜보겠습니다'로만 끝나지 않음 · 숫자는 입력에 있는 것만 · 길이 적당."""
     if not sentence or len(sentence) > 150 or BANNED.search(sentence):
         return False
     if not DIR_WORDS.search(sentence) or EMPTY_END.search(sentence):
+        return False
+    if names and not any(n in sentence for n in names):   # 고객 종목과 연결 안 된 일반론
         return False
     src = set(NUM.findall(source))
     return all(n in src for n in NUM.findall(sentence))
 
 
 def _ask(client: dict, items: list[dict]) -> dict[int, str]:
-    lines, src = [], {}
+    lines, src, names = [], {}, {}
     for i, it in enumerate(items, 1):
         s = it["s"]
         lead = (s.lead_text or s.summary or "")[:220]
         eff = _effect_text(it["effects"])
         lines.append(f"{i}. 제목: {head_article(s).title}\n   기사 앞부분: {lead}\n   무슨 일: {it['what']}\n   고객 종목 영향: {eff}")
         src[i] = f"{head_article(s).title} {lead} {eff}"
+        names[i] = [h["name"] for h, _, _ in it["effects"]]
     user = (f"고객 유형: {client['type']} ({client['profile']})\n\n" + "\n".join(lines)
             + f"\n\n위 {len(items)}개 항목 각각에 대해 고객에게 할 말 한 문장을 써라.")
     text = groq.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
@@ -252,7 +262,7 @@ def _ask(client: dict, items: list[dict]) -> dict[int, str]:
         m = re.match(r"^\s*(\d+)[.)]\s*(.+)$", line)
         if m:
             n, sent = int(m.group(1)), m.group(2).strip().strip('"“”')
-            if n in src and _ok(sent, src[n]):
+            if n in src and _ok(sent, src[n], names[n]):
                 out[n] = sent
     return out
 

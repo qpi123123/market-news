@@ -145,9 +145,25 @@ class PbDirection(unittest.TestCase):
         self.assertEqual(pb.theme_dir("삼성전자, 10조원 넘는 '역대 최대 빅딜' 눈앞…이번엔 '열' 잡는 기업", "반도체"), 0)
         self.assertEqual(pb.theme_dir("\"반등장서 뭘 살까\"…증권가가 다시 본 셀트리온·삼성SDS", "바이오"), 0)
 
+    def test_tag_not_direction(self):
+        self.assertEqual(pb.direct_dir("100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 분석]")[1], -1)
+
+    def test_other_company_payout_not_factor(self):
+        c = {"id": "t", "holdings": [{"name": "KB금융", "code": "105560", "themes": [], "factors": {"주주환원": [1, "배당"]}}]}
+        s = story("삼성重은 자사주 소각, 현대重은 배당… 조선 3사 주주 환원 방식 다른 이유")
+        self.assertEqual(pb._match(c, [s], {id(s): "s0"}), [])
+
+    def test_theme_only_that_theme(self):
+        c = {"id": "t", "holdings": [{"name": "삼성전자", "code": "005930", "themes": ["반도체"], "factors": {}},
+                                     {"name": "현대차", "code": "005380", "themes": ["자동차"], "factors": {}}]}
+        s = story("내년 수출 1조 4000억 달러 전망…반도체·선박 호조, 자동차는 감소"); s.themes = ["반도체", "자동차"]
+        got = pb._match(c, [s], {id(s): "s0"})
+        self.assertEqual([h["name"] for h, _, _ in got[0]["effects"]], ["삼성전자"])
+
     def test_ai_sentence_needs_direction(self):
         self.assertFalse(pb._ok("금리 관련 소식이라 흐름을 지켜보겠습니다.", ""))
-        self.assertTrue(pb._ok("금리가 오르면 예대마진이 커져 KB금융에는 유리할 수 있습니다.", ""))
+        self.assertTrue(pb._ok("금리가 오르면 예대마진이 커져 KB금융에는 유리할 수 있습니다.", "", ["KB금융"]))
+        self.assertFalse(pb._ok("AI 투자가 늘어난다는 전망입니다.", "", ["SK하이닉스"]))
 
 
 class PicksControl(unittest.TestCase):
