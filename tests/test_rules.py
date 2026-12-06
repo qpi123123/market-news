@@ -160,6 +160,17 @@ class PbDirection(unittest.TestCase):
         got = pb._match(c, [s], {id(s): "s0"})
         self.assertEqual([h["name"] for h, _, _ in got[0]["effects"]], ["삼성전자"])
 
+    def test_shifted_ai_sentence_rejected(self):
+        """AI가 번호를 밀려 써서 환율 기사에 반도체 문장이 붙던 문제."""
+        c = {"id": "t", "holdings": [{"name": "SK하이닉스", "code": "000660", "themes": ["반도체"],
+                                       "factors": {"환율": [1, "달러 매출"], "미국 반도체": [1, "수요 전망"]}}]}
+        s = story("환율 하락에 복잡해진 투자 셈법…\"환차익보다 실적·환위험 따져야\"")
+        it = pb._match(c, [s], {id(s): "s0"})[0]
+        self.assertFalse(pb._matches_item("미국 반도체 약세로 메모리 수요 전망이 위축되면서 SK하이닉스에 불리합니다.", it))
+        self.assertFalse(pb._matches_item("미국 반도체 약세로 인해 메모리 수요 전망과 투자 심리가 위축되면서 SK하이닉스에 불리합니다.", it))
+        self.assertTrue(pb._matches_item("환율 하락으로 달러 매출의 원화 환산액이 줄어 SK하이닉스에 불리합니다.", it))
+        self.assertFalse(pb._matches_item("환율 하락은 SK하이닉스에 유리합니다.", it))   # 칩은 −인데 문장은 +
+
     def test_ai_sentence_needs_direction(self):
         self.assertFalse(pb._ok("금리 관련 소식이라 흐름을 지켜보겠습니다.", ""))
         self.assertTrue(pb._ok("금리가 오르면 예대마진이 커져 KB금융에는 유리할 수 있습니다.", "", ["KB금융"]))

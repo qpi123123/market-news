@@ -30,7 +30,7 @@ MAX_ITEMS = 8          # 고객당 최대 항목
 MAX_FACTOR = 3         # 그중 변수(금리·환율…) 기사
 MAX_THEME = 3          # 그중 업종 기사
 CACHE_DAYS = 3
-CACHE_V = "v4"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
+CACHE_V = "v5"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
 
 # 변수 → (제목에서 찾을 말, 이름, 오를 때 말, 내릴 때 말, 오름 단어, 내림 단어)
 FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
@@ -92,6 +92,10 @@ SYSTEM = """너는 증권사 PB(프라이빗 뱅커)의 보조다. 가상의 고
 
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 DIR_WORDS = re.compile(r"유리|긍정|도움|호재|부담|불리|부정|악재|늘|줄|개선|악화|높아|낮아|커|작아|기대")
+POS_W = re.compile(r"유리|긍정|도움|호재|개선|늘어|늘려|높여|커지|기대")
+NEG_W = re.compile(r"불리|부정|부담|악재|악화|줄어|줄여|낮춰|위축|떨어")
+WORD = re.compile(r"[가-힣A-Za-z]{2,}")
+STOPW = {"투자", "전망", "시장", "주가", "관련", "기대", "우려", "증시", "실적", "업종", "소식", "신호", "보유", "고객", "분위기", "내년", "올해"}
 EMPTY_END = re.compile(r"(?:지켜보|확인하|살펴보|점검하)겠습니다\.?$")
 
 
@@ -232,6 +236,20 @@ def _fallback(it: dict) -> str:
     return f"{_ro(it['what'])}, 보유하신 " + ", ".join(parts) + "."
 
 
+def _matches_item(sentence: str, it: dict) -> bool:
+    """AI가 번호를 밀려 쓴 경우 대비: ① 그 항목 제목·'무슨 일'과 단어가 하나 이상 겹치고 ② 방향이 칩과 같아야 함."""
+    names = {h["name"] for h, _, _ in it["effects"]}
+    words = {w for w in WORD.findall(head_article(it["s"]).title + " " + it["what"]) if w not in names and w[:2] not in STOPW}
+    if not any(w[:2] in sentence for w in words):
+        return False
+    signs = {sg for _, sg, _ in it["effects"]}
+    if signs == {1}:
+        return bool(POS_W.search(sentence)) and not (NEG_W.search(sentence) and not POS_W.search(sentence))
+    if signs == {-1}:
+        return bool(NEG_W.search(sentence))
+    return True
+
+
 def _ok(sentence: str, source: str, names: list[str] | None = None) -> bool:
     """권유 표현 없음 · 방향 단어 있음 · '지켜보겠습니다'로만 끝나지 않음 · 숫자는 입력에 있는 것만 · 길이 적당."""
     if not sentence or len(sentence) > 150 or BANNED.search(sentence):
@@ -262,7 +280,7 @@ def _ask(client: dict, items: list[dict]) -> dict[int, str]:
         m = re.match(r"^\s*(\d+)[.)]\s*(.+)$", line)
         if m:
             n, sent = int(m.group(1)), m.group(2).strip().strip('"“”')
-            if n in src and _ok(sent, src[n], names[n]):
+            if n in src and _ok(sent, src[n], names[n]) and _matches_item(sent, items[n - 1]):
                 out[n] = sent
     return out
 
