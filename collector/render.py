@@ -114,7 +114,7 @@ def render_market(quotes: list[Quote], now: datetime) -> str:
         cards.append(f'<div class="mcard"><h3>{escape(group)}</h3>{"".join(rows)}</div>')
     cards.insert(1, render_flow_link())   # '국내' 지수 바로 다음
     return (f'<section id="market" hidden><div class="mgrid">{"".join(cards)}</div>'
-            f'<p class="note">등락은 직전 거래일 종가 대비 · 오른쪽은 기준일(오늘이면 KST 시각) · '
+            f'<p class="note">등락은 직전 거래일 종가 대비 (비트코인은 24시간 전 대비) · 오른쪽은 기준일(오늘이면 KST 시각) · '
             f'흐린 값은 오래된 값 · 출처: Yahoo Finance(시세), 한국은행 ECOS(국고채, 일별), 두바이유는 무료 API 없음</p></section>')
 
 

@@ -190,5 +190,16 @@ class PicksControl(unittest.TestCase):
         self.assertNotIn("000001", [x["code"] for x in a])                 # 모멘텀 종목은 빠짐
 
 
+class Crypto24h(unittest.TestCase):
+    """비트코인: UTC 자정 대비 +1.6%로 '우호'가 뜨던 문제 → 24시간 전 대비."""
+
+    def test_pct_24h(self):
+        import sources
+        now = 1_800_000_000
+        ts = [now - 86400 - 1800, now - 86400 + 1800, now - 3600]
+        self.assertAlmostEqual(sources.pct_24h(ts, [45000, 45100, 43000], now, 43800), (43800 / 45000 - 1) * 100, places=3)
+        self.assertIsNone(sources.pct_24h([now - 3600], [43000], now, 43800))   # 24시간 전 값 없음
+
+
 if __name__ == "__main__":
     unittest.main()

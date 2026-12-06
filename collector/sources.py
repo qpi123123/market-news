@@ -348,6 +348,20 @@ def fetch_ecos(q: Quote, code: str) -> Quote:
     return q
 
 
+ALWAYS_OPEN = {"BTC-USD"}   # 24시간 거래 → '직전 종가'(UTC 자정 = 한국 09:00) 대신 24시간 전 대비
+
+
+def pct_24h(timestamps: list[int], closes: list, now_ts: int, price: float) -> float | None:
+    """시간봉에서 24시간 전에 가장 가까운 가격 대비 등락률(%)."""
+    pts = [(t, c) for t, c in zip(timestamps, closes) if c]
+    if not pts:
+        return None
+    t0, c0 = min(pts, key=lambda tc: abs(tc[0] - (now_ts - 86400)))
+    if abs(t0 - (now_ts - 86400)) > 2 * 3600:   # 24시간 전 값이 없음
+        return None
+    return (price - c0) / c0 * 100
+
+
 def fetch_quote(group: str, name: str, symbol: str | None, scale: float, unit: str) -> Quote:
     q = Quote(group=group, name=name, unit=unit)
     if symbol is None:
@@ -377,6 +391,13 @@ def fetch_quote(group: str, name: str, symbol: str | None, scale: float, unit: s
         if prev:
             q.change = (price - prev) * scale
             q.pct = (price - prev) / prev * 100
+        if symbol in ALWAYS_OPEN:   # 24시간 전 대비로 덮어씀
+            h = json.loads(http_get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=2d&interval=1h"))["chart"]["result"][0]
+            p24 = pct_24h(h.get("timestamp", []), h["indicators"]["quote"][0]["close"], meta["regularMarketTime"], price)
+            if p24 is not None:
+                q.pct = p24
+                q.change = price * scale * p24 / (100 + p24)
+                q.flags.append("24h")
         if datetime.now(KST) - as_of > timedelta(days=4):
             q.flags.append("stale")
     except Exception as e:
