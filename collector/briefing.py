@@ -23,7 +23,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 6   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 7   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -221,9 +221,11 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 t += "."   # '[1].'처럼 근거 뒤에 있던 마침표를 문장 끝으로
             if t:
                 parts.append([t, [refs[n] for n in nums if n in refs], quote])
-        for i, part in enumerate(parts):   # 근거 없는 문장 → 같은 줄 뒤(없으면 앞) 문장의 근거
+        for i, part in enumerate(parts):   # 근거 없는 문장 → 기사 제목 대조, 안 되면 같은 줄 앞(없으면 뒤) 문장의 근거
             if not part[1] and not part[2]:
-                donor = next((q for q in parts[i + 1:] if q[1] or q[2]), None) or next((q for q in parts[:i][::-1] if q[1] or q[2]), None)
+                part[1] = match_ref(part[0])
+            if not part[1] and not part[2]:
+                donor = next((q for q in parts[:i][::-1] if q[1] or q[2]), None) or next((q for q in parts[i + 1:] if q[1] or q[2]), None)
                 if donor:
                     part[1], part[2] = donor[1], donor[2]
         out = []
