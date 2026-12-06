@@ -161,7 +161,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     key = os.environ.get("GROQ_API_KEY", "") or os.environ.get("GEMINI_API_KEY", "")
     if not want or not key or not config.AI_ENABLED:
         why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
-        return saved, SourceStatus("AI 아침 브리핑 (Groq)", True, 0, why), False
+        return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
     items, refs = _items(stories, ids, fx, fx_ids)
     user = f"{_today_text(now)}시장 숫자: {_quotes_text(quotes)}\n\n{_calendar_text(calendar, now)}뉴스:\n{items}"
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
@@ -173,9 +173,9 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     try:
         text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
-        return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
+        return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "모든 모델 사용량 한도 초과 — 이전 브리핑 유지"), False
     except Exception as e:
-        return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
+        return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, f"생성 실패 ({str(e)[:40]}) — 이전 브리핑 유지"), False
     sections, cur = [], None
     for line in text.splitlines():
         line = line.strip()
@@ -197,7 +197,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             if text:
                 cur["lines"].append({"text": text, "refs": [refs[n] for n in nums if n in refs]})
     if not sections:
-        return saved, SourceStatus("AI 아침 브리핑 (Groq)", False, 0, "형식 이상 — 이전 브리핑 유지"), False
+        return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "형식 이상 — 이전 브리핑 유지"), False
     sections = [sec for sec in sections if sec["lines"]]
     nd = next_trading_day(now)
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
@@ -205,7 +205,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
     cut = " · ".join(f"{k} {v}문장 제외" for k, v in dropped.items() if v)
-    return brief, SourceStatus("AI 아침 브리핑 (Groq)", True, 1, f"{now:%H:%M} 생성" + (f" · {cut}" if cut else "")), True
+    return brief, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 1, f"{now:%H:%M} 생성" + (f" · {cut}" if cut else "")), True
 
 
 # ---------------------------------------------------------------------------

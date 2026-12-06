@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 
 import keywords as kw
 from process import OLD_NEWS_DAYS, Story
-from sources import SourceStatus, fetch_quote
+from sources import KST, SourceStatus, fetch_quote
 
 MAX_PRICE_LOOKUPS = 25   # 한 실행에 등락률을 조회할 종목 수 (Yahoo 요청 제한 대비)
 SURGE_RATIO = 1.5
@@ -159,31 +159,64 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         seen |= keys | {(c, "") for c in codes}
 
 
+# 숫자 없이 방향만 있는 제목 ('하락세', '급등') — 종목명이 제목에 있을 때만 봄
+TITLE_DIR_UP = re.compile(r"급등|상한가|강세|상승세|오름세|신고가|치솟|껑충|반등")
+TITLE_DIR_DOWN = re.compile(r"급락|하한가|약세|하락세|내림세|신저가|폭락|추락|곤두박질")
+
+
+def _claim(title: str, name: str) -> tuple[float | None, str]:
+    """제목이 말하는 등락: (숫자 %, '') 또는 (+1/-1, '방향'). 없으면 (None, '')."""
+    t = TITLE_MOVE.search(title)
+    if t:
+        return float(t.group(1)) * (-1 if t.group(2) in ("급락", "하락", "내림", "내려", "↓", "약세", "빠") else 1), ""
+    u = TITLE_UP.search(title.strip())
+    if u:
+        return float(u.group(1)), ""
+    if name in title:
+        up, down = bool(TITLE_DIR_UP.search(title)), bool(TITLE_DIR_DOWN.search(title))
+        if up != down:
+            return (1.0 if up else -1.0), "방향"
+    return None, ""
+
+
 def price_checks(stories: list[Story], moves: dict, priced_pct: float) -> int:
-    """등락률을 받은 뒤 점검: ① 제목의 '26% 급등'과 실제 등락률 방향이 반대면 '시세 불일치' → 모멘텀·브리핑에서 뺌
-    ② 거론 종목이 이미 priced_pct% 넘게 올랐으면 '이미 반영' 표시. 반환: 불일치로 뺀 건수."""
+    """등락률을 받은 뒤 모든 기사 점검:
+    ① 제목의 '20% 급등'·'하락세'와 실제 등락률 방향이 반대(또는 숫자가 크게 다름)면 '시세 불일치'
+       → 목록의 종목 태그에서 등락률을 숨기고 '확인' 표시, 영향순 −6, 모멘텀·브리핑에서 뺌
+       (예: 12/6 '깨끗한나라 20% 급등' 기사 ↔ 12/4 종가 −6.8%: 기사가 예전 재료이거나 날짜가 틀린 경우)
+    ② 거론 종목이 이미 priced_pct% 넘게 올랐으면 '이미 반영' 표시. 반환: 모멘텀에서 뺀 건수."""
     cut = 0
     for s in stories:
-        if s.momentum <= 0 or not s.stocks:
+        if not s.stocks:
             continue
         m = moves.get(s.stocks[0][1])
         if not m or m.get("pct") is None:
             continue
         pct = m["pct"]
-        t = TITLE_MOVE.search(s.lead.title)
-        u = None if t else TITLE_UP.search(s.lead.title.strip())
-        if t or u:
-            claim = float(t.group(1)) * (-1 if t.group(2) in ("급락", "하락", "내림", "내려", "↓", "약세", "빠") else 1) if t else float(u.group(1))
-            if claim * pct < 0 or abs(claim - pct) >= max(10.0, abs(claim) * 0.7):
-                s.mom_mismatch = f"제목 {claim:+.0f}% · 시세 {pct:+.1f}% ({m.get('at', '')} 기준)"
+        claim, kind = _claim(s.lead.title, s.stocks[0][0])
+        if claim is not None:
+            bad = (claim * pct < 0 and abs(pct) >= 1.0) if kind else                   (claim * pct < 0 or abs(claim - pct) >= max(10.0, abs(claim) * 0.7))
+            if bad:
+                said = ("상승" if claim > 0 else "하락") if kind else f"{claim:+.0f}%"
+                s.mom_mismatch = f"제목 {said} · {m.get('basis', m.get('at', ''))} {pct:+.1f}%"
                 s.score -= 6   # 믿기 어려운 기사 → 시장 영향 순위도 내림
-                s.momentum = 0.0
-                s.mom_reasons = []
-                cut += 1
+                s.score_parts["시세 불일치"] = -6
+                if s.momentum > 0:
+                    s.momentum, s.mom_reasons = 0.0, []
+                    cut += 1
                 continue
-        if pct >= priced_pct and not any(r.startswith("이미 반영") for r in s.mom_reasons):
+        if s.momentum > 0 and pct >= priced_pct and not any(r.startswith("이미 반영") for r in s.mom_reasons):
             s.mom_reasons.append(f"이미 반영: {s.stocks[0][0]} {pct:+.1f}% 상승 후")
     return cut
+
+
+def basis_label(as_of: datetime | None, now: datetime) -> str:
+    """시세 기준: 장 마감 뒤·지난 날짜면 '12/4 종가', 오늘 장중이면 '장중 10:20'."""
+    if not as_of:
+        return ""
+    if as_of.date() == now.date() and (as_of.hour, as_of.minute) < (15, 30):
+        return f"장중 {as_of:%H:%M}"
+    return f"{as_of.month}/{as_of.day} 종가"
 
 
 def _quote(code: str, market: str):
@@ -191,7 +224,8 @@ def _quote(code: str, market: str):
     if q.price is None or q.pct is None:
         return code, None
     return code, {"pct": round(q.pct, 2), "price": q.price,
-                  "at": f"{q.as_of.month}/{q.as_of.day} {q.as_of:%H:%M}" if q.as_of else ""}
+                  "at": f"{q.as_of.month}/{q.as_of.day} {q.as_of:%H:%M}" if q.as_of else "",
+                  "basis": basis_label(q.as_of, datetime.now(KST))}
 
 
 def stock_moves(stories: list[Story], stock_markets: dict[str, str],

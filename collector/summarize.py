@@ -53,6 +53,16 @@ def article_body(url: str) -> str:
     return "\n".join(lines)[:MAX_CHARS]
 
 
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def unverified(bullets: list[str], source: str) -> list[int]:
+    """요약 문장 중 원문(제목+본문)에 없는 숫자가 있는 문장 번호. 숫자는 쉼표를 빼고 비교 ('1,200'='1200').
+    작은 모델이 숫자를 지어내거나 반올림으로 바꾸는 것('2.37%'→'2.4%')을 잡음."""
+    src = {n.replace(",", "") for n in NUM.findall(source)}
+    return [i for i, b in enumerate(bullets) if any(n.replace(",", "") not in src for n in NUM.findall(b))]
+
+
 def _call(key: str, model: str, title: str, body: str, low_reasoning: bool = True) -> list[str]:
     payload = {
         "model": model,
@@ -76,10 +86,12 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
     now = datetime.now(KST)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     cache = {k: v for k, v in cache.items() if datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
-    result = {ids[id(s)]: cache[ids[id(s)]]["s"] for s in stories if ids[id(s)] in cache}
+    # 화면에는 [문장, 원문 확인 필요 여부]로 넘김 (예전 저장분은 대조 기록이 없어 표시 없음)
+    result = {ids[id(s)]: [[b, i in cache[ids[id(s)]].get("chk", [])] for i, b in enumerate(cache[ids[id(s)]]["s"])]
+              for s in stories if ids[id(s)] in cache}
 
     if not config.AI_ENABLED or not os.environ.get("GROQ_API_KEY"):
-        return result, SourceStatus("AI 요약 (Groq)", True, len(result), "키 없음 — 저장된 요약만 사용")
+        return result, SourceStatus(f"AI 요약 (Groq {config.AI_MODELS[0].split('/')[-1]})", True, len(result), "키 없음 — 저장된 요약만 사용")
 
     by_score = sorted(stories, key=lambda s: s.score, reverse=True)
     targets = [s for s in by_score if s.stock_related][: TOP_QUICK if quick else TOP_FULL]
@@ -88,7 +100,7 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
     targets = [s for s in targets if ids[id(s)] not in cache]
 
     key, model = os.environ["GROQ_API_KEY"], config.AI_MODELS[0]
-    done, skipped, error = 0, 0, ""
+    done, skipped, error, flagged = 0, 0, "", 0
     low_reasoning = True
     out_of_time = 0
     for n, s in enumerate(targets):
@@ -130,19 +142,23 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
             break
         if bullets:
             sid = ids[id(s)]
-            cache[sid] = {"s": bullets, "at": now.isoformat()}
-            result[sid] = bullets
+            chk = unverified(bullets, " ".join((s.lead.title, direct.title, body)))
+            cache[sid] = {"s": bullets, "at": now.isoformat(), "chk": chk}
+            result[sid] = [[b, i in chk] for i, b in enumerate(bullets)]
             done += 1
+            flagged += bool(chk)
         else:
             skipped += 1
 
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     note = f"새로 {done}건 요약 · 저장된 요약 {len(result) - done}건 사용"
+    if flagged:
+        note += f" · 원문에 없는 숫자가 있어 '원문 확인 필요' 표시 {flagged}건"
     if skipped:
         note += f" · 본문을 못 받아 건너뜀 {skipped}건"
     if out_of_time:
         note += f" · 시간 상한으로 {out_of_time}건은 다음 실행에서"
     if error:
         note += f" · {error}"
-    return result, SourceStatus("AI 요약 (Groq)", True, len(result), note)
+    return result, SourceStatus(f"AI 요약 (Groq {config.AI_MODELS[0].split('/')[-1]})", True, len(result), note)

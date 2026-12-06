@@ -102,7 +102,9 @@ def _apply(s: Story, r: dict) -> None:
     s.ai = r
     s.stock_related = r["rel"] and not is_noise(s)
     if not s.is_world:
-        s.score += 1.5 * r.get("mom", 0) + (0 if r["rel"] else -3)   # AI가 본 주가 반응 가능성 → 시장 영향 점수
+        v = 1.5 * r.get("mom", 0) + (0 if r["rel"] else -3)
+        s.score += v
+        s.score_parts["AI 판단"] = round(v, 1)   # AI가 본 주가 반응 가능성 → 시장 영향 점수
     if s.is_world:
         s.world_score += 3.0 * r["imp"]
         if r["wcat"] and r["wcat"] not in s.world_cats:

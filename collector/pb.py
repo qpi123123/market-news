@@ -168,10 +168,11 @@ def _checks(it: dict, moves: dict, disclosures: list, calendar: list, quotes: li
     if mv:
         at = mv[0][1].get("at", "")
         txt = ", ".join(f"{n} {m['pct']:+.1f}%" for n, m in mv)
+        basis = mv[0][1].get("basis") or at
         if _before(at, s.first_published):
-            out.append(f"마지막 시세({at}) {txt} — 뉴스 뒤 첫 거래일에 반응 확인")
+            out.append(f"{basis} {txt} (뉴스 전 시세) — 뉴스 뒤 첫 거래일 반응 확인")
         else:
-            out.append(f"시세({at}) {txt} — 뉴스가 이미 가격에 반영됐는지")
+            out.append(f"{basis} {txt} — 뉴스가 이미 가격에 반영됐는지")
     codes = {h["code"] for h in it["holdings"]}
     disc = [d for d in disclosures if d.get("code") in codes]
     if disc:

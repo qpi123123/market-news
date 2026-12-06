@@ -70,6 +70,17 @@ def load_stocks(cache: Path) -> tuple[list[dict], str]:
         return [], f"받기 실패 ({str(e)[:60]})"
 
 
+# 기사 제목에 자주 나오는 이름·줄임말 → 종목코드 (공식명이 '현대자동차'·'한국전력공사'·'케이티앤지'라 기사 표기와 다름)
+ALIASES = {
+    "삼전": "005930", "하닉": "000660", "SK하닉": "000660", "하이닉스": "000660",
+    "LG엔솔": "373220", "엔솔": "373220", "현대차": "005380", "현차": "005380",
+    "한국전력": "015760", "한전": "015760", "KT&G": "033780", "삼바": "207940",
+    "한화에어로": "012450", "HD현중": "329180", "카뱅": "323410", "SK이노": "096770", "포스코홀딩스": "005490",
+}
+# 화면에 보일 이름 (공식명 대신 기사에서 쓰는 이름)
+DISPLAY = {"005380": "현대차", "015760": "한국전력", "033780": "KT&G"}
+
+
 class StockMatcher:
     """제목에서 종목명을 찾음. 긴 이름 우선 (삼성전자우 < 삼성전자 < 삼성)."""
 
@@ -80,15 +91,26 @@ class StockMatcher:
             if n in NAME_STOPLIST or (len(n) <= 2 and n not in SHORT_NAME_ALLOW):
                 continue
             names[n] = s["code"]
+        valid = set(names.values())
+        by_code = {c: DISPLAY.get(c, n) for n, c in names.items()}
+        self.alias = {a: by_code[c] for a, c in ALIASES.items() if c in valid and a not in names}
+        names = {**names, **{a: c for a, c in ALIASES.items() if a in self.alias}}
+        for c, d in DISPLAY.items():   # 공식명으로 찾아도 화면 이름으로
+            for n, cc in list(names.items()):
+                if cc == c and n != d:
+                    self.alias.setdefault(n, d)
+        names.update({d: c for c, d in DISPLAY.items() if c in valid})
         self.codes = names
         self.industry = {s["code"]: s.get("industry", "") for s in stocks}
+        self.market = {s["code"]: s.get("market", "") for s in stocks}
         if not names:
             self.pattern = None
             return
         alts = []
         for n in sorted(names, key=len, reverse=True):
             if re.fullmatch(r"[A-Za-z0-9&]+", n):  # 영문 이름은 앞뒤가 영문·숫자가 아니어야 함
-                alts.append(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])")
+                # 'SK하닉'처럼 영문 뒤에 한글이 두 글자 넘게 붙으면 다른 말 ('SK가', 'SK의' 같은 조사 한 글자는 허용)
+                alts.append(rf"(?<![A-Za-z0-9]){re.escape(n)}(?![A-Za-z0-9])(?![가-힣]{{2}})")
             else:  # 한글 이름은 앞에 한글이 붙어 있으면 다른 단어의 일부로 봄
                 alts.append(rf"(?<![가-힣]){re.escape(n)}")
         self.pattern = re.compile("|".join(alts))
@@ -97,7 +119,7 @@ class StockMatcher:
         """[(종목명, 종목코드, 업종)]"""
         if not self.pattern or SPORTS.search(text):  # 스포츠 기사의 구단 이름(현대건설 배구단 등) 제외
             return []
-        found = dict.fromkeys(m.group(0) for m in self.pattern.finditer(text))
+        found = dict.fromkeys(self.alias.get(m.group(0), m.group(0)) for m in self.pattern.finditer(text))
         if not MARKET_CTX.search(text):
             found = {n: None for n in found if n not in AMBIGUOUS}
         return [(n, self.codes[n], self.industry.get(self.codes[n], "")) for n in found]

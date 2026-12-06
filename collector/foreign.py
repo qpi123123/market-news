@@ -212,7 +212,7 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     left = sum(1 for s in stories if not s.ai or s.ai.get("v") != VERSION)
     note = f"새로 {done}건 번역 · 번역 대기 {left}건" + (f" · {error}" if error else "") + ("" if key else " · GROQ_API_KEY 없음")
-    return SourceStatus("해외 원문 번역 (Groq)", not error or done > 0, done, note)
+    return SourceStatus(f"해외 원문 번역 ({groq.used('fx') or 'Gemini·Groq'})", not error or done > 0, done, note)
 
 
 # ---------------------------------------------------------------------------
@@ -447,5 +447,5 @@ def summarize_fx(stories: list[Story], ids: dict[int, str], cache_path: Path, de
                 done += 1
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    return SourceStatus("해외 원문 본문 요약 (Groq)", not error or done > 0, done,
+    return SourceStatus(f"해외 원문 본문 요약 ({groq.used('fx') or 'Gemini·Groq'})", not error or done > 0, done,
                         f"새로 {done}건 · 대상 {len(targets)}건 (무료 매체 핵심 기사)" + (f" · {error}" if error else ""))

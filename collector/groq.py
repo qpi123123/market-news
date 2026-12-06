@@ -97,6 +97,19 @@ def chat(messages: list[dict], models: list[str], max_tokens: int, temperature: 
     raise AllLimited()
 
 
+def short_model(model: str) -> str:
+    """'gemini-flash-lite-latest' → 'Gemini flash-lite', 'openai/gpt-oss-20b' → 'Groq gpt-oss-20b'"""
+    if model.startswith("gemini"):
+        return "Gemini " + model.replace("gemini-", "").replace("-latest", "")
+    return "Groq " + model.split("/")[-1]
+
+
+def used(task: str) -> str:
+    """이번 실행에서 그 작업에 실제로 쓴 모델 ('Gemini 2.5-flash' 등). 안 썼으면 ''."""
+    models = [k.split("|", 1)[1] for k, v in USAGE.items() if k.split("|", 1)[0] == task and v["calls"]]
+    return " · ".join(dict.fromkeys(short_model(m) for m in models))
+
+
 TASK_KO = {"classify": "판별", "summary": "국내 요약", "fx": "해외 번역·요약", "brief": "브리핑", "pb": "PB 설명", "기타": "기타"}
 
 
@@ -127,11 +140,13 @@ def usage_summary(path: Path) -> list[dict]:
         gem = 0
         for k, v in items.items():
             task, model = k.split("|", 1)
-            t = tasks.setdefault(TASK_KO.get(task, task), {"in": 0, "out": 0, "calls": 0})
+            t = tasks.setdefault(TASK_KO.get(task, task), {"in": 0, "out": 0, "calls": 0, "models": []})
             for f in ("in", "out", "calls"):
                 t[f] += v[f]
+            if short_model(model) not in t["models"]:
+                t["models"].append(short_model(model))
             if model.startswith("gemini"):
                 gem += v["in"] + v["out"]
         total = sum(t["in"] + t["out"] for t in tasks.values())
-        out.append({"date": date, "tasks": tasks, "total": total, "gemini": gem})
+        out.append({"date": date, "tasks": tasks, "total": total, "gemini": gem, "groq": total - gem})
     return out

@@ -21,8 +21,11 @@ def update(path: Path, fx_stories: list, fx_ids: dict[int, str], key_min: float,
             continue
         dom = getattr(s, "dom", None)
         lag = int((dom[0] - s.first_published).total_seconds() // 60) if dom else None
-        if lag is not None and lag < 10 and fx_ids[id(s)] not in log:
-            continue   # 국내와 거의 동시 → 선행 아님
+        if lag is not None and lag < 10:
+            # 국내와 거의 동시이거나 국내가 먼저(음수) → 선행 아님. 처음엔 '미보도'로 적혔다가
+            # 나중에 더 이른 국내 기사가 찾아진 경우도 기록에서 지움 (예: −663분)
+            log.pop(fx_ids[id(s)], None)
+            continue
         sid = fx_ids[id(s)]
         prev = log.get(sid, {})
         log[sid] = {"d": s.first_published.date().isoformat(), "t": ai["ko"][:80], "th": ai.get("theme", ""),
@@ -39,7 +42,8 @@ def summary(path: Path, now: datetime) -> dict:
         return {}
     log = json.loads(path.read_text(encoding="utf-8"))
     week = (now - timedelta(days=7)).date().isoformat()
-    recent = sorted([v for v in log.values() if v["d"] >= week], key=lambda v: v["at"], reverse=True)
+    recent = sorted([v for v in log.values() if v["d"] >= week and (v["lag"] is None or v["lag"] >= 10)],   # 예전 음수 기록 제외
+                    key=lambda v: v["at"], reverse=True)
     lags = [v["lag"] for v in recent if v["lag"] is not None]
     themes: dict[str, int] = {}
     for v in recent:

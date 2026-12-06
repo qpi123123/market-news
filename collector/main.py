@@ -44,7 +44,7 @@ from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 from momentum import price_checks, score_momentum, stock_moves  # noqa: E402
-from process import process  # noqa: E402
+from process import add_reaction, process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
 from stocks import StockMatcher, load_stocks  # noqa: E402
@@ -112,6 +112,7 @@ def main() -> None:
     score_momentum(stories, prev_log, stock_markets, now, disclosures)
     moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
     n_mismatch = price_checks(stories, moves, config.PRICED_IN_PCT)
+    add_reaction(stories, moves)   # 영향순 ④ 주가 반응
     if n_mismatch:
         move_status.error = (move_status.error + f' · 제목·시세 불일치 {n_mismatch}건 모멘텀 제외').strip(' ·')
     statuses.append(move_status)

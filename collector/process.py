@@ -46,6 +46,7 @@ class Story:
     mom_reasons: list[str] = field(default_factory=list)  # 모멘텀 근거
     world_cats: list[str] = field(default_factory=list)  # 해외 뉴스 분류
     world_score: float = 0.0
+    score_parts: dict = field(default_factory=dict)       # 영향순 점수 내역 (화면 패널에 표시)
 
     @property
     def is_world(self) -> bool:
@@ -217,10 +218,72 @@ def group_stories(articles: list[Article]) -> list[Story]:
     for g in groups:
         first, last = g[0].published, g[-1].published
         # [포토]·[영상] 기사가 먼저 나왔으면 첫 일반 기사를 대표로 (대표 제목이 사진 설명이 되지 않게)
-        body = [a for a in g if not PHOTO.search(a.title)]
+        body = [a for a in g if not PHOTO.search(a.title) and not is_caption(a.title)]
         if body and body[0] is not g[0]:
             g = [body[0]] + [a for a in g if a is not body[0]]
         out.append(Story(articles=g, first_published=first, latest_published=last))
+    return out
+
+
+# 2차 묶기: 제목 표현이 달라도 '같은 대상 + 같은 종류의 일'이면 같은 사건
+# 예) '삼성전자, 모덱서스 인수 막바지' · '삼성전자 10조원 빅딜 눈앞' → (삼성전자, 인수·합병)
+#     '비트코인 급락' · '비트코인 5만달러선 위태…2년여 만에 최저' → (비트코인, 하락)
+EVENT_KINDS = [
+    ("철회", re.compile(r"철회|취소|무산|백지화|중단|보류")),
+    ("인수", re.compile(r"인수|합병|M&A|빅딜|매각")),
+    ("계약", re.compile(r"수주|공급\s*계약|계약\s*체결")),
+    ("실적", re.compile(r"실적|영업이익|어닝|분기\s*매출")),
+    ("투자", re.compile(r"투자|공장|증설|착공")),
+    ("하락", re.compile(r"급락|폭락|하락|약세|추락|최저|붕괴|무너|위태")),
+    ("상승", re.compile(r"급등|폭등|상승|강세|최고치|돌파|랠리")),
+    ("관세", re.compile(r"관세")),
+]
+# 종목이 아닌 묶기 대상 (제목에 있을 때)
+EVENT_ENTITIES = re.compile(r"비트코인|이더리움|코스피|코스닥|원·달러|환율|국제유가|유가|금값|엔비디아|테슬라|나스닥|트럼프")
+MERGE_HOURS = 20
+
+
+def _event_key(s: Story, matcher) -> tuple | None:
+    title = s.lead.title
+    ent = None
+    if matcher is not None:
+        found = matcher.find(title)
+        if found:
+            ent = found[0][1]
+    if ent is None:
+        m = EVENT_ENTITIES.search(title)
+        ent = m.group(0).replace("국제유가", "유가") if m else None
+    if ent is None:
+        return None
+    for text in (title, (s.summary or "")[:120]):
+        kind = next((k for k, pat in EVENT_KINDS if pat.search(text)), None)
+        if kind:
+            return (ent, kind, s.is_world)
+    return None
+
+
+def merge_events(stories: list[Story], matcher=None) -> list[Story]:
+    """같은 (대상, 일의 종류)이고 첫 보도가 MERGE_HOURS 안이면 한 사건으로 합침. 대표 기사 = 가장 먼저 나온 일반 기사."""
+    out: list[Story] = []
+    seen: dict[tuple, list[Story]] = {}
+    for s in sorted(stories, key=lambda s: s.first_published):
+        key = _event_key(s, matcher)
+        tgt = None
+        if key:
+            tgt = next((t for t in seen.get(key, [])
+                        if abs((s.first_published - t.first_published).total_seconds()) <= MERGE_HOURS * 3600), None)
+        if tgt is None:
+            out.append(s)
+            if key:
+                seen.setdefault(key, []).append(s)
+            continue
+        arts = sorted(tgt.articles + s.articles, key=lambda a: (a.published, a.via == "구글", a.url))
+        body = [a for a in arts if not PHOTO.search(a.title) and not is_caption(a.title)]
+        if body and body[0] is not arts[0]:
+            arts = [body[0]] + [a for a in arts if a is not body[0]]
+        tgt.articles = arts
+        tgt.first_published = min(tgt.first_published, s.first_published)
+        tgt.latest_published = max(tgt.latest_published, s.latest_published)
     return out
 
 
@@ -273,19 +336,37 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     market_cats = [c for c in s.categories if c != "issue"]
     # 보도량: 몇 곳이 다뤘나 (사회 이슈도 크게 다루면 높음)
     s.buzz = round(3.0 * min(len(s.outlets), 8) + fresh - old, 1)
-    # 시장 영향: 지수·업종·종목에 닿는 정도. 보도량은 작게만 반영 (기름값·개인정보 유출이 맨 위로 오지 않게)
-    s.score = (
-        3.0 * len(kw.find(title_text, kw.INDEX_MOVERS))           # 지수 영향 단어
-        + 2.0 * bool(kw.find(title_text, kw.SURGE_WORDS))         # 급등락
-        + 1.5 * min(len(market_cats), 3)                         # 시황·미국장·금리환율·정책·기업 분야
-        + 1.0 * min(len(s.themes), 3)
-        + 2.0 * min(len(s.stocks), 2)                           # 종목이 거론됨
-        + 2.0 * any(a.targeted for a in s.articles)              # 시장 검색어로 찾은 사건
-        + 0.8 * min(len(s.outlets), 8)                           # 보도량은 작게
-        + 0.5 * fresh
-        - (4.0 if not market_cats and not s.stocks and not s.themes else 0.0)   # 사회 이슈만
-        - old
-    )
+    # ── 영향순 점수 = ① 보도 무게 + ② 시장 범위 + ③ 종목 크기 + ④ 주가 반응 + ⑤ AI 판단 + ⑥ 신선도 − ⑦ 감점 ──
+    # ① 보도 무게 (0~12): 다룬 언론사마다 출처 가중치를 더함 (통신사 1.5 · 주요 경제지 1.2 · 그 밖 1.0 · 업계지 0.8)
+    #    → 1곳만 쓴 특징주(0.8)보다 11곳이 다룬 사건(약 12)이 확실히 위
+    # ② 시장 범위 (0~11): 지수 움직이는 단어(코스피·금리·환율·반도체…) 개당 2.5(최대 2개) + 시장 분야 개당 1(최대 3) + 테마 1개 이상 1
+    # ③ 종목 크기 (0~3): 대표 종목이 대형주 3 · 코스피 1.5 · 코스닥 1 (config.LARGE_CAPS)
+    # ④ 주가 반응 (0~4): 대표 종목 실제 등락률 절댓값 × 0.4 (최대 10%) — 시세를 받은 뒤 main에서 더함 (add_reaction)
+    #    제목과 시세가 반대면 반응 점수 대신 −6 (momentum.price_checks)
+    # ⑤ AI 판단: 단기 주가 반응 가능성 × 1.5, 주식과 무관 −3 (ai.py)
+    # ⑥ 신선도 (0~3): 마지막 보도가 최근일수록
+    # ⑦ 감점: 14일 넘은 재료 −4 · 시장 분야·종목·테마 없는 사회 이슈 −4
+    coverage = min(config.COVERAGE_MAX, sum(config.OUTLET_WEIGHT.get(o, config.OUTLET_DEFAULT) for o in s.outlets))
+    scope = (2.5 * min(len(kw.find(title_text, kw.INDEX_MOVERS)), 2) + 1.0 * min(len(market_cats), 3)
+             + (1.0 if s.themes else 0.0))
+    code = s.stocks[0][1] if s.stocks else ""
+    size = 0.0 if not code else 3.0 if code in config.LARGE_CAPS else (1.0 if (matcher and matcher.market.get(code) == "코스닥") else 1.5)
+    penalty = old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0)
+    s.score_parts = {"보도": round(coverage, 1), "시장 범위": round(scope, 1), "종목 크기": size,
+                     "신선도": round(0.5 * fresh, 1), "감점": -penalty}
+    s.score = coverage + scope + size + 0.5 * fresh - penalty
+
+
+def add_reaction(stories: list[Story], moves: dict) -> None:
+    """④ 주가 반응: 대표 종목 등락률 절댓값 × 0.4 (최대 4). 제목·시세 불일치 기사는 이미 −6이라 건너뜀."""
+    for s in stories:
+        if not s.stocks or getattr(s, "mom_mismatch", ""):
+            continue
+        m = moves.get(s.stocks[0][1])
+        if m and m.get("pct") is not None:
+            v = round(0.4 * min(abs(m["pct"]), 10.0), 1)
+            s.score += v
+            s.score_parts["주가 반응"] = v
 
 
 def score_world(s: Story, now: datetime) -> None:
@@ -305,7 +386,7 @@ def process(articles: list[Article], history_path: Path, now: datetime, matcher=
     # 국내 주요 뉴스는 분야와 상관없이 전부 남김 (AI 작성 기사만 제외).
     # 시장 영향은 거르지 않고 중요도 점수·★로 표시.
     ai_written = [a for a in articles if is_ai_written(a)]
-    stories = group_stories([a for a in articles if not is_ai_written(a)])
+    stories = merge_events(group_stories([a for a in articles if not is_ai_written(a)]), matcher)
     apply_history(stories, history_path, now)
     for s in stories:
         tag_and_score(s, now, matcher)
