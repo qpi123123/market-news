@@ -30,13 +30,15 @@ MAX_ITEMS = 8          # 고객당 최대 항목
 MAX_FACTOR = 3         # 그중 변수(금리·환율…) 기사
 MAX_THEME = 3          # 그중 업종 기사
 CACHE_DAYS = 3
-CACHE_V = "v2"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
+CACHE_V = "v3"         # 문장 형식이 바뀌면 올림 (예전 문장 재사용 안 함)
 
 # 변수 → (제목에서 찾을 말, 이름, 오를 때 말, 내릴 때 말, 오름 단어, 내림 단어)
 FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
     "금리": (re.compile(r"기준금리|금통위|국고채|국채\s*금리|금리\s*(?:인하|인상|동결|결정)|연준|FOMC|파월"), "금리",
              "금리 상승 신호", "금리 하락 신호",
-             re.compile(r"인상|상승|올려|올릴|올린|매파|긴축|급등"), re.compile(r"인하|하락|내려|내릴|내린|비둘기|완화")),
+             # '인하 지연·인하 기다리다'는 금리가 내려간다는 뜻이 아님
+             re.compile(r"인상|상승|올려|올릴|올린|매파|긴축|급등|고금리\s*장기|인하\s*(?:지연|늦|멀어|후퇴)"),
+             re.compile(r"인하(?!\s*(?:지연|늦|멀어|후퇴|기다|어려|불투명|신중|기대))|하락|내려|내릴|내린|비둘기|완화")),
     "환율": (re.compile(r"환율|원·달러|원/달러|원달러|달러\s*(?:강세|약세)|원화\s*(?:강세|약세)|외환"), "원·달러 환율",
              "환율 상승(원화 약세)", "환율 하락(원화 강세)",
              re.compile(r"상승|급등|오름|올라|원화\s*약세|달러\s*강세|돌파|고환율"), re.compile(r"하락|급락|내림|내려|원화\s*강세|달러\s*약세")),
@@ -71,7 +73,7 @@ DIRECT_RULES: list[tuple[re.Pattern, str, int]] = [
     (re.compile(r"급등|상한가|신고가"), "주가 급등", 1),
 ]
 # 업종 기사 방향
-THEME_UP = re.compile(r"수주|호황|수요\s*(?:증가|확대|급증)|급등|강세|최대|훈풍|기대감|반등|성장")
+THEME_UP = re.compile(r"수주|호황|호조|수요\s*(?:증가|확대|급증)|급등|강세|훈풍|반등")
 THEME_DOWN = re.compile(r"급락|약세|부진|감소|우려|둔화|적자|쇼크|하락|규제|악재")
 
 SIGN = {1: "+", -1: "−", 0: "±"}
@@ -112,8 +114,10 @@ def direct_dir(title: str) -> tuple[str, int] | None:
     return next(((what, sign) for pat, what, sign in DIRECT_RULES if pat.search(title)), None)
 
 
-def theme_dir(title: str) -> int:
-    up, down = THEME_UP.search(title), THEME_DOWN.search(title)
+def theme_dir(title: str, theme: str) -> int:
+    """업종 이름이 들어 있는 구절에서만 방향을 봄 ('반도체·선박 호조, 자동차는 감소' → 반도체 +)."""
+    clause = next((c for c in re.split(r"[,…]|\.\.\.|\s-\s", title) if theme in c), "")
+    up, down = THEME_UP.search(clause), THEME_DOWN.search(clause)
     return 1 if up and not down else -1 if down and not up else 0
 
 
@@ -153,7 +157,7 @@ def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict
         hs = [h for h in client["holdings"] if set(h.get("themes", [])) & set(s.themes)]
         if hs:
             th = next(t for t in s.themes if any(t in h.get("themes", []) for h in hs))
-            d = theme_dir(title)
+            d = theme_dir(title, th)
             if d:
                 found[sid] = {"kind": "theme", "s": s, "key": ("theme", th, d),
                               "what": f"{th} 업종 {'호재' if d > 0 else '악재'}",

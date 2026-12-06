@@ -135,6 +135,16 @@ class PbDirection(unittest.TestCase):
         got = self._items(["연준 금리 인상 시사", "파월, 추가 금리 인상 가능성 언급", "FOMC 위원들 긴축 기조 유지"])
         self.assertEqual(len(got), 1)
 
+    def test_rate_cut_waiting_is_not_down(self):
+        self.assertEqual(pb.factor_dir("금리", "\"금리 인하 기다리다 더 힘들어진다\"…전문가가 강조한 대출 구조조정"), 0)
+        self.assertEqual(pb.factor_dir("금리", "연준 금리 인하 지연 전망"), 1)
+        self.assertEqual(pb.factor_dir("금리", "한은, 기준금리 0.25%p 인하"), -1)
+
+    def test_theme_clause(self):
+        self.assertEqual(pb.theme_dir("내년 수출 1조 4000억 달러 전망…반도체·선박 호조, 자동차는 감소", "반도체"), 1)
+        self.assertEqual(pb.theme_dir("삼성전자, 10조원 넘는 '역대 최대 빅딜' 눈앞…이번엔 '열' 잡는 기업", "반도체"), 0)
+        self.assertEqual(pb.theme_dir("\"반등장서 뭘 살까\"…증권가가 다시 본 셀트리온·삼성SDS", "바이오"), 0)
+
     def test_ai_sentence_needs_direction(self):
         self.assertFalse(pb._ok("금리 관련 소식이라 흐름을 지켜보겠습니다.", ""))
         self.assertTrue(pb._ok("금리가 오르면 예대마진이 커져 KB금융에는 유리할 수 있습니다.", ""))
