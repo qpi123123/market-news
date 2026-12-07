@@ -1,28 +1,27 @@
 {
- "date": "2026-12-06",
- "at": "17:00",
+ "date": "2026-12-07",
+ "at": "11:49",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥 급락, 전일 대비 각각 -5.01%·-5.92% 하락",
+     "text": "코스피 0.74% 상승, 반도체·바이오·금융 등 순환 매수 기대감이 흐름을 견인함.",
      "refs": [
-      "@시세"
+      "bb1a0580a6"
      ]
     },
     {
-     "text": "미국 주요 지수 연속 하락과 연준 금리 인상 기대감이 투자 심리 위축으로 작용",
+     "text": "반도체 지수(SOX) -6.40% 급락에도 코스피 상승은 AI·챗GPT 관련 주식 급등이 원인으로 작용함.",
      "refs": [
-      "40d591e1fa",
-      "b59226ff3f"
+      "4d54d5e4b3"
      ]
     },
     {
-     "text": "다음 거래일(12/07) 연준 금리 결정 전후 변동성 확대와 AI·반도체 관련 기업 실적 주시 필요",
+     "text": "다음 거래일엔 FOMC 금리 결정과 원/달러 변동이 변동성 확대 요인으로 주목될 전망.",
      "refs": [
-      "e7a4a9debc",
-      "09a1fc3ad5"
+      "af88fbb7a6",
+      "a126163d29"
      ]
     }
    ]
@@ -31,35 +30,39 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "코스피가 왜 이렇게 크게 떨어졌나요?",
+     "text": "오늘 코스피가 상승했는데, 반도체가 크게 떨어진 이유가 뭔가요?",
      "refs": []
     },
     {
-     "text": "연준 금리 결정이 우리 시장에 어떤 영향을 줄까요?",
+     "text": "원/달러가 약간 하락했는데, 우리 수출주에 어떤 영향이 있나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "코스피가 왜 이렇게 크게 떨어졌나요?",
+     "q": "오늘 코스피가 상승했는데, 반도체가 크게 떨어진 이유가 뭔가요?",
      "a": [
       {
-       "text": "미국 증시 전반적인 하락과 연준의 금리 인상 지속 기대가 위험 회피 심리를 강화했기 때문입니다.",
+       "text": "반도체 지수 급락에도 코스피는 AI·챗GPT 관련 주식이 상승해 전체 흐름을 끌어올렸습니다.",
        "refs": [
-        "40d591e1fa",
-        "b59226ff3f"
+        "4d54d5e4b3"
+       ]
+      },
+      {
+       "text": "반도체 하락은 엔비디아 선적 검토 소식이 대만 증시 급락을 촉발하면서 글로벌 반도체 수요 우려가 반영된 결과입니다.",
+       "refs": [
+        "dc2e482749"
        ]
       }
      ]
     },
     {
-     "q": "연준 금리 결정이 우리 시장에 어떤 영향을 줄까요?",
+     "q": "원/달러가 약간 하락했는데, 우리 수출주에 어떤 영향이 있나요?",
      "a": [
       {
-       "text": "금리 인상 가능성이 높아지면 원화 약세와 해외 자금 유출 압력이 커질 수 있어 단기 변동성이 확대될 전망입니다.",
+       "text": "다만, 이번 변동폭이 0.03%에 불과해 단기적인 실질 영향은 제한적일 것으로 보입니다.",
        "refs": [
-        "40d591e1fa",
-        "e7a4a9debc"
+        "@시세"
        ]
       }
      ]
@@ -70,13 +73,20 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "VIX 17.39포인트 상승, 시장 불확실성 확대가 투자 위축을 초래함",
+     "text": "다우 -0.77%, S&P500 -1.47%, 나스닥 -2.37% 하락했으며, 연준 금리 인상 기대감이 주요 원인.",
      "refs": [
+      "a126163d29"
+     ]
+    },
+    {
+     "text": "반도체·AI 관련 주가 급락으로 기술주(XLK) -3.76% 하락, 이는 국내 반도체·AI 테마에 부정적 심리 전이 가능성을 시사함.",
+     "refs": [
+      "e0d82970ae",
       "@시세"
      ]
     },
     {
-     "text": "원/달러 1,322.70으로 0.48% 상승, 원화 약세가 진행 중임을 시사",
+     "text": "원유(WTI) +1.29% 상승은 에너지( XLE) +0.13% 상승으로 이어져, 에너지 관련 국내 종목에 긍정적 영향을 줄 수 있음.",
      "refs": [
       "@시세"
      ]
@@ -87,24 +97,23 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "AI·반도체 관련 업종: 연준 금리 인상과 AI 투자 둔화 논란이 지속될 경우 변동성 확대 가능성",
+     "text": "AI·챗GPT 관련주**: 챗GPT 쇼크 관련 급등 종목이 코스피 상승을 견인했으니 추세 지속 여부 관찰.",
      "refs": [
-      "e1561bea39",
-      "3204b60814"
+      "4d54d5e4b3"
      ]
     },
     {
-     "text": "방산·우라늄(ITA·URA): 글로벌 지정학 리스크(호르무즈 전투기 사고 등)와 연관해 주목",
+     "text": "반도체 순매수**: SK하이닉스 등 반도체 대형주의 순매수가 이어지고 있으나, 글로벌 엔비디아 이슈가 변동성 요인으로 작용할 가능성 주시.",
      "refs": [
-      "6bf0a5ecae"
+      "3619e270bc",
+      "dc2e482749"
      ]
     },
     {
-     "text": "신세계·우리로·지아이이노베이션 등 신규 수주·M&A 소식이 있는 기업: 단기 매수·매도 타이밍 판단에 활용 가능",
+     "text": "FOMC 금리 결정**: 12/10 금리 발표 전후 금리 기대감이 변동성 확대 요인으로 작용할 수 있음.",
      "refs": [
-      "2bea61bfde",
-      "bd30da1002",
-      "00d3842dc0"
+      "af88fbb7a6",
+      "a126163d29"
      ]
     }
    ]
@@ -113,81 +122,64 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준 금리 인상 지속 가능성: 원화 약세와 해외 자금 유출 압력으로 코스피 추가 하락 위험",
+     "text": "연준 금리 인상 기대감이 지속되면 미국 주식 급락이 확대돼 위험자산 전반에 부정적 영향을 미칠 가능성.",
      "refs": [
-      "40d591e1fa",
-      "e7a4a9debc"
+      "a126163d29"
      ]
     },
     {
-     "text": "AI·반도체 투자 심리 위축: 기업 실적 부진과 투자 전환 가능성에 따른 급락 위험",
+     "text": "엔비디아 선적 검토 소식이 반도체 공급망 불안을 촉발해 국내 반도체 주가 추가 하락 리스크가 존재함.",
      "refs": [
-      "e1561bea39",
-      "3204b60814"
+      "dc2e482749"
      ]
     }
    ]
   }
  ],
  "v": 9,
- "off": true,
+ "off": false,
  "next": "2026-12-07",
  "dropped": {
   "권유 표현": 0,
   "입력에 없는 날짜": 0,
-  "입력에 없는 숫자": 1,
-  "근거 없음": 0
+  "입력에 없는 숫자": 0,
+  "근거 없음": 2
  },
  "src": {
-  "40d591e1fa": {
-   "o": "MarketWatch",
-   "t": "연준, 월스트리트 경고에도 금리 인상 강행할 듯",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnRlTUNNYmpULXFCYjJuLUpkVFJra1RtSDc3NlpoamVGZE5kcDg1ZkQyNF9jM0ZSUnVsOWQ2QjAyS1ZmYTNjaFl3bS1fT3VEcDA3MWpJanRJSC1kWVpLaVVTaXRGRTdqaHlmNVpQVUx6SkNRZDBFTTFWMnJmcHMwZGhkXzBmc2wwZi0zdFFlU3MxaXlCbVBnYTZISlpLVXJPX2xLdHcxZEFRaXFXMC1wSGV6SXdwekg2R0E?oc=5"
+  "dc2e482749": {
+   "o": "Bloomberg",
+   "t": "엔비디아 칩 선적 검토 속 대만 증시 5% 급락",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORzJxSlBaaUFRdktnT0o4dXR1MXlDNk05R2FySzR5UDAxZm5SNmdRUzczUGd3aWMzSkhqQ3JWR0NFbTZ1NGJzRXUwTEVQbXhuc0FkSlZMdWpwVjdVLVVrSi1rWjRvbmRxR0hPQUdTTUcyV1VzQk9Yc3hZTmtfYVJ5cV9jU3FRdTQwQzFHcTg0Rk50cERkdkE5NENXN0o0dWVrZ0txblRlN2diUQ?oc=5"
   },
-  "b59226ff3f": {
-   "o": "AP",
-   "t": "연준, 이번 주 인플레이션 및 주택 판매 보고서 속 금리 정책 업데이트 예정",
-   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWEJERGFtMkVESU1rUzBhSWJSU251NExlMVFXNGMzcTB4dVZHQWxjdTJhWWZLZk02NGliVVBIVDg5MTJ1T2NzMkNFWjMwdmREZjZkQzRrcTNsV05oTnBkWmR0bElXY0hPVFE0ZVRZRVlHNm5CX0NQUnJleTFJNmJDVlE5Qy1MNzhpZWdUWS04c3Z0QzhBUzQ3OWFlMm1lS0Vh?oc=5"
+  "4d54d5e4b3": {
+   "o": "파이낸셜뉴스",
+   "t": "\"오전에 1억 넣었는데 오후에 8750만원\"…삼전·하이닉스 무너뜨린 챗GPT의 쇼크 [머니 시그널]",
+   "u": "https://www.fnnews.com/news/202612061358160708"
   },
-  "2bea61bfde": {
-   "o": "조선비즈",
-   "t": "[Why] 적자 기업 지투지바이오, ‘영업익 211억’ 메타바이오메드 인수 나선 까닭",
-   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc2RxYU9tMER2ODlPdXNxYjdaWFY2RUFKS0ZXRkVrM2RrTmlRQ3NPNUpUV2dOaVdma3RpWEFFZ3ZZUUIwQUZjUzVfLTBQUDBrMU1OazZ1djhaaFNxdjE0Q3JuaUVlYzdwNG5ITDA5OTZmcUhFVG9OZmZaQVF2aHVZcWU2TnNMLXfSAZsBQVVfeXFMUHljMEdaa2Q2bTVsSTUxTGMzaDV4ZXlXMU1mc2ZMZnJnaktfSjM5UkMyM1VFdmxXT2NyWjFaUkp4V1hhekJfN2NiY2Z1ZzFVT1hBYl9LWHd4ODhTakVKdExpY3c0VVN1QjNLLXpLZE0wWU5PNGZ6czFBVFVkYTBZdFZnbUJUMEFfQ0hKbXFnSTdiSWk3YUhVQ0Y5bzg?oc=5"
+  "bb1a0580a6": {
+   "o": "아시아경제",
+   "t": "[주末머니]단기 반등한 코스피, 추가 상승은 '금리'가 결정",
+   "u": "https://view.asiae.co.kr/article/2026120414224561708"
   },
-  "bd30da1002": {
-   "o": "전자신문",
-   "t": "[ET특징주] 우리로, '지난해 매출 절반 규모' 228억원 광반도체 수주… 주가 16% 급등",
-   "u": "https://news.google.com/rss/articles/CBMi-gZBVV95cUxNZnBLeWJFS2V0S3JnYnU3clJjdm1keUM1WU1ERU1UVENNWlp6UXIyY2UyNW9nUGRsSFlLeG03aDZaWFMtUUpGNmd3SE10R3I0cTY3ZFMtVnc4WWxEdFFFRlRxTkFtSnU5cC1aRTdZNDFrTUYxUXFXUVo5RHNWZHhCWVJSTHRzTkRiYm0yV0ZqOUh5aVlicmtwUnVacFAyUnR6cS1UNVJHSkJ3S1Yxd19WUTh0Z1ROUTliRU1rd3FpV3FFMVFIYmV5Rzc0RzFUQUFNMkVQNWJNUy15Y0J6UExSekdUXzNwajBYM19zRWV1UjlwTUdUQjNSQlJLT1BmTy1uZXFiSVZmZ3plSmtocjlScGdpcG9kMWdlbUtqdXFsWEJvZWExaFJVaDdoR3k1cnZEdEtzOTZLcTZVMEIyLVFLLVZqY2tSdHF6WmJQSFJSdXc1bTZXendiS211anBZRWJUei1GSVU0LVFqNEpHMktMY0NyQzk3UGtEMloxU012TWR5cTJWQWkzU1AwR2x2N1pWZ3F5TTh5Wkc3aHV6TGNkME1MNTdOaUNGcWU3MnRwVXhMZ1VDdm4tY1FfSHM1LXhSYmM2TDVOeENRUUcwQ1R2ZVVWVFJQMzRldnZPTnJ6anBjRTluNHdtcHpqTVVFaW5kOTMzUEJTMTNuUEVpbXEtandTWmZ2MFA5cGl2RnMzMzFFUzVQcE5McmRHVGQ0RW4xU0ZSQ2I4SEVFb0w5cnlHcVpBWC15ZDhGdWlidVlFQkpDanU5YXdpaHB5Y1ZoSmRhdDNwcl9nWUlLeFdkclBGT09weHhFSHJhNmtlY0xwdjdyZm5UVE9MSEJFNkRSWEd3UmJJTGRpdjBMcFJ6MUtCOHZHMG5uSXFObElHRy1rMXBINnZadUhyZWZheFdYTlZEeGhYenpMRFN3UC1FYVU2YmdsSG1BWmJrQm9ZMUpqUGNiUWZiTzA2RGpvVms1d3FUQ0VISXZKX3ZjM2VKWE94RXh5M2pOMl90QmVyMURBTHQxTXNIVzlVRHhBLU9WMmpXdVpSMmc3Z2RxYVVDRy1mM2loMFpydDZNWDBYQkh6aDZkeHlyMFgzZXNpc3J2N0dGV0ZuOWNlamlMdXpNR1RqS2JJbGdMN1hUTjBzRlo5c1pBemRXR19PRE9zU25CM0Y3Rk02dkE5X1dyUQ?oc=5"
+  "3619e270bc": {
+   "o": "파이낸셜뉴스",
+   "t": "출렁이는 증시 속 반도체 베팅…SK하이닉스 1위[1% 고수의 선택]",
+   "u": "https://www.fnnews.com/news/202612050849316547"
   },
-  "00d3842dc0": {
-   "o": "조선비즈",
-   "t": "지아이이노베이션, 호주 항노화 임상 설계 변경…대상자 2배 확대",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRjYwTU9IUzJiLUdVM1RqajAzSUZSRzFfTkpYVWdJVDJUaFZZZzAwNTEyQUtQdGpHUUNmeUI5eGw4YlZwa3RKS0p5d20wdkxxRFRfbG1wdWM0Nnk2T1BfejFqa2Y4SU9lVmpBWjhZTFlld1VSY2UzS0FkXzlySmdkeThFTHdmMlJLTndWVlkxem5odEo4a3RTelBxNNIBmwFBVV95cUxNRjYwTU9IUzJiLUdVM1RqajAzSUZSRzFfTkpYVWdJVDJUaFZZZzAwNTEyQUtQdGpHUUNmeUI5eGw4YlZwa3RKS0p5d20wdkxxRFRfbG1wdWM0Nnk2T1BfejFqa2Y4SU9lVmpBWjhZTFlld1VSY2UzS0FkXzlySmdkeThFTHdmMlJLTndWVlkxem5odEo4a3RTelBxNA?oc=5"
-  },
-  "e1561bea39": {
+  "a126163d29": {
    "o": "뉴시스",
-   "t": "삼전·닉스가 흔들리는 진짜 이유…AI 거품 정말 터진 걸까",
-   "u": "https://www.newsis.com/view/NISX20261204_0003895772"
+   "t": "[주간 뉴욕증시] 연준 기준금리·CPI·AI 실적 주목…산타랠리 분수령",
+   "u": "https://www.newsis.com/view/NISX20261207_0003897986"
   },
-  "3204b60814": {
-   "o": "이데일리",
-   "t": "SK하이닉스·TSMC, 엔비디아 의존 줄이기…젠슨 황 사태 여파",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tMmRrNDBkOXNmTVR0N0V2UWtPOUYwTjZZc2M2UEFucUd0bjRWTDBCcTZiNHo2ZnRkaVVmUm5OVzlhWDB3bzFXZDlraVdteDM5UmpYWVBpai1oS0hxbjk1TjJMVTNzaTNmbTZlc1lHZXljZlE?oc=5"
+  "af88fbb7a6": {
+   "o": "비즈니스포스트",
+   "t": "iM증권 \"이번주 환율 1300~1350원 전망, 12월 FOMC에서 추가 금리인상 신호 주목\"",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5FNlNEaHBzVDRWTXhoYnBrWkp2OTdlR0dqNTJMTDJXZl94TWdWaGdDTnRsX05NbGl1NVBJcnJxUE5zU2RqLVBtZlAtdXdlMnNoUFpCSm5Scnh0M05zVzBEeVZDa2RQb3l3ZzRSWVlQU3hYQW8?oc=5"
   },
-  "6bf0a5ecae": {
-   "o": "연합뉴스",
-   "t": "호르무즈서 美 전투기 추락…\"격추\"·\"오인사격\" 엇갈려(종합)",
-   "u": "https://www.yna.co.kr/view/AKR20261205027251009"
-  },
-  "e7a4a9debc": {
-   "o": "연합뉴스",
-   "t": "[뉴욕증시-주간전망] 소문난 올해 마지막 FOMC와 미래 가늠자 CPI",
-   "u": "https://www.yna.co.kr/view/AKR20261206006100009"
-  },
-  "09a1fc3ad5": {
-   "o": "뉴시스",
-   "t": "오픈AI·엔비디아 쇼크 딛고 다시 산타랠리?…FOMC·브로드컴 '분수령'[주간증시전망]",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wQUs2Z2o1aU5NbEpEVlNFSU5ReENxMnN6QzNMMGhDNlZYMk12cDd6b2lBcnBWeDdJb1ZnUG85dE9YbnctZS1oMG5ObkdrYXZFUGNJbC00YmxfeHdndF9DQtIBeEFVX3lxTE0tSG54MC1USndlYmVXejgyazRHdGJtOXdFa1hONDJrVXZ2ZTM2ZzRzdlhaenNwa3N6VS1JanlMajdCVkdtY1gwR3dRWnhVQk9mRXA1OVBBUDFsRUwxeWdsaXJKY1Ntc0xHbF9OTkhKS3dDc0dSeFRndQ?oc=5"
+  "e0d82970ae": {
+   "o": "아주경제",
+   "t": "초반 아시아 증시 갈팡질팡…AI 우려+FOMC 관망세 속 하락",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90SktCaW5CSWd4alJmeG1yOUV6bkdiY2U2bFg2UnM1bWZRdE5NYkg4aUJSdVBWSEhZdVpDN1JZZE9SYWFOdGtpVnVYSVlCdkpQRkdsaFJBZV9XUdIBWEFVX3lxTE83ckt6bktFOGo2X0VCb0FpMzd6X1ViYUlFdFNweTZQT0g2bmZrUWdsR0hyZ29EdmR2bnk4Rk1oSGZuSktmN1JlUVg5S3BBLUV1SDZael81cWw?oc=5"
   }
  }
 }

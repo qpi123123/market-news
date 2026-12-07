@@ -1,0 +1,185 @@
+{
+ "date": "2026-12-07",
+ "at": "11:49",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피 0.74% 상승, 반도체·바이오·금융 등 순환 매수 기대감이 흐름을 견인함.",
+     "refs": [
+      "bb1a0580a6"
+     ]
+    },
+    {
+     "text": "반도체 지수(SOX) -6.40% 급락에도 코스피 상승은 AI·챗GPT 관련 주식 급등이 원인으로 작용함.",
+     "refs": [
+      "4d54d5e4b3"
+     ]
+    },
+    {
+     "text": "다음 거래일엔 FOMC 금리 결정과 원/달러 변동이 변동성 확대 요인으로 주목될 전망.",
+     "refs": [
+      "af88fbb7a6",
+      "a126163d29"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "오늘 코스피가 상승했는데, 반도체가 크게 떨어진 이유가 뭔가요?",
+     "refs": []
+    },
+    {
+     "text": "원/달러가 약간 하락했는데, 우리 수출주에 어떤 영향이 있나요?",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "오늘 코스피가 상승했는데, 반도체가 크게 떨어진 이유가 뭔가요?",
+     "a": [
+      {
+       "text": "반도체 지수 급락에도 코스피는 AI·챗GPT 관련 주식이 상승해 전체 흐름을 끌어올렸습니다.",
+       "refs": [
+        "4d54d5e4b3"
+       ]
+      },
+      {
+       "text": "반도체 하락은 엔비디아 선적 검토 소식이 대만 증시 급락을 촉발하면서 글로벌 반도체 수요 우려가 반영된 결과입니다.",
+       "refs": [
+        "dc2e482749"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "원/달러가 약간 하락했는데, 우리 수출주에 어떤 영향이 있나요?",
+     "a": [
+      {
+       "text": "다만, 이번 변동폭이 0.03%에 불과해 단기적인 실질 영향은 제한적일 것으로 보입니다.",
+       "refs": [
+        "@시세"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "다우 -0.77%, S&P500 -1.47%, 나스닥 -2.37% 하락했으며, 연준 금리 인상 기대감이 주요 원인.",
+     "refs": [
+      "a126163d29"
+     ]
+    },
+    {
+     "text": "반도체·AI 관련 주가 급락으로 기술주(XLK) -3.76% 하락, 이는 국내 반도체·AI 테마에 부정적 심리 전이 가능성을 시사함.",
+     "refs": [
+      "e0d82970ae",
+      "@시세"
+     ]
+    },
+    {
+     "text": "원유(WTI) +1.29% 상승은 에너지( XLE) +0.13% 상승으로 이어져, 에너지 관련 국내 종목에 긍정적 영향을 줄 수 있음.",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "AI·챗GPT 관련주**: 챗GPT 쇼크 관련 급등 종목이 코스피 상승을 견인했으니 추세 지속 여부 관찰.",
+     "refs": [
+      "4d54d5e4b3"
+     ]
+    },
+    {
+     "text": "반도체 순매수**: SK하이닉스 등 반도체 대형주의 순매수가 이어지고 있으나, 글로벌 엔비디아 이슈가 변동성 요인으로 작용할 가능성 주시.",
+     "refs": [
+      "3619e270bc",
+      "dc2e482749"
+     ]
+    },
+    {
+     "text": "FOMC 금리 결정**: 12/10 금리 발표 전후 금리 기대감이 변동성 확대 요인으로 작용할 수 있음.",
+     "refs": [
+      "af88fbb7a6",
+      "a126163d29"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "연준 금리 인상 기대감이 지속되면 미국 주식 급락이 확대돼 위험자산 전반에 부정적 영향을 미칠 가능성.",
+     "refs": [
+      "a126163d29"
+     ]
+    },
+    {
+     "text": "엔비디아 선적 검토 소식이 반도체 공급망 불안을 촉발해 국내 반도체 주가 추가 하락 리스크가 존재함.",
+     "refs": [
+      "dc2e482749"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 9,
+ "off": false,
+ "next": "2026-12-07",
+ "dropped": {
+  "권유 표현": 0,
+  "입력에 없는 날짜": 0,
+  "입력에 없는 숫자": 0,
+  "근거 없음": 2
+ },
+ "src": {
+  "dc2e482749": {
+   "o": "Bloomberg",
+   "t": "엔비디아 칩 선적 검토 속 대만 증시 5% 급락",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORzJxSlBaaUFRdktnT0o4dXR1MXlDNk05R2FySzR5UDAxZm5SNmdRUzczUGd3aWMzSkhqQ3JWR0NFbTZ1NGJzRXUwTEVQbXhuc0FkSlZMdWpwVjdVLVVrSi1rWjRvbmRxR0hPQUdTTUcyV1VzQk9Yc3hZTmtfYVJ5cV9jU3FRdTQwQzFHcTg0Rk50cERkdkE5NENXN0o0dWVrZ0txblRlN2diUQ?oc=5"
+  },
+  "4d54d5e4b3": {
+   "o": "파이낸셜뉴스",
+   "t": "\"오전에 1억 넣었는데 오후에 8750만원\"…삼전·하이닉스 무너뜨린 챗GPT의 쇼크 [머니 시그널]",
+   "u": "https://www.fnnews.com/news/202612061358160708"
+  },
+  "bb1a0580a6": {
+   "o": "아시아경제",
+   "t": "[주末머니]단기 반등한 코스피, 추가 상승은 '금리'가 결정",
+   "u": "https://view.asiae.co.kr/article/2026120414224561708"
+  },
+  "3619e270bc": {
+   "o": "파이낸셜뉴스",
+   "t": "출렁이는 증시 속 반도체 베팅…SK하이닉스 1위[1% 고수의 선택]",
+   "u": "https://www.fnnews.com/news/202612050849316547"
+  },
+  "a126163d29": {
+   "o": "뉴시스",
+   "t": "[주간 뉴욕증시] 연준 기준금리·CPI·AI 실적 주목…산타랠리 분수령",
+   "u": "https://www.newsis.com/view/NISX20261207_0003897986"
+  },
+  "af88fbb7a6": {
+   "o": "비즈니스포스트",
+   "t": "iM증권 \"이번주 환율 1300~1350원 전망, 12월 FOMC에서 추가 금리인상 신호 주목\"",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5FNlNEaHBzVDRWTXhoYnBrWkp2OTdlR0dqNTJMTDJXZl94TWdWaGdDTnRsX05NbGl1NVBJcnJxUE5zU2RqLVBtZlAtdXdlMnNoUFpCSm5Scnh0M05zVzBEeVZDa2RQb3l3ZzRSWVlQU3hYQW8?oc=5"
+  },
+  "e0d82970ae": {
+   "o": "아주경제",
+   "t": "초반 아시아 증시 갈팡질팡…AI 우려+FOMC 관망세 속 하락",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90SktCaW5CSWd4alJmeG1yOUV6bkdiY2U2bFg2UnM1bWZRdE5NYkg4aUJSdVBWSEhZdVpDN1JZZE9SYWFOdGtpVnVYSVlCdkpQRkdsaFJBZV9XUdIBWEFVX3lxTE83ckt6bktFOGo2X0VCb0FpMzd6X1ViYUlFdFNweTZQT0g2bmZrUWdsR0hyZ29EdmR2bnk4Rk1oSGZuSktmN1JlUVg5S3BBLUV1SDZael81cWw?oc=5"
+  }
+ }
+}
