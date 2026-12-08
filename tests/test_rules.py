@@ -296,6 +296,12 @@ class BriefCheck(unittest.TestCase):
                 (Path(d) / f"{i}.json").write_text(json.dumps({"dropped": x}), encoding="utf-8")
             self.assertEqual(self.bc.lessons(Path(d)), ["단위 고침"])   # 두 번 이상의 브리핑에서 나온 것만
 
+    def test_effect_key(self):
+        a, b = "원/달러 0.21% 상승으로 원화 약세, 수출주에 유리 흐름", "원화 약세가 지속돼 수출주에 유리할 가능성 주시"
+        self.assertTrue(self.bc.effect_key(a))
+        self.assertEqual(self.bc.effect_key(a), self.bc.effect_key(b))
+        self.assertEqual(self.bc.effect_key("반도체 수출이 늘어 긍정적"), "")
+
     def test_rewrite_once_with_reasons(self):
         """틀린 문장이 있으면 이유를 알려 한 번 다시 쓰게 하고, 실수는 기록에 남김."""
         import groq

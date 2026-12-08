@@ -54,6 +54,14 @@ def reversed_effect(t: str) -> bool:
     return False
 
 
+def effect_key(t: str) -> str:
+    """'원화 → 수출'처럼 어떤 영향을 말하는 문장인가 (같은 얘기가 되풀이되는지 보려고). 없으면 빈 문자열."""
+    for name, subject, _ in EFFECTS:
+        if subject.search(t) and any(p.search(t) for p in DRIVERS[name]) and (GOOD.search(t) or BAD.search(t)):
+            return f"{name}→{subject.pattern}"
+    return ""
+
+
 ALIASES = {"반도체(SOX)": ["SOX", "반도체"], "S&P500": ["S&P"], "원/달러": ["원/달러", "원·달러", "환율"], "WTI": ["WTI", "유가"],
            "미 국채 10년": ["국채 10년", "10년물"], "미 국채 2년": ["국채 2년", "2년물"]}
 _NUM = re.compile(r"([+\-−]?)(\d+\.\d+)\s*(포인트|%p|bp|%|p(?![a-z]))?")
@@ -152,6 +160,7 @@ LESSONS = {
     "시세와 방향 반대": "시장 숫자의 부호를 반대로 썼음. 괄호 안 +는 상승, -는 하락",
     "출처가 다른 얘기": "문장과 상관없는 뉴스 번호를 붙였음. 그 내용이 실제로 적힌 뉴스 번호만 붙일 것",
     "기사와 반대": "하락을 다룬 뉴스를 상승의 근거로 썼음. 뉴스가 말한 방향 그대로 쓸 것",
+    "답변 말투": "고객 답변을 '~함/~임'으로 끝냈음. 답변은 모두 '~습니다'로 끝낼 것",
     "단위 고침": "시장 숫자의 단위를 바꿔 썼음. VIX와 지수의 괄호 안 숫자는 포인트가 아니라 %",
 }
 LESSON_DAYS = 14

@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 10   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 11   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -33,7 +33,7 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
 방향(절대 거꾸로 쓰지 않는다): 원/달러 하락 = 원화 강세 = 수출주(반도체·자동차·조선)에 불리, 수입·항공에 유리. 원/달러 상승 = 원화 약세 = 그 반대.
 금리 상승 = 성장주·바이오에 부담. 유가 상승 = 항공·운송에 부담. 시장 숫자 괄호 안은 전일 대비 등락률(%)이고, VIX도 포인트가 아니라 %.
-뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. **굵은 글씨** 같은 꾸밈 기호 금지.
+뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. 환율 영향은 브리핑 전체에서 한 번만 쓰고, 같은 내용을 여러 항목에 되풀이하지 않는다. 본문에 '(뉴스 3)'이라고 쓰지 않는다. **굵은 글씨** 같은 꾸밈 기호 금지.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
 모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 뉴스 내용을 말하면 반드시 그 뉴스 번호, 시장 숫자(지수·환율·금리 등)만 말하면 [시세].
 근거 표시가 없는 문장은 자동으로 삭제되니 한 문장도 빼먹지 않는다.
@@ -250,6 +250,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         버리는 문장: 줄 전체에 근거 없음 · [시세]인데 시세 숫자가 없음 · 입력에 없는 숫자·날짜 · 권유 표현."""
         parts = []
         for piece in re.split(r"(?<=\])[.。]?\s+(?=\S)|(?<=[다요음함임됨짐]\.)\s+(?=\S)", body):
+            piece = re.sub(r"\s*[\[(]뉴스\s*(\d+)[\])]", r"[]", piece)   # 본문 속 '(뉴스 3)'도 근거 번호로
             nums = [int(x) for x in re.findall(r"\[(\d+)\]", piece)]
             quote = bool(re.search(r"\[[^\]]*시세[^\]]*\]", piece))
             t = re.sub(r"\s*\[[^\]]*\]", "", piece).replace("**", "").strip()
@@ -333,6 +334,20 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             if "qa" in sec:
                 sec["qa"] = [x for x in sec["qa"] if x["a"]][:3]
                 sec["lines"] = [{"text": x["q"], "refs": []} for x in sec["qa"]]   # 빈 섹션 판정용
+        said: set[str] = set()
+        for sec in sections:
+            if "qa" in sec:
+                for a in (a for x in sec["qa"] for a in x["a"]):
+                    if not re.search(r"(?:니다|요)[.?!]?$", a["text"]):   # 지우지는 않고 다시 쓰게만 함
+                        drop(a["text"], "답변 말투")
+                continue
+            keep = []
+            for l in sec["lines"]:   # '원화 약세 → 수출주 유리'가 세 군데 나오던 문제 → 처음 한 번만
+                k = bc.effect_key(l["text"])
+                if not k or k not in said:
+                    keep.append(l)
+                said.add(k)
+            sec["lines"] = keep
         return [sec for sec in sections if sec["lines"]], dict(dropped), list(bad)
 
     def quality(res: tuple) -> int:
@@ -342,6 +357,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         return kept - len(res[2]) - 3 * max(0, 3 - len(got.get("오늘 시장 3줄 요약", {"lines": []})["lines"])) - 3 * ("고객 질문" not in got)
 
     result = parse(text)
+    cut_log = list(result[2])   # 걸러낸 문장 원문 — 제대로 걸렀는지 나중에 확인
     short = not any(sec["title"] == "오늘 시장 3줄 요약" and len(sec["lines"]) >= 3 for sec in result[0])
     if result[2] or short:   # 걸러낸 문장이 있거나 요약이 모자라면 이유를 알려주고 한 번 다시 씀 → 더 나은 쪽을 씀
         note = "\n".join(f"- \"{x['t']}\" → {bc.LESSONS[x['why']]}" for x in result[2][:8])
@@ -350,6 +366,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         try:
             second = parse(groq.chat(messages + [{"role": "assistant", "content": text}, {"role": "user", "content": ask}],
                                      config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief"))
+            cut_log += second[2]
             if quality(second) > quality(result):
                 # 첫 시도의 실수도 기록에 남겨 다음 브리핑이 배우게 함
                 merged = {k: max(result[1].get(k, 0), second[1].get(k, 0)) for k in result[1] | second[1]}
@@ -362,7 +379,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     nd = next_trading_day(now)
     used_ids = {r for sec in sections for l in sec["lines"] + [a for x in sec.get("qa", []) for a in x["a"]] for r in l["refs"]}
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
-             "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": first_dropped, "pre": not closed, "learned": learned,
+             "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": first_dropped, "pre": not closed, "learned": learned, "bad": cut_log[:20],
              "src": {k: v for k, v in src.items() if k in used_ids}}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
