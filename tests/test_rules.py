@@ -326,6 +326,9 @@ class BriefCheck(unittest.TestCase):
         self.assertTrue(self.bc.against_article(
             "2차전지·전기차 섹터는 전일 대비 8.18% 상승했으며, 이는 현대차의 CATL 사용 확대와 같은 공급계약 소식이 투자심리를 자극했기 때문입니다.",
             ["현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려"]))
+        self.assertTrue(self.bc.against_article(
+            "2차전지·전기차 상승은 현대차·CATL 공급 이슈와 에코프로비엠 외국인·기관 순매수 등 국내 모멘텀 재료가 작용했음",
+            ["[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%", "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려"]))
 
     def test_effect_key(self):
         a, b = "원/달러 0.21% 상승으로 원화 약세, 수출주에 유리 흐름", "원화 약세가 지속돼 수출주에 유리할 가능성 주시"

@@ -169,11 +169,11 @@ _OTHER = re.compile(r"금리|VIX|변동성|환율|원/달러|유가|물가|위�
 
 
 def against_article(t: str, titles: list[str]) -> bool:
-    """출처 기사 제목은 모두 내렸다는 얘기뿐인데 문장은 올랐다고 하는 경우."""
+    """문장은 올랐다고 하는데 출처 기사 중에 나쁜 소식만 다룬 제목이 섞인 경우."""
     body = re.sub(r"^.*?(?:에도(?:\s*불구하고)?|지만|으나)\s+", "", t)
     if _OTHER.search(body) or not _UPBEAT.search(body) or _GLOOM.search(_UPBEAT.sub("", body).replace("쇼크", "")):
         return False
-    return bool(titles) and all(_GLOOM.search(x) and not _UPBEAT.search(x) for x in titles)
+    return any(_GLOOM.search(x) and not _UPBEAT.search(x) for x in titles)
 
 
 # ---------------------------------------------------------------------------
