@@ -181,16 +181,27 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
     return SourceStatus("모멘텀 성과 추적 (Yahoo 시가·종가)", True, filled, f"결과 대기 {len(todo)}일치 · 이번에 {filled}건 채움")
 
 
+def load_records(folder: Path, days: int) -> tuple[list[dict], list[dict]]:
+    """최근 days개 파일의 (모멘텀 기록, 대조군). 같은 재료가 이틀 연속 뽑히면 매수일·종목이 같으므로 처음 1건만 셈."""
+    files = sorted(folder.glob("*.json"))[-days:] if folder.exists() else []
+    out: dict[str, dict] = {"picks": {}, "control": {}}
+    for f in files:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for kind, seen in out.items():
+            for p in d.get(kind, []):
+                if "entry_day" in p:   # 예전 방식(저장 시점 시세로 매수가) 기록은 빼고 집계
+                    key = (p["code"], p["entry_day"], p["entry_type"])
+                    old = seen.get(key)
+                    # 결과는 더 채워진 쪽을 쓰되 날짜는 처음 기록된 날
+                    if old is None or len(p.keys() & {"ret1", "ret3"}) > len(old.keys() & {"ret1", "ret3"}):
+                        seen[key] = {**p, "date": old["date"] if old else d["date"]}
+    return list(out["picks"].values()), list(out["control"].values())
+
+
 def summary(folder: Path, days: int = 30) -> dict:
     """복기 탭용 요약: 최근 days일 기록."""
     files = sorted(folder.glob("*.json"))[-days:] if folder.exists() else []
-    rows, ctrl = [], []
-    for f in files:
-        d = json.loads(f.read_text(encoding="utf-8"))
-        for p in d["picks"]:
-            if "entry_day" in p:   # 예전 방식(저장 시점 시세로 매수가) 기록은 빼고 집계
-                rows.append({**p, "date": d["date"]})
-        ctrl += [{**p, "date": d["date"]} for p in d.get("control", [])]
+    rows, ctrl = load_records(folder, days)
 
     def stats(key: str, items: list[dict]) -> dict | None:
         vals = [r[key] for r in items if key in r]

@@ -190,6 +190,54 @@ class PicksControl(unittest.TestCase):
         self.assertNotIn("000001", [x["code"] for x in a])                 # 모멘텀 종목은 빠짐
 
 
+class Learn(unittest.TestCase):
+    """복기 기록으로 촉매 점수 조정: 20거래일 전에는 그대로, 뒤에는 꾸준한 차이만 반영."""
+
+    def run_tune(self, days, ret, dup=False):
+        import json
+        import tempfile
+        from datetime import date
+        import learn
+        with tempfile.TemporaryDirectory() as tmp:
+            for i in range(days):
+                d = (date(2026, 12, 7) + timedelta(days=i)).isoformat()
+                rec = lambda code, r, cats: {"code": code, "entry_day": d, "entry_type": "close", "catalysts": cats,
+                                             "ret1": r, "ret1_bench": 0.0}
+                noise = (-1) ** i * 0.5
+                data = {"date": d, "picks": [rec("000001", ret(i) + noise, ["수주"]), rec("000002", noise, ["특허"])],
+                        "control": [rec(f"1{j:05d}", noise, []) for j in range(5)]}
+                for k in range(2 if dup else 1):   # dup: 같은 매수 건이 다른 날 파일에도 기록됨
+                    (Path(tmp) / f"{d}-{k}.json").write_text(json.dumps(data), encoding="utf-8")
+            return learn.tune(Path(tmp))
+
+    def test_waits_until_20_days(self):
+        t = self.run_tune(19, lambda i: 5)
+        self.assertFalse(t["active"])
+        self.assertEqual(t["weights"], {})
+
+    def test_adjusts_only_steady_difference(self):
+        self.assertEqual(list(self.run_tune(20, lambda i: 3)["weights"]), ["수주"])
+        self.assertGreater(self.run_tune(20, lambda i: 3)["weights"]["수주"], 1)
+        self.assertLess(self.run_tune(20, lambda i: -3)["weights"]["수주"], 1)
+        self.assertEqual(self.run_tune(20, lambda i: 15 if i == 3 else 0)["weights"], {})    # 하루 대박은 무시
+        self.assertEqual(self.run_tune(20, lambda i: 6 if i < 10 else -1)["weights"], {})    # 앞뒤가 다르면 무시
+        self.assertLessEqual(self.run_tune(60, lambda i: 14)["weights"]["수주"], 1.5)
+
+    def test_duplicate_counts_once(self):
+        self.assertFalse(self.run_tune(11, lambda i: 5, dup=True)["active"])
+        self.assertEqual(self.run_tune(11, lambda i: 5, dup=True)["days"], 11)
+
+    def test_weight_changes_score(self):
+        def score(w):
+            s = story("한빛테크, 300억 규모 장비 수주", [("한빛테크", "000001")])
+            momentum.score_momentum([s], {}, {}, NOW, None, w)
+            return s.momentum, s.mom_reasons
+        base, _ = score({})
+        up, why = score({"수주": 1.4})
+        self.assertAlmostEqual(up - base, 1.0, places=1)
+        self.assertIn("지난 성과 반영: 수주 ×1.4", why)
+
+
 class Crypto24h(unittest.TestCase):
     """비트코인: UTC 자정 대비 +1.6%로 '우호'가 뜨던 문제 → 24시간 전 대비."""
 

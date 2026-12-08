@@ -70,7 +70,9 @@ PROMO = re.compile(r"고래사냥|적중|대박|예감|투자본부|내일장|�
 
 
 def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[str, str], now: datetime,
-                   disclosures: list[dict] | None = None) -> None:
+                   disclosures: list[dict] | None = None, weights: dict[str, float] | None = None) -> None:
+    """weights: 복기 성과로 정한 촉매별 배수 (learn.tune). 비어 있으면 모두 1배."""
+    weights = weights or {}
     # 종목별 오늘 공시 (호재·악재)
     disc: dict[str, list[dict]] = {}
     for d in disclosures or []:
@@ -116,7 +118,7 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         bad_disc = [(st[0], d["type"]) for st in s.stocks for d in disc.get(st[1], []) if d["sign"] < 0]
 
         score = (
-            2.5 * min(len(cats), 3)
+            2.5 * min(len(cats), 3) * (sum(weights.get(c, 1) for c in cats) / len(cats) if cats else 1)
             + (4 if hours < 6 else 2 if hours < 24 else 0)
             - (8 if s.days_old >= OLD_NEWS_DAYS else 0)
             + (3 if s.stocks else 0) + (2 if kosdaq else 0)
@@ -138,6 +140,9 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         s.momentum = round(score, 1)
         if cats:
             s.mom_reasons.append("촉매: " + ", ".join(cats[:4]))
+            tuned = [f"{c} ×{weights[c]:g}" for c in cats if c in weights]
+            if tuned:
+                s.mom_reasons.append("지난 성과 반영: " + ", ".join(tuned))
         if hours < 24:
             s.mom_reasons.append(f"새 재료 (첫 보도 {int(hours)}시간 전)" if hours >= 1 else "새 재료 (1시간 이내)")
         if kosdaq:

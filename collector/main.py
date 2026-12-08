@@ -44,6 +44,7 @@ from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
+from learn import tune  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
@@ -109,7 +110,8 @@ def main() -> None:
     themes_path = data / "themes.json"
     prev_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
     stock_markets = {st["code"]: st["market"] for st in stock_list}
-    score_momentum(stories, prev_log, stock_markets, now, disclosures)
+    tuned = tune(data / "picks")   # 복기 기록이 20거래일 쌓이면 촉매별 점수를 성과에 맞춰 조정
+    score_momentum(stories, prev_log, stock_markets, now, disclosures, tuned["weights"])
     moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
     # 지연 시세로 하는 판단(제목·시세 불일치, '이미 반영', 영향순 주가 반응)은 실시간 데이터를 받기 전까지 끔.
     # 등락률은 아침 브리핑(장 마감 기준)에만 씀 — momentum.price_checks, process.add_reaction
@@ -118,7 +120,7 @@ def main() -> None:
     if not quick:
         statuses.append(evaluate(data / "picks", now))
         save_picks(data / "picks", now, stories, moves, stock_markets)
-    perf = picks_summary(data / "picks")
+    perf = {**picks_summary(data / "picks"), "tune": tuned}
     # 해외 원문 (국내와 분리): 빠른 갱신 때는 영문 검색 기사를 직전 결과에서 이어받음
     foreign_json = ROOT / "docs" / "foreign.json"
     fx_articles, fx_statuses = collect_foreign(now, quick)

@@ -677,8 +677,19 @@ def render_perf(perf: dict | None) -> str:
         + "".join(f'<td class="num {"up" if r.get(k, 0) > 0 else "down" if r.get(k, 0) < 0 else ""}">'
                   f'{(f"{r[k]:+.1f}%") if k in r else "–"}</td>' for k in ("ret1", "ret3")) + "</tr>"
         for r in perf.get("recent", [])[:20])
+    t = perf.get("tune") or {}
+    if not t:
+        tune_note = ""
+    elif not t["active"]:
+        tune_note = f'자동 조정: 기록 쌓는 중 ({min(t["days"], t["need"])}/{t["need"]}거래일)'
+    elif t["weights"]:
+        tune_note = "자동 조정: " + " · ".join(f"{escape(c)} ×{w:g}" for c, w in sorted(t["weights"].items(), key=lambda kv: -kv[1]))
+    else:
+        tune_note = "자동 조정: 아직 뚜렷한 차이가 없어 점수 그대로"
+    if tune_note:
+        tune_note = f'<p class="fl-note" title="촉매별 성과가 대조군보다 꾸준히 좋거나 나쁠 때만 점수를 0.5~1.5배로 조정">{tune_note}</p>'
     return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}거래일 · 상위 10개 재료 · 매수가는 첫 보도 뒤 처음 살 수 있는 가격 · 코스피·코스닥 종목은 각 지수와 비교 · 매수 추천 아님</small></h2>'
-            f'<div class="pf-row">{stat("매수 후 첫 종가", perf.get("ret1"))}{stat("세 번째 종가", perf.get("ret3"))}</div>'
+            f'<div class="pf-row">{stat("매수 후 첫 종가", perf.get("ret1"))}{stat("세 번째 종가", perf.get("ret3"))}</div>{tune_note}'
             f'<h3 class="pf-h">대조군 <small>같은 날 기사에 나온 다른 종목 10개 (무작위) · 같은 매수 규칙 · 위 숫자가 이보다 높아야 점수가 쓸모 있음</small></h3>'
             f'<div class="pf-row">{stat("대조군 첫 종가", perf.get("ctrl1"))}{stat("대조군 세 번째 종가", perf.get("ctrl3"))}</div>'
             + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>급등·상한가 기사, 또는 거론 종목이 이미 크게 오른 재료</small></h3>'
