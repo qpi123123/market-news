@@ -1,26 +1,22 @@
 {
  "date": "2026-12-08",
- "at": "22:35",
+ "at": "22:42",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥이 각각 +2.00%·+3.15% 상승하며 전반적인 강세를 보임.",
+     "text": "코스피·코스닥 모두 상승 마감, 특히 2차전지·전기차와 정유·화학이 강세를 보임",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "반도체·2차전지·바이오 등 주요 테마가 약세를 보이며 수출주 전반에 부담이 예상됨.",
+     "text": "다음 거래일(12/09)에는 미국 연준(FOMC) 금리 결정과 국내 2차전지·전기차 공급계약 소식에 주목 필요",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "다음 거래일(12/09)에는 원/달러 상승에 따른 원화 약세가 수출주에 추가 압력을 줄 가능성을 주시할 필요가 있음.",
-     "refs": [
-      "@시세"
+      "63d9585363",
+      "cbcadcd8f7",
+      "afce223a02"
      ]
     }
    ]
@@ -29,16 +25,31 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "“코스피가 상승했는데 반도체는 왜 떨어졌나요?”",
+     "text": "“코스피가 오늘 크게 올랐는데, 어떤 요인이 있었나요?”",
+     "refs": []
+    },
+    {
+     "text": "“원/달러가 올랐는데, 우리 수출주에 어떤 영향이 있나요?”",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "“코스피가 상승했는데 반도체는 왜 떨어졌나요?”",
+     "q": "“코스피가 오늘 크게 올랐는데, 어떤 요인이 있었나요?”",
      "a": [
       {
-       "text": "코스피 상승은 외국인 순매수와 경기 회복 기대가 반영된 결과이며, 반도체는 전일 대비 -3.96% 하락해 부담을 보이고 있습니다.",
+       "text": "2차전지·전기차 섹터는 전일 대비 8.18% 상승했으며, 이는 현대차의 CATL 사용 확대와 같은 공급계약 소식이 투자심리를 자극했기 때문입니다.",
+       "refs": [
+        "afce223a02"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "“원/달러가 올랐는데, 우리 수출주에 어떤 영향이 있나요?”",
+     "a": [
+      {
+       "text": "특히 자동차·조선 등 수출주 섹터는 오늘 2.54% 상승했지만, 원화 약세가 지속될 경우 마진 압박이 우려됩니다.",
        "refs": [
         "@시세"
        ]
@@ -51,21 +62,15 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우·S&P·나스닥이 모두 -0.67%~ -1.49% 하락했으며, 이는 연준 금리 인상 기대와 AI 관련 주식 급락이 원인으로 작용함.",
-     "refs": [
-      "63d9585363",
-      "@시세"
-     ]
-    },
-    {
-     "text": "원/달러가 +0.26% 상승해 원화 약세가 진행 중이며, 이는 수출주에 긍정적이지만 수입·항공주에 부정적 영향을 미칠 가능성이 있습니다.",
+     "text": "미국 주요 지수는 전일 대비 0.67~1.49% 하락했으며, 특히 나스닥이 1.49% 떨어졌음",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "VIX가 -3.78% 내려 변동성 위축이 확인됐으며, 변동성 감소는 위험자산 전반에 안정감을 제공하지만 기술·AI 섹터의 급락을 완화시키지는 못함.",
+     "text": "미국 증시 하락은 반도체(SOX)와 기술(XLK) ETF가 각각 3.96%·2.23% 하락한 데 기인, 이는 AI 관련 주식 급락과 연관될 가능성이 있음",
      "refs": [
+      "11b516cfa2",
       "@시세"
      ]
     }
@@ -75,29 +80,15 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체(SOX) -3.96% 하락 지속 여부 확인 – 글로벌 AI 주식 급락이 연쇄 효과를 줄 수 있음.",
+     "text": "2차전지·전기차 섹터: 현대차‑CATL 공급계약과 에코프로비엠 외국인·기관 순매수 등으로 변동성 확대 가능성",
      "refs": [
-      "82208294ed",
-      "@시세"
+      "7eea149d03"
      ]
     },
     {
-     "text": "2차전지(LIT) -2.40%와 전기차 배터리 공급 이슈(현대차·CATL) 주시 – 배터리 원재료 가격 변동이 추가 압력으로 작용 가능.",
+     "text": "로봇·AI 섹터: 아이씨에이치의 휴머노이드 로봇용 소재 공급 확대와 그리드위즈의 전기차 충전 인프라 투자 주시",
      "refs": [
-      "afce223a02"
-     ]
-    },
-    {
-     "text": "원/달러 상승에 따른 원화 약세가 수출주(자동차·조선)와 수입·항공주에 미치는 차별적 영향을 관찰 – 환율 변동이 주요 변수임.",
-     "refs": [
-      "8a0e2ba78d",
-      "@시세"
-     ]
-    },
-    {
-     "text": "바이오(XBI) -1.76%와 관련된 임상 실패 소식(코오롱티슈진) 주시 – 바이오 섹터 전반에 부정적 심리가 확산될 가능성.",
-     "refs": [
-      "d7f775cd52"
+      "7a9e505c69"
      ]
     }
    ]
@@ -106,13 +97,13 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준 금리 인상 기대가 지속되면 성장주·바이오에 추가 부담이 가중될 수 있음.",
+     "text": "연준 금리 인상 가능성으로 성장주·바이오 섹터에 부담이 확대될 위험",
      "refs": [
       "63d9585363"
      ]
     },
     {
-     "text": "원/달러 상승이 지속될 경우 원화 약세가 수입·항공주에 부정적 영향을 확대할 위험이 있음.",
+     "text": "원/달러 상승에 따른 원화 약세가 지속될 경우 수출주 마진 압박과 함께 항공·운송 섹터의 추가 하락 가능성",
      "refs": [
       "@시세"
      ]
@@ -120,17 +111,37 @@
    ]
   }
  ],
- "v": 11,
+ "v": 12,
  "off": false,
  "next": "2026-12-09",
  "dropped": {
+  "영향이 거꾸로": 3,
+  "원인에 출처 없음": 1,
   "근거 없음": 1
  },
  "pre": false,
- "learned": [],
+ "learned": [
+  "근거 없음"
+ ],
  "bad": [
   {
-   "t": "원화 약세는 수출기업의 해외 매출 경쟁력을 높일 수 있지만, 동시에 원자재 비용 상승으로 수익성에 부담을 줄 수 있습니다.",
+   "t": "원/달러가 0.19% 상승해 원화 약세가 지속, 수입·항공업에 긍정적 영향",
+   "why": "영향이 거꾸로"
+  },
+  {
+   "t": "오늘 코스피는 2.00% 상승했으며, 2차전지·전기차와 정유·화학 섹터의 강세가 주요 원인입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "원화 약세는 수출주에 부담을 줄 가능성이 있습니다.",
+   "why": "영향이 거꾸로"
+  },
+  {
+   "t": "미국 연준 금리 인상 기대감이 커지면서 달러 강세가 지속될 전망이며, 이는 원화 약세와 연결돼 국내 수입·항공업에 긍정적 영향을 미칠 수 있음",
+   "why": "영향이 거꾸로"
+  },
+  {
+   "t": "방산·원전 섹터: 삼기에너지솔루션즈의 K‑DEX 전시 참가와 원전·우라늄 ETF 하락(시세)으로 변동성 관찰 필요",
    "why": "근거 없음"
   }
  ],
@@ -140,25 +151,30 @@
    "t": "연준 금리 인상 유력 속 인상 폭에 관심 집중",
    "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVXVOQzRFR1N4UDN2QmdLaTJfUEpTaW5iQ09PMlVaMnhWaGpwLWQzMml2TWREQjNsNE9LQ1VENmR4Mlh4ODJvZHBJYm9FMUNmSm92NW1md2tvSjhrQk5aN2VFb3hIckw1TXBOVDRSVTFoaUxBRGY4VzZpNS1zNzhhZldrOVFUd2RLczZB?oc=5"
   },
+  "cbcadcd8f7": {
+   "o": "한국경제",
+   "t": "라이콤 \"日 원피니티와 18억 광증폭기 공급계약\"",
+   "u": "https://www.hankyung.com/article/2026120869126"
+  },
   "afce223a02": {
    "o": "조선비즈",
    "t": "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려",
    "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSnFOTllKcWJ6Mm1SS0lRXzNaNnVvbTB2RVh2TW41Yno2a3Brb193elZza1JRaExteU1JSmtRZFJRcC1VQld2Y0l3by1UUlc3T1pMRFJiZk9CX3JBcDl4N1R4eURXaFYtNldYa3dSRnVYbnVwa25FcGhYRzFDdjlubVpCQljSAZgBQVVfeXFMT1lCU0FOZlZHa2FrMzVEaW1mZktfaTNhbUdqLUtQbUhESng1Y0NiYmlOMFBvMmEyT3hOclVSaTFWem4zc3N0a3hPUHRPY0xMRVlUX2MtVTB1VFh5Q25Cak4yWENVbFJiTnc3bUZNcmljbWU3YTVmSTlqXzdYX2xIOHdjQWptSGc5SUhVNXRMdTFtMHYwQ3RjQzk?oc=5"
   },
-  "82208294ed": {
-   "o": "연합뉴스",
-   "t": "[AI MY 증시전망] 메모리 고점론 재부상…코스피 하락 출발 전망",
-   "u": "https://www.yna.co.kr/view/AKR20261208038200008"
+  "7eea149d03": {
+   "o": "뉴스핌",
+   "t": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wV3BOMDN4S0FSa1VyRzNVTEVuTDg4TGlBS3J2bXJ6TExBY1NrNmdMSUJ2WDZMc2ZONzh0M2ZHZFlfSGhSU3ZCZlNCb2JBNGdlajRJb0Njb3hTTVhn?oc=5"
   },
-  "d7f775cd52": {
-   "o": "연합뉴스",
-   "t": "[특징주] 코오롱티슈진, 美 임상 3상 또 실패에 하한가…그룹주도 급락",
-   "u": "https://www.yna.co.kr/view/AKR20261208067300008"
+  "7a9e505c69": {
+   "o": "아시아경제",
+   "t": "아이씨에이치, 휴머노이드 로봇용 소재 공급 영역 확대",
+   "u": "https://view.asiae.co.kr/article/2026120813195037122"
   },
-  "8a0e2ba78d": {
-   "o": "이데일리",
-   "t": "美 FOMC 앞두고 달러 강세 주춤…환율 1310원선 시험대[외환브리핑]",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcmZ3am1LWTliUTVWbVJ1N1JTY1Axc0d6dGQzdWhBbGFqeHZFdGN1WF9BVkZFT3BOUzVDM2RSVjRTcmdpMnN3SXVfWUtTaVZ3REdNY1pLNG1oRlFrOEFhdmRtOTdrLU5lUC1WNFFRMU9mNHA4VElsUkJHQ01CSjVLTw?oc=5"
+  "11b516cfa2": {
+   "o": "연합뉴스",
+   "t": "[오늘의 증시]美반도체 4%↓·삼전닉스 목표가 하향…코스피 또 하락?",
+   "u": "https://www.yna.co.kr/view/AKR20261208038251008"
   }
  }
 }
