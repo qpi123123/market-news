@@ -314,6 +314,19 @@ class BriefCheck(unittest.TestCase):
         self.assertIn("국내 업종 (12/8 종가, 업종 ETF): 바이오 +3.29%", text)
         self.assertIn("- 미국 업종 ETF", text)
 
+    def test_fx_is_written_by_rule(self):
+        from sources import Quote
+        self.assertIn("수출주에는 불리, 수입·항공에는 유리", self.bc.fx_line(self.q))
+        self.assertIn("수출주에는 유리, 수입·항공에는 부담", self.bc.fx_line([Quote("환율", "원/달러", "원", 1318.0, 3.0, 0.21)]))
+        self.assertEqual(self.bc.fx_line([Quote("환율", "원/달러", "원", 1318.0, 0.1, 0.01)]), "")
+        for t in ("특히 자동차·조선 등 수출주 섹터는 오늘 2.54% 상승했지만, 원화 약세가 지속될 경우 마진 압박이 우려됩니다.",
+                  "원/달러 상승에 따른 원화 약세가 지속될 경우 수출주 마진 압박과 함께 항공·운송 섹터의 추가 하락 가능성",
+                  "“원/달러가 올랐는데, 우리 수출주에 어떤 영향이 있나요?”"):
+            self.assertEqual(self.bc.effect_key(t), "원화", t)
+        self.assertTrue(self.bc.against_article(
+            "2차전지·전기차 섹터는 전일 대비 8.18% 상승했으며, 이는 현대차의 CATL 사용 확대와 같은 공급계약 소식이 투자심리를 자극했기 때문입니다.",
+            ["현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려"]))
+
     def test_effect_key(self):
         a, b = "원/달러 0.21% 상승으로 원화 약세, 수출주에 유리 흐름", "원화 약세가 지속돼 수출주에 유리할 가능성 주시"
         self.assertTrue(self.bc.effect_key(a))
@@ -326,7 +339,7 @@ class BriefCheck(unittest.TestCase):
         import os
         import tempfile
         head = "## 오늘 시장 3줄 요약\n- 코스피가 0.34% 내렸음 [시세]\n- 다우가 0.76% 내렸음 [시세]\n- {}\n## 고객 질문\nQ: 왜 내렸나요?\nA: 연준 금리 인상 전망이 부담입니다 [1]."
-        replies = [head.format("원화 강세로 원/달러 0.32% 하락해 수출주에 유리함 [시세]"), head.format("원/달러가 0.32% 하락해 원화 강세로 수출주에 불리함 [시세]")]
+        replies = [head.format("연준 금리 인상은 성장주에 호재임 [1]"), head.format("연준 금리 인상은 성장주에 부담임 [1]")]
         calls = []
         old_chat, old_items = groq.chat, briefing._items
         groq.chat = lambda m, *a, **k: (calls.append(m), replies[len(calls) - 1])[1]
@@ -338,8 +351,8 @@ class BriefCheck(unittest.TestCase):
         finally:
             groq.chat, briefing._items = old_chat, old_items
         self.assertEqual(len(calls), 2)
-        self.assertIn("수출주에 불리", calls[1][-1]["content"])
-        self.assertIn("불리", b["sections"][0]["lines"][2]["text"])
+        self.assertIn("성장주·바이오에 부담", calls[1][-1]["content"])
+        self.assertIn("부담", b["sections"][0]["lines"][2]["text"])
         self.assertEqual(b["dropped"], {"영향이 거꾸로": 1})
 
 

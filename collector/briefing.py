@@ -24,18 +24,18 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 12   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 13   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
 '매수 기회', '추격 매수', '담아', '비중 확대' 같은 매매 권유 표현은 절대 쓰지 않는다. 관찰할 점만 쓴다.
 날짜: 맨 위 '오늘' 날짜를 기준으로 한다. 입력에 없는 날짜·요일은 절대 쓰지 않는다. 날짜를 모르면 쓰지 않는다.
 문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
-방향(절대 거꾸로 쓰지 않는다): 원/달러 하락 = 원화 강세 = 수출주(반도체·자동차·조선)에 불리, 수입·항공에 유리. 원/달러 상승 = 원화 약세 = 그 반대.
+환율이 업종(수출주·수입·항공)에 주는 영향은 질문·답변·요약 어디에도 쓰지 않는다 (따로 들어감).
 금리 상승 = 성장주·바이오에 부담. 유가 상승 = 항공·운송에 부담. 시장 숫자 괄호 안은 전일 대비 등락률(%)이고, VIX도 포인트가 아니라 %.
 국내와 미국을 섞지 않는다: 미국 업종·지수의 등락을 국내 업종이 오르내린 것처럼 쓰지 않고, 국내 업종은 '국내 업종' 숫자로만 말한다.
 원인(누가 샀는지, 왜 움직였는지)은 그 원인이 적힌 뉴스가 있을 때만 쓰고 그 뉴스 번호를 붙인다. 없으면 숫자만 쓴다.
-뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. 환율 영향은 브리핑 전체에서 한 번만 쓰고, 같은 내용을 여러 항목에 되풀이하지 않는다. 본문에 '(뉴스 3)'이라고 쓰지 않는다. **굵은 글씨** 같은 꾸밈 기호 금지.
+뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. 같은 내용을 여러 항목에 되풀이하지 않는다. 본문에 '(뉴스 3)'이라고 쓰지 않는다. **굵은 글씨** 같은 꾸밈 기호 금지.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
 모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 뉴스 내용을 말하면 반드시 그 뉴스 번호, 시장 숫자(지수·환율·금리 등)만 말하면 [시세].
 근거 표시가 없는 문장은 자동으로 삭제되니 한 문장도 빼먹지 않는다.
@@ -43,7 +43,7 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 ## 오늘 시장 3줄 요약
 - 정확히 3개. ① 지수·업종 흐름 ② 그 원인 ③ 다음 거래일에 볼 점. 고객에게 바로 읽어 줄 수 있는 쉬운 말
 ## 고객 질문
-Q: 고객이 실제로 물어볼 말투의 질문 (예: '삼성전자 왜 빠졌어요?', '환율 오르면 제 수출주는요?')
+Q: 고객이 실제로 물어볼 말투의 질문 (예: '삼성전자 왜 빠졌어요?', '금리 오르면 성장주는요?')
 A: 2~3문장 존댓말(~습니다) 답. 문장마다 끝에 근거 번호. 사라·팔라·전망 단정 금지
   첫 문장은 질문에 바로 답한다: '왜?' → 원인 한 줄, '어떻게 보나요?/계속 밀릴까요?' → '단기적으로는 ○○가 부담이고 ○○가 변수입니다'처럼
   판단의 기준을 먼저. 둘째 문장부터 근거 사실. 모든 문장은 앞 문장 없이도 읽히게 쓰고 '여기에', '이에 따라' 같은 접속어로 시작하지 않는다
@@ -309,6 +309,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "입력에 없는 날짜" if _bad_date(t, allowed_md, allowed_m)
                    else "입력에 없는 숫자" if any(x not in known_nums for x in t_nums)
                    else "시세와 방향 반대" if wrong_way
+                   else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
                    else "출처가 다른 얘기" if lost and not r and not quote
                    else "근거 없음" if not r and not quote
@@ -345,7 +346,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
                 if m:
                     q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
-                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, local[1]) else ""
+                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, local[1])                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
                     if why:   # 질문을 버리면 그 답도 버림
                         drop(q, why)
                         skip_answer = True
@@ -405,6 +406,9 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         except Exception:
             pass   # 한도 초과 등 → 첫 결과 그대로
     sections, first_dropped, _ = result
+    fx_text, abroad = bc.fx_line(quotes), next((sec for sec in sections if sec["title"] == "간밤 해외"), None)
+    if fx_text and abroad:
+        abroad["lines"].append({"text": fx_text, "refs": ["@시세"]})
     if not sections:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "형식 이상 — 이전 브리핑 유지"), False
     nd = next_trading_day(now)
