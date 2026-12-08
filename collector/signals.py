@@ -106,6 +106,15 @@ def update(path: Path, now: datetime, quick: bool) -> tuple[dict, SourceStatus |
     return out, SourceStatus("업종 시그널 채점 (Yahoo 1년)", bool(sectors), len(sectors), f"기준을 올리거나 끈 업종 {cut}개")
 
 
+def local_moves(graded: dict | None) -> tuple[str, dict[str, float]]:
+    """채점에 쓴 마지막 국내 거래일의 업종 ETF 등락 (날짜, {업종: %}) — 브리핑이 미국 업종과 헷갈리지 않게 함께 줌."""
+    secs = (graded or {}).get("sectors") or {}
+    if not secs:
+        return "", {}
+    day = max(v["last"][0] for v in secs.values())
+    return day, {k: v["last"][2] for k, v in secs.items() if v["last"][0] == day and k != "국내 증시 전반"}
+
+
 def label(value: float, thr: float | None) -> str:
     return "중립" if thr is None or abs(value) < thr else "우호" if value > 0 else "부담"
 

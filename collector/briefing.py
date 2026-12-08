@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 11   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 12   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -33,6 +33,8 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 문체: 개조식 단문, '~임/~함/~음/~ 가능성' 종결. 한 문장에 원인 1개와 그 국내 영향 1개만. 미사여구 금지.
 방향(절대 거꾸로 쓰지 않는다): 원/달러 하락 = 원화 강세 = 수출주(반도체·자동차·조선)에 불리, 수입·항공에 유리. 원/달러 상승 = 원화 약세 = 그 반대.
 금리 상승 = 성장주·바이오에 부담. 유가 상승 = 항공·운송에 부담. 시장 숫자 괄호 안은 전일 대비 등락률(%)이고, VIX도 포인트가 아니라 %.
+국내와 미국을 섞지 않는다: 미국 업종·지수의 등락을 국내 업종이 오르내린 것처럼 쓰지 않고, 국내 업종은 '국내 업종' 숫자로만 말한다.
+원인(누가 샀는지, 왜 움직였는지)은 그 원인이 적힌 뉴스가 있을 때만 쓰고 그 뉴스 번호를 붙인다. 없으면 숫자만 쓴다.
 뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. 환율 영향은 브리핑 전체에서 한 번만 쓰고, 같은 내용을 여러 항목에 되풀이하지 않는다. 본문에 '(뉴스 3)'이라고 쓰지 않는다. **굵은 글씨** 같은 꾸밈 기호 금지.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
 모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 뉴스 내용을 말하면 반드시 그 뉴스 번호, 시장 숫자(지수·환율·금리 등)만 말하면 [시세].
@@ -186,6 +188,28 @@ def _quotes_text(quotes: list[Quote]) -> str:
     return ", ".join(out)
 
 
+def _market_text(quotes: list[Quote], local: tuple[str, dict]) -> tuple[str, bool]:
+    """시장 숫자를 나라별로 나눠 기준 시각과 함께. 반환: (글, 미국 숫자가 국내 마지막 장보다 앞선 것인지)."""
+    groups: dict[str, list[Quote]] = {}
+    for q in quotes:
+        groups.setdefault({"미국 업종": "미국 업종 ETF"}.get(q.group, q.group), []).append(q)
+    def at(name):
+        return max((q.as_of for q in groups.get(name, []) if q.as_of), default=None)
+    lines = []
+    for g, qs in groups.items():
+        text = _quotes_text(qs)
+        if text:
+            t = at(g)
+            lines.append(f"- {g}{f' ({t.month}/{t.day} {t:%H:%M} 한국 시간)' if t and g in ('국내', '미국 업종 ETF') else ''}: {text}")
+    if local[1]:
+        lines.insert(1, f"- 국내 업종 ({int(local[0][5:7])}/{int(local[0][8:10])} 종가, 업종 ETF): " + ", ".join(f"{k} {v:+.2f}%" for k, v in local[1].items()))
+    kr, us = at("국내"), at("미국 업종 ETF")
+    older = bool(kr and us and us < kr)
+    if older:
+        lines.append("(미국 숫자는 국내 마지막 장이 열리기 전에 나온 것 — 그 장의 앞선 배경일 뿐, 이후의 새 소식이 아님)")
+    return "시장 숫자:\n" + "\n".join(lines), older
+
+
 def us_closed(quotes: list[Quote], now: datetime) -> bool:
     """미국 정규장이 끝났나 — 미국 상장 ETF의 마지막 체결이 20분 넘게 지났으면 마감 (겨울 06:00, 여름 05:00)."""
     q = next((q for q in quotes if q.name == "MSCI 한국(EWY)"), None)
@@ -195,7 +219,8 @@ def us_closed(quotes: list[Quote], now: datetime) -> bool:
 def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes: list[Quote],
                   now: datetime, quick: bool, fx: list[Story] | None = None,
                   fx_ids: dict[int, str] | None = None,
-                  calendar: list[dict] | None = None, signals: list[tuple] | None = None) -> tuple[dict | None, SourceStatus, bool]:
+                  calendar: list[dict] | None = None, signals: list[tuple] | None = None,
+                  local: tuple[str, dict] = ("", {})) -> tuple[dict | None, SourceStatus, bool]:
     """반환: (브리핑, 상태, 새로 만들었는지)"""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
@@ -209,9 +234,10 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
     items, refs, src = _items(stories, ids, fx, fx_ids)
     state = "" if closed else "미국장은 아직 열려 있음: 미국 숫자는 마감 전 장중 값이니 '마감'이라고 쓰지 않는다.\n"
-    sig = ", ".join(f"{n} {v}({why})" for n, v, why in signals or [] if v != "중립")
+    market, us_old = _market_text(quotes, local)
+    sig = "" if us_old else ", ".join(f"{n} {v}({why})" for n, v, why in signals or [] if v != "중립")
     sig = f"업종 시그널(규칙 계산, 방향은 이와 다르게 쓰지 않음): {sig}\n\n" if sig else ""
-    user = f"{_today_text(now)}{state}시장 숫자: {_quotes_text(quotes)}\n\n{sig}{_calendar_text(calendar, now)}뉴스:\n{items}"
+    user = f"{_today_text(now)}{state}{market}\n\n{sig}{_calendar_text(calendar, now)}뉴스:\n{items}"
     learned = bc.lessons(path.parent / "briefs")   # 최근 브리핑에서 되풀이된 실수 → 이번 지시문에 추가
     system = SYSTEM + ("\n\n최근 브리핑에서 되풀이된 실수 (이번에는 하지 않는다):\n" + "\n".join(f"- {bc.LESSONS[k]}" for k in learned) if learned else "")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -221,7 +247,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     allowed_m |= {m for m, _ in allowed_md}
     article = {refs[int(m.group(1))]: m.group(2) for m in re.finditer(r"^(\d+)\. (.+)$", items, re.M) if int(m.group(1)) in refs}
     known_nums = {n.replace(",", "") for n in NUM.findall(user)}
-    quote_nums = {n.replace(",", "") for n in NUM.findall(_quotes_text(quotes))}
+    quote_nums = {n.replace(",", "") for n in NUM.findall(_quotes_text(quotes))} | {f"{abs(v):.2f}" for v in local[1].values()}
     try:
         text = groq.chat(messages, config.BRIEF_MODELS, max_tokens=2200, temperature=0.2, task="brief")
     except groq.AllLimited:
@@ -286,6 +312,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "영향이 거꾸로" if bc.reversed_effect(t)
                    else "출처가 다른 얘기" if lost and not r and not quote
                    else "근거 없음" if not r and not quote
+                   else "원인에 출처 없음" if not r and bc.NEEDS_ARTICLE.search(t)
+                   else "국내·미국 혼동" if bc.against_local(t, local[1])
                    else "기사와 반대" if bc.against_article(t, [src[x]["t"] for x in r if x in src])
                    else "")
             if why:
@@ -301,7 +329,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
 
     def parse(text: str) -> tuple[list[dict], dict, list[dict]]:
         dropped.clear(); bad.clear()
-        sections, cur = [], None
+        sections, cur, skip_answer = [], None, False
         for line in text.splitlines():
             line = line.strip()
             if line.startswith("##"):
@@ -317,13 +345,16 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
                 if m:
                     q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
-                    if BANNED.search(q):
-                        drop(q, "권유 표현")
+                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, local[1]) else ""
+                    if why:   # 질문을 버리면 그 답도 버림
+                        drop(q, why)
+                        skip_answer = True
                         continue
+                    skip_answer = False
                     cur["qa"].append({"q": q, "a": []})
                     continue
                 m = re.match(r"^(A|답|답변)\s*[:.：]\s*(.+)$", body)
-                if cur["qa"]:
+                if cur["qa"] and not skip_answer:
                     cur["qa"][-1]["a"] += sentences(m.group(2) if m else body)
                 continue
             got = sentences(body)

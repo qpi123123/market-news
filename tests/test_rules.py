@@ -296,6 +296,24 @@ class BriefCheck(unittest.TestCase):
                 (Path(d) / f"{i}.json").write_text(json.dumps({"dropped": x}), encoding="utf-8")
             self.assertEqual(self.bc.lessons(Path(d)), ["단위 고침"])   # 두 번 이상의 브리핑에서 나온 것만
 
+    def test_second_draft_errors(self):
+        """12/08 밤 새 검사를 통과했던 틀린 문장."""
+        self.assertTrue(self.bc.reversed_effect("다음 거래일에는 원/달러 상승에 따른 원화 약세가 수출주에 추가 압력을 줄 가능성을 주시할 필요가 있음."))
+        self.assertTrue(self.bc.NEEDS_ARTICLE.search("코스피 상승은 외국인 순매수와 경기 회복 기대가 반영된 결과이며"))
+        local = {"반도체": 2.39, "2차전지·전기차": 8.18, "방산": 0.56}
+        self.assertTrue(self.bc.against_local("“코스피가 상승했는데 반도체는 왜 떨어졌나요?”", local))
+        for t in ("간밤 미국 반도체가 떨어졌는데 괜찮나요?", "반도체가 왜 올랐나요?", "반도체 하락 가능성 주시", "바이오가 왜 떨어졌나요?"):
+            self.assertFalse(self.bc.against_local(t, local), t)
+
+    def test_market_text_split_by_country(self):
+        from sources import Quote
+        kr = Quote("국내", "코스피", "", 5328.41, 104.0, 2.0); kr.as_of = NOW
+        us = Quote("미국 업종", "바이오(XBI)", "$", 100.0, -1.8, -1.76); us.as_of = NOW - timedelta(hours=9)
+        text, older = briefing._market_text([kr, us], ("2026-12-08", {"바이오": 3.29}))
+        self.assertTrue(older)
+        self.assertIn("국내 업종 (12/8 종가, 업종 ETF): 바이오 +3.29%", text)
+        self.assertIn("- 미국 업종 ETF", text)
+
     def test_effect_key(self):
         a, b = "원/달러 0.21% 상승으로 원화 약세, 수출주에 유리 흐름", "원화 약세가 지속돼 수출주에 유리할 가능성 주시"
         self.assertTrue(self.bc.effect_key(a))

@@ -30,8 +30,8 @@ EFFECTS = [
     ("금리", re.compile(r"성장주|기술주|바이오"), -1),
     ("유가", re.compile(r"항공|운송"), -1),
 ]
-GOOD = re.compile(r"(?:부담|압박|우려|타격|악영향)\S*\s*(?:\S+\s+)?(?:감소|완화|줄|덜|해소|낮)|유리|긍정|도움|수혜|호재|우호|개선")
-BAD = re.compile(r"불리|부정|부담|악재|타격|압박|악화|약화|훼손|악영향|감소")
+GOOD = re.compile(r"(?:부담|압박|압력|우려|타격|악영향)\S*\s*(?:\S+\s+)?(?:감소|완화|줄(?=[어이었인임고며지])|덜|해소|낮)|유리|긍정|도움|수혜|호재|우호|개선")
+BAD = re.compile(r"불리|부정|부담|악재|타격|압박|압력|위축|악화|약화|훼손|악영향|감소")
 NEGATED = re.compile(r"(?:유리|불리|긍정|부정|도움|수혜|호재|부담)\S*\s*(?:\S+\s+)?(?:않|아니|못|없)")
 CLAUSE = re.compile(r"(?<=지만)\s|(?<=으나)\s|(?<=으며)\s|(?<=하며)\s|(?<=반면)\s|[,;]\s")
 
@@ -55,11 +55,29 @@ def reversed_effect(t: str) -> bool:
 
 
 def effect_key(t: str) -> str:
-    """'원화 → 수출'처럼 어떤 영향을 말하는 문장인가 (같은 얘기가 되풀이되는지 보려고). 없으면 빈 문자열."""
+    """'원화 → 수출주'처럼 어떤 변수의 영향을 말하는 문장인가 (같은 얘기가 되풀이되는지 보려고). 없으면 빈 문자열."""
     for name, subject, _ in EFFECTS:
-        if subject.search(t) and any(p.search(t) for p in DRIVERS[name]) and (GOOD.search(t) or BAD.search(t)):
-            return f"{name}→{subject.pattern}"
+        if subject.search(t) and any(p.search(t) for p in DRIVERS[name]):
+            return name
     return ""
+
+
+# 시세 숫자만으로는 알 수 없는 말 (누가 샀는지, 왜 움직였는지) → 기사 근거가 있어야 함
+NEEDS_ARTICLE = re.compile(r"외국인|기관(?:\s|·|의|이)|순매수|순매도|매수세|매도세|경기\s*회복|실적|때문|원인|반영된\s*결과")
+# 국내 업종이 오르내렸다는 말인데 실제 국내 업종 ETF와 반대 ('코스피는 올랐는데 반도체는 왜 떨어졌나요?' — 떨어진 건 미국 지수)
+_US_WORD = re.compile(r"미국|美|뉴욕|글로벌|해외|간밤|SOX|XLK|LIT|XBI|XLE|XLF|ITA|URA|BOTZ|나스닥|지수")
+
+
+def against_local(t: str, local: dict[str, float]) -> bool:
+    """국내 업종 얘기의 방향이 그날 국내 업종 ETF와 반대인가. 미국·지수라고 밝힌 문장과 앞으로의 얘기는 건너뜀."""
+    if _US_WORD.search(t):
+        return False
+    for name, v in local.items():
+        key = name.split("·")[0].split("(")[0]
+        m = re.search(rf"{re.escape(key)}(?:주|株|업종|섹터)?(?:은|는|이|가)?\s*(?:왜\s*)?(?:크게\s*|많이\s*)?(떨어졌|떨어진|하락했|하락한|급락했|급락한|내렸|내린|빠졌|빠진|올랐|오른|상승했|상승한|급등했|급등한)", t)
+        if m and abs(v) >= 0.5 and (m.group(1)[0] in "올오상" or m.group(1).startswith("급등")) != (v > 0):
+            return True
+    return False
 
 
 ALIASES = {"반도체(SOX)": ["SOX", "반도체"], "S&P500": ["S&P"], "원/달러": ["원/달러", "원·달러", "환율"], "WTI": ["WTI", "유가"],
@@ -160,6 +178,8 @@ LESSONS = {
     "시세와 방향 반대": "시장 숫자의 부호를 반대로 썼음. 괄호 안 +는 상승, -는 하락",
     "출처가 다른 얘기": "문장과 상관없는 뉴스 번호를 붙였음. 그 내용이 실제로 적힌 뉴스 번호만 붙일 것",
     "기사와 반대": "하락을 다룬 뉴스를 상승의 근거로 썼음. 뉴스가 말한 방향 그대로 쓸 것",
+    "원인에 출처 없음": "누가 샀는지·왜 움직였는지를 [시세]만 달고 썼음. 원인은 그 원인이 적힌 뉴스 번호가 있을 때만 쓸 것",
+    "국내·미국 혼동": "미국 업종 등락을 국내 업종 등락처럼 썼음. 국내 업종은 '국내 업종' 숫자로, 미국은 '미국 반도체 지수'처럼 나라를 밝힐 것",
     "답변 말투": "고객 답변을 '~함/~임'으로 끝냈음. 답변은 모두 '~습니다'로 끝낼 것",
     "단위 고침": "시장 숫자의 단위를 바꿔 썼음. VIX와 지수의 괄호 안 숫자는 포인트가 아니라 %",
 }

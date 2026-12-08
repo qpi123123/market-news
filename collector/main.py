@@ -150,7 +150,7 @@ def main() -> None:
     if sig_status:
         statuses.append(sig_status)
     brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
-                                                   fx_stories, fx_ids, calendar, signals.today(closed, graded))
+                                                   fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded))
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
