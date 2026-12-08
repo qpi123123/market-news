@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 30
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,5 +86,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      # 올린 직후에는 GitHub 목록에 파일이 아직 안 보여 게시가 실패할 때가 있음 (2026-12-08) → 잠깐 기다리고, 실패하면 한 번 더
+      - run: sleep 15
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
