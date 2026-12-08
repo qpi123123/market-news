@@ -17,6 +17,7 @@ import momentum  # noqa: E402
 import briefing  # noqa: E402
 import pb  # noqa: E402
 import picks  # noqa: E402
+import render  # noqa: E402,F401  (문법 오류가 수집 전에 드러나게)
 
 NOW = datetime(2026, 12, 7, 8, 0, tzinfo=KST)
 
@@ -236,6 +237,110 @@ class Learn(unittest.TestCase):
         up, why = score({"수주": 1.4})
         self.assertAlmostEqual(up - base, 1.0, places=1)
         self.assertIn("지난 성과 반영: 수주 ×1.4", why)
+
+
+class BriefCheck(unittest.TestCase):
+    """12/06~08 브리핑에 실제로 나간 틀린 문장들."""
+
+    def setUp(self):
+        import brief_check
+        from sources import Quote
+        self.bc = brief_check
+        self.q = [Quote("미국", "VIX", "", 23.26, 2.2, 10.43), Quote("국내", "코스피", "", 5200.0, -17.0, -0.34),
+                  Quote("환율", "원/달러", "원", 1312.22, -4.2, -0.32), Quote("금리", "미 국채 10년", "%", 4.21, 0.05, 1.2),
+                  Quote("미국", "다우", "", 50000.0, -380.0, -0.76), Quote("미국", "나스닥", "", 23000.0, -400.0, -1.70)]
+
+    def test_reversed_effect(self):
+        for t in ("원/달러 0.32% 하락으로 원화 강세가 지속, 수출기업 환율 부담 완화 가능성.",
+                  "현재 원/달러 1,312.22원으로 원화 강세가 유지되고 있어 수출주 환율 부담이 감소할 가능성이 있습니다.",
+                  "원화 약세로 수출주에 부담임", "유가 상승은 항공주에 긍정적임", "금리 인상은 성장주에 호재임"):
+            self.assertTrue(self.bc.reversed_effect(t), t)
+        for t in ("원화 강세로 수출주에 불리함", "원화 약세는 자동차 등 수출주에 유리할 수 있습니다.",
+                  "원화 강세로 수입 원가 부담은 줄지만 수출주에는 불리함", "원화 강세가 진정되며 수출주 부담이 완화됨",
+                  "금리 인상 우려로 바이오에 부담임", "유가 하락으로 항공주 비용 부담 완화 가능성",
+                  "원화 약세와 해외 자금 유출 압력으로 코스피 추가 하락 위험", "원화 강세는 수출주에 유리하지 않음"):
+            self.assertFalse(self.bc.reversed_effect(t), t)
+
+    def test_quote_unit_and_direction(self):
+        t, wrong, fixed = self.bc.check_quotes("VIX가 10.43포인트 상승해 위험 회피 심리가 확대됨.", self.q)
+        self.assertEqual((t, wrong, fixed), ("VIX가 10.43% 상승해 위험 회피 심리가 확대됨.", False, True))
+        self.assertTrue(self.bc.check_quotes("코스피가 0.34% 상승했습니다.", self.q)[1])
+        self.assertTrue(self.bc.check_quotes("코스피 +0.34%로 마감", self.q)[1])
+        self.assertEqual(self.bc.check_quotes("미 국채 10년 금리가 0.05% 상승", self.q)[0], "미 국채 10년 금리가 0.05%p 상승")
+        for t in ("다우·나스닥이 각각 0.76%·1.70% 하락", "코스피는 0.34% 내렸고 VIX는 10.43% 급등",
+                  "원/달러 0.32% 하락으로 원화 강세", "원화 0.32% 강세"):
+            self.assertEqual(self.bc.check_quotes(t, self.q), (t, False, False), t)
+
+    def test_source(self):
+        t = "미국 주요 지수와 AI·반도체 주가 급락, VIX 상승이 위험 회피 심리를 강화함."
+        self.assertFalse(self.bc.related(t, "아우디, 미국 관세 회피 위해 40억 달러 조지아 공장 건설 승인"))
+        self.assertTrue(self.bc.states_quote(t, self.q))      # VIX는 실제로 올랐으니 시세 근거로 인정
+        self.assertTrue(self.bc.related("연준 금리 인상 기대가 부담임", "연준, 금리 인상 준비…2027 인상 속도 논쟁 심화"))
+        self.assertTrue(self.bc.related("LG에너지솔루션 사이버 공격 복구 진행 상황", "LG엔솔, 사이버 공격에 전 세계 생산시설 ‘셧다운’…재개 시점 미정"))
+
+    def test_against_article(self):
+        shock = ["삼전·하이닉스 무너뜨린 챗GPT의 쇼크 [머니 시그널]"]
+        self.assertTrue(self.bc.against_article("반도체 지수 급락에도 코스피는 AI·챗GPT 관련 주식이 상승해 전체 흐름을 끌어올렸습니다.", shock))
+        self.assertFalse(self.bc.against_article("챗GPT 충격으로 삼성전자가 하락함", shock))
+        self.assertFalse(self.bc.against_article("코스피가 반등함", ["코스피 급락 하루 만에 반등"]))
+
+    def test_banned(self):
+        self.assertTrue(briefing.BANNED.search("단기 매수·매도 타이밍 판단에 활용 가능"))
+        self.assertFalse(briefing.BANNED.search("외국인 순매수·순매도 상위 종목"))
+
+    def test_lessons(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            for i, x in enumerate([{"단위 고침": 1}, {"단위 고침": 2, "근거 없음": 5}, {"권유 표현": 0}]):
+                (Path(d) / f"{i}.json").write_text(json.dumps({"dropped": x}), encoding="utf-8")
+            self.assertEqual(self.bc.lessons(Path(d)), ["단위 고침"])   # 두 번 이상의 브리핑에서 나온 것만
+
+    def test_rewrite_once_with_reasons(self):
+        """틀린 문장이 있으면 이유를 알려 한 번 다시 쓰게 하고, 실수는 기록에 남김."""
+        import groq
+        import os
+        import tempfile
+        head = "## 오늘 시장 3줄 요약\n- 코스피가 0.34% 내렸음 [시세]\n- 다우가 0.76% 내렸음 [시세]\n- {}\n## 고객 질문\nQ: 왜 내렸나요?\nA: 연준 금리 인상 전망이 부담입니다 [1]."
+        replies = [head.format("원화 강세로 원/달러 0.32% 하락해 수출주에 유리함 [시세]"), head.format("원/달러가 0.32% 하락해 원화 강세로 수출주에 불리함 [시세]")]
+        calls = []
+        old_chat, old_items = groq.chat, briefing._items
+        groq.chat = lambda m, *a, **k: (calls.append(m), replies[len(calls) - 1])[1]
+        briefing._items = lambda *a, **k: ("1. 연준 금리 인상 전망", {1: "id1"}, {"id1": {"o": "언론", "t": "연준 금리 인상 전망", "u": ""}})
+        os.environ.setdefault("GROQ_API_KEY", "x")
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                b, _, _ = briefing.make_briefing(Path(d) / "b.json", [], {}, self.q, NOW, False)
+        finally:
+            groq.chat, briefing._items = old_chat, old_items
+        self.assertEqual(len(calls), 2)
+        self.assertIn("수출주에 불리", calls[1][-1]["content"])
+        self.assertIn("불리", b["sections"][0]["lines"][2]["text"])
+        self.assertEqual(b["dropped"], {"영향이 거꾸로": 1})
+
+
+class SectorSignals(unittest.TestCase):
+    def test_no_lookahead(self):
+        """국내 장이 열리기 전에 끝난 해외 거래일만 씀."""
+        import signals
+        from datetime import date
+        d = [date(2026, 12, x) for x in (1, 2, 3, 4)]
+        us = {d[0]: 2.0, d[1]: -3.0, d[2]: 1.5}
+        kr = {d[0]: 0.1, d[1]: 1.0, d[2]: -1.0, d[3]: 0.5}
+        self.assertEqual(signals.grade([us], [1], [kr]), [(d[1], 2.0, 1.0), (d[2], -3.0, -1.0), (d[3], 1.5, 0.5)])
+
+    def test_judge(self):
+        import signals
+        from datetime import date
+        day = date(2026, 1, 1)
+        good = [(day, 1.5, 1.0)] * 30 + [(day, 1.5, -1.0)] * 10
+        coin = [(day, 1.5, 1.0)] * 20 + [(day, 1.5, -1.0)] * 20
+        strong = coin + [(day, 2.5, 1.0)] * 10 + [(day, 2.5, -1.0)] * 2 + [(day, -1.5, 1.0)] * 10
+        self.assertEqual(signals.judge(good)["thr"], signals.BASE)
+        self.assertIsNone(signals.judge(coin)["thr"])
+        self.assertEqual(signals.judge(strong)["thr"], signals.HIGH)
+        self.assertEqual(signals.judge(coin[:10])["thr"], signals.BASE)   # 표본이 적으면 안 건드림
+        self.assertEqual(signals.label(3.0, None), "중립")
 
 
 class Crypto24h(unittest.TestCase):

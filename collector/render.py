@@ -18,6 +18,7 @@ from html import escape
 
 import config
 import keywords as kw
+import signals
 from foreign import KEY_MIN
 from themestocks import top_for_theme
 from process import OLD_NEWS_DAYS, Story
@@ -347,23 +348,6 @@ BRIEF_BOARD = [
     ("금리", ["미 국채 2년", "미 국채 10년", "국고채 3년", "국고채 10년"]),
     ("원자재", ["WTI", "금", "구리"]),   # 비트코인은 장 마감이 없어 브리핑에서 뺌
 ]
-# 간밤 해외 가격 → 국내 업종 시그널 (부호: +1 같은 방향, -1 반대 방향)
-SECTOR_SIGNALS = [
-    ("반도체", [("반도체(SOX)", 1)]),
-    ("2차전지·전기차", [("2차전지(LIT)", 1)]),
-    ("바이오", [("바이오(XBI)", 1)]),
-    ("인터넷·게임·SW", [("기술(XLK)", 1)]),
-    ("방산", [("방산(ITA)", 1)]),
-    ("원전", [("원전·우라늄(URA)", 1)]),
-    ("로봇", [("로봇·AI(BOTZ)", 1)]),
-    ("은행·증권", [("금융(XLF)", 1)]),
-    ("국내 증시 전반", [("MSCI 한국(EWY)", 1)]),
-    ("수출주(자동차·조선)", [("원/달러", 1)]),
-    ("정유·화학", [("WTI", 1), ("에너지(XLE)", 1)]),
-    ("항공·운송", [("WTI", -1)]),
-    ("전선·비철금속", [("구리", 1)]),
-]
-
 
 def _qmap(quotes: list[Quote]) -> dict[str, Quote]:
     return {q.name: q for q in quotes if q.price is not None}
@@ -395,27 +379,45 @@ def render_brief_board(quotes: list[Quote]) -> str:
     return f'<div class="bboard">{"".join(cols)}</div>' if cols else ""
 
 
-def render_sector_signals(quotes: list[Quote]) -> str:
-    qm = _qmap(quotes)
+def render_sector_signals(quotes: list[Quote], graded: dict | None = None) -> str:
     rows = []
-    for sector, refs in SECTOR_SIGNALS:
-        parts, vals = [], []
-        for name, sign in refs:
-            q = qm.get(name)
-            if not q or q.pct is None:
-                continue
-            vals.append(sign * q.pct)
-            parts.append(f"{name} {q.pct:+.1f}%")
-        if not vals:
-            continue
-        avg = sum(vals) / len(vals)
-        sig, cls = ("우호", "up") if avg >= 1 else ("부담", "down") if avg <= -1 else ("중립", "flat")
-        rows.append(f'<tr><td>{escape(sector)}</td><td><span class="sig {cls}">{sig}</span></td>'
-                    f'<td class="why">{escape(" · ".join(parts))}</td></tr>')
+    for sector, sig, why in signals.today(quotes, graded):
+        g = (graded or {}).get("sectors", {}).get(sector) or {}
+        tip = f' title="지난 1년 적중률 {g["hit"]}% ({g["n"]}번)"' if g.get("n") else ""
+        cls = {"우호": "up", "부담": "down"}.get(sig, "flat")
+        rows.append(f'<tr{tip}><td>{escape(sector)}</td><td><span class="sig {cls}">{sig}</span></td>'
+                    f'<td class="why">{escape(why)}</td></tr>')
     if not rows:
         return ""
-    return ('<div class="b-sec"><h3>업종 시그널 <small>간밤 해외 가격으로 본 오늘 국내 업종 분위기 · ±1% 기준 · 규칙 계산</small></h3>'
+    return ('<div class="b-sec"><h3>업종 시그널 <small>간밤 해외 가격으로 본 오늘 국내 업종 분위기 · 지난 1년간 잘 안 맞은 업종은 중립 · 규칙 계산</small></h3>'
             f'<table class="sigt"><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def render_brief_grade(graded: dict | None, briefs: list[dict] | None) -> str:
+    """복기 탭: 브리핑 채점 — 업종 시그널이 맞았나, 잘못 쓴 문장을 얼마나 걸렀나."""
+    secs = (graded or {}).get("sectors") or {}
+    if not secs:
+        return ""
+    def act(v):
+        return "" if v["thr"] == signals.BASE else "끔" if v["thr"] is None else f'기준 ±{v["thr"]:g}%'
+    day = max(v["last"][0] for v in secs.values())
+    rows = []
+    for name, v in sorted(secs.items(), key=lambda kv: -(kv[1]["hit"] or 0)):
+        d, sig, ret = v["last"]
+        said = signals.label(sig, v["thr"])
+        mark = "" if said == "중립" else " ○" if sig * ret > 0 else " ×"
+        last = f'{said} → {ret:+.1f}%{mark}' if d == day else "–"
+        rows.append(f'<tr title="신호 {v["n"]}번"><td>{escape(name)}</td><td class="num">{v["hit"] if v["hit"] is not None else "–"}%</td>'
+                    f'<td>{act(v)}</td><td class="num" style="white-space:nowrap">{last}</td></tr>')
+    cut: dict[str, int] = {}
+    for b in briefs or []:
+        for k, n in b.get("dropped", {}).items():
+            cut[k] = cut.get(k, 0) + n
+    cut_txt = " · ".join(f"{escape(k)} {n}" for k, n in sorted(cut.items(), key=lambda kv: -kv[1]) if n) or "없음"
+    return ('<div class="fl-card"><h2>브리핑 채점 <small>업종 시그널 방향과 그날 국내 업종 ETF 등락 비교 · 지난 1년 · 50%면 동전 던지기 · 끔 = 잘 안 맞아 중립으로만 표시</small></h2>'
+            f'<table class="pf-t"><thead><tr><th>업종</th><th class="num">적중</th><th>조정</th>'
+            f'<th class="num">{int(day[5:7])}/{int(day[8:10])} 결과</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+            f'<p class="fl-note">최근 브리핑 {len(briefs or [])}개에서 거르거나 고친 문장: {cut_txt}</p></div>')
 
 
 def render_calendar(calendar: list, now: datetime) -> str:
@@ -471,7 +473,8 @@ def render_qa(sec: dict | None, chips) -> str:
 
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
-                 valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None) -> str:
+                 valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None,
+                 graded: dict | None = None) -> str:
     """증권사 모닝 브리핑 구성: 결론 → 숫자판 → 업종 시그널 → 간밤 해외 → 국내 체크포인트 → 오늘의 재료 → 공시 → 일정 → 리스크.
     mom: [(id, 제목, 종목, 촉매, 등락률)], fx_hot: [(id, 번역 제목, 국내 대비 표시)]."""
     quotes = quotes or []
@@ -496,7 +499,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     if brief:
         stale = brief["date"] != now.date().isoformat()
         meta = (f'AI 작성 {brief["date"][5:].replace("-", "/")} {brief["at"]} · 수집한 기사·시세만 근거 · 투자 권유 아님'
-                + (" · 오늘 브리핑 아님" if stale else ""))
+                + (" · 미국장 마감 전 작성" if brief.get("pre") else "") + (" · 오늘 브리핑 아님" if stale else ""))
     else:
         meta = "AI 문장은 아침 전체 수집(06:30·08:00) 때 생성 · 숫자·재료·공시는 지금 기준"
     off = (brief or {}).get("off", now.weekday() >= 5)
@@ -556,7 +559,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 
     empty = "" if brief else ('<p class="fl-note">AI 문장(결론·간밤 해외·체크포인트·리스크)은 아직 없음 — '
                               'Groq 키가 있으면 아침 전체 수집 때 만들어짐.</p>')
-    body = (head + concl_html + qa_html + board_html + render_sector_signals(quotes) + us_html
+    body = (head + concl_html + qa_html + board_html + render_sector_signals(quotes, graded) + us_html
             + ai_sec("오늘 국내 체크포인트", f"{nxt_txt} 장 기준" if off and nxt_txt else "",
                      show="다음 거래일 체크포인트" if off else None) + mom_html + disc_html
             + render_calendar(calendar or [], now)
@@ -814,7 +817,7 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
             f'<span class="hm-k">· 0건</span><span class="hm-k"><i class="nd"></i> 기록 없음</span></div>')
 
     archive = "".join(f'<a href="archive/{d}.html">{d[5:7]}/{d[8:10]}</a>' for d in dates[:60]) or "아직 없음"
-    return (f'<section id="flow" hidden>{render_perf(perf)}{render_lead(extras.get("lead") or {})}'
+    return (f'<section id="flow" hidden>{render_perf(perf)}{render_brief_grade(extras.get("graded"), extras.get("briefs"))}{render_lead(extras.get("lead") or {})}'
             f'<div class="fl-card"><h2>내 피드백 <small>기사 패널의 👍/👎 — 판별 기준 개선용</small></h2>'
             f'<p class="fl-note" id="fbcount">아직 없음</p><button id="fbexport" class="pill" type="button">피드백 파일 내려받기</button>'
             f'<p class="fl-note">내려받은 파일을 Claude에게 주면 AI 판별·모멘텀 기준을 고치는 데 씀. 이 브라우저에만 저장됨.</p></div>'
@@ -916,7 +919,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
     brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, panel, extras.get("calendar"),
-                              extras.get("brief_dates"))
+                              extras.get("brief_dates"), extras.get("graded"))
     # 기사 상세(패널) 데이터는 페이지에 넣지 않고 docs/detail.json으로 따로 씀 → 첫 화면 용량 절반 이하
     global LAST_DETAIL, LAST_DETAIL_OLD
     cut = now - timedelta(hours=DETAIL_RECENT_H)

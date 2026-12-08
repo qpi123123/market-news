@@ -2,13 +2,13 @@ name: 뉴스 수집
 
 on:
   schedule:                  # 시각은 UTC (KST -9시간). GitHub 사정으로 5~30분 늦을 수 있음
-    - cron: "30 21 * * *"    # 매일 06:30 KST — 아침 정리
-    - cron: "0 23 * * 0-4"   # 평일 08:00 KST — 장 시작 전
-    - cron: "0 3 * * 1-5"    # 평일 12:00 KST — 점심
-    - cron: "40 6 * * 1-5"   # 평일 15:40 KST — 장 마감 직후
-    # 빠른 갱신 (언론사 RSS·시세만): 평일 08:15~15:45 KST, 15분마다
-    - cron: "15,30,45 23 * * 0-4"
-    - cron: "*/15 0-6 * * 1-5"
+    - cron: "37 21 * * *"    # 매일 06:37 KST — 아침 정리
+    - cron: "7 23 * * 0-4"   # 평일 08:07 KST — 장 시작 전
+    - cron: "11 3 * * 1-5"   # 평일 12:11 KST — 점심
+    - cron: "43 6 * * 1-5"   # 평일 15:43 KST — 장 마감 직후
+    # 빠른 갱신 (언론사 RSS·시세만): 평일 08:22~15:52 KST, 15분마다 (정각·15분 단위는 GitHub가 붐벼 예약이 늦거나 빠짐)
+    - cron: "22,37,52 23 * * 0-4"
+    - cron: "7,22,37,52 0-6 * * 1-5"
   workflow_dispatch:         # Actions 탭에서 수동 실행 버튼
     inputs:
       mode:
@@ -61,7 +61,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TZ: Asia/Seoul
           # 15분 예약이면 빠른 갱신, 나머지 예약은 전체 수집, 수동 실행은 선택한 값
-          COLLECT_MODE: ${{ (github.event.schedule == '15,30,45 23 * * 0-4' || github.event.schedule == '*/15 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode || 'full') }}
+          COLLECT_MODE: ${{ (github.event.schedule == '22,37,52 23 * * 0-4' || github.event.schedule == '7,22,37,52 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode || 'full') }}
         run: python collector/main.py
 
       # 기록(작은 JSON)만 커밋. 페이지(docs/)는 커밋하지 않고 바로 게시 → 저장소 용량이 거의 늘지 않음

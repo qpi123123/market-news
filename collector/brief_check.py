@@ -1,0 +1,168 @@
+"""브리핑 문장 검사 — 숫자·출처 유무만으로는 못 잡는 '내용이 틀린 문장'을 규칙으로 거름.
+
+실제로 나왔던 오류 (2026-12-06~08):
+- '원화 강세 → 수출기업 환율 부담 완화' (거꾸로), 'VIX 10.43포인트 상승' (%를 포인트로),
+- 반도체 급락 문장에 아우디 공장 기사를 출처로, '무너뜨린 챗GPT 쇼크' 기사로 'AI주가 올라 코스피를 끌어올림'.
+확실할 때만 거름: 방향이 둘 다 나오거나 애매하면 통과.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+UP = r"상승|급등|오르|올랐|올라|오름|반등|뛰었|뛰어|높아"
+DOWN = r"하락|급락|폭락|내리|내렸|내려|내림|떨어|밀렸|밀려|낮아"
+_HALT = r"(?:꺾|진정|멈|둔화|주춤|후퇴|약화|지연|중단|되돌)"
+
+# 변수 → (오를 때 패턴, 내릴 때 패턴). '원화'는 원화 가치 기준
+DRIVERS = {
+    "원화": (re.compile(rf"원화\s*(?:가치\S*\s*)?(?:강세|절상|상승)|(?:원/달러|원·달러|원달러|환율)[^,.]{{0,18}}?(?:{DOWN})"),
+            re.compile(rf"원화\s*(?:가치\S*\s*)?(?:약세|절하|하락)|(?:원/달러|원·달러|원달러|환율)[^,.]{{0,18}}?(?:{UP})")),
+    "금리": (re.compile(rf"금리[^,.]{{0,12}}?(?:인상|{UP})"), re.compile(rf"금리[^,.]{{0,12}}?(?:인하|{DOWN})")),
+    "유가": (re.compile(rf"(?:유가|WTI|원유)[^,.]{{0,18}}?(?:{UP})"), re.compile(rf"(?:유가|WTI|원유)[^,.]{{0,18}}?(?:{DOWN})")),
+}
+# (변수, 대상, 변수가 오를 때 대상에 +1 유리 / -1 불리)
+EFFECTS = [
+    ("원화", re.compile(r"수출"), -1),
+    ("원화", re.compile(r"수입\s*(?:기업|업체|원가|물가|비용)|항공|여행"), 1),
+    ("금리", re.compile(r"성장주|기술주|바이오"), -1),
+    ("유가", re.compile(r"항공|운송"), -1),
+]
+GOOD = re.compile(r"(?:부담|압박|우려|타격|악영향)\S*\s*(?:\S+\s+)?(?:감소|완화|줄|덜|해소|낮)|유리|긍정|도움|수혜|호재|우호|개선")
+BAD = re.compile(r"불리|부정|부담|악재|타격|압박|악화|약화|훼손|악영향|감소")
+NEGATED = re.compile(r"(?:유리|불리|긍정|부정|도움|수혜|호재|부담)\S*\s*(?:\S+\s+)?(?:않|아니|못|없)")
+CLAUSE = re.compile(r"(?<=지만)\s|(?<=으나)\s|(?<=으며)\s|(?<=하며)\s|(?<=반면)\s|[,;]\s")
+
+
+def reversed_effect(t: str) -> bool:
+    """'원화 강세 → 수출주 유리'처럼 경제 상식과 반대인 문장."""
+    if re.search(rf"(?:강세|약세|상승|하락|인상|인하)\S*\s*(?:\S+\s+)?{_HALT}", t) or NEGATED.search(t):
+        return False
+    for name, subject, sign in EFFECTS:
+        up, down = (bool(p.search(t)) for p in DRIVERS[name])
+        if up == down:
+            continue
+        for c in CLAUSE.split(t):
+            if not subject.search(c) or sum(bool(s.search(c)) for n, s, _ in EFFECTS if n == name) > 1:
+                continue
+            good = bool(GOOD.search(c))
+            bad = bool(BAD.search(GOOD.sub("", c)))
+            if good != bad and (1 if good else -1) != sign * (1 if up else -1):
+                return True
+    return False
+
+
+ALIASES = {"반도체(SOX)": ["SOX", "반도체"], "S&P500": ["S&P"], "원/달러": ["원/달러", "원·달러", "환율"], "WTI": ["WTI", "유가"],
+           "미 국채 10년": ["국채 10년", "10년물"], "미 국채 2년": ["국채 2년", "2년물"]}
+_NUM = re.compile(r"([+\-−]?)(\d+\.\d+)\s*(포인트|%p|bp|%|p(?![a-z]))?")
+
+
+def check_quotes(t: str, quotes: list) -> tuple[str, bool, bool]:
+    """시세 숫자의 단위를 바로잡고 방향을 대조. 반환: (고친 문장, 방향이 시세와 반대인가, 단위를 고쳤나)."""
+    wrong = fixed = False
+    out, pos = [], 0
+    for m in _NUM.finditer(t):
+        hits = []
+        for q in quotes:
+            v = q.change if q.unit == "%" else q.pct
+            if v is None or f"{abs(v):.2f}" != m.group(2):
+                continue
+            names = ALIASES.get(q.name) or [q.name, *re.findall(r"\(([A-Z]+)\)", q.name)]
+            if any(n in t for n in names):
+                hits.append((q, v))
+        if not hits:
+            continue
+        if len({q.unit == "%" for q, _ in hits}) == 1 and m.group(3):
+            unit = "%p" if hits[0][0].unit == "%" else "%"
+            if m.group(3) != unit and not (unit == "%p" and m.group(3) == "bp"):
+                out.append(t[pos:m.start(3)] + unit)
+                pos, fixed = m.end(3), True
+        signs = {v > 0 for _, v in hits}
+        if len(signs) != 1 or not any(v for _, v in hits) or t[:m.start()].rstrip().endswith(("원화", "원화가", "원화는")):
+            continue
+        real = signs.pop()
+        if m.group(1):
+            said = m.group(1) == "+"
+        else:   # 숫자 바로 뒤에 처음 나오는 방향 단어 (중간에 다른 숫자 목록은 허용)
+            w = re.match(rf"[\s\d.,·%p포인트\-−+이가나씩각]*?({UP}|{DOWN})", t[m.end():])
+            if not w:
+                continue
+            said = bool(re.fullmatch(UP, w.group(1)))
+        wrong |= said != real
+    return "".join(out) + t[pos:], wrong, fixed
+
+
+def states_quote(t: str, quotes: list) -> bool:
+    """숫자 없이도 시세로 확인되는 말인가 ('VIX 상승' ↔ VIX가 실제로 오름)."""
+    for q in quotes:
+        if not q.pct:
+            continue
+        for n in ALIASES.get(q.name) or [q.name]:
+            if re.search(rf"{re.escape(n)}\S{{0,3}}\s*(?:지수\S*\s*)?(?:{UP if q.pct > 0 else DOWN})", t):
+                return True
+    return False
+
+
+GENERIC = {"미국", "국내", "한국", "글로벌", "세계", "시장", "증시", "주가", "주식", "지수", "투자", "전망", "영향", "가능", "가능성", "관련", "발표",
+           "확대", "지속", "우려", "기대", "상승", "하락", "급락", "급등", "강세", "약세", "오늘", "올해", "내년", "위해", "이후", "최대", "기업",
+           "종목", "업종", "보도", "미보도", "보도됨", "주요", "추가", "이번", "다시", "대한", "통해", "따라", "새로", "재료", "촉매", "판단", "반응"}
+TOPICS = {"연준", "금리", "환율", "유가", "관세", "원화", "외국인", "삼전", "닉스", "물가", "수주", "임상", "방산", "원전", "로봇", "조선"}
+_TOK = re.compile(r"[가-힣]{2,}|[A-Za-z]{2,}")
+_JOSA = re.compile(r"(?:에서|으로|까지|부터|에도|은|는|이|가|을|를|의|에|도|로|와|과)$")
+
+
+def related(t: str, article: str) -> bool:
+    """문장과 출처 기사가 같은 얘기인가: 흔한 말을 뺀 단어가 2개 이상, 또는 고유한 단어(3글자 이상·영문·핵심 주제) 1개가 겹치는지.
+    (2글자 낱말 하나는 우연히 겹침: '위험 회피 심리' ↔ '관세 회피 위해')"""
+    low, hits = t.lower(), set()
+    for w in _TOK.findall(article):
+        w = w.lower()
+        stem = _JOSA.sub("", w) if len(w) >= 3 else w
+        if len(stem) >= 2 and w not in GENERIC and stem not in GENERIC and stem in low:
+            if len(stem) >= 3 or stem.isascii() or stem in TOPICS:
+                return True
+            hits.add(stem)
+    return len(hits) >= 2
+
+
+_UPBEAT = re.compile(r"급등|상승|강세|반등|끌어올|견인")
+_GLOOM = re.compile(r"급락|하락|폭락|무너|추락|고꾸라|약세|쇼크")
+_OTHER = re.compile(r"금리|VIX|변동성|환율|원/달러|유가|물가|위험|리스크")
+
+
+def against_article(t: str, titles: list[str]) -> bool:
+    """출처 기사 제목은 모두 내렸다는 얘기뿐인데 문장은 올랐다고 하는 경우."""
+    body = re.sub(r"^.*?(?:에도(?:\s*불구하고)?|지만|으나)\s+", "", t)
+    if _OTHER.search(body) or not _UPBEAT.search(body) or _GLOOM.search(_UPBEAT.sub("", body).replace("쇼크", "")):
+        return False
+    return bool(titles) and all(_GLOOM.search(x) and not _UPBEAT.search(x) for x in titles)
+
+
+# ---------------------------------------------------------------------------
+# 실수에서 배우기: 최근 브리핑에서 되풀이된 실수를 다음 지시문에 넣음
+# ---------------------------------------------------------------------------
+LESSONS = {
+    "권유 표현": "매매 시점·타이밍·매수·매도 얘기를 썼음. 관찰할 점만 쓸 것",
+    "입력에 없는 날짜": "입력에 없는 날짜를 썼음. 날짜가 확실하지 않으면 빼고 쓸 것",
+    "입력에 없는 숫자": "입력에 없는 숫자를 썼음. 계산하거나 반올림하지 말고 목록의 숫자를 그대로 옮길 것",
+    "근거 없음": "근거 번호를 빠뜨렸음. 문장마다 끝에 [번호] 또는 [시세]를 붙일 것",
+    "영향이 거꾸로": "환율·금리·유가의 영향을 반대로 썼음. 원화 강세는 수출주에 불리, 원화 약세는 수출주에 유리",
+    "시세와 방향 반대": "시장 숫자의 부호를 반대로 썼음. 괄호 안 +는 상승, -는 하락",
+    "출처가 다른 얘기": "문장과 상관없는 뉴스 번호를 붙였음. 그 내용이 실제로 적힌 뉴스 번호만 붙일 것",
+    "기사와 반대": "하락을 다룬 뉴스를 상승의 근거로 썼음. 뉴스가 말한 방향 그대로 쓸 것",
+    "단위 고침": "시장 숫자의 단위를 바꿔 썼음. VIX와 지수의 괄호 안 숫자는 포인트가 아니라 %",
+}
+LESSON_DAYS = 14
+LESSON_MAX = 4
+
+
+def lessons(folder: Path) -> list[str]:
+    """최근 브리핑 LESSON_DAYS개 중 2번 이상의 브리핑에서 나온 실수, 잦은 순."""
+    seen: dict[str, int] = {}
+    for f in sorted(folder.glob("*.json"))[-LESSON_DAYS:] if folder.exists() else []:
+        for why, n in json.loads(f.read_text(encoding="utf-8")).get("dropped", {}).items():
+            if n and why in LESSONS:
+                seen[why] = seen.get(why, 0) + 1
+    return [k for k, n in sorted(seen.items(), key=lambda kv: -kv[1]) if n >= 2][:LESSON_MAX]

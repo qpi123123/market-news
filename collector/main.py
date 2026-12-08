@@ -45,6 +45,7 @@ from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from learn import tune  # noqa: E402
+import signals  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
@@ -145,8 +146,11 @@ def main() -> None:
 
     # 아침 브리핑 + 텔레그램
     closed = [q for q in quotes if q.group != "가상자산"]   # 브리핑은 장 마감 시세만 (24시간 거래 비트코인 제외)
+    graded, sig_status = signals.update(data / "signals.json", now, quick)   # 업종 시그널 채점·기준 조정 (지난 1년 시세)
+    if sig_status:
+        statuses.append(sig_status)
     brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
-                                                   fx_stories, fx_ids, calendar)
+                                                   fx_stories, fx_ids, calendar, signals.today(closed, graded))
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
@@ -170,9 +174,10 @@ def main() -> None:
         archive_brief(data / "briefs", brief)   # 보관 기능 이전에 만든 오늘 브리핑도 넣어 둠
     brief_dir = ROOT / "docs" / "brief"
     brief_dir.mkdir(parents=True, exist_ok=True)
-    brief_dates = []
+    brief_dates, briefs = [], []
     for f in sorted((data / "briefs").glob("*.json")):
         b = json.loads(f.read_text(encoding="utf-8"))
+        briefs.append(b)
         (brief_dir / f"{f.stem}.html").write_text(_r.render_brief_page(b), encoding="utf-8")
         if not brief or f.stem != brief["date"]:
             brief_dates.append(f.stem)
@@ -181,7 +186,8 @@ def main() -> None:
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories,
                        extras={"calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "brief_dates": brief_dates})
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "brief_dates": brief_dates,
+                               "graded": graded, "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

@@ -117,9 +117,9 @@ def _control(stories: list[Story], taken: set, markets: dict[str, str], rec: dat
     return keep
 
 
-def _candles(symbol: str) -> list[tuple[date, float | None, float]]:
-    """(날짜, 시가, 종가) 최근 3개월."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=3mo&interval=1d"
+def _candles(symbol: str, span: str = "3mo") -> list[tuple[date, float | None, float]]:
+    """(날짜, 시가, 종가) 최근 span 기간."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range={span}&interval=1d"
     r = json.loads(http_get(url, timeout=10, retries=1))["chart"]["result"][0]
     off = timedelta(seconds=r["meta"].get("gmtoffset", 32400))
     q = r["indicators"]["quote"][0]
