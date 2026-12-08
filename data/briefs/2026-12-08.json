@@ -1,20 +1,27 @@
 {
  "date": "2026-12-08",
- "at": "05:07",
+ "at": "22:24",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥이 각각 0.34%·0.58% 하락하며 5,200선 아래로 떨어짐.",
+     "text": "코스피 5,328.41 (+2.00%), 코스닥 729.53 (+3.15%) 상승, 반도체(SOX) 8,991.85 (-3.96%) 하락",
+     "refs": [
+      "11b516cfa2",
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 1,318.65 (+0.21%) 상승으로 원화 약세, 수출주에 유리 가능성",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 주요 지수와 AI·반도체 주가 급락, VIX 상승이 위험 회피 심리를 강화함.",
+     "text": "VIX 22.28 (-4.21%) 하락으로 변동성 감소, 투자심리 회복 기대",
      "refs": [
-      "400937f22b"
+      "@시세"
      ]
     }
    ]
@@ -23,32 +30,18 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "“왜 코스피가 계속 떨어지고 있나요?”",
-     "refs": []
-    },
-    {
-     "text": "“원/달러가 약세이면 수출주에 도움이 될까요?”",
+     "text": "코스피는 올랐는데 반도체는 왜 떨어졌나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "“왜 코스피가 계속 떨어지고 있나요?”",
+     "q": "코스피는 올랐는데 반도체는 왜 떨어졌나요?",
      "a": [
       {
-       "text": "외국인 매도와 반도체·AI 관련 주식 약세가 코스피 하락을 견인하고 있습니다.",
+       "text": "코스피 상승은 전반적 매수세 때문이며, 반도체는 SOX 지수가 -3.96% 하락해 부담이 커짐",
        "refs": [
-        "49d8b6d1d6"
-       ]
-      }
-     ]
-    },
-    {
-     "q": "“원/달러가 약세이면 수출주에 도움이 될까요?”",
-     "a": [
-      {
-       "text": "현재 원/달러 1,312.22원으로 원화 강세가 유지되고 있어 수출주 환율 부담이 감소할 가능성이 있습니다.",
-       "refs": [
+        "82208294ed",
         "@시세"
        ]
       }
@@ -60,21 +53,23 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우·S&P·나스닥이 각각 0.76%·1.19%·1.70% 하락, AI·반도체 주가 급락이 원인.",
+     "text": "다우 50,420.61 (-0.67%), S&P500 7,222.54 (-1.02%), 나스닥 23,826.03 (-1.49%) 전반적 하락",
+     "refs": [
+      "29bd083f20",
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 0.21% 상승으로 원화 약세, 수출주에 유리 흐름 형성 가능성",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "VIX가 10.43포인트 상승해 위험 회피 심리가 확대됨.",
+     "text": "엔비디아가 AI 배출 우려로 논란(뉴스 3)·전사 기록 불일치(뉴스 4)로 기술·AI 관련 주식에 압박",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "원/달러 0.32% 하락으로 원화 강세가 지속, 수출기업 환율 부담 완화 가능성.",
-     "refs": [
-      "@시세"
+      "15b29df4e0",
+      "bbb1fde3e8"
      ]
     }
    ]
@@ -83,21 +78,22 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체(SOX) 지수 -4.25%: 삼성전자·SK하이닉스 등 대형 반도체주 약세 지속 여부 관찰.",
+     "text": "반도체(SOX) -3.96% 하락 지속 여부 관찰, 수출주에 부담 요인",
+     "refs": [
+      "11b516cfa2",
+      "@시세"
+     ]
+    },
+    {
+     "text": "구리 +2.21% 상승으로 전선·비철금속 우호 흐름 확인",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "AI·클라우드 연관 주식: 엔비디아·오픈AI·마이크로소프트 협업 소식이 국내 AI 관련 기업에 파급 효과 검토.",
+     "text": "원/달러 상승 추세가 이어지면 원화 약세가 지속돼 수출주에 유리할 가능성 주시",
      "refs": [
-      "32cbe873af"
-     ]
-    },
-    {
-     "text": "LG에너지솔루션 사이버 공격 복구 진행 상황: 생산 재개 시점이 배터리·전기차 관련 주가에 영향을 줄 수 있음.",
-     "refs": [
-      "d56a46378f"
+      "@시세"
      ]
     }
    ]
@@ -106,54 +102,62 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준 금리 인상 기대와 FOMC 결과가 변동성을 확대할 위험이 있음.",
+     "text": "연준 금리 인상 예고(뉴스 2)로 성장주·바이오에 부담 확대 가능성",
      "refs": [
-      "6bf3bec151",
-      "524913c3d8"
+      "a34e1e15c4"
+     ]
+    },
+    {
+     "text": "엔비디아 AI 배출 논란(뉴스 3)으로 기술·AI 관련 주식 변동성 확대 위험",
+     "refs": [
+      "15b29df4e0"
      ]
     }
    ]
   }
  ],
- "v": 9,
+ "v": 10,
  "off": false,
- "next": "2026-12-08",
+ "next": "2026-12-09",
  "dropped": {
-  "권유 표현": 0,
-  "입력에 없는 날짜": 0,
-  "입력에 없는 숫자": 1,
-  "근거 없음": 1
+  "영향이 거꾸로": 3,
+  "출처가 다른 얘기": 1
  },
+ "pre": false,
+ "learned": [
+  "입력에 없는 숫자",
+  "근거 없음"
+ ],
  "src": {
-  "32cbe873af": {
+  "a34e1e15c4": {
+   "o": "WSJ",
+   "t": "연준이 금리 인상을 예고, 더 큰 인상 가능성은?",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWmhXM0tQMVNfbXpuWW9JQnMzR3JISS01bEVNM19qaUJuQTZxSVRKcVU1c0JiQnZFTnNpNTBmSU5SOE1BLTVhdnNtR3hPT0o3NUJUVEtIM1lKYkJnZmtRQUFWdzZBRmdOV2Z1MmFaV2g2akRuMHVuY0U0Rk5TbnpBdV81YWF6ajFyQnZlckx6NGNVTUY0R0Y4LWJzYzNpMVpnLW9EN1pINEg2MlNMWEtHVHh2OXVhRkM4V05ENVVlcw?oc=5"
+  },
+  "15b29df4e0": {
    "o": "Bloomberg",
-   "t": "엔비디아·오픈AI·마이크로소프트, AI 에이전트 유용성 강화 위해 손잡아",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0NCZXJ1RkNxNDQtcXpVVFVqdXVSS1NXSUlXdVViX0J1X0h3VG0yUnQ2NFhwbkN4Y05rUkJRRTVOelB1MjVLQjByMmI5R0k5b3NGUzcyM192NGJtRFV3eFh2U1JJdzhYajBWZW9oejVpcUtvc1JPZmZ3OW5IZ1A4Vk1nNWpyU2UwdTk1UDlSVFVjZlc4TUkxOHFqZjBhWm9UOG5hNHlZNFZGdkJxaHNJ?oc=5"
+   "t": "엔비디아가 기후 그룹을 탈퇴해 AI 배출량 우려가 커짐",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOFY0akZnZElleGY4V3pUOWYxUHctV2g3eVFGRUJJOGNTcnV2dTU0SmtrMEE5NkdFNGZheUdzeGcxbHZLVVJjWkpYbExsdi11YmVUVXI1RjM3LXpnWVB2QUJHUHZuWnEySC0ycWlYYlhuaGc4U3Y1eVNRZnRYOUtLN2dTUmVLSU9hQ01mZHowNXhqX090d0lndGhBcGdkMTJKczFlTXhQMnAybll0SEN6ZnpLOVJfZzdxQ3B4MFlhWEM?oc=5"
   },
-  "6bf3bec151": {
-   "o": "NYT",
-   "t": "연준, 금리 인상 준비…2027 인상 속도 논쟁 심화",
-   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUXo5SnQxbURxZlFyU05zZU5OektqRkJ4M3BORmJ3NklneWxCdmxSVjgtNFQyRXdKSlNYVkhXRXN5dDA1b2E4SzYzZjdSSUNGY29xMUtXekRSSmJQRHUtdlpIT1lwZm5jNFZKaG83VEhYVU4zZV9XaHdaRTM3SjliZjVORVN2aDlnREllUmpiMzg?oc=5"
-  },
-  "400937f22b": {
+  "bbb1fde3e8": {
    "o": "Bloomberg",
-   "t": "아우디, 미국 관세 회피 위해 40억 달러 조지아 공장 건설 승인",
-   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOSzU3VV9vTmgtcDhXWFFXSXozb3REbl9MZ2gyZG1UaFdxU0RuZ3N1ZUdTdzV1ZGNTbUJxWWYzejJ5TmhrRXJYd2d1NUpLWGkwLVNPYlVhMzZPMG1MZkVVdUlXZ3I1YXVFeEwxOXJQNDMza3FCbzJWMldnY1NmVDZMQmYwX1ltaThYZk4ySmxGeDlKMXVBNFdvNWdGa2g1aUhaNmZaUEU1M1A0VVhPcUZzbg?oc=5"
+   "t": "엔비디아 전사 기록은 불일치가 드러나며 황 전무가 다음 청문회를 준비",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZi1jRzFTWDNJQnR5WEV6ZUpQRklXWDgzZUZMc2tFXzZ2X3NyTzV2WEQzRnJIaS1JWXAwaWpkRXFtYlBpWkNSNHBiRV9ZTVVNRUhOZ0Naa0RNX2VJRlphdFVlSEFYeDdPTDVIM0hWY2R4bC1DRG9PWFdlc0VTWHh0Q24yUmNDYlNoMWZxMnduX3ZlcFpta1R1ZXhXRG14eFFSaHc5SHAyQ3lPQUtpVU8ycmFzVXlmckpUR1VnZk1YMC1PM0d4UEdYVXlB?oc=5"
   },
-  "d56a46378f": {
-   "o": "매일경제",
-   "t": "LG엔솔, 사이버 공격에 전 세계 생산시설 ‘셧다운’…재개 시점 미정",
-   "u": "https://www.mk.co.kr/news/it/12227521"
-  },
-  "49d8b6d1d6": {
+  "82208294ed": {
    "o": "연합뉴스",
-   "t": "다시 고꾸라진 코스피…美 금리 인상 횟수 줄면 '추가 상승'",
-   "u": "https://www.yna.co.kr/view/AKR20261207028700008"
+   "t": "[AI MY 증시전망] 메모리 고점론 재부상…코스피 하락 출발 전망",
+   "u": "https://www.yna.co.kr/view/AKR20261208038200008"
   },
-  "524913c3d8": {
+  "11b516cfa2": {
    "o": "연합뉴스",
-   "t": "김진일 금통위원 점도표는 양날의 검…정보 제공 방식 개선 필요",
-   "u": "https://www.yna.co.kr/view/AKR20261207100800002"
+   "t": "[오늘의 증시]美반도체 4%↓·삼전닉스 목표가 하향…코스피 또 하락?",
+   "u": "https://www.yna.co.kr/view/AKR20261208038251008"
+  },
+  "29bd083f20": {
+   "o": "연합뉴스",
+   "t": "뉴욕증시 프리뷰, 테슬라·엔비디아 급락에 나스닥 선물 하락…FOMC·CPI '촉각'",
+   "u": "https://www.yna.co.kr/view/AKR20261208010700072"
   }
  }
 }
