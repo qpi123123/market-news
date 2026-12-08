@@ -1,6 +1,6 @@
 {
 "date": "2026-12-08",
-"saved": "12-08 16:59",
+"saved": "12-08 21:53",
 "picks": [
 {
 "title": "에이비엘바이오, 이중항체 면역항암제 'ABL503' FDA 패스트트랙 지정",
@@ -22,20 +22,6 @@
 "ret1_bench": 3.15
 },
 {
-"title": "라이콤 \"日 원피니티와 18억 광증폭기 공급계약\"",
-"name": "라이콤",
-"code": "388790",
-"market": "코스닥",
-"mom": 19.5,
-"catalysts": [
-"공급계약"
-],
-"first": "2026-12-08T15:18+09:00",
-"entry_day": "2026-12-08",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "지투지바이오 “삼성바이오에피스, 대사질환 치료제 기술이전 옵션 행사”",
 "name": "지투지바이오",
 "code": "456160",
@@ -53,27 +39,15 @@
 "ret1_bench": 3.15
 },
 {
-"title": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
-"name": "에코프로비엠",
-"code": "247540",
+"title": "라이콤 \"日 원피니티와 18억 광증폭기 공급계약\"",
+"name": "라이콤",
+"code": "388790",
 "market": "코스닥",
 "mom": 17.5,
-"catalysts": [],
-"first": "2026-12-08T11:30+09:00",
-"entry_day": "2026-12-08",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[COVER STORY⑥ COMPANY]HLB바이오스텝, 대체시험 포함하는 임상 설계 가능 “내년 서비스 시작해 점차 확대”",
-"name": "HLB바이오스텝",
-"code": "278650",
-"market": "코스닥",
-"mom": 17.0,
 "catalysts": [
-"임상"
+"공급계약"
 ],
-"first": "2026-12-08T12:32+09:00",
+"first": "2026-12-08T15:18+09:00",
 "entry_day": "2026-12-08",
 "entry_type": "close",
 "priced": false
@@ -111,18 +85,6 @@
 "ret1_bench": 3.15
 },
 {
-"title": "아이씨에이치, 휴머노이드 로봇용 소재 공급 영역 확대",
-"name": "아이씨에이치",
-"code": "368600",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [],
-"first": "2026-12-08T11:27+09:00",
-"entry_day": "2026-12-08",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "하루 1,000억 손실 감수하면서까지 '셧다운'…LG엔솔, 해킹에 전 세계 15개 공장 멈췄다",
 "name": "LG에너지솔루션",
 "code": "373220",
@@ -132,7 +94,10 @@
 "first": "2026-12-07T17:36+09:00",
 "entry_day": "2026-12-08",
 "entry_type": "open",
-"priced": true
+"priced": true,
+"entry": 299500.0,
+"ret1": 8.85,
+"ret1_bench": 4.84
 },
 {
 "title": "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려",
@@ -142,6 +107,42 @@
 "mom": 16.0,
 "catalysts": [],
 "first": "2026-12-08T06:03+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
+"name": "에코프로비엠",
+"code": "247540",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-08T11:30+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "그리드위즈 \"종속회사 Gridwiz에 200억원 출자\"",
+"name": "그리드위즈",
+"code": "453450",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-08T17:31+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "삼기에너지솔루션즈, K-DEX 참가…군용 APU 시스템 완제품 첫 공개",
+"name": "삼기에너지솔루션즈",
+"code": "419050",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-08T09:50+09:00",
 "entry_day": "2026-12-08",
 "entry_type": "close",
 "priced": false
