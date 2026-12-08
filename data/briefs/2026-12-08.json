@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "at": "22:46",
+ "at": "22:49",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
@@ -12,17 +12,16 @@
      ]
     },
     {
-     "text": "2차전지·전기차 상승은 현대차·CATL 공급 이슈와 에코프로비엠 외국인·기관 순매수 등 국내 모멘텀 재료가 작용했음",
+     "text": "외국인·기관 순매수와 AI·배터리 관련 기업들의 긍정적 뉴스가 업종 상승을 견인함",
      "refs": [
-      "7eea149d03",
-      "afce223a02"
+      "7eea149d03"
      ]
     },
     {
-     "text": "다음 거래일(12/09)에는 미국 연준 금리 결정과 FOMC 전후 흐름, 그리고 원/달러 환율 변동을 주시할 필요가 있음",
+     "text": "다음 거래일(12/9)에는 금리 동향과 미국 반도체·AI 주식 변동이 국내 기술·바이오 섹터에 영향을 미칠 가능성이 있음",
      "refs": [
-      "8a0e2ba78d",
-      "63d9585363"
+      "63d9585363",
+      "bd422bdb4f"
      ]
     }
    ]
@@ -31,19 +30,47 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "금리 인상이 성장주에 어떤 영향을 줄까요?",
+     "text": "오늘 코스피가 왜 상승했나요?",
+     "refs": []
+    },
+    {
+     "text": "금리 상승이 성장주에 어떤 영향을 줄까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "금리 인상이 성장주에 어떤 영향을 줄까요?",
+     "q": "오늘 코스피가 왜 상승했나요?",
      "a": [
       {
-       "text": "금리 인상은 성장주와 바이오에 부담이 될 가능성이 있으며, 연준 금리 인상 기대가 지속되고 있습니다.",
+       "text": "외국인·기관 순매수가 확대된 점이 주요 원인입니다.",
+       "refs": [
+        "7eea149d03"
+       ]
+      },
+      {
+       "text": "단기적으로는 미국 금리 인상 기대가 성장·바이오 섹터에 부담이 될 수 있으나, 국내 AI·배터리 관련 기업들의 호재가 변동성을 완화할 가능성이 있습니다.",
        "refs": [
         "63d9585363",
-        "4326f6cf19"
+        "bd422bdb4f"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "금리 상승이 성장주에 어떤 영향을 줄까요?",
+     "a": [
+      {
+       "text": "금리 상승은 성장주·바이오에 부담을 주는 요인으로 작용합니다.",
+       "refs": [
+        "63d9585363"
+       ]
+      },
+      {
+       "text": "다만, 현재 국내 시장은 외국인·기관 매수와 AI·배터리 테마 호재가 상쇄 효과를 보이고 있습니다.",
+       "refs": [
+        "bd422bdb4f",
+        "7eea149d03"
        ]
       }
      ]
@@ -54,27 +81,15 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 주요 지수 모두 하락했으며, 특히 나스닥이 -1.49%로 큰 폭으로 떨어짐",
+     "text": "연준 금리 인상 기대가 커지면서 미국 국채 수익률이 안정세를 보였음",
      "refs": [
-      "@시세"
+      "009f944436"
      ]
     },
     {
-     "text": "미국 반도체 지수(SOX) -3.96% 하락은 AI 관련 기업 실적 부진과 연관될 가능성이 있음",
+     "text": "미국 기술·AI 관련 주식 약세가 국내 반도체·AI 테마에 부정적 신호로 작용할 가능성이 있음",
      "refs": [
-      "4a4f1d6cad"
-     ]
-    },
-    {
-     "text": "미국 증시 하락은 국내 반도체·바이오 섹터에 매도 압력을 가할 수 있으나, 오늘은 국내 모멘텀 재료가 상쇄함",
-     "refs": [
-      "11b516cfa2"
-     ]
-    },
-    {
-     "text": "원/달러 0.23% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
-     "refs": [
-      "@시세"
+      "32cbe873af"
      ]
     }
    ]
@@ -83,22 +98,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "2차전지·전기차 섹터: 현대차·CATL 공급 이슈와 에코프로비엠 순매수 영향 지속 관찰",
+     "text": "2차전지·전기차 섹터: 에코프로비엠·그리드위즈 등 외국인·기관 순매수 확대가 지속될지 관찰",
      "refs": [
-      "afce223a02",
-      "7eea149d03"
+      "7eea149d03",
+      "27a04ff596"
      ]
     },
     {
-     "text": "로봇·AI 섹터: 아이씨에이치의 휴머노이드 로봇용 소재 공급 확대 소식이 긍정적 신호가 될 수 있음",
+     "text": "로봇·AI 섹터: 아이씨에이치의 휴머노이드 로봇용 소재 공급 확대 소식이 긍정적 영향을 미칠지 주시",
      "refs": [
       "7a9e505c69"
      ]
     },
     {
-     "text": "방산·원전 섹터: 삼기에너지솔루션즈의 K-DEX 전시 참가와 방산 배터리팩 공개가 투자심리 자극 가능",
+     "text": "방산·원전 섹터: 삼기에너지솔루션즈의 K-DEX 전시 참가와 방산 배터리팩 공개가 투자심리 변화를 유발할 수 있음",
      "refs": [
       "cdc05875d9"
+     ]
+    },
+    {
+     "text": "금리 동향: 연준 금리 인상 기대가 지속되면 성장·바이오 섹터에 부담이 가중될 가능성 있음",
+     "refs": [
+      "63d9585363"
      ]
     }
    ]
@@ -107,20 +128,19 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준 금리 인상 기대가 지속되면서 성장주·바이오 섹터에 부담이 가중될 가능성",
+     "text": "엔비디아·AI 관련 주식 급락이 국내 AI·반도체 테마에 부정적 파급 효과를 줄 가능성이 있음",
      "refs": [
-      "63d9585363"
+      "4a4f1d6cad",
+      "608f85449f"
      ]
     }
    ]
   }
  ],
- "v": 13,
+ "v": 14,
  "off": false,
  "next": "2026-12-09",
  "dropped": {
-  "기사와 반대": 1,
-  "환율 영향": 1,
   "근거 없음": 1
  },
  "pre": false,
@@ -129,38 +149,40 @@
  ],
  "bad": [
   {
-   "t": "코스피 상승은 2차전지·전기차와 바이오 등 성장 테마가 강세를 보인 것이 주요 원인입니다.",
-   "why": "기사와 반대"
-  },
-  {
-   "t": "환율: 원/달러 1,318.90원(원화 강세) 상황이 수출주에 유리하게 작용할지 점검 필요",
-   "why": "환율 영향"
-  },
-  {
-   "t": "원유 가격 상승이 항공·운송 섹터에 부담을 주고 있어 해당 섹터는 약세가 이어질 위험이 있음",
+   "t": "미국 주요 지수 모두 하락했으며, 반도체와 나스닥이 특히 큰 폭으로 떨어짐",
    "why": "근거 없음"
   }
  ],
  "src": {
+  "009f944436": {
+   "o": "WSJ",
+   "t": "미 국채 수익률, 연준 회의 앞두고 전반적으로 안정…유로존 수익률 혼재",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+  },
   "63d9585363": {
    "o": "WSJ",
    "t": "연준 금리 인상 유력 속 인상 폭에 관심 집중",
    "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVXVOQzRFR1N4UDN2QmdLaTJfUEpTaW5iQ09PMlVaMnhWaGpwLWQzMml2TWREQjNsNE9LQ1VENmR4Mlh4ODJvZHBJYm9FMUNmSm92NW1md2tvSjhrQk5aN2VFb3hIckw1TXBOVDRSVTFoaUxBRGY4VzZpNS1zNzhhZldrOVFUd2RLczZB?oc=5"
   },
-  "4326f6cf19": {
+  "bd422bdb4f": {
    "o": "CNBC",
-   "t": "연준의 금리 인상은 시작일 뿐, 진짜 어려운 것은 그 이후",
-   "u": "https://www.cnbc.com/2026/12/07/fed-rate-hike-december-2026-outlook.html"
+   "t": "모닝콜 시트: AI 지출·테슬라-스페이스X 합병 여파·연준 전망",
+   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNk9zTndEQ0k3d3N5RHgtWU1OdVl5ZmZCVloyN0ZCMm9ZWkdDWHctZ2NRTml5ZUVhM0hWOHVvSDluemljZGZJVjFJOTlNZ20wa2RfUldaQmtzaG00ZFBBR3RyNDNZSzZ4UnBtdVhQRU1QZ1owSjRCbXFlNjJFWkZHd3oyYW9SakxBQnhzWXhsbUhpY29WWERCWmV0aUhiWHlwTEZLWTlEeTY0U29obnZRUW9QcEpPbzE1?oc=5"
   },
-  "afce223a02": {
-   "o": "조선비즈",
-   "t": "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSnFOTllKcWJ6Mm1SS0lRXzNaNnVvbTB2RVh2TW41Yno2a3Brb193elZza1JRaExteU1JSmtRZFJRcC1VQld2Y0l3by1UUlc3T1pMRFJiZk9CX3JBcDl4N1R4eURXaFYtNldYa3dSRnVYbnVwa25FcGhYRzFDdjlubVpCQljSAZgBQVVfeXFMT1lCU0FOZlZHa2FrMzVEaW1mZktfaTNhbUdqLUtQbUhESng1Y0NiYmlOMFBvMmEyT3hOclVSaTFWem4zc3N0a3hPUHRPY0xMRVlUX2MtVTB1VFh5Q25Cak4yWENVbFJiTnc3bUZNcmljbWU3YTVmSTlqXzdYX2xIOHdjQWptSGc5SUhVNXRMdTFtMHYwQ3RjQzk?oc=5"
+  "32cbe873af": {
+   "o": "Bloomberg",
+   "t": "엔비디아·오픈AI·마이크로소프트, AI 에이전트 유용성 강화 위해 손잡아",
+   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0NCZXJ1RkNxNDQtcXpVVFVqdXVSS1NXSUlXdVViX0J1X0h3VG0yUnQ2NFhwbkN4Y05rUkJRRTVOelB1MjVLQjByMmI5R0k5b3NGUzcyM192NGJtRFV3eFh2U1JJdzhYajBWZW9oejVpcUtvc1JPZmZ3OW5IZ1A4Vk1nNWpyU2UwdTk1UDlSVFVjZlc4TUkxOHFqZjBhWm9UOG5hNHlZNFZGdkJxaHNJ?oc=5"
   },
   "7eea149d03": {
    "o": "뉴스핌",
    "t": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
    "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wV3BOMDN4S0FSa1VyRzNVTEVuTDg4TGlBS3J2bXJ6TExBY1NrNmdMSUJ2WDZMc2ZONzh0M2ZHZFlfSGhSU3ZCZlNCb2JBNGdlajRJb0Njb3hTTVhn?oc=5"
+  },
+  "27a04ff596": {
+   "o": "연합뉴스",
+   "t": "그리드위즈 \"종속회사 Gridwiz에 200억원 출자\"",
+   "u": "https://www.yna.co.kr/view/AKR20261208167500008"
   },
   "cdc05875d9": {
    "o": "매일경제",
@@ -172,20 +194,15 @@
    "t": "아이씨에이치, 휴머노이드 로봇용 소재 공급 영역 확대",
    "u": "https://view.asiae.co.kr/article/2026120813195037122"
   },
-  "11b516cfa2": {
-   "o": "연합뉴스",
-   "t": "[오늘의 증시]美반도체 4%↓·삼전닉스 목표가 하향…코스피 또 하락?",
-   "u": "https://www.yna.co.kr/view/AKR20261208038251008"
-  },
   "4a4f1d6cad": {
    "o": "매일경제",
    "t": "분기보고서도 못 낸 엔비디아…주가 7% 급락",
    "u": "https://www.mk.co.kr/news/it/12228656"
   },
-  "8a0e2ba78d": {
-   "o": "이데일리",
-   "t": "美 FOMC 앞두고 달러 강세 주춤…환율 1310원선 시험대[외환브리핑]",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcmZ3am1LWTliUTVWbVJ1N1JTY1Axc0d6dGQzdWhBbGFqeHZFdGN1WF9BVkZFT3BOUzVDM2RSVjRTcmdpMnN3SXVfWUtTaVZ3REdNY1pLNG1oRlFrOEFhdmRtOTdrLU5lUC1WNFFRMU9mNHA4VElsUkJHQ01CSjVLTw?oc=5"
+  "608f85449f": {
+   "o": "연합뉴스",
+   "t": "[속보][뉴욕증시] 테슬라·엔비디아 약세에 일제히 하락…'속슬' 13% 급락",
+   "u": "https://www.yna.co.kr/view/AKR20261208010700072"
   }
  }
 }
