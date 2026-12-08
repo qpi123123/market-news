@@ -1,6 +1,6 @@
 {
 "date": "2026-12-08",
-"saved": "12-08 05:07",
+"saved": "12-08 16:14",
 "picks": [
 {
 "title": "에이비엘바이오, 이중항체 면역항암제 'ABL503' FDA 패스트트랙 지정",
@@ -16,7 +16,50 @@
 "first": "2026-12-07T08:49+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "close",
+"priced": false,
+"entry": 45750.0,
+"ret1": 9.29,
+"ret1_bench": 3.15
+},
+{
+"title": "[COVER STORY⑥ COMPANY]HLB바이오스텝, 대체시험 포함하는 임상 설계 가능 “내년 서비스 시작해 점차 확대”",
+"name": "HLB바이오스텝",
+"code": "278650",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-08T12:32+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
 "priced": false
+},
+{
+"title": "아틀라스에 지주사 랠리까지… 현대모비스 순매수 1위 [주식 초고수는 지금]",
+"name": "현대모비스",
+"code": "012330",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [],
+"first": "2026-12-08T12:19+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "메타 AI 유럽 출시에…코난테크놀로지 등 생성형 AI주 ‘들썩’[특징주]",
+"name": "코난테크놀로지",
+"code": "402030",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-08T10:47+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
+"priced": true
 },
 {
 "title": "지투지바이오 “삼성바이오에피스, 대사질환 치료제 기술이전 옵션 행사”",
@@ -29,6 +72,35 @@
 ],
 "first": "2026-12-07T09:37+09:00",
 "entry_day": "2026-12-07",
+"entry_type": "close",
+"priced": false,
+"entry": 48700.0,
+"ret1": 4.72,
+"ret1_bench": 3.15
+},
+{
+"title": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
+"name": "에코프로비엠",
+"code": "247540",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [],
+"first": "2026-12-08T11:30+09:00",
+"entry_day": "2026-12-08",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "라이콤 \"日 원피니티와 18억 광증폭기 공급계약\"",
+"name": "라이콤",
+"code": "388790",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"공급계약"
+],
+"first": "2026-12-08T15:18+09:00",
+"entry_day": "2026-12-08",
 "entry_type": "close",
 "priced": false
 },
@@ -44,99 +116,31 @@
 "first": "2026-12-07T11:27+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 6710.0,
+"ret1": 8.2,
+"ret1_bench": 3.15
 },
 {
-"title": "셀트리온, ‘허쥬마’ 피하주사 제형 임상 1상 결과 첫 공개…오리지널과 약동학적 동등성 입증",
-"name": "셀트리온",
-"code": "068270",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-07T09:08+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "다올證, 삼성전자, 美 냉각업체 인수 소식에…“시너지 효과 기대”",
-"name": "삼성전자",
-"code": "005930",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-07T08:37+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "메디포스트, 자회사 이뮤니크 흡수합병…\"세포치료제 역량 강화\"",
-"name": "메디포스트",
-"code": "078160",
+"title": "아이씨에이치, 휴머노이드 로봇용 소재 공급 영역 확대",
+"name": "아이씨에이치",
+"code": "368600",
 "market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-07T17:37+09:00",
+"mom": 16.5,
+"catalysts": [],
+"first": "2026-12-08T11:27+09:00",
 "entry_day": "2026-12-08",
-"entry_type": "open",
+"entry_type": "close",
 "priced": false
 },
 {
-"title": "웰크론, 부가장갑 앞세워 2029년 방산 매출 500억 목표",
-"name": "웰크론",
-"code": "065950",
+"title": "[단독] 메타바이오메드 사장 \"세계 7곳뿐인 원천기술 보유…지투지 공개매수 반대\"",
+"name": "메타바이오메드",
+"code": "059210",
 "market": "코스닥",
-"mom": 15.5,
+"mom": 16.5,
 "catalysts": [],
-"first": "2026-12-07T09:58+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[공시] 에스티아이, 삼성전자와 965억원 규모 반도체 제조장비 공급계약",
-"name": "에스티아이",
-"code": "039440",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"공급계약"
-],
-"first": "2026-12-07T12:21+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[장중수급포착] 한국정보인증, 기관 5일 연속 순매수행진... 주가 +29.93%",
-"name": "한국정보인증",
-"code": "053300",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [],
-"first": "2026-12-07T10:15+09:00",
-"entry_day": "2026-12-07",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "SK이노-SKIET 합병 삼수 끝 금감원 승인…내년 2월 1일 합병",
-"name": "SK이노베이션",
-"code": "096770",
-"market": "유가",
-"mom": 14.0,
-"catalysts": [
-"승인",
-"M&A"
-],
-"first": "2026-12-07T10:53+09:00",
+"first": "2026-12-07T13:39+09:00",
 "entry_day": "2026-12-07",
 "entry_type": "close",
 "priced": false
@@ -150,7 +154,10 @@
 "market": "코스닥",
 "first": "2026-12-07T08:36+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 2900.0,
+"ret1": -0.86,
+"ret1_bench": 3.15
 },
 {
 "title": "씨티케이, K 뷰티 '몽클로스' 美 타깃 매장 첫 성과",
@@ -159,7 +166,10 @@
 "market": "코스닥",
 "first": "2026-12-07T09:01+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 2200.0,
+"ret1": 4.09,
+"ret1_bench": 3.15
 },
 {
 "title": "시지메드텍, '1000만불 수출의 탑' 수상…해외 실적 성장세",
@@ -168,7 +178,10 @@
 "market": "코스닥",
 "first": "2026-12-07T11:04+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 5300.0,
+"ret1": 0.0,
+"ret1_bench": 3.15
 },
 {
 "title": "애드바이오텍 자회사 케이뷰티엑스, 라비오뜨와 맞손…중앙아시아 K뷰티 공략",
@@ -177,7 +190,10 @@
 "market": "코스닥",
 "first": "2026-12-07T10:00+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 886.0,
+"ret1": -4.51,
+"ret1_bench": 3.15
 },
 {
 "title": "지니너스, AI 플랫폼 '인텔리빌'로 유방암 신규 타깃 5종 발굴",
@@ -186,7 +202,10 @@
 "market": "코스닥",
 "first": "2026-12-07T16:18+09:00",
 "entry_day": "2026-12-08",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 1538.0,
+"ret1": 4.94,
+"ret1_bench": 4.84
 },
 {
 "title": "[특징주] 잇따른 해킹 사고에 보안주 급등…파이오링크·인스피언 상한가",
@@ -195,7 +214,10 @@
 "market": "코스닥",
 "first": "2026-12-07T09:12+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 16640.0,
+"ret1": 16.23,
+"ret1_bench": 3.15
 },
 {
 "title": "한국공학대·져스텍, 1억원 기술이전…정밀 반송 시스템 사업화에 협력",
@@ -204,7 +226,10 @@
 "market": "코스닥",
 "first": "2026-12-07T10:50+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 6190.0,
+"ret1": 3.55,
+"ret1_bench": 3.15
 },
 {
 "title": "정원엔시스, 김태권 각자대표 선임…AI·피지컬 AI 신사업 본격화",
@@ -213,7 +238,10 @@
 "market": "코스닥",
 "first": "2026-12-07T07:50+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1094.0,
+"ret1": -0.46,
+"ret1_bench": 3.15
 },
 {
 "title": "[오늘 이 종목] 글로벌 간편결제 '쿠콘' · 토큰증권 · 스테이블코인 '갤럭시아머니트리' 주목",
@@ -222,7 +250,10 @@
 "market": "코스닥",
 "first": "2026-12-07T11:52+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 4825.0,
+"ret1": 0.21,
+"ret1_bench": 3.15
 },
 {
 "title": "올릭스, 지방간염 치료제 호주 임상1상 결과보고서 수령",
@@ -231,7 +262,10 @@
 "market": "코스닥",
 "first": "2026-12-07T14:51+09:00",
 "entry_day": "2026-12-07",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 104900.0,
+"ret1": -1.53,
+"ret1_bench": 3.15
 }
 ]
 }
