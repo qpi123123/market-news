@@ -184,7 +184,9 @@
 "entry_type": "open",
 "entry": 222500.0,
 "ret1": -2.02,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": -8.76,
+"ret3_bench": -0.19
 },
 {
 "title": "피의 금요일 뚫은 라메디텍, ‘기업가치 재평가’ 신호탄 쐈다[바이오맥짚기]",
@@ -196,7 +198,9 @@
 "entry_type": "open",
 "entry": 2120.0,
 "ret1": 1.65,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": -14.01,
+"ret3_bench": -0.19
 },
 {
 "title": "SK바이오팜, 1兆 뇌전증 신약 도입 완료…젬백스, 3200억 사업 매각 [바이오 주간 결산]",
@@ -208,7 +212,9 @@
 "entry_type": "open",
 "entry": 11330.0,
 "ret1": 2.91,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": -6.35,
+"ret3_bench": -0.19
 },
 {
 "title": "웅진씽크빅, 해킹으로 고객 자녀 이름 등 개인정보 212건 유출",
@@ -220,7 +226,9 @@
 "entry_type": "open",
 "entry": 1151.0,
 "ret1": 2.43,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": 4.26,
+"ret3_bench": -0.19
 },
 {
 "title": "컴투스, e스포츠 더 키운다…IP 수명 늘리기에 집중 [정지은의 테크킥]",
@@ -232,7 +240,9 @@
 "entry_type": "open",
 "entry": 27750.0,
 "ret1": 1.08,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": 7.03,
+"ret3_bench": -0.19
 },
 {
 "title": "[ET특징주] 치매약 '키순라' 국내 허가 기대감… 듀켐바이오 주가 21%",
@@ -244,7 +254,9 @@
 "entry_type": "open",
 "entry": 6080.0,
 "ret1": 0.0,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": -0.82,
+"ret3_bench": -0.19
 },
 {
 "title": "이마트와 통합 3년차 에브리데이…PL 매출 117% 늘어",
@@ -256,7 +268,9 @@
 "entry_type": "open",
 "entry": 65500.0,
 "ret1": 4.27,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": 14.35,
+"ret3_bench": -0.19
 },
 {
 "title": "[ET특징주]한국전력, 3분기 어닝 쇼크에 하락세",
@@ -268,7 +282,9 @@
 "entry_type": "open",
 "entry": 25700.0,
 "ret1": 1.17,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": 4.28,
+"ret3_bench": -0.19
 },
 {
 "title": "HD건설기계, CDP 평가 2년 연속 최고 등급 'A' 획득",
@@ -280,7 +296,9 @@
 "entry_type": "open",
 "entry": 83100.0,
 "ret1": 1.32,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": -1.2,
+"ret3_bench": -0.19
 },
 {
 "title": "LG유플러스, 야구 중계에 5G 네트워크 슬라이싱 적용",
@@ -292,7 +310,9 @@
 "entry_type": "open",
 "entry": 14870.0,
 "ret1": 5.92,
-"ret1_bench": -1.86
+"ret1_bench": -1.86,
+"ret3": 7.2,
+"ret3_bench": -0.19
 }
 ]
 }

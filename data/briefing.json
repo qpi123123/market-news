@@ -1,27 +1,27 @@
 {
- "date": "2026-12-08",
- "at": "22:49",
+ "date": "2026-12-09",
+ "at": "15:07",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥 모두 상승 마감, 2차전지·전기차와 바이오가 특히 강세를 보임",
+     "text": "코스피는 5,253.45(-1.41%)로 하락했고 코스닥은 723.84(-0.78%)로 하락함.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "외국인·기관 순매수와 AI·배터리 관련 기업들의 긍정적 뉴스가 업종 상승을 견인함",
+     "text": "외국인과 기관의 동반 매도세가 이어지며 반도체 대형주가 약세를 보인 영향임.",
      "refs": [
-      "7eea149d03"
+      "39f451074b"
      ]
     },
     {
-     "text": "다음 거래일(12/9)에는 금리 동향과 미국 반도체·AI 주식 변동이 국내 기술·바이오 섹터에 영향을 미칠 가능성이 있음",
+     "text": "다음 거래일은 12월 10일 예정된 FOMC 기준금리 결정 결과를 지켜볼 필요가 있음.",
      "refs": [
-      "63d9585363",
-      "bd422bdb4f"
+      "7e52cdb09c",
+      "7158146289"
      ]
     }
    ]
@@ -30,47 +30,60 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "오늘 코스피가 왜 상승했나요?",
+     "text": "삼성전자는 왜 하락했나요?",
      "refs": []
     },
     {
-     "text": "금리 상승이 성장주에 어떤 영향을 줄까요?",
+     "text": "미국 금리가 오르면 제 바이오 주식은 어떻게 되나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "오늘 코스피가 왜 상승했나요?",
+     "q": "삼성전자는 왜 하락했나요?",
      "a": [
       {
-       "text": "외국인·기관 순매수가 확대된 점이 주요 원인입니다.",
+       "text": "145억 달러 규모의 미국 냉각업체 모덱서스 인수 소식 이후 주가가 하락세를 나타냈습니다.",
        "refs": [
-        "7eea149d03"
+        "47a8e3f06a",
+        "f4b5b72816"
        ]
       },
       {
-       "text": "단기적으로는 미국 금리 인상 기대가 성장·바이오 섹터에 부담이 될 수 있으나, 국내 AI·배터리 관련 기업들의 호재가 변동성을 완화할 가능성이 있습니다.",
+       "text": "단기적으로는 대규모 인수합병에 따른 리스크 직면 가능성이 변수로 작용하고 있습니다.",
        "refs": [
-        "63d9585363",
-        "bd422bdb4f"
+        "e487428dfb"
+       ]
+      },
+      {
+       "text": "외국인과 기관의 동반 매도세 속에서 반도체 대형주 전반에 약세가 지속된 영향도 받았습니다.",
+       "refs": [
+        "39f451074b"
        ]
       }
      ]
     },
     {
-     "q": "금리 상승이 성장주에 어떤 영향을 줄까요?",
+     "q": "미국 금리가 오르면 제 바이오 주식은 어떻게 되나요?",
      "a": [
       {
-       "text": "금리 상승은 성장주·바이오에 부담을 주는 요인으로 작용합니다.",
+       "text": "단기적으로는 금리 상승 기조가 바이오 업종의 투자 심리에 부담 요인으로 작용합니다.",
        "refs": [
-        "63d9585363"
+        "40d591e1fa"
        ]
       },
       {
-       "text": "다만, 현재 국내 시장은 외국인·기관 매수와 AI·배터리 테마 호재가 상쇄 효과를 보이고 있습니다.",
+       "text": "연준이 경고에도 불구하고 기준금리 인상을 강행할 수 있다는 관측이 제기되고 있습니다.",
        "refs": [
-        "bd422bdb4f",
-        "7eea149d03"
+        "40d591e1fa",
+        "4ab987bc25"
+       ]
+      },
+      {
+       "text": "코오롱의 1천억원 증자 참여나 대웅제약의 신약 공동개발 계약 같은 개별 기업 촉매를 중심으로 대응을 점검하는 것이 관찰 기준입니다.",
+       "refs": [
+        "f0391983bd",
+        "78fbffd8f8"
        ]
       }
      ]
@@ -81,15 +94,29 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "연준 금리 인상 기대가 커지면서 미국 국채 수익률이 안정세를 보였음",
+     "text": "미국 다우는 50,738.80(+0.63%), S&P500은 7,257.08(+0.48%), 나스닥은 24,026.10(+0.84%)으로 상승 마감함.",
      "refs": [
-      "009f944436"
+      "@시세"
      ]
     },
     {
-     "text": "미국 기술·AI 관련 주식 약세가 국내 반도체·AI 테마에 부정적 신호로 작용할 가능성이 있음",
+     "text": "미국 반도체 지수는 8,933.82(-0.65%)로 하락했고 엔비디아의 5거래일 연속 하락 등 불확실성이 국내 반도체 대형주 약세로 연결됨.",
      "refs": [
-      "32cbe873af"
+      "39f451074b",
+      "789796013a",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 사이버보안주는 AI 해킹 공포로 세일포인트가 11% 상승하는 등 급반등해 국내 보안 관련 소프트웨어주에 긍정적 재료로 작용함.",
+     "refs": [
+      "041c513148"
+     ]
+    },
+    {
+     "text": "원/달러 0.56% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "refs": [
+      "@시세"
      ]
     }
    ]
@@ -98,40 +125,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "2차전지·전기차 섹터: 에코프로비엠·그리드위즈 등 외국인·기관 순매수 확대가 지속될지 관찰",
+     "text": "연준이 월스트리트 경고에도 금리 인상을 강행하고 2027년까지 추가 인상을 시사할 가능성이 보도되어 성장주 전반의 수급 점검 필요.",
      "refs": [
-      "7eea149d03",
-      "27a04ff596"
+      "40d591e1fa",
+      "4ab987bc25"
      ]
     },
     {
-     "text": "로봇·AI 섹터: 아이씨에이치의 휴머노이드 로봇용 소재 공급 확대 소식이 긍정적 영향을 미칠지 주시",
+     "text": "한화오션이 미주 선주로부터 3조원 이상 규모의 LNG운반선 10척 건조 계약을 체결하여 조선 섹터 반응 관찰.",
      "refs": [
-      "7a9e505c69"
+      "63eb3809aa"
      ]
     },
     {
-     "text": "방산·원전 섹터: 삼기에너지솔루션즈의 K-DEX 전시 참가와 방산 배터리팩 공개가 투자심리 변화를 유발할 수 있음",
+     "text": "엠플러스가 글로벌 방산·항공우주 배터리 기업으로부터 100억원 규모 장비를 추가 수주해 2차전지 장비 테마 흐름 점검.",
      "refs": [
-      "cdc05875d9"
+      "5e4a5a12f4"
      ]
     },
     {
-     "text": "금리 동향: 연준 금리 인상 기대가 지속되면 성장·바이오 섹터에 부담이 가중될 가능성 있음",
+     "text": "파수AI가 문서 보안 솔루션에 양자내성암호를 적용 완료해 AI 보안 관련주 수급 흐름 확인.",
      "refs": [
-      "63d9585363"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "리스크",
-   "lines": [
-    {
-     "text": "엔비디아·AI 관련 주식 급락이 국내 AI·반도체 테마에 부정적 파급 효과를 줄 가능성이 있음",
-     "refs": [
-      "4a4f1d6cad",
-      "608f85449f"
+      "43b1144e18"
      ]
     }
    ]
@@ -141,7 +156,9 @@
  "off": false,
  "next": "2026-12-09",
  "dropped": {
-  "근거 없음": 1
+  "원인에 출처 없음": 1,
+  "입력에 없는 숫자": 1,
+  "환율 영향": 2
  },
  "pre": false,
  "learned": [
@@ -149,60 +166,97 @@
  ],
  "bad": [
   {
-   "t": "미국 주요 지수 모두 하락했으며, 반도체와 나스닥이 특히 큰 폭으로 떨어짐",
-   "why": "근거 없음"
+   "t": "코스피가 1.41% 하락하며 5,253.45포인트로 마감, 전일 대비 전반적인 매도세가 지속됨",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "미국 다우·S&P·나스닥이 모두 0.5~0.8% 상승했으며, 기술주 약세가 아시아 증시 하락을 견인함",
+   "why": "입력에 없는 숫자"
+  },
+  {
+   "t": "원/달러 환율이 0.56% 상승해 원화 약세가 나타났으며, 이는 수출주(자동차·조선) 상승에 일부 긍정적 영향을 줄 수 있음",
+   "why": "환율 영향"
+  },
+  {
+   "t": "2. 수출주(자동차·조선) – 원화 약세와 LNG운반선 대형 수주 소식(한화오션)으로 매수 관심이 집중될 수 있음",
+   "why": "환율 영향"
   }
  ],
  "src": {
-  "009f944436": {
-   "o": "WSJ",
-   "t": "미 국채 수익률, 연준 회의 앞두고 전반적으로 안정…유로존 수익률 혼재",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMXdabV9fcWZYV1ViekY4b0JzU0NobGVkSVNSNEJWTG5EX0RUaEo2ZFFQcHFVNmh3NDYweFJEUUY0T28wTlNTXzhQLXRDa2dsSGNNYWlJUG1WNlVQbnF6NnVjT3k2UTNQcVd2enZsYnpHbzVSOTVranBiODdOa2IwWVI0YzFQcnlUakNwcVFMTDVUVEpLN1VjejlVM0Zrczk0ODRFTVY0QUZJOGlkUGc?oc=5"
+  "7e52cdb09c": {
+   "o": "MarketWatch",
+   "t": "연준 결정 앞두고 2018년 12월 연상시키는 증시 분위기에 투자자 경고음",
+   "u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUHJIN3hLcHkyNjF2RzB0WlBMa3JjUldlUS10cmdYaUl4aUh3akthX3BBb1NzeVFQY1lFeHp6ZzZRd2JhV2dVN2dPRmNOTXdsVllUWUdLX01hVFBSWEZONG5zY0dXdUUzRjR2WGtPT3NvYk1xTVBDZkxEMXoyTl9Sam9uLWxzUmNlZFotcGhNdE1wVXFnX3BwV3E3SGdjMmI1a1NiSHg2aEVSTnU3ZnRKcGFRVTZJN0JZNWJtMm40WlVsMnRTZGVmVDV0dm5ndkh0eUVPS1JEUGs3LUlwZGNrbzJn?oc=5"
   },
-  "63d9585363": {
-   "o": "WSJ",
-   "t": "연준 금리 인상 유력 속 인상 폭에 관심 집중",
-   "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVXVOQzRFR1N4UDN2QmdLaTJfUEpTaW5iQ09PMlVaMnhWaGpwLWQzMml2TWREQjNsNE9LQ1VENmR4Mlh4ODJvZHBJYm9FMUNmSm92NW1md2tvSjhrQk5aN2VFb3hIckw1TXBOVDRSVTFoaUxBRGY4VzZpNS1zNzhhZldrOVFUd2RLczZB?oc=5"
-  },
-  "bd422bdb4f": {
+  "47a8e3f06a": {
    "o": "CNBC",
-   "t": "모닝콜 시트: AI 지출·테슬라-스페이스X 합병 여파·연준 전망",
-   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNk9zTndEQ0k3d3N5RHgtWU1OdVl5ZmZCVloyN0ZCMm9ZWkdDWHctZ2NRTml5ZUVhM0hWOHVvSDluemljZGZJVjFJOTlNZ20wa2RfUldaQmtzaG00ZFBBR3RyNDNZSzZ4UnBtdVhQRU1QZ1owSjRCbXFlNjJFWkZHd3oyYW9SakxBQnhzWXhsbUhpY29WWERCWmV0aUhiWHlwTEZLWTlEeTY0U29obnZRUW9QcEpPbzE1?oc=5"
+   "t": "삼성전자, AI 냉각 사업 확대를 위한 145억 달러 규모 모덱수스 인수 후 주가 하락",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMTNlX0NJbk5jRUN6eTMzREFGREtMbi03WXZVanptY0xScGxKRjB3NjlzQ0Fwd0RTX2VwOU1wQThCdUg0aW4yMEhNQkFYcVJiU3V0WDhsSFNtU0dIa3FfTkhJSXg3X1lUQjlkUFNCZFdSVFJfZmdzQkd4Ym1xM055Ri1n0gGHAUFVX3lxTE9XZmFIVXZXNExIWGx6R3VVaGVzdnNoTU5kbWZxRk5VREt3dmoxRHJyWTlNN3ROeHRxeWlCclRpZHA1MnVBVTBHeWsxbkV6ckxHWi1vdUJWa0hhVVRIbVVYTHFzLW1HWVhFRnRDYkc2amlsOUF4aWh4Q3FJVEFVb0VDeWZCNVlycw?oc=5"
   },
-  "32cbe873af": {
+  "40d591e1fa": {
+   "o": "MarketWatch",
+   "t": "연준, 월스트리트 경고에도 금리 인상 강행할 듯",
+   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnRlTUNNYmpULXFCYjJuLUpkVFJra1RtSDc3NlpoamVGZE5kcDg1ZkQyNF9jM0ZSUnVsOWQ2QjAyS1ZmYTNjaFl3bS1fT3VEcDA3MWpJanRJSC1kWVpLaVVTaXRGRTdqaHlmNVpQVUx6SkNRZDBFTTFWMnJmcHMwZGhkXzBmc2wwZi0zdFFlU3MxaXlCbVBnYTZISlpLVXJPX2xLdHcxZEFRaXFXMC1wSGV6SXdwekg2R0E?oc=5"
+  },
+  "4ab987bc25": {
    "o": "Bloomberg",
-   "t": "엔비디아·오픈AI·마이크로소프트, AI 에이전트 유용성 강화 위해 손잡아",
-   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0NCZXJ1RkNxNDQtcXpVVFVqdXVSS1NXSUlXdVViX0J1X0h3VG0yUnQ2NFhwbkN4Y05rUkJRRTVOelB1MjVLQjByMmI5R0k5b3NGUzcyM192NGJtRFV3eFh2U1JJdzhYajBWZW9oejVpcUtvc1JPZmZ3OW5IZ1A4Vk1nNWpyU2UwdTk1UDlSVFVjZlc4TUkxOHFqZjBhWm9UOG5hNHlZNFZGdkJxaHNJ?oc=5"
+   "t": "연준 금리 인상 전망 및 2027년까지 추가 인상 시사 관측",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUjJUT1JLQ1MtWmI0cjZhbEd6ZUFkVlE2eHdVckZFODU1VFBQREZrMnpDNzVPeFAweUUzM2NSUlhWNW5uNE1pNGxmNGwzYkYzellreW4xUTk5NnkwMHNUdzZFeTZuS29LOGhFMkpzVDIwanpwaHgzQlR5QUhsR0o5LWxkcUtpSUl3d25FRE1zdi01WnlXRUMtbl9TRm5jY3dDcGRqdnlNbDQzM1pvZUd4TDlYSQ?oc=5"
   },
-  "7eea149d03": {
-   "o": "뉴스핌",
-   "t": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1wV3BOMDN4S0FSa1VyRzNVTEVuTDg4TGlBS3J2bXJ6TExBY1NrNmdMSUJ2WDZMc2ZONzh0M2ZHZFlfSGhSU3ZCZlNCb2JBNGdlajRJb0Njb3hTTVhn?oc=5"
+  "e487428dfb": {
+   "o": "Reuters",
+   "t": "삼성, 150억 달러 규모 AI 냉각 계약으로 리스크 직면 가능성",
+   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNGV5dVlNSnhfTS1nNzU3Y2U4clB0eUphaVFqUlhQNVplQ29UNkV5anJGTWVrYzlpVGxZQXcxNVRrQ1l6VXdLNWM1M2lqbkNhYy13NndBcnFPbEszdEl2WkVHZEs2V3hZdXYxV3hnZVVXMmNiUG00U0dTNndCVUdnZ0hJczBnQzlzbEdZelFqZVlacWR1OXFQTExTSldiRnhjV1ZscW45SUc?oc=5"
   },
-  "27a04ff596": {
+  "63eb3809aa": {
    "o": "연합뉴스",
-   "t": "그리드위즈 \"종속회사 Gridwiz에 200억원 출자\"",
-   "u": "https://www.yna.co.kr/view/AKR20261208167500008"
+   "t": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
+   "u": "https://www.yna.co.kr/view/AKR20261209044200003"
   },
-  "cdc05875d9": {
-   "o": "매일경제",
-   "t": "삼기에너지솔루션즈, K-DEX 참가…군용 APU 시스템 완제품 첫 공개",
-   "u": "https://www.mk.co.kr/news/stock/12228562"
-  },
-  "7a9e505c69": {
+  "5e4a5a12f4": {
    "o": "아시아경제",
-   "t": "아이씨에이치, 휴머노이드 로봇용 소재 공급 영역 확대",
-   "u": "https://view.asiae.co.kr/article/2026120813195037122"
+   "t": "엠플러스, 글로벌 방산·항공우주 배터리 기업서 100억원 규모 추가 수주",
+   "u": "https://view.asiae.co.kr/article/2026120908221565882"
   },
-  "4a4f1d6cad": {
-   "o": "매일경제",
-   "t": "분기보고서도 못 낸 엔비디아…주가 7% 급락",
-   "u": "https://www.mk.co.kr/news/it/12228656"
+  "43b1144e18": {
+   "o": "아시아경제",
+   "t": "파수AI, 문서 보안에 양자내성암호 적용",
+   "u": "https://view.asiae.co.kr/article/2026120909163628668"
   },
-  "608f85449f": {
+  "f0391983bd": {
    "o": "연합뉴스",
-   "t": "[속보][뉴욕증시] 테슬라·엔비디아 약세에 일제히 하락…'속슬' 13% 급락",
-   "u": "https://www.yna.co.kr/view/AKR20261208010700072"
+   "t": "코오롱 \"계열사 코오롱티슈진 주식 1천억원에 추가취득\"",
+   "u": "https://www.yna.co.kr/view/AKR20261209078000008"
+  },
+  "78fbffd8f8": {
+   "o": "연합인포맥스",
+   "t": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
+   "u": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448785"
+  },
+  "f4b5b72816": {
+   "o": "한국경제",
+   "t": "[속보] 삼성전자, 美 냉각업체 모덱서스 19조원에 인수",
+   "u": "https://www.hankyung.com/article/2026120979927"
+  },
+  "39f451074b": {
+   "o": "연합뉴스",
+   "t": "[뉴욕증시]FOMC 앞두고 기술주 반등…일제히 ↑",
+   "u": "https://www.yna.co.kr/view/AKR20261209035300008"
+  },
+  "7158146289": {
+   "o": "연합뉴스",
+   "t": "고용 쇼크에 트럼프 압박까지...내일 새벽 연준 금리 결정",
+   "u": "https://www.yna.co.kr/view/AKR20261209053500071"
+  },
+  "789796013a": {
+   "o": "연합뉴스",
+   "t": "엔비디아 Q-10 제출 연기…주가 추가 급락 부를 4가지 경우[오미주]",
+   "u": "https://www.yna.co.kr/view/AKR20261209014900009"
+  },
+  "041c513148": {
+   "o": "연합뉴스",
+   "t": "AI 해킹 공포에 美보안주 급반등…세일포인트 11%↑",
+   "u": "https://www.yna.co.kr/view/AKR20261209010800009"
   }
  }
 }
