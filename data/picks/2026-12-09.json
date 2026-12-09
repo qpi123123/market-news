@@ -1,17 +1,17 @@
 {
 "date": "2026-12-09",
-"saved": "12-09 15:07",
+"saved": "12-09 16:39",
 "picks": [
 {
-"title": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
-"name": "한화오션",
-"code": "042660",
-"market": "유가",
-"mom": 20.0,
+"title": "KAI, 수퍼게이트·가온칩스와 방산 AI 반도체 개발 '맞손'",
+"name": "가온칩스",
+"code": "399720",
+"market": "코스닥",
+"mom": 19.5,
 "catalysts": [
-"수주"
+"MOU"
 ],
-"first": "2026-12-09T09:36+09:00",
+"first": "2026-12-09T15:10+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
@@ -31,30 +31,92 @@
 "priced": false
 },
 {
-"title": "이지스, 우주항공 데이터 플랫폼 출시…다수 궤도 데이터 연동",
-"name": "이지스",
-"code": "261520",
-"market": "코스닥",
+"title": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
+"name": "한화오션",
+"code": "042660",
+"market": "유가",
 "mom": 18.0,
 "catalysts": [
-"출시"
+"수주"
 ],
-"first": "2026-12-09T09:14+09:00",
+"first": "2026-12-09T09:36+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "파수AI, 문서 보안에 양자내성암호 적용",
-"name": "파수AI",
-"code": "150900",
-"market": "코스닥",
+"title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
+"name": "현대차",
+"code": "005380",
+"market": "유가",
 "mom": 18.0,
-"catalysts": [],
-"first": "2026-12-09T09:16+09:00",
+"catalysts": [
+"양산"
+],
+"first": "2026-12-09T14:27+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
+},
+{
+"title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
+"name": "오브젠",
+"code": "417860",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"흑자전환"
+],
+"first": "2026-12-09T08:16+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양산라인 구축",
+"name": "네오오토",
+"code": "212560",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-09T14:05+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
+"name": "대웅제약",
+"code": "069620",
+"market": "유가",
+"mom": 16.5,
+"catalysts": [
+"임상",
+"승인",
+"독점",
+"공동개발"
+],
+"first": "2026-12-09T08:42+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "아이씨에이치 \"휴머노이드 소재 공급 확대 추진…로봇 손에서 배터리까지\"",
+"name": "아이씨에이치",
+"code": "368600",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [],
+"first": "2026-12-08T17:17+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "open",
+"priced": false,
+"entry": 3650.0,
+"ret1": 3.15,
+"ret1_bench": 0.39
 },
 {
 "title": "코오롱 \"계열사 코오롱티슈진 주식 1천억원에 추가취득\"",
@@ -67,22 +129,6 @@
 "M&A"
 ],
 "first": "2026-12-09T11:07+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
-"name": "대웅제약",
-"code": "069620",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [
-"임상",
-"승인",
-"공동개발"
-],
-"first": "2026-12-09T08:42+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
@@ -101,44 +147,6 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
-},
-{
-"title": "아이씨에이치 \"휴머노이드 소재 공급 확대 추진…로봇 손에서 배터리까지\"",
-"name": "아이씨에이치",
-"code": "368600",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [],
-"first": "2026-12-08T17:17+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "[특징주] 현대약품, 식약처 임신중지약 '미프지미소' 허가에 급등세",
-"name": "현대약품",
-"code": "004310",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"허가"
-],
-"first": "2026-12-09T11:22+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": true
-},
-{
-"title": "한화시스템, 伊레오나르도와 레이저 무기 '천광' 수출 협력",
-"name": "한화시스템",
-"code": "272210",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [],
-"first": "2026-12-09T13:53+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
@@ -149,7 +157,8 @@
 "market": "코스닥",
 "first": "2026-12-09T08:53+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1781.0
 },
 {
 "title": "IPARK현대산업개발, 강변강서에 '원타워' 제안",
@@ -158,7 +167,10 @@
 "market": "유가",
 "first": "2026-12-08T17:12+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 25850.0,
+"ret1": -0.19,
+"ret1_bench": 0.39
 },
 {
 "title": "[장중수급포착] 펌텍코리아, 외국인 6일 연속 순매수행진... 주가 +2.40%",
@@ -167,7 +179,8 @@
 "market": "코스닥",
 "first": "2026-12-09T10:16+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 76500.0
 },
 {
 "title": "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아서 허가받아",
@@ -206,15 +219,6 @@
 "entry_type": "close"
 },
 {
-"title": "반도체에 눌린 코스피…현대차그룹주로 번진 매수세 [종목 NOW]",
-"name": "현대차",
-"code": "005380",
-"market": "유가",
-"first": "2026-12-09T09:57+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close"
-},
-{
 "title": "쏠리드 \"계열사 SOLiD 주식 316억원어치 취득…지분율 100%\"",
 "name": "쏠리드",
 "code": "050890",
@@ -231,6 +235,15 @@
 "first": "2026-12-08T16:53+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "open"
+},
+{
+"title": "\"HBM 하이브리드 본딩, 파티클 제어가 최대 난제\"",
+"name": "하이브",
+"code": "352820",
+"market": "유가",
+"first": "2026-12-09T14:39+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "close"
 }
 ]
 }
