@@ -14,7 +14,8 @@
 "first": "2026-12-09T15:10+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 34400.0
 },
 {
 "title": "엠플러스, 글로벌 방산·항공우주 배터리 기업서 100억원 규모 추가 수주",
@@ -28,7 +29,8 @@
 "first": "2026-12-09T08:22+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 8600.0
 },
 {
 "title": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
@@ -42,7 +44,8 @@
 "first": "2026-12-09T09:36+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 51300.0
 },
 {
 "title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
@@ -56,7 +59,8 @@
 "first": "2026-12-09T14:27+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 274500.0
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -70,7 +74,8 @@
 "first": "2026-12-09T08:16+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 7570.0
 },
 {
 "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양산라인 구축",
@@ -84,7 +89,8 @@
 "first": "2026-12-09T14:05+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 11930.0
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -101,7 +107,8 @@
 "first": "2026-12-09T08:42+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 97800.0
 },
 {
 "title": "아이씨에이치 \"휴머노이드 소재 공급 확대 추진…로봇 손에서 배터리까지\"",
@@ -131,7 +138,8 @@
 "first": "2026-12-09T11:07+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 22400.0
 },
 {
 "title": "“펩타이드 인수땐 매출 7조 간다”…삼성바이오 목표가는 왜 하향? [오늘 나온 보고서]",
@@ -146,7 +154,8 @@
 "first": "2026-12-09T08:54+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 92100.0
 }
 ],
 "control": [
@@ -189,7 +198,8 @@
 "market": "유가",
 "first": "2026-12-09T09:28+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 11310.0
 },
 {
 "title": "피엔케이피부임상연구센타, 기관투자자 대상 IR서 성장방향 제시",

@@ -1,6 +1,6 @@
 {
 "date": "2026-12-10",
-"saved": "12-10 01:25",
+"saved": "12-10 06:41",
 "picks": [
 {
 "title": "이지스, 우주항공 데이터 플랫폼 출시…다수 궤도 데이터 연동",
@@ -28,7 +28,8 @@
 "first": "2026-12-09T08:22+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 8600.0
 },
 {
 "title": "KAI, 수퍼게이트·가온칩스와 방산 AI 반도체 개발 '맞손'",
@@ -42,7 +43,8 @@
 "first": "2026-12-09T15:10+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 34400.0
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -56,7 +58,8 @@
 "first": "2026-12-09T08:16+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 7570.0
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -72,7 +75,8 @@
 "first": "2026-12-09T08:42+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 97800.0
 },
 {
 "title": "“펩타이드 인수땐 매출 7조 간다”…삼성바이오 목표가는 왜 하향? [오늘 나온 보고서]",
@@ -85,6 +89,33 @@
 "M&A"
 ],
 "first": "2026-12-09T08:54+09:00",
+"entry_day": "2026-12-09",
+"entry_type": "close",
+"priced": false,
+"entry": 92100.0
+},
+{
+"title": "“모비스 70층입니다, 간만에 웃네요”…CES 앞두고 9.1% 급등",
+"name": "모비스",
+"code": "250060",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [],
+"first": "2026-12-09T20:03+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "open",
+"priced": true
+},
+{
+"title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
+"name": "현대차",
+"code": "005380",
+"market": "유가",
+"mom": 16.0,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-09T14:27+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
@@ -116,34 +147,6 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false
-},
-{
-"title": "[클릭 e종목]\"넥사다이내믹스, AI 서버 사업 전환…1082억 공급계약·데이터센터 수요 확보\"",
-"name": "넥사다이내믹스",
-"code": "351320",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"공급계약"
-],
-"first": "2026-12-09T08:14+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "아이텍, '세계 1위 FCCL' 넥스플렉스 인수 계약금 690억 완납…인수 본궤도",
-"name": "아이텍",
-"code": "119830",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-09T08:13+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
@@ -154,7 +157,8 @@
 "market": "코스닥",
 "first": "2026-12-09T06:05+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3765.0
 },
 {
 "title": "릴리 한마디에 흔들린 K바이오…펩트론·올릭스 ‘진화’ 나서",
@@ -190,7 +194,8 @@
 "market": "유가",
 "first": "2026-12-09T12:03+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 332500.0
 },
 {
 "title": "휴온스, 가족친화인증 최고등급 선정 ... 12년 연속 가족친화기업 자격 유지",
@@ -208,7 +213,8 @@
 "market": "코스닥",
 "first": "2026-12-09T08:53+09:00",
 "entry_day": "2026-12-09",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1781.0
 },
 {
 "title": "[리포트 브리핑]아스플로, '팹에서 장비로, 다시 미국으로' Not Rated - 신한투자증권",
