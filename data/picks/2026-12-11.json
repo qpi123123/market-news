@@ -1,7 +1,36 @@
 {
 "date": "2026-12-11",
-"saved": "12-11 02:58",
+"saved": "12-11 08:30",
 "picks": [
+{
+"title": "브로드컴 AI 매출 245%↑…웨이퍼·메모리 선급금 지급",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 19.0,
+"catalysts": [
+"수주",
+"자사주 매입"
+],
+"first": "2026-12-10T09:56+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "리가켐바이오, 유방암 신약 임상서 환자 47% 종양 감소…뇌전이 환자서도 반응",
+"name": "리가켐바이오",
+"code": "141080",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-10T09:25+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "[특징주] 자이언트스텝, 삼성전자 AI 안경 출시 효과에 28%대 급등",
 "name": "자이언트스텝",
@@ -14,7 +43,8 @@
 "first": "2026-12-10T09:37+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 1994.0
 },
 {
 "title": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
@@ -28,22 +58,8 @@
 "first": "2026-12-10T13:57+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "\"하만 뛰어넘는 빅딜\" 무려 19조...삼성전자, 美모덱서스 품은 이유",
-"name": "삼성전자",
-"code": "005930",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [
-"임상",
-"M&A"
-],
-"first": "2026-12-10T05:00+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": true
+"priced": false,
+"entry": 17000.0
 },
 {
 "title": "[더벨]티로보틱스, 미국서 잇단 대규모 수주",
@@ -55,6 +71,21 @@
 "수주"
 ],
 "first": "2026-12-10T13:45+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false,
+"entry": 15450.0
+},
+{
+"title": "iM증권, 레인보우로보틱스 목표가↑…\"삼성전자와 협력 공고\"",
+"name": "레인보우로보틱스",
+"code": "277810",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-10T08:40+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false
@@ -71,7 +102,8 @@
 "first": "2026-12-10T10:36+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 52600.0
 },
 {
 "title": "[특징주] SK케미칼, 545억 자사주 소각 결정에 장 초반 5%대 급등",
@@ -100,7 +132,8 @@
 "first": "2026-12-10T08:31+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 7220.0
 },
 {
 "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
@@ -114,35 +147,8 @@
 "first": "2026-12-10T09:27+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "웰크론한텍, 물류센터 매각 땐 150억 유입…상하이 수주 7.5배",
-"name": "웰크론한텍",
-"code": "076080",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-10T08:12+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "제이케이시냅스 “반도체용 특수 세정 소재 양산 체제 구축 완료”",
-"name": "제이케이시냅스",
-"code": "060230",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"양산"
-],
-"first": "2026-12-10T13:40+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 30600.0
 }
 ],
 "control": [
@@ -174,22 +180,14 @@
 "entry_type": "close"
 },
 {
-"title": "iM증권, 레인보우로보틱스 목표가↑…\"삼성전자와 협력 공고\"",
-"name": "레인보우로보틱스",
-"code": "277810",
-"market": "코스닥",
-"first": "2026-12-10T08:40+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close"
-},
-{
 "title": "[단독] 현대차그룹, 1차 협력사 부품 관세 보전키로",
 "name": "현대차",
 "code": "005380",
 "market": "유가",
 "first": "2026-12-10T14:38+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 278000.0
 },
 {
 "title": "[장중수급포착] 엑시콘, 외국인/기관 동시 순매수… 주가 +2.10%",
@@ -234,6 +232,15 @@
 "market": "유가",
 "first": "2026-12-10T09:36+09:00",
 "entry_day": "2026-12-10",
+"entry_type": "close"
+},
+{
+"title": "조원태, 호반과 한진칼 지분 경쟁에 \"실적 보면 누가 준비됐는지 알 것\"",
+"name": "한진칼",
+"code": "180640",
+"market": "유가",
+"first": "2026-12-11T07:04+09:00",
+"entry_day": "2026-12-11",
 "entry_type": "close"
 }
 ]

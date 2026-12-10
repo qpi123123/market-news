@@ -1,25 +1,26 @@
 {
  "date": "2026-12-11",
- "at": "02:58",
+ "at": "08:30",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥 모두 전일 대비 상승 마감, 반도체·인터넷·게임·SW 등 주요 업종도 상승세 유지",
+     "text": "코스피는 5,351.09(+1.71%)로 올랐으나, 간밤 미국 증시는 나스닥(-3.03%)과 반도체(-4.69%)를 중심으로 급락했음.",
      "refs": [
-      "d4f5c7e621"
+      "@시세"
      ]
     },
     {
-     "text": "연준의 추가 금리 인상 가능성과 미국 증시 전반 하락으로 성장·바이오·기술주에 부담이 남아 있음",
+     "text": "미국의 인플레이션 지속에 따른 추가 긴축 우려와 AI 인프라 투자 불안이 기술주 급락을 이끌었음.",
      "refs": [
-      "3a2a669a98"
+      "cacc0be201"
      ]
     },
     {
-     "text": "다음 거래일에는 원/달러 환율이 원화 강세(1.06% 상승)로 유지되는지, 금리 변동이 없는지 관찰 필요",
+     "text": "다음 거래일 국내 증시는 MSCI 한국 ETF(-5.26%) 급락과 원화 약세 흐름 속에 기술·반도체 중심의 영향 여부를 볼 필요가 있음.",
      "refs": [
+      "bac2ba5def",
       "@시세"
      ]
     }
@@ -29,33 +30,57 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "금리 인상이 성장주에 어떤 영향을 미치나요?",
+     "text": "미국 증시가 3% 넘게 급락했는데 기술주 계속 밀릴까요?",
      "refs": []
     },
     {
-     "text": "오늘 코스피가 오른 이유가 뭔가요?",
+     "text": "엔비디아랑 반도체 주가는 왜 갑자기 떨어졌나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "금리 인상이 성장주에 어떤 영향을 미치나요?",
+     "q": "미국 증시가 3% 넘게 급락했는데 기술주 계속 밀릴까요?",
      "a": [
       {
-       "text": "금리 인상은 성장주와 바이오주에 부담을 주는 요인으로 작용합니다.",
+       "text": "단기적으로는 연준의 추가 긴축 우려와 AI 투자 불안감이 기술주 전반에 부담으로 작용할 가능성이 큽니다.",
        "refs": [
-        "db5183c367"
+        "cacc0be201"
+       ]
+      },
+      {
+       "text": "미국 증시에서 나스닥이 3.03%, 반도체 지수가 4.69% 급락하며 위험 자산 회피 심리가 커진 상태입니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "연준의 매파적 태도와 AI 부채 압박에 따른 시장 반응을 우선 관찰해야 합니다.",
+       "refs": [
+        "0d11abd5db"
        ]
       }
      ]
     },
     {
-     "q": "오늘 코스피가 오른 이유가 뭔가요?",
+     "q": "엔비디아랑 반도체 주가는 왜 갑자기 떨어졌나요?",
      "a": [
       {
-       "text": "코스피 상승은 국내 반도체·AI 관련 기업들의 긍정적 기대감과 수출주 회복 기대가 영향을 미쳤습니다.",
+       "text": "엔비디아의 자체 경고와 연준의 매파적 기조가 겹치며 AI 투자 심리가 위축된 원인이 큽니다.",
        "refs": [
-        "9aceef6536"
+        "f4bba83e8a"
+       ]
+      },
+      {
+       "text": "젠슨 황 CEO 복귀 이후 급등했던 상승분을 반납하는 흐름이 나타나며 반도체 섹터 전반에 하방 압력을 가했습니다.",
+       "refs": [
+        "25a4954c11"
+       ]
+      },
+      {
+       "text": "미국 반도체 지수(SOX)도 4.69% 하락하며 관련 기술주들이 동반 조정을 받았습니다.",
+       "refs": [
+        "@시세"
        ]
       }
      ]
@@ -66,20 +91,33 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우·S&P·나스닥 모두 2%대 하락했으며, 반도체 지수(SOX)도 3% 이상 떨어짐",
+     "text": "미국 다우(-3.13%), S&P500(-2.91%), 나스닥(-3.03%)은 고물가 지속에 따른 추가 긴축 우려로 급락했음.",
+     "refs": [
+      "cacc0be201",
+      "@시세"
+     ]
+    },
+    {
+     "text": "필라델피아 반도체 지수(-4.69%)와 엔비디아가 하락하며 국내 반도체 및 IT 업종에 부담으로 작용할 가능성이 있음.",
+     "refs": [
+      "bac2ba5def",
+      "@시세"
+     ]
+    },
+    {
+     "text": "연준의 금리 전망 불안과 AI 관련 부채 압박이 불거져 국내 인터넷·게임·SW 및 로봇 업종에 하방 압력이 예상됨.",
+     "refs": [
+      "0d11abd5db"
+     ]
+    },
+    {
+     "text": "MSCI 한국 ETF는 5.26% 하락하여 다음 거래일 국내 증시 전반에 출발 부담을 줄 가능성이 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 기술·AI 관련 ETF(예: XLK, XBI)도 2~3% 하락, 이는 국내 기술·바이오 업종에 부정적 심리 전이 가능성 제시",
-     "refs": [
-      "b8b7ccea43",
-      "@시세"
-     ]
-    },
-    {
-     "text": "원/달러 1.06% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "원/달러 0.83% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
      "refs": [
       "@시세"
      ]
@@ -90,19 +128,25 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체·AI 관련 기업(예: 에이직랜드) 수주 소식 확인, 수주 확대가 지속될 경우 해당 섹터 상승 모멘텀 유지 가능성",
+     "text": "미국 연준이 이견 속에서 은행 자본 규정 최종 확정을 앞두고 있어 국내 은행·증권 업종의 제도적 영향 여부를 지켜볼 필요가 있음.",
      "refs": [
-      "9aceef6536"
+      "5d333eb5d0"
      ]
     },
     {
-     "text": "원/달러 환율이 원화 강세(1.06% 상승) 흐름을 유지하면 수입·원자재 비용 압력이 완화될 수 있음",
+     "text": "미국 하원에서 중국산 자동차 수입·판매·생산을 최소 2042년까지 금지하는 법안이 통과되어 국내 수출주(자동차) 반응을 관찰할 필요가 있음.",
      "refs": [
-      "@시세"
+      "986497a11b"
      ]
     },
     {
-     "text": "금리 변동이 없고, 미국 시장 변동성(VIX 24.66% 상승) 추이가 안정화되는지 관찰 필요",
+     "text": "브로드컴의 AI 부문 매출 245% 급증 및 메모리 선급금 지급 소식이 국내 AI 반도체 공급망에 미치는 영향을 지켜볼 필요가 있음.",
+     "refs": [
+      "58632ab46a"
+     ]
+    },
+    {
+     "text": "원/달러 환율은 1,328.16(+0.83%)으로 마감해 원화 약세를 기록했음.",
      "refs": [
       "@시세"
      ]
@@ -113,9 +157,15 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국 증시 전반 하락과 기술·AI ETF 급락으로 국내 기술·바이오 섹터 변동성 확대 위험",
+     "text": "미국의 소비자물가 지속에 따른 연준의 추가 금리 인상 가능성과 AI 투자 회의론이 글로벌 증시의 하락 압력으로 작용하고 있음.",
      "refs": [
-      "9ce180ca19"
+      "0d11abd5db"
+     ]
+    },
+    {
+     "text": "변동성지수(VIX)가 26.23(+26.53%)으로 급등하고 구리 가격(-1.26%)이 하락해 시장 전반의 변동성 확대 위험이 있음.",
+     "refs": [
+      "@시세"
      ]
     }
    ]
@@ -124,44 +174,61 @@
  "v": 14,
  "off": false,
  "next": "2026-12-11",
- "dropped": {},
- "pre": true,
+ "dropped": {
+  "원인에 출처 없음": 1
+ },
+ "pre": false,
  "learned": [
   "근거 없음",
   "입력에 없는 숫자",
   "원인에 출처 없음"
  ],
- "bad": [],
+ "bad": [
+  {
+   "t": "원/달러 환율이 1,328.16원(+0.83%)으로 올라 원화 약세가 나타난 가운데 외국인 수급 변동성을 점검할 필요가 있음.",
+   "why": "원인에 출처 없음"
+  }
+ ],
  "src": {
-  "b8b7ccea43": {
-   "o": "CNBC",
-   "t": "브로드컴, AI 칩 매출 245% 급증에 힘입어 실적 호조 및 강력한 가이드라인 제시",
-   "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
-  },
-  "db5183c367": {
-   "o": "NYT",
-   "t": "12월 회의서 연준 금리 인상 전망 우세… 관전 포인트는",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPY1J0UFE0MHBxVC00YTJCUC10UDlhbFlWUFlKeUR3WUZ4NVF3cVpmcDdqMFR4cFV1T2lSZ2NvZF9zX0RDdnNFZ2tBdV8yb0JRX2tWQ3lEcEdmdkpMMmVQeE5aTlZtTUxSWXpycHUwLW9maW9zTHIxS0o4OWtieEdaaA?oc=5"
-  },
-  "3a2a669a98": {
+  "5d333eb5d0": {
    "o": "WSJ",
-   "t": "연준, 추가 금리 인상 시사하며 기준금리 또 한 차례 인상",
-   "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaWgwSEkxNUd6X3IzMmFqN2J1cURGSjhlOXZxdGhNUUVyNDlBaUtGUFdNVHVmbFNHT0ZwbWkzbnp5VXdOWEc1SEZzMkk5cmlqY2lVLUVFN1otNmc3NkNZdVVjcFAxdUtBZ0R1bDhnalZEbjVyRlBKZ1FFZFdaakZXRzI4Wjd3S1gzV01XZ2phSEZTNG8?oc=5"
+   "t": "연준, 드문 반대 의견 속 은행 자본 규정 최종 확정 임박",
+   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcWlDQTd1enJEQlVnbmNDSnptLUlVY2hLRmFDOUtFOTIzcjFmVDJHdlBWN1o5RldXanNHR1FDZXhwWlAyREpXYXlrVjlQN3JMOUQzNVlCQVVDU1NhYUhtd1ozb1dLOTlhRXZDZmU1OUlvaFQ1aG5rNThHTUk1NnV3ZzZsTjVsV0FGR1pKNHVfekx4NkZZcWJTVjFxWmRoTmZ1WVE?oc=5"
   },
-  "9aceef6536": {
-   "o": "디일렉",
-   "t": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5HdFpxc3Y2WWt2dU9wZkVqWlR3NVBlM0VxdnFBd2J0Sm5PM1h3d1lUTGZPTE1pWDRpYVlIWDRpZUFHTVBnNFpndTFsOWhxMHRaUDQ0ejZaVUtrdXFPc2YyU3RLN3RpUQ?oc=5"
+  "0d11abd5db": {
+   "o": "MarketWatch",
+   "t": "연준의 금리 인상 과도했나… AI 부채와 위험 신용에서 균열 포착",
+   "u": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da?mod=mw_rss_topstories"
   },
-  "d4f5c7e621": {
-   "o": "파이낸셜뉴스",
-   "t": "[오늘의 증시]'슈퍼 목요일' 밝았다…美 반도체 훈풍에 코스피 반등 기대",
-   "u": "https://www.fnnews.com/news/202612100901104151"
+  "f4bba83e8a": {
+   "o": "Reuters",
+   "t": "엔비디아 경고와 매파적 연준에 뉴욕증시 선물 하락",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWDdDZ2hodmNZQ3dVQmVNajJUalNUekI1anpPUUJhZDg2aENDRUl6dXVZVjAwemhDT0pBVUhiU0JZQ1VTVGdyeTV3bThRbk1ZLVBPMndZM3JTUWtzUllOZWVzb091V3Vwem5sSFN0LU5oSkJFME83TGQwUElITmlWcHgyUE1DSFROZllqd1d5OFJMVnJERmtQczkwWFp5VVVqUjVYVGV3Y29yQQ?oc=5"
   },
-  "9ce180ca19": {
+  "25a4954c11": {
+   "o": "Bloomberg",
+   "t": "엔비디아, 젠슨 황 CEO 복귀 이후 급등분 9,520억 달러 반납 위기",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdkFqZ3p1WEREaWUwb3AtUDFiWkpTWnBZdjRtbVU2eG5nQWlRMDdydHMwUnprZHgtOWs2M1VFa1VQOEp2QmFwSXl1VkZqUTdBRGFKMHQ2ZjVCOF9VYnVfOHE2N2wtTnJqd3UxaWhRTlNiSHJaeDdtd1NaeWx5QVNXUC1qOWJ1eXpPTjZEcVgxS3NSNGhvUTB4Q1FrR1NlUXU1c200YWZYVkRvTUQ5bmR6ZzBjWjE?oc=5"
+  },
+  "58632ab46a": {
    "o": "연합뉴스",
-   "t": "[속보] 뉴욕증시, 연준 금리 인상 발표에 하락 전환…S&P500·나스닥 0.5%↓",
-   "u": "https://www.yna.co.kr/view/AKR20261210031900009"
+   "t": "브로드컴 AI 매출 245%↑…웨이퍼·메모리 선급금 지급",
+   "u": "https://www.yna.co.kr/view/AKR20261210065500009"
+  },
+  "cacc0be201": {
+   "o": "연합뉴스",
+   "t": "뉴욕증시, 추가 긴축·AI 투자 불안에 장중 2%대 급락",
+   "u": "https://www.yna.co.kr/view/AKR20261211006300072"
+  },
+  "986497a11b": {
+   "o": "뉴시스",
+   "t": "'中자동차 상륙금지법' 美하원 초당적 통과",
+   "u": "https://www.newsis.com/view/NISX20261210_0003903633"
+  },
+  "bac2ba5def": {
+   "o": "머니투데이",
+   "t": "매파 FOMC에도 마이크론 11%↑…국내 반도체 '덩실'",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YY3VUeTl3NXoxMFFEMnNRNTRzV1BHVm5wVHlPcUdMcUZPSDdjeDRaVFVNVE5MazMya0pSd3ZLZ0FQdDNZQ0w5RC1uNFFnT3lkMjRTUnpmN3NQaGF2dnZoNFUzRF9xVEJi0gFuQVVfeXFMTjFjTXdJd05wdTJzeHhhSWFtS005NUduajk2ZFp0aHVNNXJEV0tPLVBudXdsN2JtVlljdGtuTnQ1N19WTzdhNUlSUk16MEVQb19CM0JEQWNKU2RoVVpjUFRUZ2ZKZE54WWFsMExPSVE?oc=5"
   }
  }
 }
