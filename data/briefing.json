@@ -1,26 +1,25 @@
 {
- "date": "2026-12-10",
- "at": "06:41",
+ "date": "2026-12-11",
+ "at": "02:58",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 5,260.88(-1.27%), 코스닥은 724.63(-0.67%)로 동반 하락함.",
+     "text": "코스피·코스닥 모두 전일 대비 상승 마감, 반도체·인터넷·게임·SW 등 주요 업종도 상승세 유지",
      "refs": [
-      "@시세"
+      "d4f5c7e621"
      ]
     },
     {
-     "text": "외국인이 직전 닷새 순매수액의 절반 이상을 되팔면서 SK하이닉스 매물이 급증해 지수에 부담을 줌.",
+     "text": "연준의 추가 금리 인상 가능성과 미국 증시 전반 하락으로 성장·바이오·기술주에 부담이 남아 있음",
      "refs": [
-      "5ed06ed3f4"
+      "3a2a669a98"
      ]
     },
     {
-     "text": "다음 거래일은 미국 필라델피아 반도체 지수(+3.29%)와 브로드컴 실적 호조가 국내 반도체 업종에 어떤 영향을 미칠지 관찰 필요.",
+     "text": "다음 거래일에는 원/달러 환율이 원화 강세(1.06% 상승)로 유지되는지, 금리 변동이 없는지 관찰 필요",
      "refs": [
-      "b8b7ccea43",
       "@시세"
      ]
     }
@@ -30,39 +29,33 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "삼성전자가 대규모 M&A를 발표했는데 주가는 왜 밀렸나요?",
+     "text": "금리 인상이 성장주에 어떤 영향을 미치나요?",
      "refs": []
     },
     {
-     "text": "미국 연준이 금리를 올렸는데 국내 성장주나 증시 흐름은 어떻게 보나요?",
+     "text": "오늘 코스피가 오른 이유가 뭔가요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "삼성전자가 대규모 M&A를 발표했는데 주가는 왜 밀렸나요?",
+     "q": "금리 인상이 성장주에 어떤 영향을 미치나요?",
      "a": [
       {
-       "text": "145억 달러 규모의 미국 냉각 전문기업 모덱서스 인수 발표 후 단기 비용 부담과 차익 매물이 반영되었습니다.",
+       "text": "금리 인상은 성장주와 바이오주에 부담을 주는 요인으로 작용합니다.",
        "refs": [
-        "47a8e3f06a"
-       ]
-      },
-      {
-       "text": "외국인의 대형 매도세가 전체 지수 하락을 가중시킨 점도 원인입니다.",
-       "refs": [
-        "5ed06ed3f4"
+        "db5183c367"
        ]
       }
      ]
     },
     {
-     "q": "미국 연준이 금리를 올렸는데 국내 성장주나 증시 흐름은 어떻게 보나요?",
+     "q": "오늘 코스피가 오른 이유가 뭔가요?",
      "a": [
       {
-       "text": "미국에서는 브로드컴 실적 호조가 반도체 지수를 3.29% 상승시켰지만, 국내는 외국인 매도세가 지속될 경우 압력이 남을 수 있습니다.",
+       "text": "코스피 상승은 국내 반도체·AI 관련 기업들의 긍정적 기대감과 수출주 회복 기대가 영향을 미쳤습니다.",
        "refs": [
-        "b8b7ccea43"
+        "9aceef6536"
        ]
       }
      ]
@@ -73,32 +66,20 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우는 50,735.17(-0.01%), S&P500은 7,258.07(+0.01%), 나스닥은 24,063.38(+0.16%)로 마감함.",
+     "text": "미국 다우·S&P·나스닥 모두 2%대 하락했으며, 반도체 지수(SOX)도 3% 이상 떨어짐",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "연준이 만장일치로 기준금리를 0.25%포인트 인상하고 2027년까지 추가 인상을 시사했습니다.",
-     "refs": [
-      "e9f47a55aa"
-     ]
-    },
-    {
-     "text": "브로드컴이 AI 칩 매출 245% 급증으로 실적 호조와 강력한 가이던스를 발표해 필라델피아 반도체 지수가 3.29% 상승했습니다.",
+     "text": "미국 기술·AI 관련 ETF(예: XLK, XBI)도 2~3% 하락, 이는 국내 기술·바이오 업종에 부정적 심리 전이 가능성 제시",
      "refs": [
       "b8b7ccea43",
       "@시세"
      ]
     },
     {
-     "text": "미국 방산 ETF(ITA)가 2.07% 상승하고 원전·우라늄 ETF(URA)가 1.21% 상승해 방산·원전 테마에 긍정적 분위기가 형성되었습니다.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "원/달러 0.54% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "원/달러 1.06% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
      "refs": [
       "@시세"
      ]
@@ -109,33 +90,21 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "연준 금리 인상과 추가 긴축 전망이 국내 금리 민감주에 부담을 줄 수 있으니 주의 필요.",
+     "text": "반도체·AI 관련 기업(예: 에이직랜드) 수주 소식 확인, 수주 확대가 지속될 경우 해당 섹터 상승 모멘텀 유지 가능성",
      "refs": [
-      "e9f47a55aa"
+      "9aceef6536"
      ]
     },
     {
-     "text": "미국 국방예산안에 AI 반도체 수출 통제 조치가 추가돼 반도체 공급망 관련 뉴스에 민감하게 반응할 가능성이 있음.",
-     "refs": [
-      "e0f881e167"
-     ]
-    },
-    {
-     "text": "구리 가격이 3.19% 상승해 전선·비철금속 업종에 긍정적 영향을 줄 수 있음.",
+     "text": "원/달러 환율이 원화 강세(1.06% 상승) 흐름을 유지하면 수입·원자재 비용 압력이 완화될 수 있음",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "현대차그룹이 CES 앞두고 로봇·자율주행 부품 공개 기대감으로 모비스 등 관련주 수급 흐름을 점검할 필요가 있음.",
+     "text": "금리 변동이 없고, 미국 시장 변동성(VIX 24.66% 상승) 추이가 안정화되는지 관찰 필요",
      "refs": [
-      "b8fdf85621"
-     ]
-    },
-    {
-     "text": "한화오션이 3.2조원 규모 LNG운반선 10척을 수주해 조선·수출주 테마에 긍정적 영향을 미칠 가능성이 있음.",
-     "refs": [
-      "63eb3809aa"
+      "@시세"
      ]
     }
    ]
@@ -144,15 +113,9 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준의 금리 인상과 추가 긴축 기조가 지속될 경우 국내 증시 자금 흐름이 위축될 위험이 있습니다.",
+     "text": "미국 증시 전반 하락과 기술·AI ETF 급락으로 국내 기술·바이오 섹터 변동성 확대 위험",
      "refs": [
-      "e9f47a55aa"
-     ]
-    },
-    {
-     "text": "외국인의 대규모 매도세가 계속될 경우 코스피·코스닥 추가 하락 압력이 남을 수 있습니다.",
-     "refs": [
-      "5ed06ed3f4"
+      "9ce180ca19"
      ]
     }
    ]
@@ -160,65 +123,45 @@
  ],
  "v": 14,
  "off": false,
- "next": "2026-12-10",
- "dropped": {
-  "원인에 출처 없음": 2,
-  "근거 없음": 1
- },
- "pre": false,
+ "next": "2026-12-11",
+ "dropped": {},
+ "pre": true,
  "learned": [
   "근거 없음",
-  "입력에 없는 숫자"
+  "입력에 없는 숫자",
+  "원인에 출처 없음"
  ],
- "bad": [
-  {
-   "t": "국내 장에서는 외국인 수급 복귀 여부와 MSCI 한국 ETF(+2.96%)의 반등 흐름이 반영되는지 지켜볼 필요가 있습니다.",
-   "why": "원인에 출처 없음"
-  },
-  {
-   "t": "원/달러 환율이 1,318.78원(+0.54%)으로 원화 약세를 나타내며 외국인 수급 이탈 압력을 키울 수 있음.",
-   "why": "원인에 출처 없음"
-  },
-  {
-   "t": "연준이 기준금리를 0.25%포인트 인상하고 추가 인상을 시사하면서 성장주 밸류에이션에 부담이 됩니다.",
-   "why": "근거 없음"
-  }
- ],
+ "bad": [],
  "src": {
-  "e9f47a55aa": {
-   "o": "Axios",
-   "t": "연준 금리 인상 단행 및 2027년까지 추가 인상 시사",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzdUphRlg3bF93TU5jNjFaelQ5LU1QVmxOTlg1bGhKQkR6ZEpaM3NwNmh4NU83bU1ObjE0WERpWW5jYVlzVFFlSk5qcUFSU2JLLTZBRFNIYXdLN3FYS0ZxYWNxUGQ?oc=5"
-  },
-  "47a8e3f06a": {
-   "o": "CNBC",
-   "t": "삼성전자, AI 냉각 사업 확대를 위한 145억 달러 규모 모덱수스 인수 후 주가 하락",
-   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMTNlX0NJbk5jRUN6eTMzREFGREtMbi03WXZVanptY0xScGxKRjB3NjlzQ0Fwd0RTX2VwOU1wQThCdUg0aW4yMEhNQkFYcVJiU3V0WDhsSFNtU0dIa3FfTkhJSXg3X1lUQjlkUFNCZFdSVFJfZmdzQkd4Ym1xM055Ri1n0gGHAUFVX3lxTE9XZmFIVXZXNExIWGx6R3VVaGVzdnNoTU5kbWZxRk5VREt3dmoxRHJyWTlNN3ROeHRxeWlCclRpZHA1MnVBVTBHeWsxbkV6ckxHWi1vdUJWa0hhVVRIbVVYTHFzLW1HWVhFRnRDYkc2amlsOUF4aWh4Q3FJVEFVb0VDeWZCNVlycw?oc=5"
-  },
   "b8b7ccea43": {
    "o": "CNBC",
    "t": "브로드컴, AI 칩 매출 245% 급증에 힘입어 실적 호조 및 강력한 가이드라인 제시",
    "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
   },
-  "e0f881e167": {
-   "o": "CNBC",
-   "t": "국방예산안에 AI 반도체 수출 통제 조치 추가",
-   "u": "https://www.cnbc.com/2026/12/09/chip-export-controls-defense-bill-congress.html"
+  "db5183c367": {
+   "o": "NYT",
+   "t": "12월 회의서 연준 금리 인상 전망 우세… 관전 포인트는",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPY1J0UFE0MHBxVC00YTJCUC10UDlhbFlWUFlKeUR3WUZ4NVF3cVpmcDdqMFR4cFV1T2lSZ2NvZF9zX0RDdnNFZ2tBdV8yb0JRX2tWQ3lEcEdmdkpMMmVQeE5aTlZtTUxSWXpycHUwLW9maW9zTHIxS0o4OWtieEdaaA?oc=5"
   },
-  "b8fdf85621": {
-   "o": "매일경제",
-   "t": "“모비스 70층입니다, 간만에 웃네요”…CES 앞두고 9.1% 급등",
-   "u": "https://www.mk.co.kr/news/stock/12230296"
+  "3a2a669a98": {
+   "o": "WSJ",
+   "t": "연준, 추가 금리 인상 시사하며 기준금리 또 한 차례 인상",
+   "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOaWgwSEkxNUd6X3IzMmFqN2J1cURGSjhlOXZxdGhNUUVyNDlBaUtGUFdNVHVmbFNHT0ZwbWkzbnp5VXdOWEc1SEZzMkk5cmlqY2lVLUVFN1otNmc3NkNZdVVjcFAxdUtBZ0R1bDhnalZEbjVyRlBKZ1FFZFdaakZXRzI4Wjd3S1gzV01XZ2phSEZTNG8?oc=5"
   },
-  "5ed06ed3f4": {
+  "9aceef6536": {
+   "o": "디일렉",
+   "t": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5HdFpxc3Y2WWt2dU9wZkVqWlR3NVBlM0VxdnFBd2J0Sm5PM1h3d1lUTGZPTE1pWDRpYVlIWDRpZUFHTVBnNFpndTFsOWhxMHRaUDQ0ejZaVUtrdXFPc2YyU3RLN3RpUQ?oc=5"
+  },
+  "d4f5c7e621": {
+   "o": "파이낸셜뉴스",
+   "t": "[오늘의 증시]'슈퍼 목요일' 밝았다…美 반도체 훈풍에 코스피 반등 기대",
+   "u": "https://www.fnnews.com/news/202612100901104151"
+  },
+  "9ce180ca19": {
    "o": "연합뉴스",
-   "t": "[오늘의 증시]美 기술주 반등…코스피, 매물 소화 속 하락 출발 전망",
-   "u": "https://www.yna.co.kr/view/AKR20261209035300008"
-  },
-  "63eb3809aa": {
-   "o": "연합뉴스",
-   "t": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
-   "u": "https://www.yna.co.kr/view/AKR20261209044200003"
+   "t": "[속보] 뉴욕증시, 연준 금리 인상 발표에 하락 전환…S&P500·나스닥 0.5%↓",
+   "u": "https://www.yna.co.kr/view/AKR20261210031900009"
   }
  }
 }
