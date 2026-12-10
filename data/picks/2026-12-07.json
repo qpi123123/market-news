@@ -19,7 +19,9 @@
 "priced": false,
 "entry": 45750.0,
 "ret1": 9.29,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 1.75,
+"ret3_bench": 3.75
 },
 {
 "title": "지투지바이오 “삼성바이오에피스, 대사질환 치료제 기술이전 옵션 행사”",
@@ -36,7 +38,9 @@
 "priced": false,
 "entry": 48700.0,
 "ret1": 4.72,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 4.31,
+"ret3_bench": 3.75
 },
 {
 "title": "[공시] 에스티아이, 삼성전자와 965억원 규모 반도체 제조장비 공급계약",
@@ -53,7 +57,9 @@
 "priced": false,
 "entry": 20900.0,
 "ret1": 0.48,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 0.72,
+"ret3_bench": 3.75
 },
 {
 "title": "셀트리온, ‘허쥬마’ 피하주사 제형 임상 1상 결과 첫 공개…오리지널과 약동학적 동등성 입증",
@@ -70,7 +76,9 @@
 "priced": false,
 "entry": 217500.0,
 "ret1": 0.92,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 1.38,
+"ret3_bench": 3.75
 },
 {
 "title": "인보사 美 임상 두 번 모두 실패… 코오롱티슈진 존립 기로",
@@ -87,7 +95,9 @@
 "priced": false,
 "entry": 8730.0,
 "ret1": 0.0,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 51.89,
+"ret3_bench": 5.45
 },
 {
 "title": "넥스틴, 주당 0.1주 무상증자 결정…애프터마켓서 10%대 급등",
@@ -104,7 +114,9 @@
 "priced": true,
 "entry": 24150.0,
 "ret1": 6.0,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": -2.48,
+"ret3_bench": 5.45
 },
 {
 "title": "올릭스, MASH·비만 치료제 임상 1상서 안전성 확인",
@@ -121,7 +133,9 @@
 "priced": false,
 "entry": 98200.0,
 "ret1": 5.19,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 11.61,
+"ret3_bench": 5.45
 },
 {
 "title": "[특징주] 파이버프로, UAE 55억 공급계약에 5% 강세",
@@ -138,7 +152,9 @@
 "priced": true,
 "entry": 12680.0,
 "ret1": -3.15,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": -0.71,
+"ret3_bench": 3.75
 },
 {
 "title": "메디포스트, 자회사 이뮤니크 흡수합병…\"세포치료제 역량 강화\"",
@@ -155,7 +171,9 @@
 "priced": false,
 "entry": 10000.0,
 "ret1": 5.5,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 5.1,
+"ret3_bench": 5.45
 },
 {
 "title": "유바이오로직스, 차세대 백신·면역치료제 개발 속도 높인다",
@@ -170,7 +188,9 @@
 "priced": false,
 "entry": 8650.0,
 "ret1": 2.31,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 3.7,
+"ret3_bench": 5.45
 }
 ],
 "control": [

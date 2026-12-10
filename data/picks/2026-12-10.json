@@ -1,6 +1,6 @@
 {
 "date": "2026-12-10",
-"saved": "12-10 06:41",
+"saved": "12-10 18:57",
 "picks": [
 {
 "title": "이지스, 우주항공 데이터 플랫폼 출시…다수 궤도 데이터 연동",
@@ -29,7 +29,37 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 8600.0
+"entry": 8600.0,
+"ret1": 0.23,
+"ret1_bench": 1.26
+},
+{
+"title": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
+"name": "에이직랜드",
+"code": "445090",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-10T13:57+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "큐렉소 '큐비스-조인트 THA', 서울부민병원 도입 10달 만에 로봇 인공고관절 수술 100례 달성",
+"name": "큐렉소",
+"code": "060280",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-10T08:31+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
 },
 {
 "title": "KAI, 수퍼게이트·가온칩스와 방산 AI 반도체 개발 '맞손'",
@@ -44,7 +74,23 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 34400.0
+"entry": 34400.0,
+"ret1": 4.36,
+"ret1_bench": 1.26
+},
+{
+"title": "[더벨]티로보틱스, 미국서 잇단 대규모 수주",
+"name": "티로보틱스",
+"code": "117730",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-10T13:45+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -59,7 +105,23 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 7570.0
+"entry": 7570.0,
+"ret1": 1.32,
+"ret1_bench": 1.26
+},
+{
+"title": "제이케이시냅스, HBM 공정용 세정 소재 양산 체제 구축",
+"name": "제이케이시냅스",
+"code": "060230",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-10T13:52+09:00",
+"entry_day": "2026-12-10",
+"entry_type": "close",
+"priced": false
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -76,7 +138,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 97800.0
+"entry": 97800.0,
+"ret1": 0.61,
+"ret1_bench": 1.26
 },
 {
 "title": "“펩타이드 인수땐 매출 7조 간다”…삼성바이오 목표가는 왜 하향? [오늘 나온 보고서]",
@@ -92,61 +156,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 92100.0
-},
-{
-"title": "“모비스 70층입니다, 간만에 웃네요”…CES 앞두고 9.1% 급등",
-"name": "모비스",
-"code": "250060",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [],
-"first": "2026-12-09T20:03+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "open",
-"priced": true
-},
-{
-"title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
-"name": "현대차",
-"code": "005380",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [
-"양산"
-],
-"first": "2026-12-09T14:27+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "KT&G, 3600억 규모 자사주 소각…내년부터 4년간 5조원 주주환원",
-"name": "KT&G",
-"code": "033780",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"자사주 소각"
-],
-"first": "2026-12-09T16:40+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "에스트래픽, 美 뉴욕 지하철 부정승차 방지 AI 게이트 수주",
-"name": "에스트래픽",
-"code": "234300",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-09T08:10+09:00",
-"entry_day": "2026-12-09",
-"entry_type": "close",
-"priced": false
+"entry": 92100.0,
+"ret1": 3.58,
+"ret1_bench": 1.26
 }
 ],
 "control": [
@@ -158,7 +170,9 @@
 "first": "2026-12-09T06:05+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 3765.0
+"entry": 3765.0,
+"ret1": 4.91,
+"ret1_bench": 1.26
 },
 {
 "title": "릴리 한마디에 흔들린 K바이오…펩트론·올릭스 ‘진화’ 나서",
@@ -195,7 +209,9 @@
 "first": "2026-12-09T12:03+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 332500.0
+"entry": 332500.0,
+"ret1": 2.26,
+"ret1_bench": 1.26
 },
 {
 "title": "휴온스, 가족친화인증 최고등급 선정 ... 12년 연속 가족친화기업 자격 유지",
@@ -214,7 +230,9 @@
 "first": "2026-12-09T08:53+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 1781.0
+"entry": 1781.0,
+"ret1": -1.24,
+"ret1_bench": 1.26
 },
 {
 "title": "[리포트 브리핑]아스플로, '팹에서 장비로, 다시 미국으로' Not Rated - 신한투자증권",

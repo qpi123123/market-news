@@ -19,7 +19,9 @@
 "priced": false,
 "entry": 45750.0,
 "ret1": 9.29,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 1.75,
+"ret3_bench": 3.75
 },
 {
 "title": "지투지바이오 “삼성바이오에피스, 대사질환 치료제 기술이전 옵션 행사”",
@@ -36,7 +38,9 @@
 "priced": false,
 "entry": 48700.0,
 "ret1": 4.72,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 4.31,
+"ret3_bench": 3.75
 },
 {
 "title": "라이콤 \"日 원피니티와 18억 광증폭기 공급계약\"",
@@ -70,7 +74,9 @@
 "priced": false,
 "entry": 6710.0,
 "ret1": 8.2,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 2.68,
+"ret3_bench": 3.75
 },
 {
 "title": "[단독] 메타바이오메드 사장 \"세계 7곳뿐인 원천기술 보유…지투지 공개매수 반대\"",
@@ -85,7 +91,9 @@
 "priced": false,
 "entry": 4600.0,
 "ret1": 0.11,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": -2.72,
+"ret3_bench": 3.75
 },
 {
 "title": "하루 1,000억 손실 감수하면서까지 '셧다운'…LG엔솔, 해킹에 전 세계 15개 공장 멈췄다",
@@ -100,7 +108,9 @@
 "priced": true,
 "entry": 299500.0,
 "ret1": 8.85,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 13.52,
+"ret3_bench": 5.45
 },
 {
 "title": "현대차마저 CATL 쓰니… K-배터리, 내년에도 전기차 ‘보릿고개’ 우려",
@@ -174,7 +184,9 @@
 "entry_type": "close",
 "entry": 2900.0,
 "ret1": -0.86,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": -3.62,
+"ret3_bench": 3.75
 },
 {
 "title": "씨티케이, K 뷰티 '몽클로스' 美 타깃 매장 첫 성과",
@@ -186,7 +198,9 @@
 "entry_type": "close",
 "entry": 2200.0,
 "ret1": 4.09,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 20.45,
+"ret3_bench": 3.75
 },
 {
 "title": "시지메드텍, '1000만불 수출의 탑' 수상…해외 실적 성장세",
@@ -198,7 +212,9 @@
 "entry_type": "close",
 "entry": 5300.0,
 "ret1": 0.0,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": -1.32,
+"ret3_bench": 3.75
 },
 {
 "title": "애드바이오텍 자회사 케이뷰티엑스, 라비오뜨와 맞손…중앙아시아 K뷰티 공략",
@@ -210,7 +226,9 @@
 "entry_type": "close",
 "entry": 886.0,
 "ret1": -4.51,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": -4.51,
+"ret3_bench": 3.75
 },
 {
 "title": "지니너스, AI 플랫폼 '인텔리빌'로 유방암 신규 타깃 5종 발굴",
@@ -222,7 +240,9 @@
 "entry_type": "open",
 "entry": 1538.0,
 "ret1": 4.94,
-"ret1_bench": 4.84
+"ret1_bench": 4.84,
+"ret3": 9.49,
+"ret3_bench": 5.45
 },
 {
 "title": "[특징주] 잇따른 해킹 사고에 보안주 급등…파이오링크·인스피언 상한가",
@@ -234,7 +254,9 @@
 "entry_type": "close",
 "entry": 16640.0,
 "ret1": 16.23,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 17.01,
+"ret3_bench": 3.75
 },
 {
 "title": "한국공학대·져스텍, 1억원 기술이전…정밀 반송 시스템 사업화에 협력",
@@ -246,7 +268,9 @@
 "entry_type": "close",
 "entry": 6190.0,
 "ret1": 3.55,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 9.69,
+"ret3_bench": 3.75
 },
 {
 "title": "정원엔시스, 김태권 각자대표 선임…AI·피지컬 AI 신사업 본격화",
@@ -258,7 +282,9 @@
 "entry_type": "close",
 "entry": 1094.0,
 "ret1": -0.46,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 1.55,
+"ret3_bench": 3.75
 },
 {
 "title": "[오늘 이 종목] 글로벌 간편결제 '쿠콘' · 토큰증권 · 스테이블코인 '갤럭시아머니트리' 주목",
@@ -270,7 +296,9 @@
 "entry_type": "close",
 "entry": 4825.0,
 "ret1": 0.21,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 1.76,
+"ret3_bench": 3.75
 },
 {
 "title": "올릭스, 지방간염 치료제 호주 임상1상 결과보고서 수령",
@@ -282,7 +310,9 @@
 "entry_type": "close",
 "entry": 104900.0,
 "ret1": -1.53,
-"ret1_bench": 3.15
+"ret1_bench": 3.15,
+"ret3": 4.48,
+"ret3_bench": 3.75
 }
 ]
 }

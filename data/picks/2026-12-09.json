@@ -15,7 +15,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 34400.0
+"entry": 34400.0,
+"ret1": 4.36,
+"ret1_bench": 1.26
 },
 {
 "title": "엠플러스, 글로벌 방산·항공우주 배터리 기업서 100억원 규모 추가 수주",
@@ -30,7 +32,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 8600.0
+"entry": 8600.0,
+"ret1": 0.23,
+"ret1_bench": 1.26
 },
 {
 "title": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
@@ -45,7 +49,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 51300.0
+"entry": 51300.0,
+"ret1": 2.53,
+"ret1_bench": 1.26
 },
 {
 "title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
@@ -60,7 +66,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 274500.0
+"entry": 274500.0,
+"ret1": 1.28,
+"ret1_bench": 1.26
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -75,7 +83,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 7570.0
+"entry": 7570.0,
+"ret1": 1.32,
+"ret1_bench": 1.26
 },
 {
 "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양산라인 구축",
@@ -90,7 +100,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 11930.0
+"entry": 11930.0,
+"ret1": 15.0,
+"ret1_bench": 1.26
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -108,7 +120,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 97800.0
+"entry": 97800.0,
+"ret1": 0.61,
+"ret1_bench": 1.26
 },
 {
 "title": "아이씨에이치 \"휴머노이드 소재 공급 확대 추진…로봇 손에서 배터리까지\"",
@@ -139,7 +153,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 22400.0
+"entry": 22400.0,
+"ret1": 2.9,
+"ret1_bench": 1.26
 },
 {
 "title": "“펩타이드 인수땐 매출 7조 간다”…삼성바이오 목표가는 왜 하향? [오늘 나온 보고서]",
@@ -155,7 +171,9 @@
 "entry_day": "2026-12-09",
 "entry_type": "close",
 "priced": false,
-"entry": 92100.0
+"entry": 92100.0,
+"ret1": 3.58,
+"ret1_bench": 1.26
 }
 ],
 "control": [
@@ -167,7 +185,9 @@
 "first": "2026-12-09T08:53+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 1781.0
+"entry": 1781.0,
+"ret1": -1.24,
+"ret1_bench": 1.26
 },
 {
 "title": "IPARK현대산업개발, 강변강서에 '원타워' 제안",
@@ -189,7 +209,9 @@
 "first": "2026-12-09T10:16+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 76500.0
+"entry": 76500.0,
+"ret1": 3.4,
+"ret1_bench": 1.26
 },
 {
 "title": "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아서 허가받아",
@@ -199,7 +221,9 @@
 "first": "2026-12-09T09:28+09:00",
 "entry_day": "2026-12-09",
 "entry_type": "close",
-"entry": 11310.0
+"entry": 11310.0,
+"ret1": -0.8,
+"ret1_bench": 1.26
 },
 {
 "title": "피엔케이피부임상연구센타, 기관투자자 대상 IR서 성장방향 제시",
