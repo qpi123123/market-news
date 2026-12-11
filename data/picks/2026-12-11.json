@@ -1,6 +1,6 @@
 {
 "date": "2026-12-11",
-"saved": "12-11 20:09",
+"saved": "12-11 20:59",
 "picks": [
 {
 "title": "에임드바이오 ‘AMB303’ 국내 임상 1상 IND 신청",
@@ -86,20 +86,6 @@
 "ret1_bench": -3.53
 },
 {
-"title": "온코크로스, 에이프릴바이오·오믹스AI와 이중표적 ADC 개발…환자 데이터로 표적 검증",
-"name": "온코크로스",
-"code": "382150",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [
-"공동개발"
-],
-"first": "2026-12-11T10:38+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "[더벨]티로보틱스, 미국서 잇단 대규모 수주",
 "name": "티로보틱스",
 "code": "117730",
@@ -112,7 +98,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 15450.0
+"entry": 15450.0,
+"ret1": 0.71,
+"ret1_bench": -3.53
 },
 {
 "title": "iM증권, 레인보우로보틱스 목표가↑…\"삼성전자와 협력 공고\"",
@@ -126,18 +114,21 @@
 "first": "2026-12-10T08:40+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 550000.0,
+"ret1": 0.18,
+"ret1_bench": -3.53
 },
 {
-"title": "HLB이노베이션, CAR-T 치료제 미국혈액암학회 10대 연구 선정",
-"name": "HLB이노베이션",
-"code": "024850",
+"title": "온코크로스 \"에이프릴·오믹스AI와 ADC 공동개발\"",
+"name": "온코크로스",
+"code": "382150",
 "market": "코스닥",
 "mom": 16.0,
 "catalysts": [
-"임상"
+"공동개발"
 ],
-"first": "2026-12-11T08:51+09:00",
+"first": "2026-12-11T10:42+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
 "priced": false
@@ -158,6 +149,20 @@
 "entry": 52600.0,
 "ret1": -4.18,
 "ret1_bench": -3.53
+},
+{
+"title": "포스코홀딩스, 호주 리튬광산 투자 완료…정광 30% 구매권 확보",
+"name": "POSCO홀딩스",
+"code": "005490",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-11T15:19+09:00",
+"entry_day": "2026-12-11",
+"entry_type": "close",
+"priced": false
 }
 ],
 "control": [
@@ -168,7 +173,10 @@
 "market": "코스닥",
 "first": "2026-12-10T08:38+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 109200.0,
+"ret1": 0.0,
+"ret1_bench": -3.53
 },
 {
 "title": "효성중 사무직노조, 13일부터 전면파업…사측 \"장기 파업 우려\"(종합)",
@@ -177,7 +185,10 @@
 "market": "유가",
 "first": "2026-12-10T21:28+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 152900.0,
+"ret1": -6.02,
+"ret1_bench": -0.19
 },
 {
 "title": "\"영업익 꺾인 아기상어…더핑크퐁컴퍼니, 관건은 해외콘텐츠\" [클릭 e종목]",
