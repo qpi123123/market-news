@@ -57,7 +57,9 @@
 "priced": false,
 "entry": 3480.0,
 "ret1": -2.3,
-"ret1_bench": -1.03
+"ret1_bench": -1.03,
+"ret3": -4.45,
+"ret3_bench": -2.97
 },
 {
 "title": "현대바이오 '페니트리움', 전립선암 치료목적 사용승인 추가 신청",
@@ -125,7 +127,9 @@
 "priced": false,
 "entry": 270500.0,
 "ret1": 0.74,
-"ret1_bench": -1.03
+"ret1_bench": -1.03,
+"ret3": 0.37,
+"ret3_bench": -2.97
 },
 {
 "title": "[장중수급포착] 에코프로비엠, 외국인/기관 동시 순매수… 주가 +7.92%",
@@ -140,7 +144,9 @@
 "priced": false,
 "entry": 97400.0,
 "ret1": -0.41,
-"ret1_bench": -1.03
+"ret1_bench": -1.03,
+"ret3": -4.21,
+"ret3_bench": -2.97
 },
 {
 "title": "그리드위즈 \"종속회사 Gridwiz에 200억원 출자\"",
@@ -155,7 +161,9 @@
 "priced": false,
 "entry": 11250.0,
 "ret1": 3.02,
-"ret1_bench": 0.03
+"ret1_bench": 0.03,
+"ret3": 8.71,
+"ret3_bench": -1.93
 },
 {
 "title": "삼기에너지솔루션즈, K-DEX 참가…군용 APU 시스템 완제품 첫 공개",
@@ -170,7 +178,9 @@
 "priced": false,
 "entry": 1505.0,
 "ret1": -0.8,
-"ret1_bench": -1.03
+"ret1_bench": -1.03,
+"ret3": 2.79,
+"ret3_bench": -2.97
 }
 ],
 "control": [

@@ -1,7 +1,21 @@
 {
 "date": "2026-12-11",
-"saved": "12-11 08:30",
+"saved": "12-11 20:09",
 "picks": [
+{
+"title": "에임드바이오 ‘AMB303’ 국내 임상 1상 IND 신청",
+"name": "에임드바이오",
+"code": "0009K0",
+"market": "코스닥",
+"mom": 19.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-11T17:29+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "open",
+"priced": false
+},
 {
 "title": "브로드컴 AI 매출 245%↑…웨이퍼·메모리 선급금 지급",
 "name": "삼성전자",
@@ -15,7 +29,10 @@
 "first": "2026-12-10T09:56+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 186900.0,
+"ret1": -5.89,
+"ret1_bench": -3.53
 },
 {
 "title": "리가켐바이오, 유방암 신약 임상서 환자 47% 종양 감소…뇌전이 환자서도 반응",
@@ -29,7 +46,10 @@
 "first": "2026-12-10T09:25+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 64400.0,
+"ret1": -5.9,
+"ret1_bench": -3.53
 },
 {
 "title": "[특징주] 자이언트스텝, 삼성전자 AI 안경 출시 효과에 28%대 급등",
@@ -44,7 +64,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": true,
-"entry": 1994.0
+"entry": 1994.0,
+"ret1": 12.09,
+"ret1_bench": -3.53
 },
 {
 "title": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
@@ -59,7 +81,23 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 17000.0
+"entry": 17000.0,
+"ret1": -6.47,
+"ret1_bench": -3.53
+},
+{
+"title": "온코크로스, 에이프릴바이오·오믹스AI와 이중표적 ADC 개발…환자 데이터로 표적 검증",
+"name": "온코크로스",
+"code": "382150",
+"market": "코스닥",
+"mom": 16.5,
+"catalysts": [
+"공동개발"
+],
+"first": "2026-12-11T10:38+09:00",
+"entry_day": "2026-12-11",
+"entry_type": "close",
+"priced": false
 },
 {
 "title": "[더벨]티로보틱스, 미국서 잇단 대규모 수주",
@@ -91,6 +129,20 @@
 "priced": false
 },
 {
+"title": "HLB이노베이션, CAR-T 치료제 미국혈액암학회 10대 연구 선정",
+"name": "HLB이노베이션",
+"code": "024850",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-11T08:51+09:00",
+"entry_day": "2026-12-11",
+"entry_type": "close",
+"priced": false
+},
+{
 "title": "한화오션, 이번엔 4천700억 LNG-FSRU 수주…이틀새 3.7조 잭팟",
 "name": "한화오션",
 "code": "042660",
@@ -103,52 +155,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 52600.0
-},
-{
-"title": "[특징주] SK케미칼, 545억 자사주 소각 결정에 장 초반 5%대 급등",
-"name": "SK케미칼",
-"code": "285130",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"자사주 소각",
-"자사주 매입"
-],
-"first": "2026-12-10T09:27+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": true
-},
-{
-"title": "큐렉소 '큐비스-조인트 THA', 서울부민병원 도입 10달 만에 로봇 인공고관절 수술 100례 달성",
-"name": "큐렉소",
-"code": "060280",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-10T08:31+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": false,
-"entry": 7220.0
-},
-{
-"title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
-"name": "디케이티",
-"code": "290550",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"양산"
-],
-"first": "2026-12-10T09:27+09:00",
-"entry_day": "2026-12-10",
-"entry_type": "close",
-"priced": false,
-"entry": 30600.0
+"entry": 52600.0,
+"ret1": -4.18,
+"ret1_bench": -3.53
 }
 ],
 "control": [
@@ -187,7 +196,9 @@
 "first": "2026-12-10T14:38+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"entry": 278000.0
+"entry": 278000.0,
+"ret1": -2.34,
+"ret1_bench": -3.53
 },
 {
 "title": "[장중수급포착] 엑시콘, 외국인/기관 동시 순매수… 주가 +2.10%",

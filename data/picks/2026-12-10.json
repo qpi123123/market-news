@@ -32,7 +32,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 186900.0
+"entry": 186900.0,
+"ret1": -5.89,
+"ret1_bench": -3.53
 },
 {
 "title": "엠플러스, 글로벌 방산·항공우주 배터리 기업서 100억원 규모 추가 수주",
@@ -64,7 +66,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 7220.0
+"entry": 7220.0,
+"ret1": -3.05,
+"ret1_bench": -3.53
 },
 {
 "title": "KB證 \"휴머노이드 양산에 부품주 수혜…디케이티·네오오토 주목\"",
@@ -79,7 +83,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 30600.0
+"entry": 30600.0,
+"ret1": -0.16,
+"ret1_bench": -3.53
 },
 {
 "title": "KAI, 수퍼게이트·가온칩스와 방산 AI 반도체 개발 '맞손'",
@@ -111,7 +117,9 @@
 "entry_day": "2026-12-10",
 "entry_type": "close",
 "priced": false,
-"entry": 758.0
+"entry": 758.0,
+"ret1": -19.0,
+"ret1_bench": -3.53
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -162,7 +170,10 @@
 "first": "2026-12-10T17:37+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 36650.0,
+"ret1": -1.64,
+"ret1_bench": -0.19
 }
 ],
 "control": [
@@ -282,7 +293,9 @@
 "first": "2026-12-10T07:39+09:00",
 "entry_day": "2026-12-10",
 "entry_type": "close",
-"entry": 13720.0
+"entry": 13720.0,
+"ret1": 5.69,
+"ret1_bench": -3.53
 }
 ]
 }

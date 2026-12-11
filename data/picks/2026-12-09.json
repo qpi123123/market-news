@@ -137,7 +137,9 @@
 "priced": false,
 "entry": 3650.0,
 "ret1": 3.15,
-"ret1_bench": 0.39
+"ret1_bench": 0.39,
+"ret3": 6.58,
+"ret3_bench": -1.93
 },
 {
 "title": "코오롱 \"계열사 코오롱티슈진 주식 1천억원에 추가취득\"",
@@ -199,7 +201,9 @@
 "entry_type": "open",
 "entry": 25850.0,
 "ret1": -0.19,
-"ret1_bench": 0.39
+"ret1_bench": 0.39,
+"ret3": -3.29,
+"ret3_bench": -1.93
 },
 {
 "title": "[장중수급포착] 펌텍코리아, 외국인 6일 연속 순매수행진... 주가 +2.40%",
@@ -271,7 +275,9 @@
 "entry_type": "open",
 "entry": 9870.0,
 "ret1": -4.36,
-"ret1_bench": 0.39
+"ret1_bench": 0.39,
+"ret3": 2.33,
+"ret3_bench": -1.93
 },
 {
 "title": "잠수함 핵심 장비 국산화한 케이티이…美 조선·AI 데이터센터 공략",
@@ -283,7 +289,9 @@
 "entry_type": "open",
 "entry": 45300.0,
 "ret1": 1.88,
-"ret1_bench": 0.39
+"ret1_bench": 0.39,
+"ret3": 0.0,
+"ret3_bench": -1.93
 },
 {
 "title": "\"HBM 하이브리드 본딩, 파티클 제어가 최대 난제\"",
