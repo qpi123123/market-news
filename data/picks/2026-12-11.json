@@ -131,7 +131,8 @@
 "first": "2026-12-11T10:42+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 3185.0
 },
 {
 "title": "한화오션, 이번엔 4천700억 LNG-FSRU 수주…이틀새 3.7조 잭팟",
@@ -162,7 +163,8 @@
 "first": "2026-12-11T15:19+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 277000.0
 }
 ],
 "control": [

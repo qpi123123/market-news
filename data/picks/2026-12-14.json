@@ -1,6 +1,6 @@
 {
 "date": "2026-12-14",
-"saved": "12-12 04:21",
+"saved": "12-12 08:54",
 "picks": [
 {
 "title": "에임드바이오 ‘AMB303’ 국내 임상 1상 IND 신청",
@@ -42,7 +42,8 @@
 "first": "2026-12-11T10:38+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 3185.0
 },
 {
 "title": "삼성전자, 19조 M&A 효과...美 방산·항공우주 공급망도 잡는다",
@@ -56,7 +57,8 @@
 "first": "2026-12-11T10:41+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 175900.0
 },
 {
 "title": "[핫타임] 자이언트스텝, 삼성전자 AI 안경 출시에 사흘째 급등…주가 두 배 껑충",
@@ -70,7 +72,8 @@
 "first": "2026-12-11T10:04+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 2235.0
 },
 {
 "title": "“한올바이오파마, 자가면역 신약 출시 전망 앞당겨…내년 임상 관건”",
@@ -102,6 +105,18 @@
 "priced": false
 },
 {
+"title": "넷마블 김병록 “세나 리버스, 장수 게임으로 키운다”",
+"name": "넷마블",
+"code": "251270",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-12T05:00+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "[더벨]제이케이시냅스, 차세대 HBM 핵심 소재 양산 채비",
 "name": "제이케이시냅스",
 "code": "060230",
@@ -113,7 +128,8 @@
 "first": "2026-12-11T05:55+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 614.0
 },
 {
 "title": "링크솔루션, 112억 규모 금속 3D프린터 국책과제 주관…600mm급 장비 국산화",
@@ -128,20 +144,6 @@
 "entry_day": "2026-12-11",
 "entry_type": "close",
 "priced": false
-},
-{
-"title": "현대건설, 5129가구 규모 잠실 장미아파트 재건축 수주 나서",
-"name": "현대건설",
-"code": "000720",
-"market": "유가",
-"mom": 14.0,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-11T11:17+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
@@ -152,7 +154,8 @@
 "market": "유가",
 "first": "2026-12-11T09:35+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 50400.0
 },
 {
 "title": "[여의도 투자본부 1부] '리브스메드, 대주전자재료' 명예의 전당 갈 종목은?",
