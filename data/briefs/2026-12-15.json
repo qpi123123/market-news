@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-15",
+ "at": "03:58",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피는 1.32%, 코스닥은 3.71% 상승했고 바이오(+7.11%)와 2차전지·전기차(+4.47%) 등 대형 업종이 강세를 보였음.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "직전 거래일 코스피는 기관 순매수 유입과 미국 반도체주 반등 기대감에 힘입어 상승 마감했음.",
+     "refs": [
+      "928575c44f"
+     ]
+    },
+    {
+     "text": "다음 거래일은 미국 증시의 AI 우려 재부각과 반도체지수 약세에 따른 국내 기술주 매물 출회 여부를 점검할 필요가 있음.",
+     "refs": [
+      "8dba03f317"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "바이오주가 급등했는데 계속 갈 수 있을까요?",
+     "refs": []
+    },
+    {
+     "text": "반도체주는 다시 밀리는 분위기인가요?",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "바이오주가 급등했는데 계속 갈 수 있을까요?",
+     "a": [
+      {
+       "text": "단기적으로는 신약 임상 및 기술이전 모멘텀 지속 여부가 변수입니다.",
+       "refs": [
+        "b6a1496a14"
+       ]
+      },
+      {
+       "text": "전일 국내 증시에서 바이오 업종은 7.11% 급등했습니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "올릭스의 뉴질랜드 임상 2a상 승인과 에이비엘바이오의 유방암 심포지엄 임상 결과 공개 등 다수 기업의 파이프라인 성과 발표가 이어지고 있습니다.",
+       "refs": [
+        "daf1dc36fd"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "반도체주는 다시 밀리는 분위기인가요?",
+     "a": [
+      {
+       "text": "단기적으로는 AI 투자 불확실성과 미국 반도체 약세 흐름이 부담 요인입니다.",
+       "refs": [
+        "d6b55c97b9"
+       ]
+      },
+      {
+       "text": "미국 증시 장중 필라델피아 반도체지수는 0.79% 하락세를 나타내고 있습니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "반도체 업황 정점 우려 및 AI 투자 둔화 가능성으로 외국인 투자자들의 매도세가 나타난 바 있습니다.",
+       "refs": [
+        "ab1a6b54d3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "미국 다우(-0.43%), S&P500(-0.38%), 나스닥(-0.25%)은 장중 AI 우려 재부각과 반도체주 약세로 상승분을 반납하며 약세를 보이고 있음.",
+     "refs": [
+      "8dba03f317",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 필라델피아 반도체지수(-0.79%)의 약세와 엔비디아 관련 AI 인프라 투자 불확실성은 국내 반도체 업종에 부담 요인으로 작용할 가능성이 있음.",
+     "refs": [
+      "d6b55c97b9",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미 국채 10년물 금리가 4.86%로 0.03%p 하락하고 유가(WTI +1.46%)가 상승세를 보였으며, WTI 상승은 국내 항공·운송 업종에 원가 부담을 줄 수 있음.",
+     "refs": [
+      "b77925bfe2",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 연준의 추가 인상 전망으로 미국 국채 2년-10년물 금리 스프레드가 2년 내 최저 수준으로 축소되었음.",
+     "refs": [
+      "b77925bfe2"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "중국 H3C가 엔비디아 제품 구매를 위한 신용보증을 20억 달러에서 10억 달러로 축소한 점은 국내 AI 및 반도체 부품 공급망 심리에 영향을 줄 수 있음.",
+     "refs": [
+      "e7639767f2"
+     ]
+    },
+    {
+     "text": "엔비디아를 둘러싼 시장 혼란과 AI 인프라 투자 불확실성이 지속됨에 따라 국내 반도체 대형주 수급 변동성 점검이 필요함.",
+     "refs": [
+      "00c690c9f1"
+     ]
+    },
+    {
+     "text": "올릭스의 황반변성 치료제 뉴질랜드 임상 2a상 승인, 에이비엘바이오의 병용요법 임상 결과 공개 등 개별 바이오 파이프라인 재료 부각 여부를 관찰할 필요가 있음.",
+     "refs": [
+      "d282c08a36"
+     ]
+    },
+    {
+     "text": "구리 가격 하락(-1.21%) 시그널에 따라 국내 전선·비철금속 업종의 단기 변동성 확대 여부를 확인할 필요가 있음.",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "중국 H3C의 엔비디아 제품 구매 신용보증 반토막 및 AI 투자 거품 우려로 인한 글로벌 기술주 투자심리 위축 가능성.",
+     "refs": [
+      "e7639767f2"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 14,
+ "off": false,
+ "next": "2026-12-15",
+ "dropped": {},
+ "pre": true,
+ "learned": [
+  "근거 없음",
+  "원인에 출처 없음",
+  "입력에 없는 숫자"
+ ],
+ "bad": [],
+ "src": {
+  "00c690c9f1": {
+   "o": "Reuters",
+   "t": "엔비디아를 둘러싼 시장 혼란과 투자자 관망세 속 AI 인프라 투자 불확실성 증대",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTTI2RXQza1dIbm5rdUhOR3FaU0o1Sml3ZmJhYjQ4RlNtX0t5S1NDZ05LU2FQZ09oeFFRMGMwSUFESHhOUGNJbmVxbjFuSUQ4MjJ5WjFGYmtkdFRhMFRmc3FDbkYzUm5NMzJaMlo4MUtQeXVKYk9xMHZUUTlpUWFfcE81bXFKTF9IWnhidW9lcE45RUlWTXQyTE5zOGp3VDk2eHA3NGJEQngyeHVaZDN2V2RCVmdic0daLXB2ald4Xy1LSUk?oc=5"
+  },
+  "8dba03f317": {
+   "o": "Reuters",
+   "t": "뉴욕증시, AI 우려 재부각 및 반도체주 약세에 상승분 반납",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQW1jTUFXdkxfTFRHUm4zR3B0SU1rQ2FyQnBBMmI3ZmRmUFBYSnhrZ1ZHSTQwR1Eyc3hlTXdQRVlxMjdyMHU1VmY5TmswZy1mRHdNMTZpWExpNW5BeGtERHpXWldxQ2UyTUZjZ1dHWUx5Nm50QmFjSEdiUW90X3JXbGtBT1hOZHg5d3dnVmxMUEhjV1VOMVhCR0NsaW5kOUU?oc=5"
+  },
+  "b77925bfe2": {
+   "o": "WSJ",
+   "t": "미 연준 추가 인상 전망에 미국 국채 2년-10년물 금리 스프레드 2년 내 최저로 축소",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFpLSko1elFWcGx0Z2FKazVaWl9ad1FuMWhwaE9oclFaQzUtSkdudXhSUXR1eGl5SlkyUHRESzlBcFhaY0VicWViX09oLVlGNWVjQmpNNnA4Vk5qWGFuc2FyZ0lHSjRwQ0FGbGVTWWdYMEx2UzRwTkNVMHVoUHBQUk8yZERZNGhEZHgzV2RTbTVxWDVLSEhkQUhJQ3NHWVY2aDUxaTc0bkJ4eEdwN1p1WXU4emNBWWNLQVR4SjNwOA?oc=5"
+  },
+  "e7639767f2": {
+   "o": "Reuters",
+   "t": "중국 H3C, 엔비디아 제품 구매 위한 신용보증 10억 달러로 축소… 당초 20억 달러서 반토막",
+   "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNeHU1WEJibHdqcGNTSWFzamQ4SW1Nb3pTSnc4QTczWFdkVEl3Xy1FTGVrUE1GbVprSUpFWk9mMHJteVVJa19RUHlVam5UY2Q2TnU4Qy03U3BtczN3V0w4bTdHWTZVWG9NWDYxeUh0SDlGV2o2ZkNwSlpRb0hXSkRDaTB3NzJCdDVJemN2bl81a29Zc1JiWUMyZU5PcVdUUGJVVW02RkRKb0w5WGRWbTdtLXRtZms5M2FVYnEwTGY3dHpEUkxXN2NLbHl2U3pRR3lK?oc=5"
+  },
+  "d282c08a36": {
+   "o": "연합뉴스",
+   "t": "올릭스, 황반변성 치료제 뉴질랜드 임상 2a상 승인…반려 악재 해소?",
+   "u": "https://www.yna.co.kr/view/AKR20261214126300017"
+  },
+  "daf1dc36fd": {
+   "o": "한국경제",
+   "t": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
+   "u": "https://www.hankyung.com/article/202612147398i"
+  },
+  "b6a1496a14": {
+   "o": "한국경제",
+   "t": "넥스아이, JP모건 헬스케어 콘퍼런스서 신약 기술이전 논의",
+   "u": "https://www.hankyung.com/article/202612147472i"
+  },
+  "d6b55c97b9": {
+   "o": "파이낸셜뉴스",
+   "t": "삼성전자, AI 반도체 공략… SK하이닉스 맹추격",
+   "u": "https://www.fnnews.com/news/202612140808162860"
+  },
+  "ab1a6b54d3": {
+   "o": "파이낸셜뉴스",
+   "t": "외국인 하루 만에 1.8조 팔았다…삼전닉스, 7개월 만에 무슨 일이",
+   "u": "https://www.fnnews.com/news/202612140628015682"
+  },
+  "928575c44f": {
+   "o": "한국경제",
+   "t": "[오늘의 증시]美 반도체주 반등에 코스피도 '숨통'…상승 출발 전망",
+   "u": "https://www.hankyung.com/article/2026121474706"
+  }
+ }
+}

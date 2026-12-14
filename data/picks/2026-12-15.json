@@ -1,0 +1,235 @@
+{
+"date": "2026-12-15",
+"saved": "12-15 03:58",
+"picks": [
+{
+"title": "올릭스, 황반변성 치료제 뉴질랜드 임상 2a상 승인…반려 악재 해소?",
+"name": "올릭스",
+"code": "226950",
+"market": "코스닥",
+"mom": 21.5,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-14T15:33+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T07:55+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "삼천당제약, '먹는 인슐린·비만약' 기술…글로벌 특허 확보 속도",
+"name": "삼천당제약",
+"code": "000250",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"특허"
+],
+"first": "2026-12-14T13:16+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "리가켐바이오, 약물 1개 결합한 차세대 ADC 비임상 성과 공개",
+"name": "리가켐바이오",
+"code": "141080",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [],
+"first": "2026-12-14T08:25+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "\"비임상시험·분석 강화\" 디티앤씨알오, 오리엔트제니아와 '맞손'",
+"name": "디티앤씨알오",
+"code": "383930",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"MOU"
+],
+"first": "2026-12-14T07:56+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "엘앤씨바이오, KOREADERMA서 인체조직 ECM 임상 연구 공개",
+"name": "엘앤씨바이오",
+"code": "290650",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T14:23+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "넥스아이, JP모건 헬스케어 콘퍼런스서 신약 기술이전 논의",
+"name": "넥스아이",
+"code": "493410",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"기술이전"
+],
+"first": "2026-12-14T09:06+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "메디포스트, 골관절염 줄기세포 치료제 국내 임상 2b상 신청",
+"name": "메디포스트",
+"code": "078160",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T08:36+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "충남도, 셀트리온 그룹 5000억원 투자 유치",
+"name": "셀트리온",
+"code": "068270",
+"market": "유가",
+"mom": 17.0,
+"catalysts": [
+"예산"
+],
+"first": "2026-12-14T13:50+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[특징주] 삼성전자, 리벨리온 3000억 투자 검토 소식에…SV인베스트먼트 22% 급등",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-14T09:23+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": true
+}
+],
+"control": [
+{
+"title": "지니언스, 정기 임원인사 단행…급변하는 AI 보안 환경 대응",
+"name": "지니언스",
+"code": "263860",
+"market": "코스닥",
+"first": "2026-12-14T14:10+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "아이센스, 헝가리서 연속혈당측정기 온라인·약국 판매 시작",
+"name": "아이센스",
+"code": "099190",
+"market": "코스닥",
+"first": "2026-12-14T08:08+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "삼부토건에 자금 댄 KH그룹…단독 투자에 나선 까닭은?",
+"name": "삼부토건",
+"code": "001470",
+"market": "유가",
+"first": "2026-12-14T14:58+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "유수홀딩스, 상한가 출발…70년 만에 자진상폐 공개매수",
+"name": "유수홀딩스",
+"code": "000700",
+"market": "유가",
+"first": "2026-12-14T09:17+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "\"현대모비스, 전동화 회복·로보틱스 확장에 주목해야\"",
+"name": "현대모비스",
+"code": "012330",
+"market": "유가",
+"first": "2026-12-14T08:59+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "IPO 시장 한파… 공모시장, '삼바' 사태 이후 최악",
+"name": "삼성바이오로직스",
+"code": "207940",
+"market": "유가",
+"first": "2026-12-14T06:30+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "현대홈쇼핑, 사업·투자 분리…현대백화점 '단일 지주체제' 성큼",
+"name": "현대백화점",
+"code": "069960",
+"market": "유가",
+"first": "2026-12-14T17:08+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "open"
+},
+{
+"title": "[리포트 브리핑]인텔리빅스, '영상분석을 넘어 안전 AI 플랫폼으로' Not Rated - 미래에셋증권",
+"name": "인텔리빅스",
+"code": "420610",
+"market": "코스닥",
+"first": "2026-12-14T08:30+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+},
+{
+"title": "충남도-서산시-롯데관광개발, '대산항 크루즈산업 활성화' 맞손",
+"name": "롯데관광개발",
+"code": "032350",
+"market": "유가",
+"first": "2026-12-14T18:00+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "open"
+},
+{
+"title": "엑스페릭스 “지문인식 솔루션에 양자내성암호(PQC) 탑재…생체 보안 선제 대응”",
+"name": "엑스페릭스",
+"code": "317770",
+"market": "코스닥",
+"first": "2026-12-14T13:46+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close"
+}
+]
+}
