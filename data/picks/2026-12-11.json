@@ -206,7 +206,10 @@
 "market": "코스닥",
 "first": "2026-12-10T07:15+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 13050.0,
+"ret1": 0.92,
+"ret1_bench": -3.53
 },
 {
 "title": "[단독] 현대차그룹, 1차 협력사 부품 관세 보전키로",
@@ -227,7 +230,10 @@
 "market": "코스닥",
 "first": "2026-12-10T10:17+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 57900.0,
+"ret1": -7.94,
+"ret1_bench": -3.53
 },
 {
 "title": "“1억이든 3억이든 수수료 없어요”…카뱅, 주담대 중도상환 면제 연장",
@@ -236,7 +242,10 @@
 "market": "유가",
 "first": "2026-12-10T15:07+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 22500.0,
+"ret1": -2.44,
+"ret1_bench": -3.53
 },
 {
 "title": "양시장 장 초반 상승세…반도체주 강세",
@@ -245,7 +254,10 @@
 "market": "유가",
 "first": "2026-12-10T09:31+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 332500.0,
+"ret1": -4.66,
+"ret1_bench": -3.53
 },
 {
 "title": "지니언스, AI 해킹 위협 속 공공 EDR 조달 시장 7년 연속 1위 수성",
@@ -254,7 +266,10 @@
 "market": "코스닥",
 "first": "2026-12-10T07:59+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 72100.0,
+"ret1": -5.55,
+"ret1_bench": -3.53
 },
 {
 "title": "우진플라임, 토지 자산재평가로 423억 평가차익…재무구조 개선 기대",
@@ -263,7 +278,10 @@
 "market": "유가",
 "first": "2026-12-10T09:36+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1861.0,
+"ret1": -3.49,
+"ret1_bench": -3.53
 },
 {
 "title": "조원태, 호반과 한진칼 지분 경쟁에 \"실적 보면 누가 준비됐는지 알 것\"",
@@ -272,7 +290,10 @@
 "market": "유가",
 "first": "2026-12-11T07:04+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 182800.0,
+"ret1": -2.41,
+"ret1_bench": 3.71
 }
 ]
 }

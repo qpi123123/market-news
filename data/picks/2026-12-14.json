@@ -1,6 +1,6 @@
 {
 "date": "2026-12-14",
-"saved": "12-14 18:41",
+"saved": "12-14 19:40",
 "picks": [
 {
 "title": "올릭스, 황반변성 치료제 뉴질랜드 임상 2a상 승인…반려 악재 해소?",
@@ -32,11 +32,39 @@
 "priced": false
 },
 {
+"title": "삼천당제약, '먹는 인슐린·비만약' 기술…글로벌 특허 확보 속도",
+"name": "삼천당제약",
+"code": "000250",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"특허"
+],
+"first": "2026-12-14T13:16+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "엘앤씨바이오, KOREADERMA서 인체조직 ECM 임상 연구 공개",
+"name": "엘앤씨바이오",
+"code": "290650",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T14:23+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
 "title": "충남도, 셀트리온 그룹 5000억원 투자 유치",
 "name": "셀트리온",
 "code": "068270",
 "market": "유가",
-"mom": 19.0,
+"mom": 19.5,
 "catalysts": [
 "예산"
 ],
@@ -86,58 +114,29 @@
 "priced": false
 },
 {
-"title": "에임드바이오 ‘AMB303’ 국내 임상 1상 IND 신청",
-"name": "에임드바이오",
-"code": "0009K0",
+"title": "압타바이오, 급성신손상·당뇨병성 신증 치료제 패키지 기술이전 검토",
+"name": "압타바이오",
+"code": "293780",
 "market": "코스닥",
-"mom": 17.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-11T17:29+09:00",
-"entry_day": "2026-12-14",
-"entry_type": "open",
-"priced": false,
-"entry": 17110.0,
-"ret1": 4.38,
-"ret1_bench": 1.64
-},
-{
-"title": "카카오게임즈, 아이즈엔터와 챗봇 게임 15종 선보인다",
-"name": "카카오게임즈",
-"code": "293490",
-"market": "코스닥",
-"mom": 17.5,
-"catalysts": [],
-"first": "2026-12-14T10:21+09:00",
-"entry_day": "2026-12-14",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "큐리언트 아드릭세티닙, 급성골수성백혈병 임상서 초기 반응 확인",
-"name": "큐리언트",
-"code": "115180",
-"market": "코스닥",
-"mom": 17.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-14T14:52+09:00",
-"entry_day": "2026-12-14",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "로킷헬스케어, 中 1억 5200만 신장질환 시장 공략…기술이전 추진",
-"name": "로킷헬스케어",
-"code": "376900",
-"market": "코스닥",
-"mom": 17.5,
+"mom": 18.0,
 "catalysts": [
 "기술이전"
 ],
-"first": "2026-12-14T14:01+09:00",
+"first": "2026-12-14T11:14+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "메디포스트, 골관절염 줄기세포 치료제 국내 임상 2b상 신청",
+"name": "메디포스트",
+"code": "078160",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T08:36+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
 "priced": false
@@ -163,7 +162,10 @@
 "market": "코스닥",
 "first": "2026-12-12T00:17+09:00",
 "entry_day": "2026-12-14",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 42750.0,
+"ret1": 2.92,
+"ret1_bench": 1.64
 },
 {
 "title": "금호타이어 곡성곡장, 美전문기업 폐기물 관리 검증",
@@ -172,7 +174,10 @@
 "market": "유가",
 "first": "2026-12-11T09:56+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 5060.0,
+"ret1": 3.16,
+"ret1_bench": 3.71
 },
 {
 "title": "GS샵, 소비자중심경영 8번째 인증 획득",
@@ -181,7 +186,10 @@
 "market": "유가",
 "first": "2026-12-11T14:36+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 84500.0,
+"ret1": -2.13,
+"ret1_bench": 3.71
 },
 {
 "title": "한진칼, 최대주주 또 변경…호반건설→조원태 재탈환",
@@ -190,7 +198,10 @@
 "market": "유가",
 "first": "2026-12-11T17:35+09:00",
 "entry_day": "2026-12-14",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 180900.0,
+"ret1": -1.38,
+"ret1_bench": 1.64
 },
 {
 "title": "한화에어로, 노르웨이에 K9 포탑 시뮬레이터 수출",
@@ -199,7 +210,10 @@
 "market": "유가",
 "first": "2026-12-11T08:28+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 700000.0,
+"ret1": -0.29,
+"ret1_bench": 3.71
 },
 {
 "title": "[장중수급포착] 로보티즈, 외국인/기관 동시 순매수… 주가 +4.26%",
@@ -208,7 +222,10 @@
 "market": "코스닥",
 "first": "2026-12-10T10:17+09:00",
 "entry_day": "2026-12-10",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 282000.0,
+"ret1": 2.66,
+"ret1_bench": -3.53
 },
 {
 "title": "에이치피오 자회사 비오팜, '100만불 수출의 탑' 수상",
@@ -217,7 +234,10 @@
 "market": "코스닥",
 "first": "2026-12-11T13:51+09:00",
 "entry_day": "2026-12-11",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1837.0,
+"ret1": 0.27,
+"ret1_bench": 3.71
 },
 {
 "title": "[고래사냥] '제이앤티씨·케이엔알시스템·GS건설'! 내일장 고래 종목은?!",
@@ -226,7 +246,10 @@
 "market": "코스닥",
 "first": "2026-12-12T00:16+09:00",
 "entry_day": "2026-12-14",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 18640.0,
+"ret1": 6.65,
+"ret1_bench": 1.64
 },
 {
 "title": "대신증권 \"대웅제약 2027년 실적 정상화 전망, 위식도역류 약과 보툴리눔톡신 실적 회복\"",
