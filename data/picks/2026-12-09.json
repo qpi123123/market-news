@@ -17,7 +17,9 @@
 "priced": false,
 "entry": 34400.0,
 "ret1": 4.36,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 4.65,
+"ret3_bench": 1.32
 },
 {
 "title": "엠플러스, 글로벌 방산·항공우주 배터리 기업서 100억원 규모 추가 수주",
@@ -34,7 +36,9 @@
 "priced": false,
 "entry": 8600.0,
 "ret1": 0.23,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 5.93,
+"ret3_bench": 1.32
 },
 {
 "title": "한화오션, 3.2조원 LNG운반선 10척 수주…최대 상선 단일계약",
@@ -51,7 +55,9 @@
 "priced": false,
 "entry": 51300.0,
 "ret1": 2.53,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 0.39,
+"ret3_bench": 1.32
 },
 {
 "title": "전기차 이어 로봇도 中이 양산 주도권… 현대차그룹, 제조 경쟁력 확보 비상",
@@ -68,7 +74,9 @@
 "priced": false,
 "entry": 274500.0,
 "ret1": 1.28,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -1.28,
+"ret3_bench": 1.32
 },
 {
 "title": "[클릭 e종목]\"오브젠, 3분기 흑자전환…AI 보안 솔루션으로 사업 확장\"",
@@ -85,7 +93,9 @@
 "priced": false,
 "entry": 7570.0,
 "ret1": 1.32,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -0.92,
+"ret3_bench": 1.32
 },
 {
 "title": "[단독] 기어 강자의 공격적 투자…네오오토, 국내 최대 로봇 감속기 양산라인 구축",
@@ -102,7 +112,9 @@
 "priced": false,
 "entry": 11930.0,
 "ret1": 15.0,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 25.65,
+"ret3_bench": 1.32
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -122,7 +134,9 @@
 "priced": false,
 "entry": 97800.0,
 "ret1": 0.61,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 4.4,
+"ret3_bench": 1.32
 },
 {
 "title": "아이씨에이치 \"휴머노이드 소재 공급 확대 추진…로봇 손에서 배터리까지\"",
@@ -157,7 +171,9 @@
 "priced": false,
 "entry": 22400.0,
 "ret1": 2.9,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -8.48,
+"ret3_bench": 1.32
 },
 {
 "title": "“펩타이드 인수땐 매출 7조 간다”…삼성바이오 목표가는 왜 하향? [오늘 나온 보고서]",
@@ -175,7 +191,9 @@
 "priced": false,
 "entry": 92100.0,
 "ret1": 3.58,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 0.54,
+"ret3_bench": 1.32
 }
 ],
 "control": [
@@ -189,7 +207,9 @@
 "entry_type": "close",
 "entry": 1781.0,
 "ret1": -1.24,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -1.07,
+"ret3_bench": 1.32
 },
 {
 "title": "IPARK현대산업개발, 강변강서에 '원타워' 제안",
@@ -215,7 +235,9 @@
 "entry_type": "close",
 "entry": 76500.0,
 "ret1": 3.4,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 0.26,
+"ret3_bench": 1.32
 },
 {
 "title": "종근당바이오 보툴리눔 톡신 '티엠버스', 인도네시아서 허가받아",
@@ -227,7 +249,9 @@
 "entry_type": "close",
 "entry": 11310.0,
 "ret1": -0.8,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -0.44,
+"ret3_bench": 1.32
 },
 {
 "title": "피엔케이피부임상연구센타, 기관투자자 대상 IR서 성장방향 제시",
@@ -239,7 +263,9 @@
 "entry_type": "close",
 "entry": 1820.0,
 "ret1": 0.49,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 0.93,
+"ret3_bench": 1.32
 },
 {
 "title": "특징주, 한국정보통신-애플페이 테마 상승세에 29.91% ↑",
@@ -251,7 +277,9 @@
 "entry_type": "close",
 "entry": 9640.0,
 "ret1": 16.7,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 29.25,
+"ret3_bench": 1.32
 },
 {
 "title": "\"호텔서 직접 끓여 먹는 K-라면\" 농심, UAE 신라면 체험 공간 확대",
@@ -263,7 +291,9 @@
 "entry_type": "close",
 "entry": 361000.0,
 "ret1": -0.69,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -1.94,
+"ret3_bench": 1.32
 },
 {
 "title": "쏠리드 \"계열사 SOLiD 주식 316억원어치 취득…지분율 100%\"",
@@ -303,7 +333,9 @@
 "entry_type": "close",
 "entry": 174000.0,
 "ret1": 1.84,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 9.83,
+"ret3_bench": 1.32
 }
 ]
 }

@@ -17,7 +17,9 @@
 "priced": false,
 "entry": 4730.0,
 "ret1": -2.75,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -7.51,
+"ret3_bench": 1.32
 },
 {
 "title": "삼전 휴머노이드 확대에 로봇株 목표가↑…레인보우로보틱스·로보티즈 주목-iM",
@@ -51,7 +53,9 @@
 "priced": false,
 "entry": 8600.0,
 "ret1": 0.23,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 5.93,
+"ret3_bench": 1.32
 },
 {
 "title": "큐렉소 '큐비스-조인트 THA', 서울부민병원 도입 10달 만에 로봇 인공고관절 수술 100례 달성",
@@ -102,7 +106,9 @@
 "priced": false,
 "entry": 34400.0,
 "ret1": 4.36,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 4.65,
+"ret3_bench": 1.32
 },
 {
 "title": "제이케이시냅스 “반도체용 특수 세정 소재 양산 체제 구축 완료”",
@@ -136,7 +142,9 @@
 "priced": false,
 "entry": 7570.0,
 "ret1": 1.32,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -0.92,
+"ret3_bench": 1.32
 },
 {
 "title": "대웅제약, 4분기에만 임상 4건 승인…비만·항암 신약 개발 속도 [Why바이오]",
@@ -155,7 +163,9 @@
 "priced": false,
 "entry": 97800.0,
 "ret1": 0.61,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 4.4,
+"ret3_bench": 1.32
 },
 {
 "title": "IMM, 코오롱인더 반도체 소재 사업 품었다",
@@ -187,7 +197,9 @@
 "entry_type": "close",
 "entry": 3765.0,
 "ret1": 4.91,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 0.8,
+"ret3_bench": 1.32
 },
 {
 "title": "릴리 한마디에 흔들린 K바이오…펩트론·올릭스 ‘진화’ 나서",
@@ -199,7 +211,9 @@
 "entry_type": "close",
 "entry": 69700.0,
 "ret1": -2.01,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 8.61,
+"ret3_bench": 1.32
 },
 {
 "title": "에스넷그룹, 'AI 비전 나이트 2026' 개최…기업 AI 도입 전략 제시",
@@ -211,7 +225,9 @@
 "entry_type": "close",
 "entry": 4255.0,
 "ret1": 11.4,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 11.4,
+"ret3_bench": 1.32
 },
 {
 "title": "[김재섭의 뒤집어보기] 개인정보호위원장 송경희 \"개인정보 유출은 보안 숙제 미룬 탓\", LG엔솔 공장 셧다운 사태로 정신 차릴까",
@@ -223,7 +239,9 @@
 "entry_type": "close",
 "entry": 332500.0,
 "ret1": 2.26,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": 4.06,
+"ret3_bench": 1.32
 },
 {
 "title": "휴온스, 가족친화인증 최고등급 선정 ... 12년 연속 가족친화기업 자격 유지",
@@ -235,7 +253,9 @@
 "entry_type": "close",
 "entry": 16240.0,
 "ret1": -0.8,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -1.35,
+"ret3_bench": 1.32
 },
 {
 "title": "아이진 \"체내 생성형 CAR-T 치료제 개발 본격화\"",
@@ -247,7 +267,9 @@
 "entry_type": "close",
 "entry": 1781.0,
 "ret1": -1.24,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -1.07,
+"ret3_bench": 1.32
 },
 {
 "title": "[리포트 브리핑]아스플로, '팹에서 장비로, 다시 미국으로' Not Rated - 신한투자증권",
@@ -259,7 +281,9 @@
 "entry_type": "close",
 "entry": 30800.0,
 "ret1": -1.79,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -13.31,
+"ret3_bench": 1.32
 },
 {
 "title": "[모닝 리포트] \"저스템, HBM 수율 개선 수요 증가…내년 영업익 360억원 전망\"",
@@ -271,7 +295,9 @@
 "entry_type": "close",
 "entry": 10100.0,
 "ret1": 1.49,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -2.97,
+"ret3_bench": 1.32
 },
 {
 "title": "[장중수급포착] HT로보틱스, 외국인/기관 동시 순매수… 주가 +8.28%",
@@ -283,7 +309,9 @@
 "entry_type": "close",
 "entry": 6650.0,
 "ret1": 4.06,
-"ret1_bench": 1.26
+"ret1_bench": 1.26,
+"ret3": -0.45,
+"ret3_bench": 1.32
 },
 {
 "title": "네오오토, 휴머노이드 기어 사업 진출…내년 실적 급증 기대-KB",

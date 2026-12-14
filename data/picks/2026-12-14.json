@@ -1,7 +1,90 @@
 {
 "date": "2026-12-14",
-"saved": "12-13 18:17",
+"saved": "12-14 18:41",
 "picks": [
+{
+"title": "올릭스, 황반변성 치료제 뉴질랜드 임상 2a상 승인…반려 악재 해소?",
+"name": "올릭스",
+"code": "226950",
+"market": "코스닥",
+"mom": 23.5,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-14T15:33+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-14T07:55+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "충남도, 셀트리온 그룹 5000억원 투자 유치",
+"name": "셀트리온",
+"code": "068270",
+"market": "유가",
+"mom": 19.0,
+"catalysts": [
+"예산"
+],
+"first": "2026-12-14T13:50+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "리가켐바이오, 약물 1개 결합한 차세대 ADC 비임상 성과 공개",
+"name": "리가켐바이오",
+"code": "141080",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [],
+"first": "2026-12-14T08:25+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "\"비임상시험·분석 강화\" 디티앤씨알오, 오리엔트제니아와 '맞손'",
+"name": "디티앤씨알오",
+"code": "383930",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"MOU"
+],
+"first": "2026-12-14T07:56+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "넥스아이 \"JP모건헬스케어 참가…글로벌 제약사와 기술이전 논의\"",
+"name": "넥스아이",
+"code": "493410",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"기술이전"
+],
+"first": "2026-12-14T08:45+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "에임드바이오 ‘AMB303’ 국내 임상 1상 IND 신청",
 "name": "에임드바이오",
@@ -14,135 +97,49 @@
 "first": "2026-12-11T17:29+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "open",
+"priced": false,
+"entry": 17110.0,
+"ret1": 4.38,
+"ret1_bench": 1.64
+},
+{
+"title": "카카오게임즈, 아이즈엔터와 챗봇 게임 15종 선보인다",
+"name": "카카오게임즈",
+"code": "293490",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [],
+"first": "2026-12-14T10:21+09:00",
+"entry_day": "2026-12-14",
+"entry_type": "close",
 "priced": false
 },
 {
-"title": "HLB이노베이션, CAR-T 치료제 미국혈액암학회 10대 연구 선정",
-"name": "HLB이노베이션",
-"code": "024850",
+"title": "큐리언트 아드릭세티닙, 급성골수성백혈병 임상서 초기 반응 확인",
+"name": "큐리언트",
+"code": "115180",
 "market": "코스닥",
-"mom": 16.5,
+"mom": 17.5,
 "catalysts": [
 "임상"
 ],
-"first": "2026-12-11T08:51+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "온코크로스, 에이프릴바이오·오믹스AI와 이중표적 ADC 개발…환자 데이터로 표적 검증",
-"name": "온코크로스",
-"code": "382150",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [
-"공동개발"
-],
-"first": "2026-12-11T10:38+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false,
-"entry": 3185.0
-},
-{
-"title": "‘세계 최초 디모드’ 향한 세 번째 도전…코오롱티슈진, 이번엔 난공불락의 벽 뚫을까[박홍용 기자의 바이오 프리즘]",
-"name": "코오롱티슈진",
-"code": "950160",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [
-"임상",
-"세계 최초"
-],
-"first": "2026-12-12T07:00+09:00",
+"first": "2026-12-14T14:52+09:00",
 "entry_day": "2026-12-14",
-"entry_type": "open",
+"entry_type": "close",
 "priced": false
 },
 {
-"title": "삼성전자, 19조 M&A 효과...美 방산·항공우주 공급망도 잡는다",
-"name": "삼성전자",
-"code": "005930",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-11T10:41+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false,
-"entry": 175900.0
-},
-{
-"title": "[핫타임] 자이언트스텝, 삼성전자 AI 안경 출시에 사흘째 급등…주가 두 배 껑충",
-"name": "자이언트스텝",
-"code": "289220",
+"title": "로킷헬스케어, 中 1억 5200만 신장질환 시장 공략…기술이전 추진",
+"name": "로킷헬스케어",
+"code": "376900",
 "market": "코스닥",
-"mom": 15.5,
+"mom": 17.5,
 "catalysts": [
-"출시"
+"기술이전"
 ],
-"first": "2026-12-11T10:04+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": true,
-"entry": 2235.0
-},
-{
-"title": "“한올바이오파마, 자가면역 신약 출시 전망 앞당겨…내년 임상 관건”",
-"name": "한올바이오파마",
-"code": "009420",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"임상",
-"출시"
-],
-"first": "2026-12-11T11:16+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "페니트리움바이오, 항암제 특허 기술 도입…\"가짜내성 전문기업될 것\"",
-"name": "페니트리움바이오",
-"code": "187660",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"특허"
-],
-"first": "2026-12-11T10:50+09:00",
-"entry_day": "2026-12-11",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "넷마블 김병록 “세나 리버스, 장수 게임으로 키운다”",
-"name": "넷마블",
-"code": "251270",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [],
-"first": "2026-12-12T05:00+09:00",
+"first": "2026-12-14T14:01+09:00",
 "entry_day": "2026-12-14",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "오픈AI, 새 AI 'GPT-6.3 아스트라' 공개…\"하루 이상 자율 작업\"",
-"name": "아스트",
-"code": "067390",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"출시"
-],
-"first": "2026-12-12T05:40+09:00",
-"entry_day": "2026-12-14",
-"entry_type": "open",
+"entry_type": "close",
 "priced": false
 }
 ],
@@ -155,7 +152,9 @@
 "first": "2026-12-11T09:35+09:00",
 "entry_day": "2026-12-11",
 "entry_type": "close",
-"entry": 50400.0
+"entry": 50400.0,
+"ret1": 2.18,
+"ret1_bench": 3.71
 },
 {
 "title": "[여의도 투자본부 1부] '리브스메드, 대주전자재료' 명예의 전당 갈 종목은?",

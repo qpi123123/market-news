@@ -1,27 +1,26 @@
 {
- "date": "2026-12-13",
- "at": "18:17",
+ "date": "2026-12-14",
+ "at": "18:41",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "지난 국내 증시는 반도체와 대형주 중심 급락으로 코스피가 5.36% 하락 마감함.",
+     "text": "코스피는 +1.32%, 코스닥은 +3.71% 상승 마감했음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 인공지능 데이터센터 자금조달 불안과 추가 긴축 부담이 국내 지수 급락 원인으로 작용함.",
+     "text": "미국 반도체주 반등에 힘입어 지수가 상승 출발했고 코스닥에는 외국인과 기관 매수세가 유입되었음.",
      "refs": [
-      "b2b3a2eeac"
+      "928575c44f"
      ]
     },
     {
-     "text": "다음 거래일은 마이크론 실적 발표와 미국 필라델피아 반도체 지수(+4.24%) 결과가 국내 IT 투자심리에 미칠 영향을 살펴야 함.",
+     "text": "다음 거래일에는 미국 생산자물가지수(PPI) 및 오라클·마이크론 실적 발표 일정을 확인할 필요가 있음.",
      "refs": [
-      "d5b3e5ce59",
-      "@시세"
+      "c1f5c713a8"
      ]
     }
    ]
@@ -30,51 +29,58 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "지난 금요일 코스피가 5% 넘게 급락했는데 왜 빠진 건가요?",
+     "text": "오늘 반도체주가 올랐는데 계속 상승세를 이어갈 수 있을까요?",
      "refs": []
     },
     {
-     "text": "SK하이닉스 주가는 반등할 수 있을까요?",
+     "text": "코스닥과 바이오 업종이 급등한 이유는 무엇인가요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "지난 금요일 코스피가 5% 넘게 급락했는데 왜 빠진 건가요?",
+     "q": "오늘 반도체주가 올랐는데 계속 상승세를 이어갈 수 있을까요?",
      "a": [
       {
-       "text": "미국 인공지능 데이터센터 자금조달에 대한 불안감과 추가 긴축 부담이 직접적인 원인으로 작용했습니다.",
+       "text": "단기적으로는 미국 주요 기업의 실적 발표와 업황 둔화 우려 완화 여부가 변수입니다.",
        "refs": [
-        "b2b3a2eeac"
+        "1a064cde84"
        ]
       },
       {
-       "text": "국내 반도체 업종이 6.86% 하락하는 등 기술주 전반에 매물이 출회되며 코스피 하락을 이끌었습니다.",
+       "text": "미국 필라델피아 반도체 지수가 +4.24% 상승하며 국내 반도체 ETF도 +1.97% 반등했습니다.",
        "refs": [
         "@시세"
+       ]
+      },
+      {
+       "text": "다만 반도체 업황의 정점 통과 우려와 AI 투자 둔화 가능성으로 외국인 매도세가 이어졌던 만큼 추세적인 흐름을 지켜볼 필요가 있습니다.",
+       "refs": [
+        "ab1a6b54d3"
        ]
       }
      ]
     },
     {
-     "q": "SK하이닉스 주가는 반등할 수 있을까요?",
+     "q": "코스닥과 바이오 업종이 급등한 이유는 무엇인가요?",
      "a": [
       {
-       "text": "단기적으로는 자사주 매입 종료에 따른 수급 공백과 마이크론 실적이 핵심 변수입니다.",
+       "text": "코스닥 시장에 외국인과 기관의 매수세가 동시에 유입된 영향입니다.",
        "refs": [
-        "a3842a6f42"
+        "1a064cde84"
        ]
       },
       {
-       "text": "국내 증시에서 수급 버팀목 역할을 해온 SK하이닉스의 자사주 매입이 이번 주 마무리될 전망입니다.",
+       "text": "국내 바이오 ETF가 +7.11% 상승한 가운데 올릭스의 임상 2a상 승인과 에이비엘바이오의 학회 임상 결과 공개 등 개별 기업들의 신약 개발 성과가 잇따라 발표되었습니다.",
        "refs": [
-        "a3842a6f42"
+        "daf1dc36fd",
+        "@시세"
        ]
       },
       {
-       "text": "미국 마이크론 실적 발표는 국내 메모리 반도체 및 관련 소부장 종목의 투자심리에 직접적인 영향을 줄 수 있습니다.",
+       "text": "충남도의 셀트리온 그룹 5,000억 원 투자 유치 등 대규모 설비 투자 소식도 함께 전해졌습니다.",
        "refs": [
-        "d5b3e5ce59"
+        "9fffca285b"
        ]
       }
      ]
@@ -85,26 +91,27 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우 지수는 0.31% 하락했으나 나스닥 지수는 1.09% 상승 마감함.",
+     "text": "다우 지수는 -0.31% 하락했으나 S&P500은 +0.28%, 나스닥은 +1.09% 상승 마감했음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "연방준비제도 결정을 앞두고 미국 증시가 상승세를 보였음.",
-     "refs": [
-      "d5d5e0dc14"
-     ]
-    },
-    {
-     "text": "미국 시장에서 필라델피아 반도체 지수가 4.24% 상승하고 기술 ETF(XLK)가 1.21% 상승함.",
+     "text": "미국 필라델피아 반도체 지수가 +4.24% 오르며 국내 반도체 ETF도 +1.97% 상승했음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 서부텍사스산원유(WTI) 가격은 전일 대비 5.75% 하락 마감함.",
+     "text": "미국 바이오(XBI) ETF는 -0.10% 약보합을 기록했으나 국내 바이오 ETF는 +7.11% 급등했음.",
      "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 에너지(XLE) ETF는 -4.81% 급락했으나 국내 정유·화학 ETF는 +3.36% 상승 마감했음.",
+     "refs": [
+      "15d3dd0c47",
       "@시세"
      ]
     }
@@ -114,27 +121,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "지난 미국장에서 필라델피아 반도체 지수가 4.24% 상승함에 따라 다음 거래일 국내 반도체 업종의 반응 여부.",
+     "text": "이란의 유조선 공격 반경 확대로 걸프 지역 원유 수출에 차질이 빚어지고 있어 정유 및 유가 민감 업종의 변동성을 점검할 필요가 있음.",
      "refs": [
+      "6c0c7646eb"
+     ]
+    },
+    {
+     "text": "미국 연준의 추가 금리 인상 전망으로 미국 2년-10년물 국채 스프레드가 2년 내 최저로 축소된 점이 국내 성장주 테마에 미칠 영향을 관찰할 필요가 있음.",
+     "refs": [
+      "b77925bfe2"
+     ]
+    },
+    {
+     "text": "1월 CES 2027을 앞두고 휴머노이드 ETF가 상승세를 보인 가운데 국내 로봇 ETF(+1.13%) 관련 종목군의 반응을 지켜볼 필요가 있음.",
+     "refs": [
+      "634ad0fb22",
       "@시세"
      ]
     },
     {
-     "text": "국내 증시 수급 버팀목 역할을 하던 SK하이닉스의 하루 8000억 원 규모 자사주 매입 종료 초읽기.",
+     "text": "이번 주 예정된 미국 생산자물가지수(PPI) 발표와 오라클, 마이크론의 실적 발표 일정이 반도체·IT 업종에 미칠 영향을 확인할 필요가 있음.",
      "refs": [
-      "a3842a6f42"
-     ]
-    },
-    {
-     "text": "현대건설의 불가리아 코즐로두이 대형원전 7·8호기 추가 설계 계약 체결.",
-     "refs": [
-      "c8b6014c3b"
-     ]
-    },
-    {
-     "text": "LG디스플레이의 CES 세계 최초 휴머노이드 전용 리얼 페이스 디스플레이 공개 계획.",
-     "refs": [
-      "4282292469"
+      "c1f5c713a8"
      ]
     }
    ]
@@ -143,96 +151,86 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준이 2027년까지 추가 금리 인상을 시사하여 장기 금리 긴축 리스크가 지속됨.",
+     "text": "미국 연준 인사들의 강경한 금리 인상 발언과 긴축 지속에 따른 미국 경제 성장 둔화 우려가 지속되고 있음.",
      "refs": [
-      "2adfc98527"
+      "b77925bfe2"
      ]
     },
     {
-     "text": "이란 전쟁 여파에 따른 인플레이션 체감과 미국 경기 침체 리스크 고조.",
+     "text": "AI 및 클라우드 기업들이 반도체를 담보로 조달한 부채 대출액이 2,000억 달러를 돌파해 부실 우려가 제기되고 있음.",
      "refs": [
-      "99641ec17a"
+      "4f696249ca"
      ]
     }
    ]
   }
  ],
  "v": 14,
- "off": true,
- "next": "2026-12-14",
- "dropped": {
-  "근거 없음": 2,
-  "원인에 출처 없음": 2,
-  "기사와 반대": 1
- },
+ "off": false,
+ "next": "2026-12-15",
+ "dropped": {},
  "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
   "입력에 없는 숫자"
  ],
- "bad": [
-  {
-   "t": "단기적으로는 글로벌 빅테크 기업들의 실적과 연준의 통화정책 방향성이 시장 안정 여부의 기준이 될 수 있습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "지난 미국 장에서 필라델피아 반도체 지수가 4.24% 반등한 점과 마이크론의 실적 발표 내용이 향후 투자심리에 영향을 줄 수 있습니다.",
-   "why": "원인에 출처 없음"
-  },
-  {
-   "t": "연방준비제도 결정을 앞두고 기술주 중심의 매수세가 유입되며 미국 필라델피아 반도체 지수가 4.24% 상승함.",
-   "why": "원인에 출처 없음"
-  },
-  {
-   "t": "미국 반도체 지수 및 기술주 ETF 상승은 다음 국내 거래일 국내 반도체와 인터넷·SW 업종에 우호적인 영향을 줄 가능성이 있음.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "이번 주 예정된 오라클과 마이크론의 실적이 코스피 5000선 방어와 반등의 판단 기준이 될 수 있습니다.",
-   "why": "기사와 반대"
-  }
- ],
+ "bad": [],
  "src": {
-  "d5d5e0dc14": {
+  "b77925bfe2": {
    "o": "WSJ",
-   "t": "연준 결정 앞두고 미 증시 상승",
-   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMEczUERLZ1NUMlh5QXl6aFBkX1kteWRsaDVBc3N0QllIcENvRzFGc0VTMlhrU2taYUtvd1lzYlZZWG9nZXRZV2J0ZFBwa0tIbnFyS251MTJOeUZtQldzMmlCbnR0WUZKS3AtVkdEUnZUb1pCa2tfUjR4RmZfV0hMcVVtbWtHdw?oc=5"
+   "t": "미 연준 추가 인상 전망에 미국 국채 2년-10년물 금리 스프레드 2년 내 최저로 축소",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdFpLSko1elFWcGx0Z2FKazVaWl9ad1FuMWhwaE9oclFaQzUtSkdudXhSUXR1eGl5SlkyUHRESzlBcFhaY0VicWViX09oLVlGNWVjQmpNNnA4Vk5qWGFuc2FyZ0lHSjRwQ0FGbGVTWWdYMEx2UzRwTkNVMHVoUHBQUk8yZERZNGhEZHgzV2RTbTVxWDVLSEhkQUhJQ3NHWVY2aDUxaTc0bkJ4eEdwN1p1WXU4emNBWWNLQVR4SjNwOA?oc=5"
   },
-  "d5b3e5ce59": {
-   "o": "IBD",
-   "t": "반등에도 시장 타격 지속… 오라클·마이크론 실적 대기",
-   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQcUFMVVZWRWMzc2FHdk96NDV3cFFETUVrM0tQbGlucVdYbFdVWjNlTktXak1ib3Z5S3dFbUt6UnNydTQtd2ZzWF9mZ2V4RHJLalhjNDBYMGZpQVFtUjB0cXlLdEFUbUJ3eGw4X1ZoVHJBRGkwNHl0Zk5wOWxpX25aUS1yTVc3OFhZQ0lQQmVsMDlXUjVSVXFENE04VG1kb3FUT0NaaU5SVk5wMmlTS2NuZ29zYzU?oc=5"
+  "6c0c7646eb": {
+   "o": "Reuters",
+   "t": "이란의 유조선 공격 반경 확대 속 걸프 지역 원유 수출 차질",
+   "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSTMwMmgtM3Z6cmZaUlFQVWJ0UVNkT0NhVlE4VUlZUi1seWdNcTNLb0xlLThkaklPby1NZS0yMjhkQjluU0dQLTZXeTEtU1kwdU41dC12a0Z5STdHdVFJM0dURVotVmNMekozZXJDQjhwUWVZSklJMjQ4LUFSaGZfLVlIMnh3NnhlR1ZhdldvbDV6YTBfcjBQOVlvLXJwNlJONjJ2cEFSb1RxWm93RUhDUUpZS0lsMkY3dXZHU3pZOEhnZw?oc=5"
   },
-  "2adfc98527": {
-   "o": "Bloomberg",
-   "t": "글로벌 경제 진단: 연준, 2027년까지 추가 금리 인상 시사",
-   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbVdKTzNZME4wZWxGeVBKREh0WnJTN2R2bzdHajNVREZyUjJLb0ZOMVVWSG5WMG5fU3ZxUE5LSEhnV3Y4MTFJQlFIRUs4b2c5Q3E3TnRfS1pfdnBrOEtxcU5CRWJDcjZTSnh5R0lTS0xMVnYydEZTRWp6QWM1S1FvanZXdHpodXR1Mk8xMU5NWkl0aUNrLW5ES2FCa0tTU0lQXzdaWm5lT182dEstZHQwMWJEQ0oxZkJRenM3VElYNXRDREN3?oc=5"
+  "15d3dd0c47": {
+   "o": "CNBC",
+   "t": "미국 국채, 추가 금리 인상 우려 속 상승",
+   "u": "https://www.cnbc.com/2026/12/14/treasury-yields-bonds-fed.html"
   },
-  "99641ec17a": {
-   "o": "WSJ",
-   "t": "미국 경기 침체 리스크 고조 속 주목해야 할 시점",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaVlOaWpoZi1UT0RvNWZaWFAyaWhQNnJKTkZkcHRaRW5lb2VqcWQ4V2R4TExUMU5DOTNqWW9acU9hWFBib2xqb0Q2ZTNCMklDWk1hSi0wVlRJNG51czZwd2RVY3hsUzFXSFpFSzBzczRZQUFYd1ZOVmk3enJ4MExFbFNhUlR0a1dtVzNSNERSTXFYeFh6YjZwdlJxRGhSdw?oc=5"
+  "daf1dc36fd": {
+   "o": "한국경제",
+   "t": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
+   "u": "https://www.hankyung.com/article/202612147398i"
   },
-  "4282292469": {
-   "o": "연합뉴스",
-   "t": "LG디스플레이, CES서 세계 최초 휴머노이드 전용 '리얼 페이스 디스플레이' 공개",
-   "u": "https://www.yna.co.kr/view/AKR20261213011000003"
+  "9fffca285b": {
+   "o": "헤럴드경제",
+   "t": "충남도, 셀트리온 그룹 5000억원 투자 유치",
+   "u": "https://biz.heraldcorp.com/article/10968133"
   },
-  "a3842a6f42": {
+  "ab1a6b54d3": {
    "o": "파이낸셜뉴스",
-   "t": "하루 8000억 매수세 사라진다…SK하이닉스 자사주 매입 종료 초읽기",
-   "u": "https://www.fnnews.com/news/202612131332151799"
+   "t": "외국인 하루 만에 1.8조 팔았다…삼전닉스, 7개월 만에 무슨 일이",
+   "u": "https://www.fnnews.com/news/202612140628015682"
   },
-  "c8b6014c3b": {
-   "o": "연합뉴스",
-   "t": "현대건설, 불가리아 코즐로두이 신규원전 추가 설계계약",
-   "u": "https://www.yna.co.kr/view/AKR20261213014300003"
+  "928575c44f": {
+   "o": "한국경제",
+   "t": "[오늘의 증시]美 반도체주 반등에 코스피도 '숨통'…상승 출발 전망",
+   "u": "https://www.hankyung.com/article/202612147292i"
   },
-  "b2b3a2eeac": {
+  "4f696249ca": {
+   "o": "뉴시스",
+   "t": "AI칩까지 저당…300兆 반도체 담보 대출의 그림자",
+   "u": "https://www.newsis.com/view/NISX20261214_0003908112"
+  },
+  "c1f5c713a8": {
+   "o": "뉴시스",
+   "t": "산타 랠리를 기다리며…PPI, 오라클·마이크론 실적, 러트닉 청문회[이번주 美 증시는]",
+   "u": "https://www.newsis.com/view/NISX20261214_0003907198"
+  },
+  "634ad0fb22": {
    "o": "파이낸셜뉴스",
-   "t": "AI 우려에 5000선 위태로운 코스피…오라클·마이크론에 쏠린 눈",
-   "u": "https://www.fnnews.com/news/202612130949166417"
+   "t": "'삼성도 로봇', CES 앞두고 달리는 휴머노이드 ETF… 한 달 수익률 30%",
+   "u": "https://www.fnnews.com/news/202612141817567558"
+  },
+  "1a064cde84": {
+   "o": "머니투데이",
+   "t": "미국 물가·오라클 실적 앞두고 차별화 장세…\"반등탄력 제한\"",
+   "u": "https://www.mt.co.kr/stock/2026/12/14/2026121416385996221"
   }
  }
 }
