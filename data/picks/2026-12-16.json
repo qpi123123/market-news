@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"saved": "12-16 01:43",
+"saved": "12-16 07:55",
 "picks": [
 {
 "title": "현대바이오, 전립선암 신약 임상에 골전이 평가 추가…항암 효과 검증 확대",
@@ -15,14 +15,15 @@
 "first": "2026-12-15T09:43+09:00",
 "entry_day": "2026-12-15",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 6520.0
 },
 {
 "title": "리가켐바이오 파트너사 익수다, IKS03 임상 결과 발표 ... \"ORR 57%\"",
 "name": "리가켐바이오",
 "code": "141080",
 "market": "코스닥",
-"mom": 16.5,
+"mom": 17.0,
 "catalysts": [
 "임상"
 ],
@@ -32,11 +33,25 @@
 "priced": false
 },
 {
+"title": "셀트리온, 국제포럼서 '옴리클로' 임상 추가공개",
+"name": "셀트리온",
+"code": "068270",
+"market": "유가",
+"mom": 17.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-15T09:28+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": false
+},
+{
 "title": "아스트라제네카, 16조원에 美 비만약 개발사 리듬 인수 확정",
 "name": "아스트",
 "code": "067390",
 "market": "코스닥",
-"mom": 16.0,
+"mom": 16.5,
 "catalysts": [
 "M&A"
 ],
@@ -83,7 +98,8 @@
 "first": "2026-12-15T06:00+09:00",
 "entry_day": "2026-12-15",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 171700.0
 },
 {
 "title": "모두가 말릴 때 하이닉스 인수…최태원 \"회사 아닌 미래를 샀다\"",
@@ -111,7 +127,8 @@
 "first": "2026-12-15T08:48+09:00",
 "entry_day": "2026-12-15",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 51900.0
 },
 {
 "title": "현대차·GM, 신차 공동개발 접는다 … 80만대 양산 구상 흔들",
@@ -127,20 +144,6 @@
 "entry_day": "2026-12-16",
 "entry_type": "open",
 "priced": false
-},
-{
-"title": "[특징주] '모두의 AI' 출시 앞두고 AI株 강세…네오사피엔스 25%↑",
-"name": "네오사피엔스",
-"code": "0161M0",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"출시"
-],
-"first": "2026-12-15T09:40+09:00",
-"entry_day": "2026-12-15",
-"entry_type": "close",
-"priced": true
 }
 ],
 "control": [
