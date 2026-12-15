@@ -1,0 +1,238 @@
+{
+"date": "2026-12-16",
+"saved": "12-16 00:41",
+"picks": [
+{
+"title": "현대바이오, 전립선암 신약 임상에 골전이 평가 추가…항암 효과 검증 확대",
+"name": "현대바이오",
+"code": "048410",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-15T09:43+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "리가켐바이오 파트너사 익수다, IKS03 임상 결과 발표 ... \"ORR 57%\"",
+"name": "리가켐바이오",
+"code": "141080",
+"market": "코스닥",
+"mom": 16.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-15T08:11+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "아스트라제네카, 16조원에 美 비만약 개발사 리듬 인수 확정",
+"name": "아스트",
+"code": "067390",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-15T17:03+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open",
+"priced": true
+},
+{
+"title": "지란지교시큐리티, 자사주 20억원 소각…영업익 20% 배당 추진",
+"name": "지란지교시큐리티",
+"code": "208350",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [
+"자사주 소각"
+],
+"first": "2026-12-15T15:41+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "LG이노텍, AI 반도체 기판에 3조원 투자…국내·베트남에 생산 거점 구축",
+"name": "LG이노텍",
+"code": "011070",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-15T17:02+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "HBM4E 양산 3개월 앞당기고 캐파는 1.5배…삼성전자, AI 메모리 날개 달았다 [biz-플러스]",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-15T06:00+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "모두가 말릴 때 하이닉스 인수…최태원 \"회사 아닌 미래를 샀다\"",
+"name": "SK하이닉스",
+"code": "000660",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-15T17:45+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "에이비엘바이오, 유방암 병용요법 초기 임상 결과 발표",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-15T08:48+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "현대차·GM, 신차 공동개발 접는다 … 80만대 양산 구상 흔들",
+"name": "현대차",
+"code": "005380",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"양산",
+"공동개발"
+],
+"first": "2026-12-15T16:00+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "[특징주] '모두의 AI' 출시 앞두고 AI株 강세…네오사피엔스 25%↑",
+"name": "네오사피엔스",
+"code": "0161M0",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-15T09:40+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close",
+"priced": true
+}
+],
+"control": [
+{
+"title": "동국제강, 순직 소방관 가족 후원 협약",
+"name": "동국제강",
+"code": "460860",
+"market": "유가",
+"first": "2026-12-15T18:19+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open"
+},
+{
+"title": "공정위, 고려아연 현장조사…영풍 '황산 대행 계약' 갱신 거절 의혹",
+"name": "고려아연",
+"code": "010130",
+"market": "유가",
+"first": "2026-12-15T14:12+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "프로티나, ‘AET 2026’서 AI 바이오파운드리 북미 공략…트위스트와 PoC 첫 공개",
+"name": "프로티나",
+"code": "468530",
+"market": "코스닥",
+"first": "2026-12-15T09:27+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "젠큐릭스, 자궁내막암 POLE 유전자 검사 신의료기술평가 통과",
+"name": "젠큐릭스",
+"code": "229000",
+"market": "코스닥",
+"first": "2026-12-15T09:30+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "파미셀, 주당 120원 이상 결산배당 추진…전년 대비 140% 확대",
+"name": "파미셀",
+"code": "005690",
+"market": "유가",
+"first": "2026-12-15T14:04+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "HK이노엔, '케이캡' 일본에 기술수출…후지파마와 계약",
+"name": "HK이노엔",
+"code": "195940",
+"market": "코스닥",
+"first": "2026-12-15T09:58+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "KT&G 노리던 칼 아이컨의 몰락",
+"name": "KT&G",
+"code": "033780",
+"market": "유가",
+"first": "2026-12-15T18:03+09:00",
+"entry_day": "2026-12-16",
+"entry_type": "open"
+},
+{
+"title": "황성엽 금융투자협회장, '사람 살리는 금융 캠페인' 동참",
+"name": "머니무브",
+"code": "179720",
+"market": "코넥스",
+"first": "2026-12-15T10:27+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "한국앤컴퍼니, 미국 슬레이트오토 전기트럭에 첫 12V배터리 공급",
+"name": "한국앤컴퍼니",
+"code": "000240",
+"market": "유가",
+"first": "2026-12-15T14:41+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+},
+{
+"title": "모트렉스, 닷과 업무협약…로보택시 솔루션 'GAM' 사업화",
+"name": "모트렉스",
+"code": "118990",
+"market": "코스닥",
+"first": "2026-12-15T08:19+09:00",
+"entry_day": "2026-12-15",
+"entry_type": "close"
+}
+]
+}
