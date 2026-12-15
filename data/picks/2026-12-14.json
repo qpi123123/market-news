@@ -15,7 +15,10 @@
 "first": "2026-12-14T15:33+09:00",
 "entry_day": "2026-12-15",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 110000.0,
+"ret1": 0.09,
+"ret1_bench": -1.32
 },
 {
 "title": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
@@ -29,7 +32,10 @@
 "first": "2026-12-14T07:55+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 52500.0,
+"ret1": -2.86,
+"ret1_bench": -1.16
 },
 {
 "title": "삼천당제약, '먹는 인슐린·비만약' 기술…글로벌 특허 확보 속도",
@@ -43,7 +49,10 @@
 "first": "2026-12-14T13:16+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 190400.0,
+"ret1": 1.94,
+"ret1_bench": -1.16
 },
 {
 "title": "엘앤씨바이오, KOREADERMA서 인체조직 ECM 임상 연구 공개",
@@ -57,7 +66,10 @@
 "first": "2026-12-14T14:23+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 21300.0,
+"ret1": -4.69,
+"ret1_bench": -1.16
 },
 {
 "title": "충남도, 셀트리온 그룹 5000억원 투자 유치",
@@ -71,7 +83,10 @@
 "first": "2026-12-14T13:50+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 226500.0,
+"ret1": -4.64,
+"ret1_bench": -1.16
 },
 {
 "title": "리가켐바이오, 약물 1개 결합한 차세대 ADC 비임상 성과 공개",
@@ -83,7 +98,10 @@
 "first": "2026-12-14T08:25+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 69200.0,
+"ret1": -1.45,
+"ret1_bench": -1.16
 },
 {
 "title": "\"비임상시험·분석 강화\" 디티앤씨알오, 오리엔트제니아와 '맞손'",
@@ -97,7 +115,10 @@
 "first": "2026-12-14T07:56+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1919.0,
+"ret1": -3.75,
+"ret1_bench": -1.16
 },
 {
 "title": "넥스아이 \"JP모건헬스케어 참가…글로벌 제약사와 기술이전 논의\"",
@@ -111,7 +132,10 @@
 "first": "2026-12-14T08:45+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4565.0,
+"ret1": -2.52,
+"ret1_bench": -1.16
 },
 {
 "title": "압타바이오, 급성신손상·당뇨병성 신증 치료제 패키지 기술이전 검토",
@@ -125,7 +149,10 @@
 "first": "2026-12-14T11:14+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4280.0,
+"ret1": -1.87,
+"ret1_bench": -1.16
 },
 {
 "title": "메디포스트, 골관절염 줄기세포 치료제 국내 임상 2b상 신청",
@@ -139,7 +166,10 @@
 "first": "2026-12-14T08:36+09:00",
 "entry_day": "2026-12-14",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 10760.0,
+"ret1": -3.9,
+"ret1_bench": -1.16
 }
 ],
 "control": [
@@ -225,7 +255,9 @@
 "entry_type": "close",
 "entry": 282000.0,
 "ret1": 2.66,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": 1.24,
+"ret3_bench": -1.1
 },
 {
 "title": "에이치피오 자회사 비오팜, '100만불 수출의 탑' 수상",

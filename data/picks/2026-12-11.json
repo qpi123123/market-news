@@ -35,7 +35,9 @@
 "priced": false,
 "entry": 186900.0,
 "ret1": -5.89,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -7.76,
+"ret3_bench": -1.1
 },
 {
 "title": "리가켐바이오, 유방암 신약 임상서 환자 47% 종양 감소…뇌전이 환자서도 반응",
@@ -52,7 +54,9 @@
 "priced": false,
 "entry": 64400.0,
 "ret1": -5.9,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": 5.9,
+"ret3_bench": -1.1
 },
 {
 "title": "[특징주] 자이언트스텝, 삼성전자 AI 안경 출시 효과에 28%대 급등",
@@ -69,7 +73,9 @@
 "priced": true,
 "entry": 1994.0,
 "ret1": 12.09,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -7.17,
+"ret3_bench": -1.1
 },
 {
 "title": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약",
@@ -86,7 +92,9 @@
 "priced": false,
 "entry": 17000.0,
 "ret1": -6.47,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -5.82,
+"ret3_bench": -1.1
 },
 {
 "title": "[더벨]티로보틱스, 미국서 잇단 대규모 수주",
@@ -103,7 +111,9 @@
 "priced": false,
 "entry": 15450.0,
 "ret1": 0.71,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -1.88,
+"ret3_bench": -1.1
 },
 {
 "title": "iM증권, 레인보우로보틱스 목표가↑…\"삼성전자와 협력 공고\"",
@@ -120,7 +130,9 @@
 "priced": false,
 "entry": 550000.0,
 "ret1": 0.18,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": 6.73,
+"ret3_bench": -1.1
 },
 {
 "title": "온코크로스 \"에이프릴·오믹스AI와 ADC 공동개발\"",
@@ -154,7 +166,9 @@
 "priced": false,
 "entry": 52600.0,
 "ret1": -4.18,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -4.75,
+"ret3_bench": -1.1
 },
 {
 "title": "포스코홀딩스, 호주 리튬광산 투자 완료…정광 30% 구매권 확보",
@@ -185,7 +199,9 @@
 "entry_type": "close",
 "entry": 109200.0,
 "ret1": 0.0,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": 5.95,
+"ret3_bench": -1.1
 },
 {
 "title": "효성중 사무직노조, 13일부터 전면파업…사측 \"장기 파업 우려\"(종합)",
@@ -197,7 +213,9 @@
 "entry_type": "open",
 "entry": 152900.0,
 "ret1": -6.02,
-"ret1_bench": -0.19
+"ret1_bench": -0.19,
+"ret3": -6.87,
+"ret3_bench": 2.32
 },
 {
 "title": "\"영업익 꺾인 아기상어…더핑크퐁컴퍼니, 관건은 해외콘텐츠\" [클릭 e종목]",
@@ -209,7 +227,9 @@
 "entry_type": "close",
 "entry": 13050.0,
 "ret1": 0.92,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": 4.67,
+"ret3_bench": -1.1
 },
 {
 "title": "[단독] 현대차그룹, 1차 협력사 부품 관세 보전키로",
@@ -221,7 +241,9 @@
 "entry_type": "close",
 "entry": 278000.0,
 "ret1": -2.34,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -3.51,
+"ret3_bench": -1.1
 },
 {
 "title": "[장중수급포착] 엑시콘, 외국인/기관 동시 순매수… 주가 +2.10%",
@@ -233,7 +255,9 @@
 "entry_type": "close",
 "entry": 57900.0,
 "ret1": -7.94,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -8.12,
+"ret3_bench": -1.1
 },
 {
 "title": "“1억이든 3억이든 수수료 없어요”…카뱅, 주담대 중도상환 면제 연장",
@@ -245,7 +269,9 @@
 "entry_type": "close",
 "entry": 22500.0,
 "ret1": -2.44,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -6.0,
+"ret3_bench": -1.1
 },
 {
 "title": "양시장 장 초반 상승세…반도체주 강세",
@@ -257,7 +283,9 @@
 "entry_type": "close",
 "entry": 332500.0,
 "ret1": -4.66,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -6.77,
+"ret3_bench": -1.1
 },
 {
 "title": "지니언스, AI 해킹 위협 속 공공 EDR 조달 시장 7년 연속 1위 수성",
@@ -269,7 +297,9 @@
 "entry_type": "close",
 "entry": 72100.0,
 "ret1": -5.55,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -2.77,
+"ret3_bench": -1.1
 },
 {
 "title": "우진플라임, 토지 자산재평가로 423억 평가차익…재무구조 개선 기대",
@@ -281,7 +311,9 @@
 "entry_type": "close",
 "entry": 1861.0,
 "ret1": -3.49,
-"ret1_bench": -3.53
+"ret1_bench": -3.53,
+"ret3": -4.46,
+"ret3_bench": -1.1
 },
 {
 "title": "조원태, 호반과 한진칼 지분 경쟁에 \"실적 보면 누가 준비됐는지 알 것\"",
