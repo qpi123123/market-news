@@ -1,25 +1,27 @@
 {
- "date": "2026-12-16",
- "at": "07:55",
+ "date": "2026-12-17",
+ "at": "02:33",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 5,010.04(-2.36%)로 하락했고 코스닥은 740.52(+0.86%)로 상승함.",
+     "text": "코스피는 전일 대비 0.59% 상승했으며 반도체·2차전지·전기차 업종이 강세를 보임",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "외국인의 3조원 넘는 매도 공세와 미국 반도체주 약세가 국내 대형주 하락을 이끎",
+     "text": "반도체 업종 상승은 미국 반도체 지수(SOX) +3.82%와 MSCI 한국(EWY) +1.18% 상승이 긍정적 신호로 작용했음",
      "refs": [
-      "005529dd44"
+      "a8b1b48423",
+      "@시세"
      ]
     },
     {
-     "text": "다음 거래일에는 MSCI 한국 ETF 하락(-14.45%)에 따른 국내 증시 전반 부담 여부를 관찰할 필요가 있음.",
+     "text": "다음 거래일에는 미국 금리 인상 전망과 원/달러 2.53% 상승이 원화 약세를 지속시킬 가능성을 주시할 필요가 있음",
      "refs": [
+      "5f1a31dfac",
       "@시세"
      ]
     }
@@ -29,57 +31,18 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "코스피가 2% 넘게 급락한 이유가 무엇인가요?",
-     "refs": []
-    },
-    {
-     "text": "엔비디아 악재가 많은데 주가는 계속 밀릴까요?",
+     "text": "왜 반도체 업종이 상승했나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "코스피가 2% 넘게 급락한 이유가 무엇인가요?",
+     "q": "왜 반도체 업종이 상승했나요?",
      "a": [
       {
-       "text": "외국인의 대규모 매도 공세와 미국 기술주 하락이 하락 원인입니다.",
+       "text": "미국 반도체 지수가 크게 상승했기 때문입니다.",
        "refs": [
-        "4c32be15f6"
-       ]
-      },
-      {
-       "text": "인공지능 기업의 자금 조달 및 투자 부담 우려가 국내 대형주 전반을 압박했습니다.",
-       "refs": [
-        "4c32be15f6"
-       ]
-      },
-      {
-       "text": "SK하이닉스의 자사주 매입 종료로 인한 수급 공백 우려도 함께 작용했습니다.",
-       "refs": [
-        "005529dd44"
-       ]
-      }
-     ]
-    },
-    {
-     "q": "엔비디아 악재가 많은데 주가는 계속 밀릴까요?",
-     "a": [
-      {
-       "text": "단기적으로는 중국 수출 중단 규제와 고금리 우려가 부담이고 인내심을 요구하는 구간입니다.",
-       "refs": [
-        "30ba2ba863"
-       ]
-      },
-      {
-       "text": "엔비디아 주가는 50거래일도 안 돼 50% 급락하며 시가총액 3조 달러를 밑돌았습니다.",
-       "refs": [
-        "d224f811be"
-       ]
-      },
-      {
-       "text": "시장 일각에서는 100달러까지 하락할 수 있다는 전망도 제기됩니다.",
-       "refs": [
-        "de38d7f854"
+        "a8b1b48423"
        ]
       }
      ]
@@ -90,32 +53,26 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우(-1.62%), S&P500(-1.30%), 나스닥(-0.87%) 등 미국 3대 지수가 인공지능 투자 수익성 및 고금리 우려로 일제히 하락함",
-     "refs": [
-      "9f36a4bed2"
-     ]
-    },
-    {
-     "text": "미국 반도체 지수(SOX)는 8,840.19(-0.52%)로 하락했으며 국내 반도체 업종에 부담으로 작용할 가능성이 있음.",
-     "refs": [
-      "8bc564b3c3",
-      "@시세"
-     ]
-    },
-    {
-     "text": "엔비디아의 대중국 AI 칩 출고 중단 소식은 국내 반도체 투자심리에 부정적 요인임.",
-     "refs": [
-      "30ba2ba863"
-     ]
-    },
-    {
-     "text": "미국 방산 ETF(ITA)가 -2.12% 하락해 국내 방산 업종에 부담을 줄 가능성이 있음.",
+     "text": "다우와 S&P500이 각각 +0.29%·+0.62% 상승했으며, 이는 미국 증시 전반의 위험 회피 심리를 완화시켰습니다.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "원/달러 1.26% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "나스닥도 +0.62% 상승했으며, 기술주 전반에 대한 투자 심리가 회복된 것으로 보입니다.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 VIX가 -4.06% 하락했음은 변동성 감소를 의미하며, 이는 국내 기술·반도체 업종에 긍정적 영향을 줄 수 있습니다.",
+     "refs": [
+      "a8b1b48423",
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 2.53% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
      "refs": [
       "@시세"
      ]
@@ -126,33 +83,21 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "엔비디아 황 회장의 주가 회복 계획 보도에 따른 국내 반도체 투자심리 반응 여부.",
+     "text": "반도체 업종: 미국 반도체 지수 상승과 삼성전자의 텍사스 파운드리 투자 확대 소식(뉴스 2·3)으로 지속적인 관심이 필요합니다.",
      "refs": [
-      "19ff8f8a15"
+      "7037329fb2"
      ]
     },
     {
-     "text": "연준 윌리엄스 총재의 2027년 추가 정책 긴축 시사 발언이 성장주에 미치는 영향.",
-     "refs": [
-      "ad14d43c4f"
-     ]
-    },
-    {
-     "text": "LG이노텍의 반도체 기판 사업 3조원 투자 발표에 따른 AI 가속기 및 기판 관련 반응.",
-     "refs": [
-      "8bc564b3c3"
-     ]
-    },
-    {
-     "text": "구리 가격 상승(+1.48%)에 따른 전선·비철금속 업종의 우호적 흐름 지속 여부.",
+     "text": "바이오 업종: 국내 바이오가 -2.86% 하락했으며, 미국 바이오 ETF(XBI) +0.41% 상승이 제한적 지원으로 작용할 가능성이 있습니다.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "한화오션의 대규모 LNG 운반선 수주 소식이 조선주 실적 우려 완화로 이어질지 관찰.",
+     "text": "방산 업종: 미국 방산 ETF(ITA) -1.87% 하락이 국내 방산 -1.01% 하락에 영향을 미칠 가능성이 있습니다.",
      "refs": [
-      "284d2f03f5"
+      "@시세"
      ]
     }
    ]
@@ -161,15 +106,9 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국 뉴욕증시에서 부각된 AI 투자 수익성 우려와 고금리 지속에 따른 증시 하방 압력.",
+     "text": "연준이 인플레이션을 면밀히 관찰하며 추가 금리 인상을 시사하고 있어(뉴스 4·5), 성장주와 바이오에 부담이 지속될 수 있습니다.",
      "refs": [
-      "9f36a4bed2"
-     ]
-    },
-    {
-     "text": "원/달러 환율 1,340.02(+1.26%)로 나타난 원화 약세와 MSCI 한국 ETF(-14.45%) 급락에 따른 국내 증시 전반 부담.",
-     "refs": [
-      "@시세"
+      "5f1a31dfac"
      ]
     }
    ]
@@ -177,86 +116,55 @@
  ],
  "v": 14,
  "off": false,
- "next": "2026-12-16",
+ "next": "2026-12-17",
  "dropped": {
-  "출처가 다른 얘기": 2,
-  "근거 없음": 1
+  "근거 없음": 1,
+  "환율 영향": 1,
+  "답변 말투": 1
  },
- "pre": false,
+ "pre": true,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "입력에 없는 숫자",
-  "환율 영향"
+  "입력에 없는 숫자"
  ],
  "bad": [
   {
-   "t": "다음 거래일에는 금리 변동과 미국 GDP 발표가 변동성 확대 요인으로 작용할 가능성이 있음.",
-   "why": "출처가 다른 얘기"
-  },
-  {
-   "t": "금리 인상 지속과 미국 고금리 우려가 성장주·바이오에 부담을 가중시킬 가능성.",
-   "why": "출처가 다른 얘기"
-  },
-  {
-   "t": ".",
-   "why": "출처가 다른 얘기"
-  },
-  {
-   "t": ".",
+   "t": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있음",
    "why": "근거 없음"
+  },
+  {
+   "t": "원/달러가 2.53% 상승해 원화 약세가 진행 중이며, 수출주(자동차·조선) -0.66% 하락에 부정적 영향을 줄 가능성이 있음",
+   "why": "환율 영향"
+  },
+  {
+   "t": "미국 반도체 지수가 큰 폭으로 상승했기 때문임",
+   "why": "답변 말투"
+  },
+  {
+   "t": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "원/달러가 2.53% 상승해 원화 약세가 진행 중이며, 이는 수출주(자동차·조선) 하락에 부정적 영향을 줄 가능성이 있습니다.",
+   "why": "환율 영향"
   }
  ],
  "src": {
-  "30ba2ba863": {
+  "7037329fb2": {
    "o": "CNBC",
-   "t": "엔비디아, 미국 수출 규정에 따라 중국에 AI 칩 출고 중단",
-   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOFNHdi16WDl1Z3Nna1V5dkZ1Nm03RnpoNzJHUTNNbHlBclFaY3NmWDA4MENtQjhyYzhYLUYxY0xIb0hOSFZLaUg4dWhEY2tLejBCY25NVlJKU3doc2pqREVCd1d1X1VXaWRfMzk0WnBkeWx3WGdYVHFLb0tfMXFkMksxaTBGNkRXZE5tQnFNQmtfZU1WQVdkVEdEVEFHa2ZRMWM3TmIzeU5lRTBUQm1PMFBZRVVrVWZZVlZXQmF0b9IBxAFBVV95cUxQUklSd1V0bW9iRWxtTFRWeTdQTW0zNkhCREVZUHJwSkVwWTJBNmQ0bWFCdE9SdW52b3BiMEpPYjUzeGJteURlWF9kRGNuUDdUVmFoZUU5Nk9HVDk5Sml1dkJYRW5qZ1VKUEo0TTNwRWNoRU0yLXpGdGRfU1UtRHk0Q1hKbXlvejlUVl8zODNjLVVPVmd0TkpoT1VJcndieWh4SGtoMjV5RVFKR05hM1RRakhFbHdmbVNIcU1XZXVGNkJIazlr?oc=5"
+   "t": "삼성전자, 텍사스 투자 1,330억 달러로 확대 및 파운드리 공장 3곳 추가 건설",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13ZVhFM1E3SlVobWJ4eDdMXy1yWjljdG1TemgwY3g4aEZjMnB6TmVXajZmTzRoTVJ3WmpJX0pZU1VGbmJpaDRqcVlTZHJSeld4UFRIZF8xb295QUZZczZheld5VHFRV0tuLWlNcGQyNWVOLXJSdVNrQtIBfkFVX3lxTE11cURvdFhYX0lCampUNnd0RG9Fa3BRS0E3MG5JdTZLX2JTRUtTN044MnJLOWUtLVg5aEhSbkJHcGMxUDI3RjVVUXpiY3VTSHh6RVhkaFQzNlIzSEdWSXZucHB0MmZQbXBBdl9sMnp4UEJEQVh0RGRHRmRua21FZw?oc=5"
   },
-  "d224f811be": {
-   "o": "MarketWatch",
-   "t": "엔비디아 주가, 50거래일도 안 돼 공식적으로 50% 급락… \"당분간 어려울 것\"",
-   "u": "https://www.marketwatch.com/story/nvidias-stock-has-officially-shed-50-in-less-than-50-trading-days-we-think-it-will-be-hard-for-a-while-781ee437?mod=mw_rss_topstories"
+  "a8b1b48423": {
+   "o": "Bloomberg",
+   "t": "삼성, 미국 반도체 공장 확대 위해 최대 1330억 달러 투자",
+   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMVFkUEE5Sm9BZHpOaVYzWGtJaWs0blFXOU9oLUZKUWxtQUVEcVVCWUlOYmZmREV0NzdTNmVFblpBZmhIMmcyZ2kydHFDbG9vV0ZlWVVfT1dSV0RqSnhPcS04R0N3QjhhamEtLVZXamxWQTJOLWFMQzBSeU5fZmVIOEd6MHZXZzlSSU10UkllcjRBRkVoV05vRkpiYmpjdkxXODhqLVp1anRqT3F0VFVlRmk0MGp1bWwyX0ltVA?oc=5"
   },
-  "de38d7f854": {
-   "o": "Barron's",
-   "t": "엔비디아 주가, 100달러까지 하락 가능성",
-   "u": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1oaUFfZUxRYVN5VWxSNWtwY3l4bnltc2RsRWY4MWRZV1NRX016eEZ5V0NCWFVpdlAwVkpMcm54S21zbHM0YUdkUHJEdzVlaVBCdDYybDNrSklBc3pmMU4tb29IU2xqWUt3T2ZsRC1Fb1JRYTZIZzNmZDhHc2o1am00eHBEYVJtc3ZYSg?oc=5"
-  },
-  "19ff8f8a15": {
-   "o": "Barron's",
-   "t": "엔비디아 주가, 황 회장 랠리 삭제·복구 계획",
-   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9pY3NiZFNBSTJ4X1FaRmNIX0RWakxwck1vdER5akZOMnJaVGdwNTlOQVFfVnJVM0V4QjFwUVU0ZnZsUmtUMm1NY1l3TFRpM3hzWHdqTmhVT0VnYjVBR0ZVOVRhejJsNENNeGlPeURPVDBtbHlzV1dJOXNpak8?oc=5"
-  },
-  "ad14d43c4f": {
+  "5f1a31dfac": {
    "o": "Reuters",
-   "t": "연준 윌리엄스, 2027년 '추가적인' 정책 긴축 가능성 시사",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORlA4MENFb1liVlhCNmgtLXZ3VUxBNDhoVG9tWHl2MnFFQ1JlQ3lfeUlxMjVNTjE1UGRock9Wd1J0ZF9HZEJoQW5RWm80eUZVa3h4amhNX1d3RlhUU0ZCMFlfM181XzFqZjRWRmZZdVBZVWxUbWtjeFlucjJTN3ltdXVkbmlKREpmS2I1dEFuc19yd2FEQThHbXFHdFBiMERyOVE3RXNMcUtva0Z2T2xVcER0UQ?oc=5"
-  },
-  "8bc564b3c3": {
-   "o": "연합뉴스",
-   "t": "LG이노텍, AI 반도체 기판에 3조원 투자…국내·베트남에 생산 거점 구축",
-   "u": "https://www.yna.co.kr/view/AKR20261215164100003"
-  },
-  "284d2f03f5": {
-   "o": "매일경제",
-   "t": "“한화오션, LNG선 수주 잭팟…실적 개선·가격 협상력 ‘두 토끼’”",
-   "u": "https://www.mk.co.kr/news/stock/12235244"
-  },
-  "005529dd44": {
-   "o": "파이낸셜뉴스",
-   "t": "[속보]코스피, 美 반도체 한파에 1%대 하락…SK하닉 수급 공백까지",
-   "u": "https://www.fnnews.com/news/202612151009247291"
-  },
-  "4c32be15f6": {
-   "o": "아시아경제",
-   "t": "[AI MY 증시전망] 美 기술주 약세에 코스피 하락 출발 전망",
-   "u": "https://view.asiae.co.kr/article/2026121509435191113"
-  },
-  "9f36a4bed2": {
-   "o": "뉴시스",
-   "t": "뉴욕증시, AI 투자·고금리 우려 지속‥3대지수 1%대 하락",
-   "u": "https://www.newsis.com/view/NISX20261216_0003910526"
+   "t": "연준 보먼, 다음 금리 인상 신호를 위해 인플레이션 면밀히 관찰",
+   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
   }
  }
 }
