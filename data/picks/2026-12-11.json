@@ -17,7 +17,8 @@
 "priced": false,
 "entry": 17110.0,
 "ret1": 4.38,
-"ret1_bench": 1.64
+"ret1_bench": 1.64,
+"ret3": 1.99
 },
 {
 "title": "브로드컴 AI 매출 245%↑…웨이퍼·메모리 선급금 지급",
@@ -149,7 +150,8 @@
 "priced": false,
 "entry": 3185.0,
 "ret1": 3.14,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": 1.1
 },
 {
 "title": "한화오션, 이번엔 4천700억 LNG-FSRU 수주…이틀새 3.7조 잭팟",
@@ -185,7 +187,8 @@
 "priced": false,
 "entry": 277000.0,
 "ret1": 0.18,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": -1.26
 }
 ],
 "control": [
@@ -325,7 +328,8 @@
 "entry_type": "close",
 "entry": 182800.0,
 "ret1": -2.41,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": -1.64
 }
 ]
 }

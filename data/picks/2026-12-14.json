@@ -133,7 +133,7 @@
 "entry_day": "2026-12-14",
 "entry_type": "close",
 "priced": false,
-"entry": 4565.0,
+"entry": 4695.0,
 "ret1": -2.52,
 "ret1_bench": -1.16
 },
@@ -183,7 +183,8 @@
 "entry_type": "close",
 "entry": 50400.0,
 "ret1": 2.18,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": 1.79
 },
 {
 "title": "[여의도 투자본부 1부] '리브스메드, 대주전자재료' 명예의 전당 갈 종목은?",
@@ -195,7 +196,8 @@
 "entry_type": "open",
 "entry": 42750.0,
 "ret1": 2.92,
-"ret1_bench": 1.64
+"ret1_bench": 1.64,
+"ret3": 5.03
 },
 {
 "title": "금호타이어 곡성곡장, 美전문기업 폐기물 관리 검증",
@@ -207,7 +209,8 @@
 "entry_type": "close",
 "entry": 5060.0,
 "ret1": 3.16,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": 0.59
 },
 {
 "title": "GS샵, 소비자중심경영 8번째 인증 획득",
@@ -219,7 +222,8 @@
 "entry_type": "close",
 "entry": 84500.0,
 "ret1": -2.13,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": -13.37
 },
 {
 "title": "한진칼, 최대주주 또 변경…호반건설→조원태 재탈환",
@@ -231,7 +235,8 @@
 "entry_type": "open",
 "entry": 180900.0,
 "ret1": -1.38,
-"ret1_bench": 1.64
+"ret1_bench": 1.64,
+"ret3": -0.61
 },
 {
 "title": "한화에어로, 노르웨이에 K9 포탑 시뮬레이터 수출",
@@ -243,7 +248,8 @@
 "entry_type": "close",
 "entry": 700000.0,
 "ret1": -0.29,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": -6.14
 },
 {
 "title": "[장중수급포착] 로보티즈, 외국인/기관 동시 순매수… 주가 +4.26%",
@@ -269,7 +275,8 @@
 "entry_type": "close",
 "entry": 1837.0,
 "ret1": 0.27,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": 0.33
 },
 {
 "title": "[고래사냥] '제이앤티씨·케이엔알시스템·GS건설'! 내일장 고래 종목은?!",
@@ -281,7 +288,8 @@
 "entry_type": "open",
 "entry": 18640.0,
 "ret1": 6.65,
-"ret1_bench": 1.64
+"ret1_bench": 1.64,
+"ret3": 8.64
 },
 {
 "title": "대신증권 \"대웅제약 2027년 실적 정상화 전망, 위식도역류 약과 보툴리눔톡신 실적 회복\"",
@@ -293,7 +301,8 @@
 "entry_type": "close",
 "entry": 23050.0,
 "ret1": -3.47,
-"ret1_bench": 3.71
+"ret1_bench": 3.71,
+"ret3": -6.72
 }
 ]
 }
