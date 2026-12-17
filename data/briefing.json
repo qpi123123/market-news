@@ -1,28 +1,26 @@
 {
  "date": "2026-12-17",
- "at": "02:33",
+ "at": "10:54",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 0.59% 상승했으며 반도체·2차전지·전기차 업종이 강세를 보임",
+     "text": "코스피가 2.52% 상승해 5,136.43포인트에 마감, 반도체 ETF가 +3.20% 상승함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "반도체 업종 상승은 미국 반도체 지수(SOX) +3.82%와 MSCI 한국(EWY) +1.18% 상승이 긍정적 신호로 작용했음",
+     "text": "삼성전자의 텍사스 파운드리 투자 확대 소식이 반도체 섹터 매수 심리를 자극함",
      "refs": [
-      "a8b1b48423",
-      "@시세"
+      "c31866c16f"
      ]
     },
     {
-     "text": "다음 거래일에는 미국 금리 인상 전망과 원/달러 2.53% 상승이 원화 약세를 지속시킬 가능성을 주시할 필요가 있음",
+     "text": "다음 거래일에 반도체·AI 관련 해외 정책·수주 소식과 원/달러 환율 변동을 주시할 필요가 있음",
      "refs": [
-      "5f1a31dfac",
-      "@시세"
+      "a8b1b48423"
      ]
     }
    ]
@@ -31,18 +29,40 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "왜 반도체 업종이 상승했나요?",
+     "text": "삼성전자가 텍사스에 투자 확대한 이유가 뭐에요?",
+     "refs": []
+    },
+    {
+     "text": "오늘 코스피 상승에 기여한 주요 요인은?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "왜 반도체 업종이 상승했나요?",
+     "q": "삼성전자가 텍사스에 투자 확대한 이유가 뭐에요?",
      "a": [
       {
-       "text": "미국 반도체 지수가 크게 상승했기 때문입니다.",
+       "text": "삼성전자는 미국 텍사스에 파운드리 공장 3곳을 추가 건설하기 위해 투자액을 1,330억 달러로 늘렸습니다.",
+       "refs": [
+        "c31866c16f"
+       ]
+      },
+      {
+       "text": "이는 미국 내 반도체 생산 기반을 강화하려는 전략적 움직임으로 풀이됩니다.",
        "refs": [
         "a8b1b48423"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "오늘 코스피 상승에 기여한 주요 요인은?",
+     "a": [
+      {
+       "text": "코스피 상승은 반도체 섹터의 강세와 삼성전자의 투자 확대 소식이 투자심리를 견인했기 때문입니다.",
+       "refs": [
+        "c31866c16f",
+        "@시세"
        ]
       }
      ]
@@ -53,26 +73,27 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우와 S&P500이 각각 +0.29%·+0.62% 상승했으며, 이는 미국 증시 전반의 위험 회피 심리를 완화시켰습니다.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "나스닥도 +0.62% 상승했으며, 기술주 전반에 대한 투자 심리가 회복된 것으로 보입니다.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "미국 VIX가 -4.06% 하락했음은 변동성 감소를 의미하며, 이는 국내 기술·반도체 업종에 긍정적 영향을 줄 수 있습니다.",
+     "text": "미국 다우가 +0.43%, S&P500이 +1.17% 상승했으며, 반도체 지수(SOX)가 +5.99% 급등함.",
      "refs": [
       "a8b1b48423",
       "@시세"
      ]
     },
     {
-     "text": "원/달러 2.53% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "반도체 지수 급등은 미국 내 반도체 수요 기대와 삼성·애플·마이크론 관련 뉴스가 긍정적으로 작용했음.",
+     "refs": [
+      "a8b1b48423",
+      "358950e8f4"
+     ]
+    },
+    {
+     "text": "국내 반도체 ETF가 +3.20% 상승하면서 코스피 상승에 직접적인 기여를 했음.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 0.77% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
      "refs": [
       "@시세"
      ]
@@ -83,32 +104,15 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체 업종: 미국 반도체 지수 상승과 삼성전자의 텍사스 파운드리 투자 확대 소식(뉴스 2·3)으로 지속적인 관심이 필요합니다.",
-     "refs": [
-      "7037329fb2"
-     ]
-    },
-    {
-     "text": "바이오 업종: 국내 바이오가 -2.86% 하락했으며, 미국 바이오 ETF(XBI) +0.41% 상승이 제한적 지원으로 작용할 가능성이 있습니다.",
+     "text": "원/달러 환율이 0.77% 상승해 원화 약세가 지속될 가능성 점검",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "방산 업종: 미국 방산 ETF(ITA) -1.87% 하락이 국내 방산 -1.01% 하락에 영향을 미칠 가능성이 있습니다.",
+     "text": "수출주(자동차·조선)와 항공·운송이 -0.66%, -0.15%로 약세이므로 관련 기업 주가 변동성 관찰 필요",
      "refs": [
       "@시세"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "리스크",
-   "lines": [
-    {
-     "text": "연준이 인플레이션을 면밀히 관찰하며 추가 금리 인상을 시사하고 있어(뉴스 4·5), 성장주와 바이오에 부담이 지속될 수 있습니다.",
-     "refs": [
-      "5f1a31dfac"
      ]
     }
    ]
@@ -118,53 +122,86 @@
  "off": false,
  "next": "2026-12-17",
  "dropped": {
-  "근거 없음": 1,
-  "환율 영향": 1,
-  "답변 말투": 1
+  "근거 없음": 5,
+  "권유 표현": 1,
+  "환율 영향": 1
  },
- "pre": true,
+ "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "입력에 없는 숫자"
+  "입력에 없는 숫자",
+  "환율 영향"
  ],
  "bad": [
   {
-   "t": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있음",
+   "t": "금리 상승은 성장주, 특히 바이오와 같은 고성장 섹터에 자금 비용 증가로 부담이 될 가능성이 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "원/달러가 2.53% 상승해 원화 약세가 진행 중이며, 수출주(자동차·조선) -0.66% 하락에 부정적 영향을 줄 가능성이 있음",
+   "t": "다만 현재 금리 변동폭이 미미해 단기적 압력은 제한적일 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "반도체·AI 관련 ETF(예: MSCI 한국, 기술) 흐름 지속 여부 확인",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 변동폭이 미미하므로 금리 민감 섹터(바이오·성장주) 변동성 주시",
+   "why": "근거 없음"
+  },
+  {
+   "t": "수출주(자동차·조선)와 항공·운송이 -0.66%, -0.15%로 약세이므로 관련 기업 매수 타이밍 재검토 필요",
+   "why": "권유 표현"
+  },
+  {
+   "t": "금리 상승 지속 시 성장주·바이오 섹터에 자금 흐름이 위축될 가능성",
+   "why": "근거 없음"
+  },
+  {
+   "t": "원/달러 상승에 따른 원화 약세가 수입비용을 높여 수입 의존 기업에 부담될 수 있음",
    "why": "환율 영향"
   },
   {
-   "t": "미국 반도체 지수가 큰 폭으로 상승했기 때문임",
-   "why": "답변 말투"
-  },
-  {
-   "t": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있습니다.",
+   "t": "금리 상승은 성장주, 특히 바이오와 같은 고성장 섹터에 자금 비용 증가로 부담이 될 가능성이 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "원/달러가 2.53% 상승해 원화 약세가 진행 중이며, 이는 수출주(자동차·조선) 하락에 부정적 영향을 줄 가능성이 있습니다.",
+   "t": "다만 현재 금리 변동폭이 미미해 단기적 압력은 제한적일 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "반도체·AI 관련 ETF(예: MSCI 한국, 기술) 흐름 지속 여부 확인",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 변동폭이 미미하므로 금리 민감 섹터(바이오·성장주) 변동성 주시",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승 지속 시 성장주·바이오 섹터에 자금 흐름이 위축될 가능성",
+   "why": "근거 없음"
+  },
+  {
+   "t": "원/달러 상승에 따른 원화 약세가 수입비용을 높여 수입 의존 기업에 부담될 수 있음 (환율 영향은 별도 항목에 포함)",
    "why": "환율 영향"
   }
  ],
  "src": {
-  "7037329fb2": {
-   "o": "CNBC",
-   "t": "삼성전자, 텍사스 투자 1,330억 달러로 확대 및 파운드리 공장 3곳 추가 건설",
-   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE13ZVhFM1E3SlVobWJ4eDdMXy1yWjljdG1TemgwY3g4aEZjMnB6TmVXajZmTzRoTVJ3WmpJX0pZU1VGbmJpaDRqcVlTZHJSeld4UFRIZF8xb295QUZZczZheld5VHFRV0tuLWlNcGQyNWVOLXJSdVNrQtIBfkFVX3lxTE11cURvdFhYX0lCampUNnd0RG9Fa3BRS0E3MG5JdTZLX2JTRUtTN044MnJLOWUtLVg5aEhSbkJHcGMxUDI3RjVVUXpiY3VTSHh6RVhkaFQzNlIzSEdWSXZucHB0MmZQbXBBdl9sMnp4UEJEQVh0RGRHRmRua21FZw?oc=5"
-  },
   "a8b1b48423": {
    "o": "Bloomberg",
    "t": "삼성, 미국 반도체 공장 확대 위해 최대 1330억 달러 투자",
    "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMVFkUEE5Sm9BZHpOaVYzWGtJaWs0blFXOU9oLUZKUWxtQUVEcVVCWUlOYmZmREV0NzdTNmVFblpBZmhIMmcyZ2kydHFDbG9vV0ZlWVVfT1dSV0RqSnhPcS04R0N3QjhhamEtLVZXamxWQTJOLWFMQzBSeU5fZmVIOEd6MHZXZzlSSU10UkllcjRBRkVoV05vRkpiYmpjdkxXODhqLVp1anRqT3F0VFVlRmk0MGp1bWwyX0ltVA?oc=5"
   },
-  "5f1a31dfac": {
-   "o": "Reuters",
-   "t": "연준 보먼, 다음 금리 인상 신호를 위해 인플레이션 면밀히 관찰",
-   "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOc3BLRV9PT2NXMXNkQW5hNEJiYmVjQzQ0bHhLU20yNHVfaFBXSzAwOTQ0bXZmM3RqSi1VNGN1RU5EeUhrOGs4STMzRUNMTnVzN1FZcXJuTnNhOWZueEZBeDJrV2ctMGo1UGhiM2x3R1dLdnRZTHphd0l3SDVBLTRGYlFGTGpVYVRxdmJDMWszR04zMEljWUdUTE9DV09kMlFfaUJnZzB2cVFmZjZXNjRRTA?oc=5"
+  "358950e8f4": {
+   "o": "CNBC",
+   "t": "애플, 마이크론과 85억 달러 규모 메모리 공급 계약 체결",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XbjFZUDFaMC10VUx1YjY2YkFCUnk5WTM4OU1SSktrMGZRSl9rWGdUWmFOdXU0bXdfRkFuRENsTm1sc3poTWdXMzl0VlFNMVZmVkx3SE92OE1VeHh6d0VuTkd1OTZBYzFMQjNyYlVB0gFzQVVfeXFMUGJQYWdSM3V2VzZDQXRDMlhkMUo4dWNJQ2FfTkpZMkwxMUlzZHgyTkpzRVB1eUZyTmU4VUlDai1zZGlTMDNsVjBpb1pjbXNmT1phYVR5RF9FQzhYX1pQNndGYmRVMHpOcElYWDFmOHNwN0xjZw?oc=5"
+  },
+  "c31866c16f": {
+   "o": "매일경제",
+   "t": "초고수, 삼전닉스 풀매수…레인보우로보틱스는 ‘차익 실현’[주식 초고수는 지금]",
+   "u": "https://www.mk.co.kr/news/stock/12235409"
   }
  }
 }

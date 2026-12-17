@@ -15,7 +15,9 @@
 "entry_day": "2026-12-16",
 "entry_type": "close",
 "priced": false,
-"entry": 4470.0
+"entry": 4460.0,
+"ret1": 6.61,
+"ret1_bench": -0.12
 },
 {
 "title": "하이로닉, 극초단파 의료기기 '미글로우' 美 FDA 510(k) 승인 획득",
@@ -30,7 +32,10 @@
 "first": "2026-12-16T17:47+09:00",
 "entry_day": "2026-12-17",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 3755.0,
+"ret1": -2.0,
+"ret1_bench": -0.12
 },
 {
 "title": "HLB이노베이션 \"CAR-T, 중추신경계 림프종으로 적응증 확대\"",
@@ -42,7 +47,10 @@
 "first": "2026-12-16T10:22+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 16476.19,
+"ret1": -0.58,
+"ret1_bench": -0.12
 },
 {
 "title": "큐리언트, '모카시클립·트로델비' 병용 임상 첫 투약…ADC 항암 효과 높인다",
@@ -56,7 +64,10 @@
 "first": "2026-12-16T08:52+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 18510.0,
+"ret1": 8.86,
+"ret1_bench": -0.12
 },
 {
 "title": "아스트라제네카, 16조원에 美 비만약 개발사 리듬 인수 확정",
@@ -87,7 +98,10 @@
 "first": "2026-12-16T12:52+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 8870.0,
+"ret1": -1.13,
+"ret1_bench": -0.12
 },
 {
 "title": "현대바이오, 전립선암 신약 임상에 골전이 평가 추가…항암 효과 검증 확대",
@@ -154,7 +168,10 @@
 "first": "2026-12-16T10:18+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 86000.0,
+"ret1": 2.44,
+"ret1_bench": -0.12
 }
 ],
 "control": [
@@ -202,7 +219,9 @@
 "first": "2026-12-15T09:30+09:00",
 "entry_day": "2026-12-15",
 "entry_type": "close",
-"entry": 1957.0
+"entry": 1957.0,
+"ret1": 0.0,
+"ret1_bench": 0.06
 },
 {
 "title": "파미셀, 주당 120원 이상 결산배당 추진…전년 대비 140% 확대",

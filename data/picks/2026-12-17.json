@@ -1,6 +1,6 @@
 {
 "date": "2026-12-17",
-"saved": "12-17 02:33",
+"saved": "12-17 10:54",
 "picks": [
 {
 "title": "[오늘 이 종목] 선별 수주 · 흑자 '엠플러스' · K-공급망 안보 '에스엠국일'",
@@ -14,7 +14,10 @@
 "first": "2026-12-16T12:52+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 8870.0,
+"ret1": -1.13,
+"ret1_bench": -0.12
 },
 {
 "title": "넥스아이, 면역항암제 'NXI-201' 국가신약개발 우수과제 선정",
@@ -27,6 +30,65 @@
 ],
 "first": "2026-12-16T11:01+09:00",
 "entry_day": "2026-12-16",
+"entry_type": "close",
+"priced": false,
+"entry": 4460.0,
+"ret1": 6.61,
+"ret1_bench": -0.12
+},
+{
+"title": "페니트리움바이오, 美 법인에 100억원 출자…항암제 임상 확대",
+"name": "페니트리움바이오",
+"code": "187660",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-17T08:54+09:00",
+"entry_day": "2026-12-17",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "한국주강, 1천억 규모 단조용 잉곳 수주…작년 매출 2.5배",
+"name": "한국주강",
+"code": "025890",
+"market": "유가",
+"mom": 17.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-16T15:58+09:00",
+"entry_day": "2026-12-17",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "아스트라제네카, 美 리듬 112억달러에 인수…희소 비만치료제 시장 공략",
+"name": "아스트",
+"code": "067390",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-17T09:38+09:00",
+"entry_day": "2026-12-17",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "싸이토젠, 멘티스와 바이오 의료기기 3종 국내 독점 총판 계약",
+"name": "싸이토젠",
+"code": "217330",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"독점"
+],
+"first": "2026-12-17T09:05+09:00",
+"entry_day": "2026-12-17",
 "entry_type": "close",
 "priced": false
 },
@@ -43,7 +105,10 @@
 "first": "2026-12-16T10:18+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 86000.0,
+"ret1": 2.44,
+"ret1_bench": -0.12
 },
 {
 "title": "HLB이노베이션 \"CAR-T, 중추신경계 림프종으로 적응증 확대\"",
@@ -55,90 +120,36 @@
 "first": "2026-12-16T10:22+09:00",
 "entry_day": "2026-12-16",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 16476.19,
+"ret1": -0.58,
+"ret1_bench": -0.12
 },
 {
-"title": "'HBM 수주 올인' 삼성전자, 美 텍사스 반도체 투자 3.6배로 확대",
-"name": "삼성전자",
-"code": "005930",
-"market": "유가",
-"mom": 15.0,
+"title": "IBK증권 \"디앤디파마텍, 내년 글로벌 기술이전 모멘텀 관심\"",
+"name": "디앤디파마텍",
+"code": "347850",
+"market": "코스닥",
+"mom": 16.0,
 "catalysts": [
-"수주"
+"기술이전"
 ],
-"first": "2026-12-17T01:21+09:00",
+"first": "2026-12-17T08:12+09:00",
 "entry_day": "2026-12-17",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "하이로닉, 극초단파 의료기기 '미글로우' 美 FDA 510(k) 승인 획득",
-"name": "하이로닉",
-"code": "149980",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"FDA",
-"승인"
-],
-"first": "2026-12-16T17:47+09:00",
-"entry_day": "2026-12-17",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "큐리언트, '모카시클립·트로델비' 병용 임상 첫 투약…ADC 항암 효과 높인다",
-"name": "큐리언트",
-"code": "115180",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-16T08:52+09:00",
-"entry_day": "2026-12-16",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "에브리봇모빌리티, 스트럿 자율주행 모빌리티 ‘ev1’ 국내 출시…AI 모빌리티 공략",
-"name": "에브리봇",
-"code": "270660",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"출시"
-],
-"first": "2026-12-16T13:46+09:00",
-"entry_day": "2026-12-16",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "휴온스, 고농도 인공눈물 내년 3월 출시…네얼과 5년 공급 계약",
-"name": "휴온스",
-"code": "243070",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"출시"
-],
-"first": "2026-12-16T08:56+09:00",
-"entry_day": "2026-12-16",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "“10조 더 사나”…하이닉스 자사주 매입 끝 아니다",
-"name": "SK하이닉스",
-"code": "000660",
+"title": "제네시스, 후륜 기반 G80 하이브리드 출시",
+"name": "하이브",
+"code": "352820",
 "market": "유가",
-"mom": 13.5,
+"mom": 16.0,
 "catalysts": [
-"자사주 매입"
+"출시"
 ],
-"first": "2026-12-16T09:23+09:00",
-"entry_day": "2026-12-16",
+"first": "2026-12-17T09:30+09:00",
+"entry_day": "2026-12-17",
 "entry_type": "close",
 "priced": false
 }
@@ -214,7 +225,10 @@
 "market": "유가",
 "first": "2026-12-16T07:50+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 212500.0,
+"ret1": 0.24,
+"ret1_bench": -0.12
 },
 {
 "title": "고려아연, 몸값 재평가 열쇠는 '희소금속·美 투자 수익률'",
@@ -223,7 +237,10 @@
 "market": "유가",
 "first": "2026-12-16T08:00+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 966000.0,
+"ret1": -0.83,
+"ret1_bench": -0.12
 },
 {
 "title": "지아이이노베이션, JP모간 헬스케어 콘퍼런스 공식 초청…기술수출 논의",

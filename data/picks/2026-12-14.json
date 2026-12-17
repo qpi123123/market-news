@@ -18,7 +18,8 @@
 "priced": false,
 "entry": 110000.0,
 "ret1": 0.09,
-"ret1_bench": -1.32
+"ret1_bench": -1.32,
+"ret3": 3.18
 },
 {
 "title": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
@@ -35,7 +36,8 @@
 "priced": false,
 "entry": 52500.0,
 "ret1": -2.86,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -5.9
 },
 {
 "title": "삼천당제약, '먹는 인슐린·비만약' 기술…글로벌 특허 확보 속도",
@@ -52,7 +54,8 @@
 "priced": false,
 "entry": 190400.0,
 "ret1": 1.94,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": 5.57
 },
 {
 "title": "엘앤씨바이오, KOREADERMA서 인체조직 ECM 임상 연구 공개",
@@ -69,7 +72,8 @@
 "priced": false,
 "entry": 21300.0,
 "ret1": -4.69,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -5.87
 },
 {
 "title": "충남도, 셀트리온 그룹 5000억원 투자 유치",
@@ -86,7 +90,8 @@
 "priced": false,
 "entry": 226500.0,
 "ret1": -4.64,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -5.96
 },
 {
 "title": "리가켐바이오, 약물 1개 결합한 차세대 ADC 비임상 성과 공개",
@@ -101,7 +106,8 @@
 "priced": false,
 "entry": 69200.0,
 "ret1": -1.45,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -2.17
 },
 {
 "title": "\"비임상시험·분석 강화\" 디티앤씨알오, 오리엔트제니아와 '맞손'",
@@ -118,7 +124,8 @@
 "priced": false,
 "entry": 1919.0,
 "ret1": -3.75,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -8.7
 },
 {
 "title": "넥스아이 \"JP모건헬스케어 참가…글로벌 제약사와 기술이전 논의\"",
@@ -133,7 +140,7 @@
 "entry_day": "2026-12-14",
 "entry_type": "close",
 "priced": false,
-"entry": 4695.0,
+"entry": 4460.0,
 "ret1": -2.52,
 "ret1_bench": -1.16
 },
@@ -152,7 +159,8 @@
 "priced": false,
 "entry": 4280.0,
 "ret1": -1.87,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": -2.8
 },
 {
 "title": "메디포스트, 골관절염 줄기세포 치료제 국내 임상 2b상 신청",
@@ -169,7 +177,8 @@
 "priced": false,
 "entry": 10760.0,
 "ret1": -3.9,
-"ret1_bench": -1.16
+"ret1_bench": -1.16,
+"ret3": 1.02
 }
 ],
 "control": [
