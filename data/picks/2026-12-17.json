@@ -1,6 +1,6 @@
 {
 "date": "2026-12-17",
-"saved": "12-17 10:54",
+"saved": "12-17 12:12",
 "picks": [
 {
 "title": "[오늘 이 종목] 선별 수주 · 흑자 '엠플러스' · K-공급망 안보 '에스엠국일'",
@@ -62,7 +62,10 @@
 "first": "2026-12-16T15:58+09:00",
 "entry_day": "2026-12-17",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 2570.0,
+"ret1": -7.2,
+"ret1_bench": -0.37
 },
 {
 "title": "아스트라제네카, 美 리듬 112억달러에 인수…희소 비만치료제 시장 공략",
@@ -140,15 +143,13 @@
 "priced": false
 },
 {
-"title": "제네시스, 후륜 기반 G80 하이브리드 출시",
-"name": "하이브",
-"code": "352820",
+"title": "현대차그룹, 임원 인사 단행…삼성 출신 AI 전문가 영입",
+"name": "현대차",
+"code": "005380",
 "market": "유가",
 "mom": 16.0,
-"catalysts": [
-"출시"
-],
-"first": "2026-12-17T09:30+09:00",
+"catalysts": [],
+"first": "2026-12-17T10:30+09:00",
 "entry_day": "2026-12-17",
 "entry_type": "close",
 "priced": false
@@ -162,7 +163,10 @@
 "market": "유가",
 "first": "2026-12-16T15:11+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 281500.0,
+"ret1": 4.17,
+"ret1_bench": 0.91
 },
 {
 "title": "웨이버스, 상장 후 첫 현금배당…주당 100원·시가배당률 3%대",
@@ -171,7 +175,10 @@
 "market": "코스닥",
 "first": "2026-12-16T15:24+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3200.0,
+"ret1": 5.94,
+"ret1_bench": 0.91
 },
 {
 "title": "셀레믹스 100억 유증 또 연기…최대주주 담보 부담도 여전",
@@ -180,7 +187,10 @@
 "market": "코스닥",
 "first": "2026-12-16T18:40+09:00",
 "entry_day": "2026-12-17",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 3780.0,
+"ret1": 4.63,
+"ret1_bench": -0.37
 },
 {
 "title": "한미약품 백혈병 신약, 3제 병용 임상서 전체반응률 82.4%",
@@ -189,7 +199,10 @@
 "market": "유가",
 "first": "2026-12-16T10:20+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 450000.0,
+"ret1": 1.78,
+"ret1_bench": 0.91
 },
 {
 "title": "[장중수급포착] 유니퀘스트, 기관 5일 연속 순매수행진... 주가 +12.25%",
@@ -198,7 +211,10 @@
 "market": "유가",
 "first": "2026-12-16T11:30+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 13350.0,
+"ret1": 2.32,
+"ret1_bench": 0.91
 },
 {
 "title": "로킷헬스케어, 당뇨발 재생플랫폼 중국·유럽 수출 추진",
@@ -207,7 +223,10 @@
 "market": "코스닥",
 "first": "2026-12-16T10:38+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 22850.0,
+"ret1": -1.31,
+"ret1_bench": 0.91
 },
 {
 "title": "거창군, 키스트론과 311억 투자협약…제2공장 신설·50명 고용",
@@ -216,7 +235,10 @@
 "market": "코스닥",
 "first": "2026-12-16T15:28+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3845.0,
+"ret1": -0.13,
+"ret1_bench": 0.91
 },
 {
 "title": "셀트리온 'CT-P77', 영장류서 IgG 감소 확인…비임상 결과 첫 공개",
@@ -249,7 +271,10 @@
 "market": "코스닥",
 "first": "2026-12-16T11:28+09:00",
 "entry_day": "2026-12-16",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 10150.0,
+"ret1": 1.77,
+"ret1_bench": 0.91
 }
 ]
 }
