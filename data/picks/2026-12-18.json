@@ -1,7 +1,21 @@
 {
 "date": "2026-12-18",
-"saved": "12-18 09:58",
+"saved": "12-18 11:11",
 "picks": [
+{
+"title": "삼성물산, 1조9천억 규모 싱가포르 가스복합화력발전 수주",
+"name": "삼성물산",
+"code": "028260",
+"market": "유가",
+"mom": 19.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-18T10:14+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "제너셈, SK하이닉스와 80억원 공급계약",
 "name": "제너셈",
@@ -21,7 +35,7 @@
 "name": "아이엘",
 "code": "307180",
 "market": "코스닥",
-"mom": 17.5,
+"mom": 18.0,
 "catalysts": [],
 "first": "2026-12-18T09:17+09:00",
 "entry_day": "2026-12-18",
@@ -29,58 +43,69 @@
 "priced": false
 },
 {
-"title": "DS투자 \"삼성전자, 우선주 활용해 10조~20조 규모 자사주 매입·소각 가능\"",
-"name": "삼성전자",
-"code": "005930",
+"title": "에스엠벡셀, 산업용 로봇 배터리 국책과제 1차년도 목표 달성",
+"name": "에스엠벡셀",
+"code": "010580",
 "market": "유가",
-"mom": 15.5,
+"mom": 18.0,
 "catalysts": [
-"자사주 소각",
-"자사주 매입"
+"국책과제"
 ],
-"first": "2026-12-17T10:41+09:00",
-"entry_day": "2026-12-17",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "IBK투자 \"디앤디파마텍 내년 기술수출 기대, 지방간염·비만 신약 가치 부각\"",
-"name": "디앤디파마텍",
-"code": "347850",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [
-"기술이전"
-],
-"first": "2026-12-17T10:10+09:00",
-"entry_day": "2026-12-17",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[리포트 브리핑]삼성전기, '예정된 분기 사상 최대 실적' 목표가 1,900,000원 - IBK투자증권",
-"name": "삼성전기",
-"code": "009150",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"최대 실적"
-],
-"first": "2026-12-18T08:52+09:00",
+"first": "2026-12-18T10:05+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "에이치케이, 반도체 클러스터 1차 협력사에 대형 레이저 절단기 공급",
-"name": "에이치케이",
-"code": "044780",
-"market": "코스닥",
-"mom": 15.0,
+"title": "DYP, 현대차 차세대 수소연료전지 ‘인클로저’ 등 7종 공급업체로 선정",
+"name": "DYP",
+"code": "092780",
+"market": "유가",
+"mom": 18.0,
 "catalysts": [
-"공급계약"
+"사업자 선정"
 ],
-"first": "2026-12-18T08:44+09:00",
+"first": "2026-12-18T09:59+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[특징주] 삼기, 휴머노이드 로봇 부품 추가 수주에 上",
+"name": "한라캐스트",
+"code": "125490",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-17T13:58+09:00",
+"entry_day": "2026-12-17",
+"entry_type": "close",
+"priced": true
+},
+{
+"title": "[오늘 이 종목] 블프 154% 폭증 '네오팜' · 주주환원 60% 'KB금융'",
+"name": "네오팜",
+"code": "092730",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [],
+"first": "2026-12-18T11:11+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "“카나프테라퓨틱스, 황반변성 신약 임상 준비 속도…기술수출 협의 중”",
+"name": "카나프테라퓨틱스",
+"code": "0082N0",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-18T10:38+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
@@ -90,7 +115,7 @@
 "name": "현대건설",
 "code": "000720",
 "market": "유가",
-"mom": 15.0,
+"mom": 16.5,
 "catalysts": [
 "수주"
 ],
@@ -100,45 +125,15 @@
 "priced": false
 },
 {
-"title": "[모닝 리포트] \"KG스틸, 中 철강 반덤핑 수혜…4분기 영업이익 흑자전환\"",
-"name": "KG스틸",
-"code": "016380",
+"title": "현대차그룹, 새만금 AI 데이터센터 투자 5.8조→10조 확대",
+"name": "현대차",
+"code": "005380",
 "market": "유가",
-"mom": 15.0,
-"catalysts": [
-"흑자전환"
-],
-"first": "2026-12-18T08:32+09:00",
+"mom": 16.5,
+"catalysts": [],
+"first": "2026-12-18T10:35+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "하나證 “이엔셀, 희귀질환 신약 임상 성과 내년 발표…줄기세포 신사업도 본격화”",
-"name": "이엔셀",
-"code": "456070",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-17T16:18+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "퓨쳐켐, 美 임상 2a상 결과보고서 수령",
-"name": "퓨쳐켐",
-"code": "220100",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-17T15:39+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "open",
 "priced": false
 }
 ],
@@ -150,7 +145,10 @@
 "market": "유가",
 "first": "2026-12-17T13:56+09:00",
 "entry_day": "2026-12-17",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 213500.0,
+"ret1": -2.34,
+"ret1_bench": 0.55
 },
 {
 "title": "주사 약물 흡수 돕는 효소제…휴온스랩, 독자 개발 제품 국내 허가",
@@ -159,7 +157,10 @@
 "market": "코스닥",
 "first": "2026-12-17T17:10+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 15990.0,
+"ret1": 0.94,
+"ret1_bench": 0.55
 },
 {
 "title": "반년새 43만원에서 16만원…신사업 윤곽 LG전자 “지금은 사야할 때”[오늘 나온 보고서]",
@@ -168,7 +169,8 @@
 "market": "유가",
 "first": "2026-12-18T09:03+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 162200.0
 },
 {
 "title": "한국첨단소재, 양자내성 보안 넘어 가상자산 지갑 권한 감시까지",
@@ -177,7 +179,8 @@
 "market": "코스닥",
 "first": "2026-12-18T08:21+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 2845.0
 },
 {
 "title": "한국공항공사, 英스카이포츠와 UAM 버티포트 기술협력",
@@ -186,7 +189,10 @@
 "market": "유가",
 "first": "2026-12-17T14:38+09:00",
 "entry_day": "2026-12-17",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 97900.0,
+"ret1": 4.6,
+"ret1_bench": 0.55
 },
 {
 "title": "HK이노엔 케이캡, 日 이어 유럽까지…최대 7631억원 규모 기술수출",
@@ -195,7 +201,10 @@
 "market": "코스닥",
 "first": "2026-12-17T09:55+09:00",
 "entry_day": "2026-12-17",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 42050.0,
+"ret1": 0.83,
+"ret1_bench": 0.55
 },
 {
 "title": "[동서남북] 무례한 AI, 버르장머리 고치는 법",
@@ -204,7 +213,10 @@
 "market": "유가",
 "first": "2026-12-17T23:50+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 25750.0,
+"ret1": -1.17,
+"ret1_bench": 0.55
 },
 {
 "title": "두산밥캣, 美정부에 관세 환급 소송 제기…\"관세·이자 돌려달라\"",
@@ -213,7 +225,10 @@
 "market": "유가",
 "first": "2026-12-17T17:22+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 46600.0,
+"ret1": -0.64,
+"ret1_bench": 0.55
 },
 {
 "title": "기아·네이버·종근당 등 42개사, 공정거래 자율준수 우수 평가",
@@ -222,7 +237,10 @@
 "market": "유가",
 "first": "2026-12-17T16:00+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 96400.0,
+"ret1": 0.93,
+"ret1_bench": 0.55
 },
 {
 "title": "아모레퍼시픽, 제1회 반기문글로벌환경상 대상",
@@ -231,7 +249,10 @@
 "market": "유가",
 "first": "2026-12-17T18:17+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 139100.0,
+"ret1": -1.51,
+"ret1_bench": 0.55
 }
 ]
 }
