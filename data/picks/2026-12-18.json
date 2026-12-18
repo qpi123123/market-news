@@ -1,6 +1,6 @@
 {
 "date": "2026-12-18",
-"saved": "12-18 18:25",
+"saved": "12-18 22:20",
 "picks": [
 {
 "title": "효성티앤에스, 英 2위 ATM 운영사 품는다…제조에서 사업 확장",
@@ -48,20 +48,6 @@
 "priced": false
 },
 {
-"title": "엠게임, 자사주 41만여주 소각…발행주식 2.22% 규모",
-"name": "엠게임",
-"code": "058630",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [
-"자사주 소각"
-],
-"first": "2026-12-18T14:07+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세",
 "name": "지투지바이오",
 "code": "456160",
@@ -76,20 +62,6 @@
 "priced": true
 },
 {
-"title": "삼성전기, 엔비디아 '루빈' 기판 내년 양산…추가 증설 논의",
-"name": "삼성전기",
-"code": "009150",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [
-"양산"
-],
-"first": "2026-12-18T18:10+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "open",
-"priced": false
-},
-{
 "title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
 "name": "타임X AI",
 "code": "304840",
@@ -99,20 +71,6 @@
 "납품"
 ],
 "first": "2026-12-18T12:06+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "현대지에프홀딩스, 현대홈쇼핑지주 흡수합병",
-"name": "현대지에프홀딩스",
-"code": "005440",
-"market": "유가",
-"mom": 15.0,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-18T13:39+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
@@ -132,18 +90,56 @@
 "priced": false
 },
 {
-"title": "아시아나 이어 제이오까지…화우, 158억 M&A 계약금 분쟁 승소",
-"name": "제이오",
-"code": "418550",
+"title": "엠게임, 자사주 41만여주 소각…발행주식 2.22% 규모",
+"name": "엠게임",
+"code": "058630",
 "market": "코스닥",
 "mom": 14.5,
 "catalysts": [
-"M&A"
+"자사주 소각"
 ],
-"first": "2026-12-18T15:19+09:00",
+"first": "2026-12-18T14:07+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
+},
+{
+"title": "제너셈, SK하이닉스와 80억원 공급계약",
+"name": "제너셈",
+"code": "217190",
+"market": "코스닥",
+"mom": 14.0,
+"catalysts": [
+"공급계약"
+],
+"first": "2026-12-18T09:33+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "삼성전자 텍사스에 181조 투자 확대...\"HBM 공급망 강화\"",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 13.5,
+"catalysts": [],
+"first": "2026-12-18T11:06+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "특징주, 한국첨단소재-광통신(광케이블/광섬유 등) 테마 상승세에 7.87% ↑",
+"name": "한국첨단소재",
+"code": "062970",
+"market": "코스닥",
+"mom": 13.5,
+"catalysts": [],
+"first": "2026-12-18T09:13+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": true
 }
 ],
 "control": [
@@ -180,16 +176,6 @@
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "entry": 161700.0
-},
-{
-"title": "한국첨단소재, 양자내성 보안 넘어 가상자산 지갑 권한 감시까지",
-"name": "한국첨단소재",
-"code": "062970",
-"market": "코스닥",
-"first": "2026-12-18T08:21+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"entry": 2715.0
 },
 {
 "title": "한국공항공사, 英스카이포츠와 UAM 버티포트 기술협력",
@@ -262,6 +248,15 @@
 "entry": 139100.0,
 "ret1": -1.51,
 "ret1_bench": 0.55
+},
+{
+"title": "본시스템즈, CES서 로봇 구동 기술 공개",
+"name": "본시스템즈",
+"code": "496320",
+"market": "코넥스",
+"first": "2026-12-18T10:26+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close"
 }
 ]
 }
