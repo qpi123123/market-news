@@ -1,73 +1,19 @@
 {
 "date": "2026-12-18",
-"saved": "12-18 11:11",
+"saved": "12-18 18:25",
 "picks": [
 {
-"title": "삼성물산, 1조9천억 규모 싱가포르 가스복합화력발전 수주",
-"name": "삼성물산",
-"code": "028260",
+"title": "효성티앤에스, 英 2위 ATM 운영사 품는다…제조에서 사업 확장",
+"name": "효성",
+"code": "004800",
 "market": "유가",
 "mom": 19.5,
 "catalysts": [
-"수주"
+"M&A"
 ],
-"first": "2026-12-18T10:14+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "제너셈, SK하이닉스와 80억원 공급계약",
-"name": "제너셈",
-"code": "217190",
-"market": "코스닥",
-"mom": 19.5,
-"catalysts": [
-"공급계약"
-],
-"first": "2026-12-18T09:33+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "아이엘, 자동차부품 공장서 휴머노이드 작업 영상 공개…피지컬AI 사업 확대",
-"name": "아이엘",
-"code": "307180",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [],
-"first": "2026-12-18T09:17+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "에스엠벡셀, 산업용 로봇 배터리 국책과제 1차년도 목표 달성",
-"name": "에스엠벡셀",
-"code": "010580",
-"market": "유가",
-"mom": 18.0,
-"catalysts": [
-"국책과제"
-],
-"first": "2026-12-18T10:05+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "DYP, 현대차 차세대 수소연료전지 ‘인클로저’ 등 7종 공급업체로 선정",
-"name": "DYP",
-"code": "092780",
-"market": "유가",
-"mom": 18.0,
-"catalysts": [
-"사업자 선정"
-],
-"first": "2026-12-18T09:59+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
+"first": "2026-12-18T17:30+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
 "priced": false
 },
 {
@@ -82,16 +28,91 @@
 "first": "2026-12-17T13:58+09:00",
 "entry_day": "2026-12-17",
 "entry_type": "close",
+"priced": true,
+"entry": 14340.0,
+"ret1": -1.26,
+"ret1_bench": 0.47
+},
+{
+"title": "바이오솔루션, 국내서 반려됐던 ‘카티로이드’ 임상 美서 도전",
+"name": "바이오솔루션",
+"code": "086820",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-18T17:57+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "엠게임, 자사주 41만여주 소각…발행주식 2.22% 규모",
+"name": "엠게임",
+"code": "058630",
+"market": "코스닥",
+"mom": 16.5,
+"catalysts": [
+"자사주 소각"
+],
+"first": "2026-12-18T14:07+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세",
+"name": "지투지바이오",
+"code": "456160",
+"market": "코스닥",
+"mom": 16.5,
+"catalysts": [
+"기술이전"
+],
+"first": "2026-12-18T11:16+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
 "priced": true
 },
 {
-"title": "[오늘 이 종목] 블프 154% 폭증 '네오팜' · 주주환원 60% 'KB금융'",
-"name": "네오팜",
-"code": "092730",
+"title": "삼성전기, 엔비디아 '루빈' 기판 내년 양산…추가 증설 논의",
+"name": "삼성전기",
+"code": "009150",
+"market": "유가",
+"mom": 16.0,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-18T18:10+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
+"name": "타임X AI",
+"code": "304840",
 "market": "코스닥",
-"mom": 17.0,
-"catalysts": [],
-"first": "2026-12-18T11:11+09:00",
+"mom": 16.0,
+"catalysts": [
+"납품"
+],
+"first": "2026-12-18T12:06+09:00",
+"entry_day": "2026-12-18",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "현대지에프홀딩스, 현대홈쇼핑지주 흡수합병",
+"name": "현대지에프홀딩스",
+"code": "005440",
+"market": "유가",
+"mom": 15.0,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-18T13:39+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
@@ -101,7 +122,7 @@
 "name": "카나프테라퓨틱스",
 "code": "0082N0",
 "market": "코스닥",
-"mom": 17.0,
+"mom": 15.0,
 "catalysts": [
 "임상"
 ],
@@ -111,27 +132,15 @@
 "priced": false
 },
 {
-"title": "현대건설, 도시정비 수주 사상 첫 15조 돌파…'업계 최초'",
-"name": "현대건설",
-"code": "000720",
-"market": "유가",
-"mom": 16.5,
+"title": "아시아나 이어 제이오까지…화우, 158억 M&A 계약금 분쟁 승소",
+"name": "제이오",
+"code": "418550",
+"market": "코스닥",
+"mom": 14.5,
 "catalysts": [
-"수주"
+"M&A"
 ],
-"first": "2026-12-18T09:30+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "현대차그룹, 새만금 AI 데이터센터 투자 5.8조→10조 확대",
-"name": "현대차",
-"code": "005380",
-"market": "유가",
-"mom": 16.5,
-"catalysts": [],
-"first": "2026-12-18T10:35+09:00",
+"first": "2026-12-18T15:19+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
 "priced": false
@@ -170,7 +179,7 @@
 "first": "2026-12-18T09:03+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"entry": 162200.0
+"entry": 161700.0
 },
 {
 "title": "한국첨단소재, 양자내성 보안 넘어 가상자산 지갑 권한 감시까지",
@@ -180,7 +189,7 @@
 "first": "2026-12-18T08:21+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"entry": 2845.0
+"entry": 2715.0
 },
 {
 "title": "한국공항공사, 英스카이포츠와 UAM 버티포트 기술협력",
