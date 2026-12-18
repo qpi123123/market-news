@@ -1,0 +1,285 @@
+{
+ "date": "2026-12-18",
+ "at": "09:58",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피가 2.66%, 코스닥이 2.47% 상승하고 국내 반도체 업종이 4.08% 상승함.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "다음 거래일에는 필라델피아 반도체 지수 급등세의 국내 반도체 대형주 지속 반영 여부를 관찰할 필요가 있음.",
+     "refs": [
+      "3adff71079"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "코스피가 오늘 왜 이렇게 크게 올랐나요?",
+     "refs": []
+    },
+    {
+     "text": "금리가 오르면 성장주나 바이오는 계속 밀릴까요?",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "코스피가 오늘 왜 이렇게 크게 올랐나요?",
+     "a": [
+      {
+       "text": "미국발 반도체 훈풍 속에서 기관이 대규모 순매수에 나선 영향입니다.",
+       "refs": [
+        "1f8c81ad15"
+       ]
+      },
+      {
+       "text": "하워드 러트닉 상무장관 청문회에서 새로운 악재가 나오지 않았다는 안도감이 호재로 작용했습니다.",
+       "refs": [
+        "9cf9122e01"
+       ]
+      },
+      {
+       "text": "단기적으로는 대형 반도체 종목의 수급 지속 여부가 지수의 핵심 변수입니다.",
+       "refs": [
+        "0653bd62a0"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "금리가 오르면 성장주나 바이오는 계속 밀릴까요?",
+     "a": [
+      {
+       "text": "금리 상승은 성장주와 바이오 업종 전반에 밸류에이션 부담 요인으로 작용합니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "미 국채 10년 금리가 0.08%p 오르고 국내 국고채 10년 금리도 0.07%p 상승했습니다.",
+       "refs": [
+        "1295cb85b6",
+        "@시세"
+       ]
+      },
+      {
+       "text": "다만 개별 종목의 기술수출 계약이나 실적 모멘텀 여부에 따라 주가 흐름이 차별화될 수 있습니다.",
+       "refs": [
+        "40dbf74451"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "미국 다우(+2.21%), S&P500(+3.19%), 나스닥(+4.14%)이 일제히 상승함.",
+     "refs": [
+      "5a3ab107f7",
+      "@시세"
+     ]
+    },
+    {
+     "text": "필라델피아 반도체 지수(SOX)가 8.65% 급등하며 국내 반도체 업종 전반에 긍정적 환경을 조성함.",
+     "refs": [
+      "3adff71079",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 국채 10년물 금리가 0.08%p 상승 마감하여 국내 성장주 및 바이오 업종에 부담 요인으로 작용함.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "WTI 유가가 2.92% 상승 마감하여 국내 항공·운송 업종에 부담 요인으로 작용함.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 1.12% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "반도체 장비 및 부품: 제너셈의 SK하이닉스향 80억원 공급계약 체결 및 에이치케이의 반도체 클러스터 대형 절단기 공급 수주 모멘텀.",
+     "refs": [
+      "ff08f58c6e",
+      "0653bd62a0"
+     ]
+    },
+    {
+     "text": "로봇 및 피지컬AI: 아이엘의 자동차부품 공장 휴머노이드 로봇 작업 영상 공개에 따른 피지컬AI 사업 부각 여부.",
+     "refs": [
+      "ea19096557"
+     ]
+    },
+    {
+     "text": "반도체 대형주: 삼성전자의 미국 반도체 공장 최대 1,330억 달러 투자 계획 및 우선주 활용 자사주 소각 가능성 보도 영향.",
+     "refs": [
+      "a8b1b48423",
+      "b5566ffdb7"
+     ]
+    },
+    {
+     "text": "제약·바이오: 디앤디파마텍의 내년 비만·MASH 신약 기술수출 기대 리포트 발표 영향.",
+     "refs": [
+      "40dbf74451"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "중국 AI 기업들의 삼성전자·SK하이닉스 메모리 반도체 거래 축소 추진 움직임에 따른 하방 압력.",
+     "refs": [
+      "f998958618"
+     ]
+    },
+    {
+     "text": "중국 당국의 한국인 반도체 기술자 간첩 혐의 징역형 선고 등 미중 갈등 속 대중국 리스크 부각 가능성.",
+     "refs": [
+      "24f727f9ab",
+      "a90ce22253"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 14,
+ "off": false,
+ "next": "2026-12-18",
+ "dropped": {
+  "근거 없음": 1,
+  "환율 영향": 1,
+  "답변 말투": 3,
+  "권유 표현": 1
+ },
+ "pre": false,
+ "learned": [
+  "근거 없음",
+  "원인에 출처 없음",
+  "입력에 없는 숫자",
+  "환율 영향"
+ ],
+ "bad": [
+  {
+   "t": "다만 현재 금리 변동폭은 미미해 단기적 압력은 제한적임.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "수출주(자동차·조선): 원/달러 환율이 1.12% 하락해 원화 강세이며, 수출 경쟁력에 긍정적 영향을 줄 가능성.",
+   "why": "환율 영향"
+  },
+  {
+   "t": "미국 반도체 주식 상승과 삼성전자의 미국 투자 발표가 시장 기대감을 높였기 때문임",
+   "why": "답변 말투"
+  },
+  {
+   "t": "코스피 상승은 반도체 업종 강세와 기관 순매수 영향이 컸음.",
+   "why": "답변 말투"
+  },
+  {
+   "t": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있음",
+   "why": "답변 말투"
+  },
+  {
+   "t": "미국발 반도체 훈풍 속에 기관이 8,300억원 넘게 순매수하며 지수 상승을 견인함.",
+   "why": "권유 표현"
+  }
+ ],
+ "src": {
+  "a8b1b48423": {
+   "o": "Bloomberg",
+   "t": "삼성, 미국 반도체 공장 확대 위해 최대 1330억 달러 투자",
+   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMVFkUEE5Sm9BZHpOaVYzWGtJaWs0blFXOU9oLUZKUWxtQUVEcVVCWUlOYmZmREV0NzdTNmVFblpBZmhIMmcyZ2kydHFDbG9vV0ZlWVVfT1dSV0RqSnhPcS04R0N3QjhhamEtLVZXamxWQTJOLWFMQzBSeU5fZmVIOEd6MHZXZzlSSU10UkllcjRBRkVoV05vRkpiYmpjdkxXODhqLVp1anRqT3F0VFVlRmk0MGp1bWwyX0ltVA?oc=5"
+  },
+  "24f727f9ab": {
+   "o": "Reuters",
+   "t": "중국, 간첩 혐의로 한국인 반도체 엔지니어에 징역 8년 선고",
+   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVUxIbGZwQy15OTBjTlZlb091RnluYWRhSGFqeGFsd0lxX3VnUTVmLWNWMEI0THh4OG4yZ3V6dmUwT1NsV3lRRTNWR0xubWViYWViaW1UWXN0MTl0V3VXcU8wTS05NWtRbWtqVElxYzNENVVzUFd5YWZNaGozcjdlZ2RDMHVoNEdRaVlqOEhPLXNRN2tEazlTRWl5N1JRSjRsS01PTW12Ukswa1ZKYzhnVUdyb2J5SnpEUFRWLVBJaHdvcGFf?oc=5"
+  },
+  "f998958618": {
+   "o": "The Information",
+   "t": "중국 AI 거물들, 삼성전자·SK하이닉스 메모리 반도체 거래 축소 추진",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPa3M1VFNUbnhzcmllV2NobHRseTkzTVExaGQzQm9XeXRIWU40dXREdmdQZ0pMR2dWNTlnY0wwUlQ1eE1hNXhWenhXZUZ0b2JDc25VX0dNQjJ6NzdPNU9YczZiMTc3QnRsQ1BjZ3RzVXdqQmdicWE0bWdJVWd6VTVIVWQtTXJ6RmdmYU04RUpyS2NQVWpSRkNZbUtjcDJ1T24yU0NtbjZR?oc=5"
+  },
+  "ff08f58c6e": {
+   "o": "뉴스핌",
+   "t": "제너셈, SK하이닉스와 80억원 공급계약",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04VnB6eGlOYXpJQURpNjVjbVpyODhLN2VSUTlEOHpWZUVySmJ2TnNLSXRIM19tMkxFek45WFctak85WHo4UmpSLWQ4WjR0Sy1tZzNhTjhVS2djZ3V5?oc=5"
+  },
+  "ea19096557": {
+   "o": "아시아경제",
+   "t": "아이엘, 자동차부품 공장서 휴머노이드 작업 영상 공개…피지컬AI 사업 확대",
+   "u": "https://view.asiae.co.kr/article/2026121809173657071"
+  },
+  "b5566ffdb7": {
+   "o": "파이낸셜뉴스",
+   "t": "DS투자 \"삼성전자, 우선주 활용해 10조~20조 규모 자사주 매입·소각 가능\"",
+   "u": "https://www.fnnews.com/news/202612171039243478"
+  },
+  "40dbf74451": {
+   "o": "비즈니스포스트",
+   "t": "IBK투자 \"디앤디파마텍 내년 기술수출 기대, 지방간염·비만 신약 가치 부각\"",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95WHFlZ3BIdUJDQjFWSG13QUM3c1JIeG83c3d6LXU4WW95WDJBUGRWZENmMGZIbmtwQmFEMFFGWFpzLVZvWGY5REVlSFpZWHBESEFqMDdzaXduZGFfQkZHWEZ0RE1RNUl4ZThrLUFfdTZWQXM?oc=5"
+  },
+  "0653bd62a0": {
+   "o": "아시아경제",
+   "t": "에이치케이, 반도체 클러스터 1차 협력사에 대형 레이저 절단기 공급",
+   "u": "https://view.asiae.co.kr/article/2026121808445060030"
+  },
+  "1f8c81ad15": {
+   "o": "아시아경제",
+   "t": "코스피, 美반도체 훈풍에 장중 2%대 상승",
+   "u": "https://view.asiae.co.kr/article/2026121710021585949"
+  },
+  "9cf9122e01": {
+   "o": "연합뉴스",
+   "t": "\"엔비디아만으로 1.4조\"…소캠 테마주 이틀연속 강세",
+   "u": "https://www.yna.co.kr/view/AKR20261218013500009"
+  },
+  "1295cb85b6": {
+   "o": "뉴시스",
+   "t": "증시·美금리·유가 상승에 전일 되돌림…국고 10년 7.4bp↑",
+   "u": "https://www.newsis.com/view/NISX20261218_0003914146"
+  },
+  "5a3ab107f7": {
+   "o": "뉴시스",
+   "t": "뉴욕증시 프리뷰, 美 주가지수 선물 일제히 상승…반도체주 반등에 나스닥 선물 1.9%↑",
+   "u": "https://www.newsis.com/view/NISX20261217_0003914109"
+  },
+  "a90ce22253": {
+   "o": "연합뉴스",
+   "t": "中외교부, 한국인 기술자 징역 8년에 \"법에 따라 위법행위 처리\"",
+   "u": "https://www.yna.co.kr/view/AKR20261217154400083"
+  },
+  "3adff71079": {
+   "o": "뉴스1",
+   "t": "[속보]필라델피아 지수 8.65% 급등… 마이크론 실적 발표 앞두고 반도체주 랠리",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoeFR4dGxVeDFUaG9wdzZSbTAzY1NtaE1fYkF3bk5wU1Q1bWJ3RE1tMi1CRHhNZmxfNzd2VVZZdGEyb0JHZEFDRDVaU2Y0SGd1cmdVaVcwZjdmVTA2OUs3OW4yZEdibFU?oc=5"
+  }
+ }
+}

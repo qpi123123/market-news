@@ -36,7 +36,8 @@
 "priced": false,
 "entry": 215000.0,
 "ret1": -0.47,
-"ret1_bench": -0.26
+"ret1_bench": -0.26,
+"ret3": -1.4
 },
 {
 "title": "현대바이오, 전립선암 신약 임상에 골전이 평가 추가…항암 효과 검증 확대",
@@ -54,7 +55,8 @@
 "priced": false,
 "entry": 6520.0,
 "ret1": -1.69,
-"ret1_bench": -0.26
+"ret1_bench": -0.26,
+"ret3": 1.84
 },
 {
 "title": "에이비엘바이오, 美 유방암 심포지엄서 ‘ABL103’ 병용요법 임상 결과 공개",
@@ -107,7 +109,8 @@
 "priced": false,
 "entry": 72400.0,
 "ret1": -8.01,
-"ret1_bench": -0.26
+"ret1_bench": -0.26,
+"ret3": -2.49
 },
 {
 "title": "이엔셀, 'EN001' 임상 2a상 전체 대상자 투약 완료",
@@ -124,7 +127,8 @@
 "priced": false,
 "entry": 5900.0,
 "ret1": 4.07,
-"ret1_bench": -0.26
+"ret1_bench": -0.26,
+"ret3": 20.0
 },
 {
 "title": "\"비임상시험·분석 강화\" 디티앤씨알오, 오리엔트제니아와 '맞손'",
@@ -175,7 +179,7 @@
 "entry_day": "2026-12-14",
 "entry_type": "close",
 "priced": false,
-"entry": 4460.0,
+"entry": 4825.0,
 "ret1": -2.52,
 "ret1_bench": -1.16
 }
@@ -215,7 +219,9 @@
 "entry_day": "2026-12-14",
 "entry_type": "close",
 "entry": 9429.35,
-"ret1": 0.0
+"ret1": 0.0,
+"ret3": 0.0,
+"ret3_bench": 2.93
 },
 {
 "title": "유수홀딩스, 상한가 출발…70년 만에 자진상폐 공개매수",
