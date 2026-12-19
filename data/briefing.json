@@ -1,20 +1,27 @@
 {
- "date": "2026-12-18",
- "at": "09:58",
+ "date": "2026-12-19",
+ "at": "09:53",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피가 2.66%, 코스닥이 2.47% 상승하고 국내 반도체 업종이 4.08% 상승함.",
+     "text": "지난 국내 증시는 코스피가 5,150.48(-0.06%)로 소폭 내리고 코스닥은 746.92(+0.47%)로 상승 마감함.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "다음 거래일에는 필라델피아 반도체 지수 급등세의 국내 반도체 대형주 지속 반영 여부를 관찰할 필요가 있음.",
+     "text": "반도체 업종(-1.08%)이 약세를 보였으나 비만치료제 기술이전 기대감에 바이오 업종(+2.89%)이 크게 오름,.",
      "refs": [
-      "3adff71079"
+      "d460d672c9",
+      "@시세"
+     ]
+    },
+    {
+     "text": "다음 거래일은 미국 증시 기술주 강세 흐름과 함께 MSCI 한국 ETF 하락(-2.64%) 및 원화 약세에 따른 시장 반응을 점검할 필요가 있음.",
+     "refs": [
+      "@시세"
      ]
     }
    ]
@@ -23,58 +30,58 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "코스피가 오늘 왜 이렇게 크게 올랐나요?",
+     "text": "지난 금요일 바이오주는 왜 강했나요?",
      "refs": []
     },
     {
-     "text": "금리가 오르면 성장주나 바이오는 계속 밀릴까요?",
+     "text": "반도체주는 왜 미국 시장과 달리 부진했나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "코스피가 오늘 왜 이렇게 크게 올랐나요?",
+     "q": "지난 금요일 바이오주는 왜 강했나요?",
      "a": [
       {
-       "text": "미국발 반도체 훈풍 속에서 기관이 대규모 순매수에 나선 영향입니다.",
+       "text": "비만치료제 후보물질에 대한 기술이전 기대감이 높아진 점이 주요 원인입니다.",
        "refs": [
-        "1f8c81ad15"
+        "d460d672c9"
        ]
       },
       {
-       "text": "하워드 러트닉 상무장관 청문회에서 새로운 악재가 나오지 않았다는 안도감이 호재로 작용했습니다.",
+       "text": "지난 거래일 국내 바이오 업종 ETF는 2.89% 상승했습니다.",
        "refs": [
-        "9cf9122e01"
+        "@시세"
        ]
       },
       {
-       "text": "단기적으로는 대형 반도체 종목의 수급 지속 여부가 지수의 핵심 변수입니다.",
+       "text": "단기적으로는 지난 미국장에서 미국 바이오 ETF(XBI)가 1.30% 하락한 점이 변수입니다.",
        "refs": [
-        "0653bd62a0"
+        "@시세"
        ]
       }
      ]
     },
     {
-     "q": "금리가 오르면 성장주나 바이오는 계속 밀릴까요?",
+     "q": "반도체주는 왜 미국 시장과 달리 부진했나요?",
      "a": [
       {
-       "text": "금리 상승은 성장주와 바이오 업종 전반에 밸류에이션 부담 요인으로 작용합니다.",
+       "text": "마이크론 실적 발표 이후 시간외 급락과 반도체 고점 논란이 국내 대형주에 부담을 주었습니다,",
+       "refs": [
+        "eb54150161",
+        "514002ab0b"
+       ]
+      },
+      {
+       "text": "지난 거래일 국내 반도체 업종 ETF는 1.08% 하락했습니다.",
        "refs": [
         "@시세"
        ]
       },
       {
-       "text": "미 국채 10년 금리가 0.08%p 오르고 국내 국고채 10년 금리도 0.07%p 상승했습니다.",
+       "text": "단기적으로는 미국 반도체 지수(SOX)가 0.14% 상승에 그치며 제한적인 흐름을 보인 점을 관찰해야 합니다.",
        "refs": [
-        "1295cb85b6",
         "@시세"
-       ]
-      },
-      {
-       "text": "다만 개별 종목의 기술수출 계약이나 실적 모멘텀 여부에 따라 주가 흐름이 차별화될 수 있습니다.",
-       "refs": [
-        "40dbf74451"
        ]
       }
      ]
@@ -85,33 +92,35 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우(+2.21%), S&P500(+3.19%), 나스닥(+4.14%)이 일제히 상승함.",
+     "text": "지난 미국 증시는 나스닥(+1.92%)과 S&P500(+1.46%), 다우(+1.23%)가 위험선호 분위기 속에 일제히 상승함,.",
      "refs": [
-      "5a3ab107f7",
+      "deae99629b",
       "@시세"
      ]
     },
     {
-     "text": "필라델피아 반도체 지수(SOX)가 8.65% 급등하며 국내 반도체 업종 전반에 긍정적 환경을 조성함.",
+     "text": "앤스로픽 시가총액 2조 달러 돌파 등 AI 종목 강세로 미국 기술 ETF(XLK)가 1.69% 오르며 국내 인터넷·게임·SW 업종에 우호적 환경을 형성함,,.",
      "refs": [
-      "3adff71079",
+      "e3744a774a",
+      "9b37b5e940",
       "@시세"
      ]
     },
     {
-     "text": "미국 국채 10년물 금리가 0.08%p 상승 마감하여 국내 성장주 및 바이오 업종에 부담 요인으로 작용함.",
+     "text": "미국 방산 ETF(ITA)가 2.45% 상승 마감하며 국내 방산 업종에도 긍정적인 영향을 줄 가능성이 있음.",
+     "refs": [
+      "eb54150161",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 바이오 ETF(XBI)는 1.30% 하락해 국내 바이오 업종에 단기적인 부담 요인으로 작용할 수 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "WTI 유가가 2.92% 상승 마감하여 국내 항공·운송 업종에 부담 요인으로 작용함.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "원/달러 1.12% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "text": "원/달러 0.39% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
      "refs": [
       "@시세"
      ]
@@ -122,29 +131,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체 장비 및 부품: 제너셈의 SK하이닉스향 80억원 공급계약 체결 및 에이치케이의 반도체 클러스터 대형 절단기 공급 수주 모멘텀.",
+     "text": "지난 미국장에서 MSCI 한국 ETF(EWY)가 2.64% 하락해 다음 거래일 국내 증시 전반에 부담을 줄 가능성을 점검해야 함.",
      "refs": [
-      "ff08f58c6e",
-      "0653bd62a0"
+      "@시세"
      ]
     },
     {
-     "text": "로봇 및 피지컬AI: 아이엘의 자동차부품 공장 휴머노이드 로봇 작업 영상 공개에 따른 피지컬AI 사업 부각 여부.",
+     "text": "윌리엄스 뉴욕 연은 총재의 인플레이션 우려 및 추가 금리 인상 필요성 발언이 국내 미보도된 상태로, 금리 민감 테마에 주는 영향을 관찰할 필요가 있음,.",
      "refs": [
-      "ea19096557"
+      "51e128a012",
+      "1131802c5d"
      ]
     },
     {
-     "text": "반도체 대형주: 삼성전자의 미국 반도체 공장 최대 1,330억 달러 투자 계획 및 우선주 활용 자사주 소각 가능성 보도 영향.",
+     "text": "구리 가격이 1.01% 상승세를 기록해 국내 전선·비철금속 업종의 흐름을 지켜볼 필요가 있음.",
      "refs": [
-      "a8b1b48423",
-      "b5566ffdb7"
+      "@시세"
      ]
     },
     {
-     "text": "제약·바이오: 디앤디파마텍의 내년 비만·MASH 신약 기술수출 기대 리포트 발표 영향.",
+     "text": "오라클과 오픈AI의 데이터센터 가스 파이프라인 승인이 지연되었다는 해외 소식이 국내 AI 인프라 관련 테마에 미칠 영향을 점검할 필요가 있음.",
      "refs": [
-      "40dbf74451"
+      "9c773aea31"
      ]
     }
    ]
@@ -153,133 +161,92 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "중국 AI 기업들의 삼성전자·SK하이닉스 메모리 반도체 거래 축소 추진 움직임에 따른 하방 압력.",
+     "text": "원화 약세(달러당 1,344.02원)와 미 국채 10년물 금리 상승(4.98%) 흐름은 국내 성장주 전반에 부담 요인이 될 수 있음.",
      "refs": [
-      "f998958618"
+      "@시세"
      ]
     },
     {
-     "text": "중국 당국의 한국인 반도체 기술자 간첩 혐의 징역형 선고 등 미중 갈등 속 대중국 리스크 부각 가능성.",
+     "text": "연준 인사의 추가 긴축 가능성 발언과 MSCI 한국 ETF 하락세는 지수 상단을 제한할 수 있음,.",
      "refs": [
-      "24f727f9ab",
-      "a90ce22253"
+      "51e128a012"
      ]
     }
    ]
   }
  ],
  "v": 14,
- "off": false,
- "next": "2026-12-18",
+ "off": true,
+ "next": "2026-12-21",
  "dropped": {
-  "근거 없음": 1,
-  "환율 영향": 1,
-  "답변 말투": 3,
-  "권유 표현": 1
+  "답변 말투": 2
  },
  "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "입력에 없는 숫자",
-  "환율 영향"
+  "환율 영향",
+  "권유 표현"
  ],
  "bad": [
   {
-   "t": "다만 현재 금리 변동폭은 미미해 단기적 압력은 제한적임.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "수출주(자동차·조선): 원/달러 환율이 1.12% 하락해 원화 강세이며, 수출 경쟁력에 긍정적 영향을 줄 가능성.",
-   "why": "환율 영향"
-  },
-  {
-   "t": "미국 반도체 주식 상승과 삼성전자의 미국 투자 발표가 시장 기대감을 높였기 때문임",
+   "t": "마이크론 실적 발표 이후 시간외 급락 및 업황 우려가 나오며 국내 반도체 대형주 중심의 힘겨루기가 나타났습니다,",
    "why": "답변 말투"
   },
   {
-   "t": "코스피 상승은 반도체 업종 강세와 기관 순매수 영향이 컸음.",
+   "t": "미국 증시에서 기술주 랠리가 이어졌으나 마이크론 호실적 속 주가 변동성이 잔존하고 있어 지켜볼 필요가 있습니다,.",
    "why": "답변 말투"
   },
   {
-   "t": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있음",
+   "t": "마이크론 실적 발표 이후 시간외 급락과 반도체 고점 논란이 국내 대형주에 부담을 주었습니다,",
    "why": "답변 말투"
-  },
-  {
-   "t": "미국발 반도체 훈풍 속에 기관이 8,300억원 넘게 순매수하며 지수 상승을 견인함.",
-   "why": "권유 표현"
   }
  ],
  "src": {
-  "a8b1b48423": {
+  "51e128a012": {
    "o": "Bloomberg",
-   "t": "삼성, 미국 반도체 공장 확대 위해 최대 1330억 달러 투자",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMVFkUEE5Sm9BZHpOaVYzWGtJaWs0blFXOU9oLUZKUWxtQUVEcVVCWUlOYmZmREV0NzdTNmVFblpBZmhIMmcyZ2kydHFDbG9vV0ZlWVVfT1dSV0RqSnhPcS04R0N3QjhhamEtLVZXamxWQTJOLWFMQzBSeU5fZmVIOEd6MHZXZzlSSU10UkllcjRBRkVoV05vRkpiYmpjdkxXODhqLVp1anRqT3F0VFVlRmk0MGp1bWwyX0ltVA?oc=5"
+   "t": "연준 윌리엄스 \"금리 추가 인상 필요할 수도\"",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHNsRWtDNENQdjhOWXNHUzF1UGEwMEtaR01hQm5Pa29SU2Zvd3B3Q0lXWm1KUlM2cVk1UlI1OXhnUDNMb0tYcXA1Um4yWXRZWXBURzhYcFM4dVp2dGNHdE9hUXFGdURCclBXclQ2ZUZuX2JqRXlwY2VmT0VYZDJvOTNpWTktWEYyMm9oTjNXbzFreUlqM2lGMHdKSGt3cTVpaExXMDRRSkVEMVg0dkNnbEln?oc=5"
   },
-  "24f727f9ab": {
+  "1131802c5d": {
    "o": "Reuters",
-   "t": "중국, 간첩 혐의로 한국인 반도체 엔지니어에 징역 8년 선고",
-   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVUxIbGZwQy15OTBjTlZlb091RnluYWRhSGFqeGFsd0lxX3VnUTVmLWNWMEI0THh4OG4yZ3V6dmUwT1NsV3lRRTNWR0xubWViYWViaW1UWXN0MTl0V3VXcU8wTS05NWtRbWtqVElxYzNENVVzUFd5YWZNaGozcjdlZ2RDMHVoNEdRaVlqOEhPLXNRN2tEazlTRWl5N1JRSjRsS01PTW12Ukswa1ZKYzhnVUdyb2J5SnpEUFRWLVBJaHdvcGFf?oc=5"
+   "t": "연준 윌리엄스 \"수요 주도 인플레이션, 더 긴이트한 통화정책 필요\"",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMUVwSFRCbFF1T3dtZlliZG5IbFVQODl5YkIyOHQzV3pmbVFDb0IyUVBzTVlCeVRPZks4VXh1QmpLeV9TOW5MV1ZXZ2ZPOGhPbnVOaXZWQ09SWTZQaVpjQk12b0pCd3h4NzU3bmNnaGVSTllNQ3dqQmxXRGVtWVNzbEc4dEN0TEZHd1VaMXhLWHpYLTBiZzRJejdac1pYd2EtaDlXNmpKb19aTWd3Q2l5d3lTd0I2bl9USmprSXVQMzR1cFNHcnNPTi1R?oc=5"
   },
-  "f998958618": {
-   "o": "The Information",
-   "t": "중국 AI 거물들, 삼성전자·SK하이닉스 메모리 반도체 거래 축소 추진",
-   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPa3M1VFNUbnhzcmllV2NobHRseTkzTVExaGQzQm9XeXRIWU40dXREdmdQZ0pMR2dWNTlnY0wwUlQ1eE1hNXhWenhXZUZ0b2JDc25VX0dNQjJ6NzdPNU9YczZiMTc3QnRsQ1BjZ3RzVXdqQmdicWE0bWdJVWd6VTVIVWQtTXJ6RmdmYU04RUpyS2NQVWpSRkNZbUtjcDJ1T24yU0NtbjZR?oc=5"
+  "9c773aea31": {
+   "o": "Bloomberg",
+   "t": "오라클-오픈AI 데이터센터 가스 파이프라인 승인 3개월 지연",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbmFMcmVweWR6aEtuRjdCZ1B2ZU1oUnoweTZoeG0yR2g0bFhOYXQwLWsxcFZ0RndiVHl6b3ZTa3hmNWQwYTkteG9XTm9BNkc0NndiMDZqQklQbkw1Q0R5WU0yamZHUjRCb3AyYUxyUVlta3VOSDZCUFpqMHQxX3lnbVU0Nk41VkRRX1lyWVE2TGM0dUcyRHFaT1F1Q1pWZzlDa3o5a3JRU08ySzJETjVQNUVLRU8?oc=5"
   },
-  "ff08f58c6e": {
-   "o": "뉴스핌",
-   "t": "제너셈, SK하이닉스와 80억원 공급계약",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE04VnB6eGlOYXpJQURpNjVjbVpyODhLN2VSUTlEOHpWZUVySmJ2TnNLSXRIM19tMkxFek45WFctak85WHo4UmpSLWQ4WjR0Sy1tZzNhTjhVS2djZ3V5?oc=5"
+  "e3744a774a": {
+   "o": "MarketWatch",
+   "t": "앤스로픽, 주가 급등으로 기업가치 2조 달러 돌파… 초고가 클럽 가입",
+   "u": "https://www.marketwatch.com/story/anthropic-is-now-in-rarefied-air-as-stock-surge-pushes-valuation-above-2-trillion-1bdc0dda?mod=mw_rss_topstories"
   },
-  "ea19096557": {
-   "o": "아시아경제",
-   "t": "아이엘, 자동차부품 공장서 휴머노이드 작업 영상 공개…피지컬AI 사업 확대",
-   "u": "https://view.asiae.co.kr/article/2026121809173657071"
+  "d460d672c9": {
+   "o": "연합뉴스",
+   "t": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세",
+   "u": "https://www.yna.co.kr/view/AKR20261218074900008"
   },
-  "b5566ffdb7": {
+  "eb54150161": {
    "o": "파이낸셜뉴스",
-   "t": "DS투자 \"삼성전자, 우선주 활용해 10조~20조 규모 자사주 매입·소각 가능\"",
-   "u": "https://www.fnnews.com/news/202612171039243478"
+   "t": "코스피 미국 AI주 강세에 장중 5170선 상승 전환, 마이크론 시간외 급락에 상승폭 제한",
+   "u": "https://www.fnnews.com/news/202612181105489828"
   },
-  "40dbf74451": {
-   "o": "비즈니스포스트",
-   "t": "IBK투자 \"디앤디파마텍 내년 기술수출 기대, 지방간염·비만 신약 가치 부각\"",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95WHFlZ3BIdUJDQjFWSG13QUM3c1JIeG83c3d6LXU4WW95WDJBUGRWZENmMGZIbmtwQmFEMFFGWFpzLVZvWGY5REVlSFpZWHBESEFqMDdzaXduZGFfQkZHWEZ0RE1RNUl4ZThrLUFfdTZWQXM?oc=5"
-  },
-  "0653bd62a0": {
+  "deae99629b": {
    "o": "아시아경제",
-   "t": "에이치케이, 반도체 클러스터 1차 협력사에 대형 레이저 절단기 공급",
-   "u": "https://view.asiae.co.kr/article/2026121808445060030"
+   "t": "러트닉의 젠슨 황 옹호·마이크론 호실적…AI 공포 줄자 반도체주 반등",
+   "u": "https://view.asiae.co.kr/article/2026121810153164649"
   },
-  "1f8c81ad15": {
-   "o": "아시아경제",
-   "t": "코스피, 美반도체 훈풍에 장중 2%대 상승",
-   "u": "https://view.asiae.co.kr/article/2026121710021585949"
-  },
-  "9cf9122e01": {
+  "514002ab0b": {
    "o": "연합뉴스",
-   "t": "\"엔비디아만으로 1.4조\"…소캠 테마주 이틀연속 강세",
-   "u": "https://www.yna.co.kr/view/AKR20261218013500009"
+   "t": "삼전닉스 '주춤'…코스피 사흘 만에 하락",
+   "u": "https://www.yna.co.kr/view/AKR20261218044051008"
   },
-  "1295cb85b6": {
+  "9b37b5e940": {
    "o": "뉴시스",
-   "t": "증시·美금리·유가 상승에 전일 되돌림…국고 10년 7.4bp↑",
-   "u": "https://www.newsis.com/view/NISX20261218_0003914146"
-  },
-  "5a3ab107f7": {
-   "o": "뉴시스",
-   "t": "뉴욕증시 프리뷰, 美 주가지수 선물 일제히 상승…반도체주 반등에 나스닥 선물 1.9%↑",
-   "u": "https://www.newsis.com/view/NISX20261217_0003914109"
-  },
-  "a90ce22253": {
-   "o": "연합뉴스",
-   "t": "中외교부, 한국인 기술자 징역 8년에 \"법에 따라 위법행위 처리\"",
-   "u": "https://www.yna.co.kr/view/AKR20261217154400083"
-  },
-  "3adff71079": {
-   "o": "뉴스1",
-   "t": "[속보]필라델피아 지수 8.65% 급등… 마이크론 실적 발표 앞두고 반도체주 랠리",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoeFR4dGxVeDFUaG9wdzZSbTAzY1NtaE1fYkF3bk5wU1Q1bWJ3RE1tMi1CRHhNZmxfNzd2VVZZdGEyb0JHZEFDRDVaU2Y0SGd1cmdVaVcwZjdmVTA2OUs3OW4yZEdibFU?oc=5"
+   "t": "앤트로픽 시가총액 첫 2조 달러(약 2700조) 돌파",
+   "u": "https://www.newsis.com/view/NISX20261219_0003915858"
   }
  }
 }

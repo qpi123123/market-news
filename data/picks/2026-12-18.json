@@ -59,7 +59,8 @@
 "first": "2026-12-18T11:16+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 60600.0
 },
 {
 "title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
@@ -73,7 +74,8 @@
 "first": "2026-12-18T12:06+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1815.0
 },
 {
 "title": "“카나프테라퓨틱스, 황반변성 신약 임상 준비 속도…기술수출 협의 중”",
@@ -87,7 +89,8 @@
 "first": "2026-12-18T10:38+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 13500.0
 },
 {
 "title": "엠게임, 자사주 41만여주 소각…발행주식 2.22% 규모",
@@ -101,7 +104,8 @@
 "first": "2026-12-18T14:07+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4600.0
 },
 {
 "title": "제너셈, SK하이닉스와 80억원 공급계약",
@@ -115,7 +119,8 @@
 "first": "2026-12-18T09:33+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 5570.0
 },
 {
 "title": "삼성전자 텍사스에 181조 투자 확대...\"HBM 공급망 강화\"",
@@ -127,7 +132,8 @@
 "first": "2026-12-18T11:06+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 178100.0
 },
 {
 "title": "특징주, 한국첨단소재-광통신(광케이블/광섬유 등) 테마 상승세에 7.87% ↑",
@@ -139,7 +145,8 @@
 "first": "2026-12-18T09:13+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 2715.0
 }
 ],
 "control": [
