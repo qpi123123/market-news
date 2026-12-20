@@ -1,7 +1,36 @@
 {
 "date": "2026-12-21",
-"saved": "12-19 09:53",
+"saved": "12-20 09:00",
 "picks": [
+{
+"title": "150조 빅딜까지 등장…삼성전자도 뛰어든 ‘빛의 반도체’, 수주·M&A 경쟁 본격화 [칩칩팹팹]",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 20.0,
+"catalysts": [
+"수주",
+"M&A"
+],
+"first": "2026-12-20T07:30+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "펩트론, 아이티켐 수주에 11%↑…알지노믹스, 상장 1년 만에 CB 발행하나[바이오 맥짚기]",
+"name": "펩트론",
+"code": "087010",
+"market": "코스닥",
+"mom": 19.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-20T08:26+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
+"priced": false
+},
 {
 "title": "바이오솔루션, 국내서 반려됐던 ‘카티로이드’ 임상 美서 도전",
 "name": "바이오솔루션",
@@ -15,20 +44,6 @@
 "entry_day": "2026-12-21",
 "entry_type": "open",
 "priced": false
-},
-{
-"title": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세",
-"name": "펩트론",
-"code": "087010",
-"market": "코스닥",
-"mom": 17.0,
-"catalysts": [
-"기술이전"
-],
-"first": "2026-12-18T11:16+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": true
 },
 {
 "title": "효성중공업 2553억 규모 오피스 신축공사 수주, 서울 청담동에 업무시설 건설",
@@ -56,7 +71,8 @@
 "first": "2026-12-18T12:06+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1815.0
 },
 {
 "title": "제너셈, SK하이닉스에 80억원 규모 후공정 장비 공급…내년 추가 수주 전망",
@@ -84,6 +100,21 @@
 "first": "2026-12-18T10:38+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
+"priced": false,
+"entry": 13500.0
+},
+{
+"title": "압타바이오 \"신장질환 신약 미국 특허 등록 결정\"",
+"name": "압타바이오",
+"code": "293780",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [
+"특허"
+],
+"first": "2026-12-19T12:01+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "open",
 "priced": false
 },
 {
@@ -98,7 +129,8 @@
 "first": "2026-12-18T14:07+09:00",
 "entry_day": "2026-12-18",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4600.0
 },
 {
 "title": "익수다, 자본잠식 1000억 돌파…리가켐바이오, 재기술이전 절실한 이유",
@@ -113,32 +145,6 @@
 "entry_day": "2026-12-21",
 "entry_type": "open",
 "priced": false
-},
-{
-"title": "HD현대중공업, 페루 조선소와 잠수함·상선 건조 협력",
-"name": "HD현대중공업",
-"code": "329180",
-"market": "유가",
-"mom": 14.0,
-"catalysts": [],
-"first": "2026-12-18T14:42+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "효성티앤에스, 영국 2위 ATM 운영업체 2천514억원에 인수",
-"name": "효성",
-"code": "004800",
-"market": "유가",
-"mom": 14.0,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-18T17:38+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "open",
-"priced": false
 }
 ],
 "control": [
@@ -149,7 +155,8 @@
 "market": "유가",
 "first": "2026-12-18T10:59+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 161700.0
 },
 {
 "title": "[특징주] 한샘, 300억원 자사주 추가 매입에 23% 급등",
@@ -185,7 +192,8 @@
 "market": "유가",
 "first": "2026-12-18T10:30+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 461000.0
 },
 {
 "title": "에스엠벡셀, 로봇의 '심장'에 도전…차세대 배터리 개발 순항",
@@ -203,7 +211,8 @@
 "market": "코스닥",
 "first": "2026-12-18T10:15+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 22650.0
 },
 {
 "title": "오너에 380억 빌리고 건물까지 임차…레드캡투어 이사회 '거수기' 논란",
