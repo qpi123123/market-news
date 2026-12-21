@@ -1,22 +1,7 @@
 {
 "date": "2026-12-21",
-"saved": "12-21 10:59",
+"saved": "12-21 19:23",
 "picks": [
-{
-"title": "바이오솔루션, 무릎 연골재생 치료제 美 임상 1·2상 신청",
-"name": "바이오솔루션",
-"code": "086820",
-"market": "코스닥",
-"mom": 20.5,
-"catalysts": [
-"임상",
-"FDA"
-],
-"first": "2026-12-21T08:59+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
-"priced": false
-},
 {
 "title": "150조 빅딜까지 등장…삼성전자도 뛰어든 ‘빛의 반도체’, 수주·M&A 경쟁 본격화 [칩칩팹팹]",
 "name": "삼성전자",
@@ -36,21 +21,6 @@
 "ret1_bench": 0.36
 },
 {
-"title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
-"name": "SK바이오사이언스",
-"code": "302440",
-"market": "유가",
-"mom": 20.0,
-"catalysts": [
-"임상",
-"승인"
-],
-"first": "2026-12-21T08:33+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "펩트론, 아이티켐 수주에 11%↑…알지노믹스, 상장 1년 만에 CB 발행하나[바이오 맥짚기]",
 "name": "펩트론",
 "code": "087010",
@@ -68,43 +38,101 @@
 "ret1_bench": 0.32
 },
 {
-"title": "[특징주] 지니너스, AI 신약 개발·기술이전 기대감에 30%↑",
-"name": "지니너스",
-"code": "389030",
+"title": "리가켐바이오, 다발성골수종 치료제 美 임상 1상 신청",
+"name": "리가켐바이오",
+"code": "141080",
 "market": "코스닥",
-"mom": 17.5,
-"catalysts": [
-"기술이전"
-],
-"first": "2026-12-21T10:16+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
-"priced": true
-},
-{
-"title": "압타바이오, 경구용 망막질환 신약 개발 속도…임상 1상 투약 마쳐",
-"name": "압타바이오",
-"code": "293780",
-"market": "코스닥",
-"mom": 17.0,
+"mom": 19.5,
 "catalysts": [
 "임상"
 ],
-"first": "2026-12-21T10:32+09:00",
+"first": "2026-12-21T15:50+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
+"name": "바이오솔루션",
+"code": "086820",
+"market": "코스닥",
+"mom": 19.0,
+"catalysts": [
+"임상",
+"FDA"
+],
+"first": "2026-12-21T08:59+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "메디아나, 차세대 환자감시장치 ‘M312’ 출시…통합 모니터링 공략",
-"name": "메디아나",
-"code": "041920",
+"title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
+"name": "SK바이오사이언스",
+"code": "302440",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-21T08:33+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "건설주 LNG 5조 수주·SOC 투자 겹호재…\"톱픽은 GS건설·계룡건설\"",
+"name": "GS건설",
+"code": "006360",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-21T16:57+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "에이비엘바이오, 담도암 신약 임상 기술료 80억원 받는다",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-21T11:47+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "SDN, 167억 규모 '운남 BESS' EPC 수주",
+"name": "SDN",
+"code": "099220",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-21T13:12+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "민테크, 푸른기술에너지와 34억원 규모 SOFC 평가시스템 공급계약",
+"name": "민테크",
+"code": "452200",
 "market": "코스닥",
 "mom": 17.0,
 "catalysts": [
-"출시"
+"공급계약"
 ],
-"first": "2026-12-21T08:20+09:00",
+"first": "2026-12-21T14:05+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
 "priced": false
@@ -125,37 +153,6 @@
 "entry": 2240000.0,
 "ret1": -2.46,
 "ret1_bench": 0.32
-},
-{
-"title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
-"name": "타임X AI",
-"code": "304840",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [
-"납품"
-],
-"first": "2026-12-18T12:06+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false,
-"entry": 1815.0,
-"ret1": -0.17,
-"ret1_bench": 1.7
-},
-{
-"title": "이녹스첨단소재, 44억 규모 자사주 소각 결정",
-"name": "이녹스첨단소재",
-"code": "272290",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [
-"자사주 소각"
-],
-"first": "2026-12-21T08:25+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
