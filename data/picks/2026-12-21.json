@@ -1,7 +1,22 @@
 {
 "date": "2026-12-21",
-"saved": "12-21 09:43",
+"saved": "12-21 10:59",
 "picks": [
+{
+"title": "바이오솔루션, 무릎 연골재생 치료제 美 임상 1·2상 신청",
+"name": "바이오솔루션",
+"code": "086820",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"임상",
+"FDA"
+],
+"first": "2026-12-21T08:59+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "150조 빅딜까지 등장…삼성전자도 뛰어든 ‘빛의 반도체’, 수주·M&A 경쟁 본격화 [칩칩팹팹]",
 "name": "삼성전자",
@@ -19,21 +34,6 @@
 "entry": 180500.0,
 "ret1": -0.66,
 "ret1_bench": 0.36
-},
-{
-"title": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
-"name": "바이오솔루션",
-"code": "086820",
-"market": "코스닥",
-"mom": 20.0,
-"catalysts": [
-"임상",
-"FDA"
-],
-"first": "2026-12-21T08:59+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
-"priced": false
 },
 {
 "title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
@@ -62,6 +62,37 @@
 "first": "2026-12-20T08:26+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "open",
+"priced": false,
+"entry": 89200.0,
+"ret1": 4.04,
+"ret1_bench": 0.32
+},
+{
+"title": "[특징주] 지니너스, AI 신약 개발·기술이전 기대감에 30%↑",
+"name": "지니너스",
+"code": "389030",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"기술이전"
+],
+"first": "2026-12-21T10:16+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": true
+},
+{
+"title": "압타바이오, 경구용 망막질환 신약 개발 속도…임상 1상 투약 마쳐",
+"name": "압타바이오",
+"code": "293780",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-21T10:32+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
 "priced": false
 },
 {
@@ -69,7 +100,7 @@
 "name": "메디아나",
 "code": "041920",
 "market": "코스닥",
-"mom": 17.5,
+"mom": 17.0,
 "catalysts": [
 "출시"
 ],
@@ -90,7 +121,10 @@
 "first": "2026-12-18T17:11+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 2240000.0,
+"ret1": -2.46,
+"ret1_bench": 0.32
 },
 {
 "title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
@@ -122,40 +156,6 @@
 "entry_day": "2026-12-21",
 "entry_type": "close",
 "priced": false
-},
-{
-"title": "제너셈, SK하이닉스에 80억원 규모 후공정 장비 공급…내년 추가 수주 전망",
-"name": "제너셈",
-"code": "217190",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-18T16:51+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "open",
-"priced": false,
-"entry": 5600.0,
-"ret1": -0.89,
-"ret1_bench": 0.36
-},
-{
-"title": "“카나프테라퓨틱스, 황반변성 신약 임상 준비 속도…기술수출 협의 중”",
-"name": "카나프테라퓨틱스",
-"code": "0082N0",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-18T10:38+09:00",
-"entry_day": "2026-12-18",
-"entry_type": "close",
-"priced": false,
-"entry": 13500.0,
-"ret1": 3.33,
-"ret1_bench": 1.7
 }
 ],
 "control": [
@@ -178,7 +178,10 @@
 "market": "유가",
 "first": "2026-12-18T10:50+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 34800.0,
+"ret1": -2.16,
+"ret1_bench": 1.66
 },
 {
 "title": "KT나스미디어, 크리테오 '올해의 퍼포먼스 파트너' 수상",
@@ -187,7 +190,10 @@
 "market": "코스닥",
 "first": "2026-12-18T11:17+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 13810.0,
+"ret1": 0.14,
+"ret1_bench": 1.66
 },
 {
 "title": "[리포트 브리핑]IPARK현대산업개발, '마진은 올라왔고, 이제는 매출이 올라올 차례다!' 목표가 36,000원 - 유안타증권",
@@ -196,7 +202,10 @@
 "market": "유가",
 "first": "2026-12-18T11:30+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 25350.0,
+"ret1": 4.93,
+"ret1_bench": 1.66
 },
 {
 "title": "'신약개발통'에 키 맡긴 한미약품, 차세대 항암신약으로 내년 빛 볼까",
@@ -217,7 +226,10 @@
 "market": "유가",
 "first": "2026-12-18T10:45+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 2535.0,
+"ret1": 0.2,
+"ret1_bench": 1.66
 },
 {
 "title": "로킷헬스케어, UAE 기업과 신장재생 사업 협력…중동 시장 진출 추진",
@@ -238,7 +250,10 @@
 "market": "코스닥",
 "first": "2026-12-19T06:00+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 9890.0,
+"ret1": 0.91,
+"ret1_bench": 0.32
 },
 {
 "title": "화우, 이수페타시스·제이오 ‘158억원 계약금 소송’ 1심 승소",
@@ -247,7 +262,10 @@
 "market": "유가",
 "first": "2026-12-18T11:08+09:00",
 "entry_day": "2026-12-18",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 77700.0,
+"ret1": -1.16,
+"ret1_bench": 1.66
 },
 {
 "title": "[사설] 文 탈원전 이어 李 지방 감면, 좌파 정책에 거덜나는 한전",
@@ -256,7 +274,10 @@
 "market": "유가",
 "first": "2026-12-19T00:03+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 26450.0,
+"ret1": 1.7,
+"ret1_bench": 0.32
 }
 ]
 }
