@@ -1,0 +1,240 @@
+{
+"date": "2026-12-22",
+"saved": "12-22 01:09",
+"picks": [
+{
+"title": "\"전기차 생산라인이 ESS로…\" 엠플러스, 100억 규모 설비 전환 수주",
+"name": "엠플러스",
+"code": "259630",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-21T19:38+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
+"name": "바이오솔루션",
+"code": "086820",
+"market": "코스닥",
+"mom": 19.0,
+"catalysts": [
+"임상",
+"FDA"
+],
+"first": "2026-12-21T08:59+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
+"name": "SK바이오사이언스",
+"code": "302440",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-21T08:33+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "에이비엘바이오, 담도암 신약 임상 기술료 80억원 받는다",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-21T11:47+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "리가켐바이오, 다발성골수종 치료제 美 임상 1상 신청",
+"name": "리가켐바이오",
+"code": "141080",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-21T15:50+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "SDN, 167억 규모 '운남 BESS' EPC 수주",
+"name": "SDN",
+"code": "099220",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-21T13:12+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "민테크, 푸른기술에너지와 34억원 규모 SOFC 평가시스템 공급계약",
+"name": "민테크",
+"code": "452200",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"공급계약"
+],
+"first": "2026-12-21T14:05+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[특징주] 지니너스, AI 신약 개발·기술이전 기대감에 30%↑",
+"name": "지니너스",
+"code": "389030",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [
+"기술이전"
+],
+"first": "2026-12-21T10:16+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": true
+},
+{
+"title": "신화인터텍, OLED용 액정형 편광필름 내년 상반기 출시…두께 20% 축소",
+"name": "신화인터텍",
+"code": "056700",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-21T16:46+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "메디아나, 차세대 환자감시장치 ‘M312’ 출시…통합 모니터링 공략",
+"name": "메디아나",
+"code": "041920",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-21T08:20+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+}
+],
+"control": [
+{
+"title": "한국주강, 군북공장 매각익 118억…'관리종목 우려 완화'에 강세 [종목NOW]",
+"name": "한국주강",
+"code": "025890",
+"market": "유가",
+"first": "2026-12-21T14:42+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "삼성물산 참여 英 소형원전 14기…영국 전력 수요 11% 충당 전망",
+"name": "삼성물산",
+"code": "028260",
+"market": "유가",
+"first": "2026-12-21T14:11+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "[ET특징주]LG전자, 신형 노트북 '그램 프로' 공개 기대감에 상승세",
+"name": "LG전자",
+"code": "066570",
+"market": "유가",
+"first": "2026-12-21T13:14+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "[장중수급포착] HMM, 외국인/기관 동시 순매수… 주가 +3.08%",
+"name": "HMM",
+"code": "011200",
+"market": "유가",
+"first": "2026-12-21T10:17+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "정비사업 ‘큰장’에 GS·대우건설 수주액 역대 최대",
+"name": "GS",
+"code": "078930",
+"market": "유가",
+"first": "2026-12-21T16:11+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open"
+},
+{
+"title": "코오롱그룹, 이규호 회장 체제 출범…오너 4세 경영 개막",
+"name": "코오롱",
+"code": "002020",
+"market": "유가",
+"first": "2026-12-21T12:59+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "대신증권, 숏폼 동영상 플랫폼에 IR채널 개설…\"다양한 투자 정보 제공\"",
+"name": "대신증권",
+"code": "003540",
+"market": "유가",
+"first": "2026-12-21T09:15+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "석화 팔아 빚 줄이고 에너지 합치고… SK이노, ‘투트랙 재편’ 막바지",
+"name": "SK이노베이션",
+"code": "096770",
+"market": "유가",
+"first": "2026-12-21T16:05+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "open"
+},
+{
+"title": "美, 한국산 반도체 장비까지 中 수출 옥죈다… 한미반도체·주성엔지니어링 영향권",
+"name": "한미반도체",
+"code": "042700",
+"market": "유가",
+"first": "2026-12-21T12:41+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+},
+{
+"title": "아이엠바이오로직스, 일라이릴리 AI 신약개발 플랫폼 공식 참여",
+"name": "아이엠바이오로직스",
+"code": "493280",
+"market": "코스닥",
+"first": "2026-12-21T10:24+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close"
+}
+]
+}
