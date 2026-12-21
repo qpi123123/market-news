@@ -1,0 +1,228 @@
+{
+ "date": "2026-12-21",
+ "at": "09:43",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피가 0.79% 상승하며 5,190.97에 마감, 코스닥도 1.65% 오른 759.27에 마감함",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "반도체 수출 호조와 AI 칩 수출 제한 법안 통과가 반도체 업종에 혼재된 영향을 미침",
+     "refs": [
+      "50663fa282",
+      "95e439b155"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "코스피가 오늘 오른 이유가 뭔가요?",
+     "refs": []
+    },
+    {
+     "text": "금리 상승이 성장주에 어떤 영향을 줄까요?",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "코스피가 오늘 오른 이유가 뭔가요?",
+     "a": [
+      {
+       "text": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
+       "refs": [
+        "a156d9a431",
+        "50663fa282"
+       ]
+      },
+      {
+       "text": "바이오 업종은 RSV 예방항체 임상 승인 소식이 긍정적으로 작용했습니다.",
+       "refs": [
+        "b8560f27e9"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "금리 상승이 성장주에 어떤 영향을 줄까요?",
+     "a": [
+      {
+       "text": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있습니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "특히 10년 국채 금리가 0.03%p 상승했으며",
+       "refs": [
+        "@시세"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "미국 다우와 S&P500이 각각 1.23%·1.46% 상승했으며, 나스닥도 1.92% 상승함",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 반도체 수출 규제 우려가 아시아 증시 하락 가능성을 제기했지만, 국내는 반도체 수출 호조가 상쇄함",
+     "refs": [
+      "7a83ad03b7"
+     ]
+    },
+    {
+     "text": "원유 가격이 소폭 하락했으며(WTI -0.06%, 브렌트 -1.84%) 항공·운송 업종에 큰 변동을 주지 않음",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "반도체 업종: AI 칩 수출 제한 법안 통과와 수출 호조가 교차하는 흐름을 관찰",
+     "refs": [
+      "95e439b155",
+      "50663fa282"
+     ]
+    },
+    {
+     "text": "바이오 업종: RSV 예방항체 임상 승인과 FDA 임상 신청 소식이 지속적인 관심 대상",
+     "refs": [
+      "b8560f27e9",
+      "79bf9e6e9e"
+     ]
+    },
+    {
+     "text": "수출주(자동차·조선): 12월 중순 수출액 급증과 AI 반도체 수요 지속 여부를 점검",
+     "refs": [
+      "a156d9a431"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "금리 상승이 성장주와 바이오에 부담을 줄 가능성",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 반도체 수출 규제 확대가 아시아 증시 전반에 부정적 영향을 미칠 위험",
+     "refs": [
+      "7a83ad03b7"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 14,
+ "off": false,
+ "next": "2026-12-21",
+ "dropped": {
+  "근거 없음": 2,
+  "원인에 출처 없음": 1,
+  "답변 말투": 2
+ },
+ "pre": false,
+ "learned": [
+  "근거 없음",
+  "원인에 출처 없음",
+  "환율 영향",
+  "권유 표현"
+ ],
+ "bad": [
+  {
+   "t": "다음 거래일에 수출주와 바이오 업종의 변동성을 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "코스피 상승은 수출주(자동차·조선)와 바이오 업종의 강세가 주요 원인입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "이는 기업의 차입 비용을 높여 성장주에 압박을 가할 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "특히 10년 국채 금리가 0.03%p 상승했으며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "수출주와 바이오 업종의 변동성을 다음 거래일에 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "코스피 상승은 수출주(자동차·조선)와 바이오 업종의 강세가 주요 원인입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "이는 기업의 차입 비용을 높여 성장주에 압박을 가할 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "특히 10년 국채 금리가 0.03%p 상승했으며",
+   "why": "답변 말투"
+  }
+ ],
+ "src": {
+  "95e439b155": {
+   "o": "SCMP",
+   "t": "미 상원, 엔비디아·중국 우려 속 AI 칩 수출 제한 법안 통과",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZmRnTFp2RW1wZ3h0bmsxNEZOUmlCYUJwRmdYYnNKRDZITjRicmlBb1FFY1dKUUQtTWd4OElxMTBYQkkxb1h3REFqTXhJRTFOUmlpWXE2SUs4VE5MbTZuVnFFeEt3RzZ0Nm1hYlVzVExwRGNOeHlnSjhXT1kxOGg0aVdVTnZJb2FRMU5QMDNoTzRmRmtXQjlSbXdFTWJTdHY4eU5kM1F1NndTSTh2eUhSODRtOEpIX2Rnc2c1c3FBeUtQZFdfcm43MFdB0gHKAUFVX3lxTE5TaHFMYTNtOHUzZ2VDQk1qblh1TlpvRGlZZVY1SDNVRXRkZmRBVEYwT3pqdTROOFFUaVlrY1F2WUl1MEIxNkMxSFhTMmlaYXBHWlMzdWdjQWl1ODlwYWVLUEhySzRiUnFacGFla0xiVTZFczQ0aExQVE16bDR6Z3FLY2MyS1NEdUpvd0JsOE0yS1FsOEs0VHpZUkk1NW9UMEdUVWlWd081X0V6TlY1dUhYLVV6VTgxNHRrcXhucXk1Y1VSTV9YRkFQeHc?oc=5"
+  },
+  "50663fa282": {
+   "o": "Bloomberg",
+   "t": "한국 1~20일 수출, AI 주도 반도체 수요 힘입어 견조한 흐름 유지",
+   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnhnbEp5TVAtWnRmMWlTQndpZW1zcW1RbEQxR0ZuNzhsWlUtZkhaMnktTWR5UnF4NVVuMTZjVUVUVTRaTzhvZ2ZoTWt6XzhadlhhY2VuNDVRcmI4WHJTSWNFdFlSanE3d3lid1RYWDNTNFpQeFZEWlRoNldzb3pjRHY3TlZrX0gtSGNtQjJBR210U2lmZFVPQ0l4aVY3SEE0TTl2TUtJQU9OVGpKdWtVV1hteFVuZw?oc=5"
+  },
+  "7a83ad03b7": {
+   "o": "Bloomberg",
+   "t": "미국 반도체 수출 규제로 아시아 증시 하락 출발 가능성",
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
+  },
+  "b8560f27e9": {
+   "o": "한국경제",
+   "t": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
+   "u": "https://www.hankyung.com/article/202612211814i"
+  },
+  "79bf9e6e9e": {
+   "o": "머니투데이",
+   "t": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
+   "u": "https://www.mt.co.kr/stock/2026/12/21/2026122108455793857"
+  },
+  "a156d9a431": {
+   "o": "머니투데이",
+   "t": "12월 중순 수출액 789억달러 '역대최대'…반도체 237.3%↑",
+   "u": "https://www.mt.co.kr/economy/2026/12/21/2026122108302544830"
+  }
+ }
+}

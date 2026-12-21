@@ -1,26 +1,21 @@
 {
- "date": "2026-12-20",
- "at": "09:00",
+ "date": "2026-12-21",
+ "at": "09:43",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "직전 거래일 코스피는 5,150.48(-0.06%)로 소폭 하락했고 코스닥은 746.92(+0.47%)로 상승 마감함.",
+     "text": "코스피가 0.79% 상승하며 5,190.97에 마감, 코스닥도 1.65% 오른 759.27에 마감함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "마이크론의 실적 가이던스 실망감에 국내 반도체 업종이 하락하며 지수 상승을 제한함.",
+     "text": "반도체 수출 호조와 AI 칩 수출 제한 법안 통과가 반도체 업종에 혼재된 영향을 미침",
      "refs": [
-      "05f0fd2505"
-     ]
-    },
-    {
-     "text": "다음 거래일은 미국 증시 강세 속에서 MSCI 한국 ETF 하락(-2.64%)과 대미 통상 압박 여파를 관찰할 필요가 있음.",
-     "refs": [
-      "@시세"
+      "50663fa282",
+      "95e439b155"
      ]
     }
    ]
@@ -29,51 +24,46 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "직전 장에서 코스피가 왜 힘을 못 썼나요?",
+     "text": "코스피가 오늘 오른 이유가 뭔가요?",
      "refs": []
     },
     {
-     "text": "미국 증시는 올랐는데 다음 거래일 국내 증시도 반등할까요?",
+     "text": "금리 상승이 성장주에 어떤 영향을 줄까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "직전 장에서 코스피가 왜 힘을 못 썼나요?",
+     "q": "코스피가 오늘 오른 이유가 뭔가요?",
      "a": [
       {
-       "text": "미국 마이크론테크놀로지가 호실적에도 불구하고 2분기 가이던스가 기대 이하로 나오며 시간외 주가가 하락한 영향입니다.",
+       "text": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
        "refs": [
-        "05f0fd2505"
+        "a156d9a431",
+        "50663fa282"
        ]
       },
       {
-       "text": "국내 증시에서도 반도체 업종이 1.08% 밀리며 지수 전반에 부담을 주었습니다.",
+       "text": "바이오 업종은 RSV 예방항체 임상 승인 소식이 긍정적으로 작용했습니다.",
        "refs": [
-        "@시세"
-       ]
-      },
-      {
-       "text": "미국 장비 규제로 인한 중국 낸드공장 첨단화 차질 우려도 반도체 투자 심리를 위축시켰습니다.",
-       "refs": [
-        "230c4d19f4"
+        "b8560f27e9"
        ]
       }
      ]
     },
     {
-     "q": "미국 증시는 올랐는데 다음 거래일 국내 증시도 반등할까요?",
+     "q": "금리 상승이 성장주에 어떤 영향을 줄까요?",
      "a": [
       {
-       "text": "지난 미국장에서 다우(+1.23%)와 나스닥(+1.92%)이 큰 폭으로 올랐으나 MSCI 한국 ETF는 2.64% 하락했습니다.",
+       "text": "금리 상승은 성장주와 바이오에 부담이 될 가능성이 있습니다.",
        "refs": [
         "@시세"
        ]
       },
       {
-       "text": "한미 정상회담에서 불거진 미국의 무역적자 해소 압박과 관세 리스크가 국내 증시에 미칠 영향을 점검해야 합니다.",
+       "text": "특히 10년 국채 금리가 0.03%p 상승했으며",
        "refs": [
-        "90ed4772d8"
+        "@시세"
        ]
       }
      ]
@@ -84,31 +74,19 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "지난 미국 증시는 VIX 지수가 14.67% 급락하는 등 변동성이 완화되며 나스닥(+1.92%)을 중심으로 3대 지수가 일제히 상승함.",
+     "text": "미국 다우와 S&P500이 각각 1.23%·1.46% 상승했으며, 나스닥도 1.92% 상승함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 기술주(XLK)가 1.69% 오르고 방산(ITA)이 2.45% 상승하면서 국내 인터넷·게임·SW 및 방산 업종에 우호적인 환경이 조성될 가능성이 있음.",
+     "text": "미국 반도체 수출 규제 우려가 아시아 증시 하락 가능성을 제기했지만, 국내는 반도체 수출 호조가 상쇄함",
      "refs": [
-      "@시세"
+      "7a83ad03b7"
      ]
     },
     {
-     "text": "미국 바이오(XBI) 지수는 1.30% 하락하고 미 국채 10년물 금리는 4.98%로 소폭 올라 국내 성장주 및 바이오 업종에 부담으로 작용할 수 있음.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "대만 정부가 반도체 우회 공급과 관련해 미국 제재를 받은 기업들에 대한 조사를 진행하고 있음.",
-     "refs": [
-      "29c4e11707"
-     ]
-    },
-    {
-     "text": "원/달러 0.61% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "원유 가격이 소폭 하락했으며(WTI -0.06%, 브렌트 -1.84%) 항공·운송 업종에 큰 변동을 주지 않음",
      "refs": [
       "@시세"
      ]
@@ -119,33 +97,23 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "대만이 미국 제재 관련 반도체 우회 공급 기업을 조사하는 등 글로벌 반도체 공급망 통제가 이어지는 점을 지켜볼 필요가 있음.",
+     "text": "반도체 업종: AI 칩 수출 제한 법안 통과와 수출 호조가 교차하는 흐름을 관찰",
      "refs": [
-      "29c4e11707"
+      "95e439b155",
+      "50663fa282"
      ]
     },
     {
-     "text": "엔비디아의 마진 검증 필요성과 주가 회복 난항에 대한 외신 보도가 이어져 국내 AI 반도체 밸류체인의 변동성을 점검해야 함.",
+     "text": "바이오 업종: RSV 예방항체 임상 승인과 FDA 임상 신청 소식이 지속적인 관심 대상",
      "refs": [
-      "7c4a6cd665"
+      "b8560f27e9",
+      "79bf9e6e9e"
      ]
     },
     {
-     "text": "삼성전자의 광반도체 수주 및 M&A 경쟁 참전 보도로 관련 반도체 기술 테마의 형성 여부를 관찰할 필요가 있음.",
+     "text": "수출주(자동차·조선): 12월 중순 수출액 급증과 AI 반도체 수요 지속 여부를 점검",
      "refs": [
-      "361918f8ad"
-     ]
-    },
-    {
-     "text": "삼성중공업의 미국 전투함 정비 자격 획득 및 수주전 합류로 특수선 MRO 모멘텀이 이어지는지 확인할 필요가 있음.",
-     "refs": [
-      "c6cf6c6681"
-     ]
-    },
-    {
-     "text": "삼성SDI의 대규모 ESS 배터리 수주 소식이 2차전지 전반의 투자 심리에 미칠 영향을 지켜볼 필요가 있음.",
-     "refs": [
-      "6ae4a3559d"
+      "a156d9a431"
      ]
     }
    ]
@@ -154,25 +122,27 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "트럼프 대통령이 한미 무역적자를 거론하며 압박을 가하고 있어 자동차·반도체 등 주요 수출 테마의 정책 불확실성이 커질 위험이 있음.",
+     "text": "금리 상승이 성장주와 바이오에 부담을 줄 가능성",
      "refs": [
-      "90ed4772d8"
+      "@시세"
      ]
     },
     {
-     "text": "중국 정부가 한국산 기능성 합성고무에 대한 반덤핑 관세를 5년 연장하기로 결정하여 석유화학 업종의 부담이 이어질 수 있음.",
+     "text": "미국 반도체 수출 규제 확대가 아시아 증시 전반에 부정적 영향을 미칠 위험",
      "refs": [
-      "82c52c8f07"
+      "7a83ad03b7"
      ]
     }
    ]
   }
  ],
  "v": 14,
- "off": true,
+ "off": false,
  "next": "2026-12-21",
  "dropped": {
-  "근거 없음": 1
+  "근거 없음": 2,
+  "원인에 출처 없음": 1,
+  "답변 말투": 2
  },
  "pre": false,
  "learned": [
@@ -183,59 +153,76 @@
  ],
  "bad": [
   {
-   "t": "단기적으로는 미국 주요 지수 상승이 긍정적이나 MSCI 한국 ETF의 큰 폭 하락이 변수입니다.",
+   "t": "다음 거래일에 수출주와 바이오 업종의 변동성을 주시할 필요가 있음",
    "why": "근거 없음"
   },
   {
-   "t": "단기적으로는 미국 주요 지수 상승이 긍정적이나 MSCI 한국 ETF의 큰 폭 하락이 변수입니다.",
+   "t": "코스피 상승은 수출주(자동차·조선)와 바이오 업종의 강세가 주요 원인입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "이는 기업의 차입 비용을 높여 성장주에 압박을 가할 수 있습니다.",
    "why": "근거 없음"
+  },
+  {
+   "t": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "특히 10년 국채 금리가 0.03%p 상승했으며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "수출주와 바이오 업종의 변동성을 다음 거래일에 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "코스피 상승은 수출주(자동차·조선)와 바이오 업종의 강세가 주요 원인입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "이는 기업의 차입 비용을 높여 성장주에 압박을 가할 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "수출주 상승은 12월 중순 수출액이 전년 대비 80% 이상 증가한 점과 AI 주도 반도체 수요가 견조했기 때문이며",
+   "why": "답변 말투"
+  },
+  {
+   "t": "특히 10년 국채 금리가 0.03%p 상승했으며",
+   "why": "답변 말투"
   }
  ],
  "src": {
-  "7c4a6cd665": {
-   "o": "WSJ",
-   "t": "엔비디아의 안정적인 이익 마진, 더 면밀한 검증 필요",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON1FIeHk2UlRuaUh1QjR5SXFxQnlaNGJGT3lYdDlmVW5wMFVDYmM1YXF5QmlxdWp3bG1qbUVBY000RURCVkI0TDdXems3Q1BPUWZIVHdhNUNFTUVVX0tDeVZNbFYxWFJfYnRlM1pxQUt2dTFKUl9aZmN2M2tmTy1lc0xHdUt2NEtUMW5Ya29JZWI3OEZlajJDSGtwV0U0MUU?oc=5"
+  "95e439b155": {
+   "o": "SCMP",
+   "t": "미 상원, 엔비디아·중국 우려 속 AI 칩 수출 제한 법안 통과",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZmRnTFp2RW1wZ3h0bmsxNEZOUmlCYUJwRmdYYnNKRDZITjRicmlBb1FFY1dKUUQtTWd4OElxMTBYQkkxb1h3REFqTXhJRTFOUmlpWXE2SUs4VE5MbTZuVnFFeEt3RzZ0Nm1hYlVzVExwRGNOeHlnSjhXT1kxOGg0aVdVTnZJb2FRMU5QMDNoTzRmRmtXQjlSbXdFTWJTdHY4eU5kM1F1NndTSTh2eUhSODRtOEpIX2Rnc2c1c3FBeUtQZFdfcm43MFdB0gHKAUFVX3lxTE5TaHFMYTNtOHUzZ2VDQk1qblh1TlpvRGlZZVY1SDNVRXRkZmRBVEYwT3pqdTROOFFUaVlrY1F2WUl1MEIxNkMxSFhTMmlaYXBHWlMzdWdjQWl1ODlwYWVLUEhySzRiUnFacGFla0xiVTZFczQ0aExQVE16bDR6Z3FLY2MyS1NEdUpvd0JsOE0yS1FsOEs0VHpZUkk1NW9UMEdUVWlWd081X0V6TlY1dUhYLVV6VTgxNHRrcXhucXk1Y1VSTV9YRkFQeHc?oc=5"
   },
-  "29c4e11707": {
+  "50663fa282": {
    "o": "Bloomberg",
-   "t": "대만, 반도체 우회 공급 관련 미국 제재 받은 기업들 조사",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd05rVnBHcXo3QUdIV25KclV1VzJLOFdVbDNwU1RLdDl5QzVFUXNnWDVpc1dQX2V2Uno3QmdMVFJUd0NGd1AtQmJnRHB0amVhNFBXX20tbnpwZ0QyNmJRRTVDb0lNa1BOZDE0TGtoMG9uZ0MtRlJ4QzRrY21ZM1o0dVVVOTBxUWtVLTluTTJUTHpuVUg5T2g1V0E4Qzd2bDB4LV9fOUF3WUU0U2FxNEFwMkNkcENRdw?oc=5"
+   "t": "한국 1~20일 수출, AI 주도 반도체 수요 힘입어 견조한 흐름 유지",
+   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNnhnbEp5TVAtWnRmMWlTQndpZW1zcW1RbEQxR0ZuNzhsWlUtZkhaMnktTWR5UnF4NVVuMTZjVUVUVTRaTzhvZ2ZoTWt6XzhadlhhY2VuNDVRcmI4WHJTSWNFdFlSanE3d3lid1RYWDNTNFpQeFZEWlRoNldzb3pjRHY3TlZrX0gtSGNtQjJBR210U2lmZFVPQ0l4aVY3SEE0TTl2TUtJQU9OVGpKdWtVV1hteFVuZw?oc=5"
   },
-  "361918f8ad": {
-   "o": "헤럴드경제",
-   "t": "150조 빅딜까지 등장…삼성전자도 뛰어든 ‘빛의 반도체’, 수주·M&A 경쟁 본격화 [칩칩팹팹]",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBocEdmYUdvS2Fqb1hoeU11NDU5QTZLZDJPZDRLRS14YnBhRG5oa0t6bERLNlQ1R3BJbFpaQkdBR3M1c1Jia2pFZDNHRFJKaHJnZ0VtWVNn?oc=5"
+  "7a83ad03b7": {
+   "o": "Bloomberg",
+   "t": "미국 반도체 수출 규제로 아시아 증시 하락 출발 가능성",
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPME9BaXJFUk9ISWRtWXQ4cTdIVllybTZDVk90S2t6eEEtOGU2bUFzRXB2T3ZCYWtvM3BoVzdnbDZ6UFZjeUJ2bTBKelNDWF9CUmVMUTg3R1RBblBYdEIwRjdkS1BTdUU4Snpsdld4bnNuZGJ6YzVndkdhQ0o4bFdzbTQyYV9lWGtPYTBnMjFkZVVwVWxu?oc=5"
   },
-  "6ae4a3559d": {
-   "o": "전자신문",
-   "t": "[ET특징주]삼성SDI, 수조원대 ESS 배터리 수주에 상승세",
-   "u": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxOTS1RaktCcDI5NjNvS2N6RDQ4TUlEbXlTRVU3TlIzb2JySHlqcXVPbHZpRTJQOF96SzY3OXk3WVhaamJHYzUta2VhT21iLVp5X1RpX29RSk9IZ3g4YjhpREctTlNJbENQRm5Oa3hKdzVKNHgyM1dlcTdneUVsb25QQWVCWGlnTE1rNjNnSDBBY1ZaN1hvcjJUZXVoTFhPV1ZqZnQzOUJRaTlmWHEwd3c2ZF9SZVBraldJajhQZ1lLSXI5ajZFaE5HTFd4NVlrZ2g2WVZ5Q3pnQ2tUalVaVU10UXc3dzlPUkpReVEtUllxaDl2Q0lqaG1DZUdfM2ktVU4wbnlJVzBRcW9KWmQySHdDNW14U1ljeWZRVGlHRU9xdW5TTVpGVEZlaDZDMjY2RWZDdndPdUtjcEFscTNNVllkekxiQWsxR3piTm56eFpOaEdxa0dKNnRUYzNxdER3ZHA0YXJERU1DMTZSMk8wZWtpM1BaN2V6SEs4ZDhtRHdMY2JiWEU0NW9Yd1pRam9tUzM0cGN6cm0tVGlzNUdfcUxZTXJnVTloZGlVaUQzTzFhdTl6OHFiTy1pcjhEVU4tTTRGbmxFVlRZYkVvLV8yOUI3Ym9aNW0wOUEyQjJkelhGRzliVHV3bHc5WFdYYUpqMWZaVGZvZnZ0Y1llSUZ2ZW8wdzYtejV6UjlFOGxZUVdPa1htdndlU0c5blAxMjRVLTJyeF9nTEgtNmFpVm9FMnNTaUotcWpXaGljT1ZHZ3Z6YkNmdVBNOUpjUXBxZUF5THZzMG1NaUZHdEdiLWFKRW9jYjJydmhjR2gtMzRMNThuTWM5NEtxVnpLcDA1aGZlcFB6N19xcFA5TE1Xc2Y0V0ZMZ2dQX0hyVk1uUmlpVF9YaXdVbzdGTWhYY2t3Rm9iWWk0MmVwVEw4TFJJa3ZwdzJaNHhGcjlzWmEyQW9QVm1ETV9lVGlBUjd1T1p4ejR4QjhxMUNTbg?oc=5"
+  "b8560f27e9": {
+   "o": "한국경제",
+   "t": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
+   "u": "https://www.hankyung.com/article/202612211814i"
   },
-  "c6cf6c6681": {
-   "o": "비즈니스워치",
-   "t": "삼성중공업, 美 전투함 정비 자격 땄다…MRO 수주전 합류",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ZdHljMXBJTFd4djFUdWxtZnhpNmFBZ3l2STBFLVE1R18wWTlKVFY1bDhHTnN0UzR1MnliS2sybHFBSTZFVVYxb0xfY194YTlfVUc4LTJkSjFFREI1RWp3aUxCZ0J2Z0JFQ2pYUA?oc=5"
+  "79bf9e6e9e": {
+   "o": "머니투데이",
+   "t": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
+   "u": "https://www.mt.co.kr/stock/2026/12/21/2026122108455793857"
   },
-  "230c4d19f4": {
-   "o": "매일경제",
-   "t": "삼성전자·SK하이닉스 중국 낸드공장 첨단화 '먹구름', 미국 장비 규제 탓에 수익성 발목 잡히나",
-   "u": "https://www.mk.co.kr/news/stock/12238482"
-  },
-  "82c52c8f07": {
-   "o": "연합뉴스",
-   "t": "中, 한·미·EU산 합성고무 반덤핑 관세 5년 연장",
-   "u": "https://www.yna.co.kr/view/AKR20261219057100083"
-  },
-  "90ed4772d8": {
-   "o": "뉴시스",
-   "t": "이 대통령, 트럼프와 안보 협의 이행 의견 일치…트럼프 무역적자 해소 청구서 '뇌관'[한미 정상회담]",
-   "u": "https://www.newsis.com/view/NISX20261219_0003915860"
-  },
-  "05f0fd2505": {
-   "o": "매일경제",
-   "t": "호실적 발표날이 주가 제삿날…마이크론과 함께 파랗게 끝난 코스피",
-   "u": "https://www.mk.co.kr/news/stock/12238408"
+  "a156d9a431": {
+   "o": "머니투데이",
+   "t": "12월 중순 수출액 789억달러 '역대최대'…반도체 237.3%↑",
+   "u": "https://www.mt.co.kr/economy/2026/12/21/2026122108302544830"
   }
  }
 }

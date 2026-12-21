@@ -15,7 +15,7 @@
 "entry_day": "2026-12-16",
 "entry_type": "close",
 "priced": false,
-"entry": 4825.0,
+"entry": 5600.0,
 "ret1": 6.61,
 "ret1_bench": -0.12
 },
@@ -35,7 +35,9 @@
 "priced": false,
 "entry": 3755.0,
 "ret1": -2.0,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": -0.67,
+"ret3_bench": 2.39
 },
 {
 "title": "HLB이노베이션 \"CAR-T, 중추신경계 림프종으로 적응증 확대\"",
@@ -50,7 +52,9 @@
 "priced": false,
 "entry": 16476.19,
 "ret1": -0.58,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": -5.44,
+"ret3_bench": 3.7
 },
 {
 "title": "큐리언트, '모카시클립·트로델비' 병용 임상 첫 투약…ADC 항암 효과 높인다",
@@ -67,7 +71,9 @@
 "priced": false,
 "entry": 18510.0,
 "ret1": 8.86,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 24.26,
+"ret3_bench": 3.7
 },
 {
 "title": "아스트라제네카, 16조원에 美 비만약 개발사 리듬 인수 확정",
@@ -102,7 +108,9 @@
 "priced": false,
 "entry": 8870.0,
 "ret1": -1.13,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 3.04,
+"ret3_bench": 3.7
 },
 {
 "title": "현대바이오, 전립선암 신약 임상에 골전이 평가 추가…항암 효과 검증 확대",
@@ -175,7 +183,9 @@
 "priced": false,
 "entry": 86000.0,
 "ret1": 2.44,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 1.4,
+"ret3_bench": 3.7
 }
 ],
 "control": [

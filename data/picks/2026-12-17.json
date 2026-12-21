@@ -17,7 +17,9 @@
 "priced": false,
 "entry": 8870.0,
 "ret1": -1.13,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 3.04,
+"ret3_bench": 3.7
 },
 {
 "title": "넥스아이, 면역항암제 'NXI-201' 국가신약개발 우수과제 선정",
@@ -32,7 +34,7 @@
 "entry_day": "2026-12-16",
 "entry_type": "close",
 "priced": false,
-"entry": 4825.0,
+"entry": 5600.0,
 "ret1": 6.61,
 "ret1_bench": -0.12
 },
@@ -51,7 +53,9 @@
 "priced": false,
 "entry": 2570.0,
 "ret1": -7.2,
-"ret1_bench": -0.37
+"ret1_bench": -0.37,
+"ret3": -5.84,
+"ret3_bench": 2.39
 },
 {
 "title": "HD건설기계, 북미서 발전용 엔진 3800억 추가 계약…올해 수주 1조 육박",
@@ -69,7 +73,9 @@
 "priced": false,
 "entry": 86000.0,
 "ret1": 2.44,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 1.4,
+"ret3_bench": 3.7
 },
 {
 "title": "HLB이노베이션 \"CAR-T, 중추신경계 림프종으로 적응증 확대\"",
@@ -84,7 +90,9 @@
 "priced": false,
 "entry": 16476.19,
 "ret1": -0.58,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": -5.44,
+"ret3_bench": 3.7
 },
 {
 "title": "삼성전자, 美 반도체 투자 1330억달러로 확대…테일러 공장 3곳 더 짓는다",
@@ -184,7 +192,9 @@
 "entry_type": "close",
 "entry": 281500.0,
 "ret1": 4.17,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 7.64,
+"ret3_bench": 3.7
 },
 {
 "title": "웨이버스, 상장 후 첫 현금배당…주당 100원·시가배당률 3%대",
@@ -196,7 +206,9 @@
 "entry_type": "close",
 "entry": 3200.0,
 "ret1": 5.94,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 9.06,
+"ret3_bench": 3.7
 },
 {
 "title": "셀레믹스 100억 유증 또 연기…최대주주 담보 부담도 여전",
@@ -208,7 +220,9 @@
 "entry_type": "open",
 "entry": 3780.0,
 "ret1": 4.63,
-"ret1_bench": -0.37
+"ret1_bench": -0.37,
+"ret3": 6.61,
+"ret3_bench": 2.39
 },
 {
 "title": "한미약품 백혈병 신약, 3제 병용 임상서 전체반응률 82.4%",
@@ -220,7 +234,9 @@
 "entry_type": "close",
 "entry": 450000.0,
 "ret1": 1.78,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 1.11,
+"ret3_bench": 3.7
 },
 {
 "title": "[장중수급포착] 유니퀘스트, 기관 5일 연속 순매수행진... 주가 +12.25%",
@@ -232,7 +248,9 @@
 "entry_type": "close",
 "entry": 13350.0,
 "ret1": 2.32,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 1.12,
+"ret3_bench": 3.7
 },
 {
 "title": "로킷헬스케어, 당뇨발 재생플랫폼 중국·유럽 수출 추진",
@@ -244,7 +262,9 @@
 "entry_type": "close",
 "entry": 22850.0,
 "ret1": -1.31,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 6.78,
+"ret3_bench": 3.7
 },
 {
 "title": "거창군, 키스트론과 311억 투자협약…제2공장 신설·50명 고용",
@@ -256,7 +276,9 @@
 "entry_type": "close",
 "entry": 3845.0,
 "ret1": -0.13,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 0.52,
+"ret3_bench": 3.7
 },
 {
 "title": "셀트리온 'CT-P77', 영장류서 IgG 감소 확인…비임상 결과 첫 공개",
@@ -268,7 +290,9 @@
 "entry_type": "close",
 "entry": 212500.0,
 "ret1": 0.24,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": -1.88,
+"ret3_bench": 3.7
 },
 {
 "title": "고려아연, 몸값 재평가 열쇠는 '희소금속·美 투자 수익률'",
@@ -280,7 +304,9 @@
 "entry_type": "close",
 "entry": 966000.0,
 "ret1": -0.83,
-"ret1_bench": -0.12
+"ret1_bench": -0.12,
+"ret3": 2.8,
+"ret3_bench": 3.7
 },
 {
 "title": "지아이이노베이션, JP모간 헬스케어 콘퍼런스 공식 초청…기술수출 논의",
@@ -292,7 +318,9 @@
 "entry_type": "close",
 "entry": 10150.0,
 "ret1": 1.77,
-"ret1_bench": 0.91
+"ret1_bench": 0.91,
+"ret3": 3.74,
+"ret3_bench": 3.7
 }
 ]
 }
