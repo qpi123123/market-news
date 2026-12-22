@@ -1,7 +1,21 @@
 {
 "date": "2026-12-22",
-"saved": "12-22 11:51",
+"saved": "12-22 12:52",
 "picks": [
+{
+"title": "에이비엘바이오, 담도암 치료제 임상 완료…80억 기술료 수령",
+"name": "에이비엘바이오",
+"code": "298380",
+"market": "코스닥",
+"mom": 23.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-21T14:07+09:00",
+"entry_day": "2026-12-21",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "바이오톡스텍, 모·자회사 동반 분기 흑자 전환…\"연결 수주잔고 599억, 시가총액 1.3배\"",
 "name": "바이오톡스텍",
@@ -44,7 +58,10 @@
 "first": "2026-12-21T15:50+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 68700.0,
+"ret1": -2.33,
+"ret1_bench": -1.56
 },
 {
 "title": "\"전기차 생산라인이 ESS로…\" 엠플러스, 100억 규모 설비 전환 수주",
@@ -58,7 +75,10 @@
 "first": "2026-12-21T19:38+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 9000.0,
+"ret1": -1.22,
+"ret1_bench": -1.56
 },
 {
 "title": "\"HLB이노베이션, 임상 1상 데이터 예상보다 훨씬 좋다 ... 상승 여력 62%\"",
@@ -93,7 +113,7 @@
 "name": "셀트리온",
 "code": "068270",
 "market": "유가",
-"mom": 19.0,
+"mom": 19.5,
 "catalysts": [
 "임상",
 "FDA",
@@ -101,6 +121,21 @@
 ],
 "first": "2026-12-22T11:18+09:00",
 "entry_day": "2026-12-22",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "SK바이오사이언스, 남아공서 RSV 예방항체 임상 1b상 승인받아",
+"name": "SK바이오사이언스",
+"code": "302440",
+"market": "유가",
+"mom": 19.0,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-21T08:33+09:00",
+"entry_day": "2026-12-21",
 "entry_type": "close",
 "priced": false
 },
@@ -116,37 +151,10 @@
 "first": "2026-12-21T16:35+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "open",
-"priced": false
-},
-{
-"title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
-"name": "SK바이오사이언스",
-"code": "302440",
-"market": "유가",
-"mom": 18.0,
-"catalysts": [
-"임상",
-"승인"
-],
-"first": "2026-12-21T08:33+09:00",
-"entry_day": "2026-12-21",
-"entry_type": "close",
 "priced": false,
-"entry": 36800.0,
-"ret1": 1.49,
-"ret1_bench": -1.44
-},
-{
-"title": "엠비디, 오버행 우려 잠재운 상한가 행진…큐리오시스·아이엠바이오도 급등 [바이오 맥짚기]",
-"name": "엠비디",
-"code": "498150",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [],
-"first": "2026-12-22T07:40+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": true
+"entry": 31100.0,
+"ret1": 0.0,
+"ret1_bench": -1.56
 }
 ],
 "control": [
@@ -157,7 +165,10 @@
 "market": "유가",
 "first": "2026-12-21T14:42+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 2700.0,
+"ret1": -5.0,
+"ret1_bench": -1.51
 },
 {
 "title": "삼성물산 참여 英 소형원전 14기…영국 전력 수요 11% 충당 전망",
@@ -166,7 +177,10 @@
 "market": "유가",
 "first": "2026-12-21T14:11+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 316000.0,
+"ret1": -0.32,
+"ret1_bench": -1.51
 },
 {
 "title": "[ET특징주]LG전자, 신형 노트북 '그램 프로' 공개 기대감에 상승세",
@@ -187,7 +201,10 @@
 "market": "유가",
 "first": "2026-12-21T10:17+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 23300.0,
+"ret1": 0.86,
+"ret1_bench": -1.51
 },
 {
 "title": "정비사업 ‘큰장’에 GS·대우건설 수주액 역대 최대",
@@ -196,7 +213,10 @@
 "market": "유가",
 "first": "2026-12-21T16:11+09:00",
 "entry_day": "2026-12-22",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 70100.0,
+"ret1": -0.57,
+"ret1_bench": -1.56
 },
 {
 "title": "코오롱그룹, 이규호 회장 체제 출범…오너 4세 경영 개막",
