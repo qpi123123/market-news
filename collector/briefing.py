@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 14   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 15   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -188,7 +188,13 @@ def _quotes_text(quotes: list[Quote]) -> str:
     return ", ".join(out)
 
 
-def _market_text(quotes: list[Quote], local: tuple[str, dict]) -> tuple[str, bool]:
+def kr_live(quotes: list[Quote], now: datetime) -> bool:
+    """국내 장이 열려 있나 — 오늘 09:00~15:30이고 코스피 시세가 오늘 것 (휴장일엔 시세가 전날 것이라 False)."""
+    q = next((q for q in quotes if q.name == "코스피" and q.as_of), None)
+    return bool(q and q.as_of.date() == now.date() and (9, 0) <= (now.hour, now.minute) < (15, 30))
+
+
+def _market_text(quotes: list[Quote], local: tuple[str, dict], live: bool = False) -> tuple[str, bool]:
     """시장 숫자를 나라별로 나눠 기준 시각과 함께. 반환: (글, 미국 숫자가 국내 마지막 장보다 앞선 것인지)."""
     groups: dict[str, list[Quote]] = {}
     for q in quotes:
@@ -200,7 +206,8 @@ def _market_text(quotes: list[Quote], local: tuple[str, dict]) -> tuple[str, boo
         text = _quotes_text(qs)
         if text:
             t = at(g)
-            lines.append(f"- {g}{f' ({t.month}/{t.day} {t:%H:%M} 한국 시간)' if t and g in ('국내', '미국 업종 ETF') else ''}: {text}")
+            when = f" ({t.month}/{t.day} {t:%H:%M} 한국 시간{' · 장중, 아직 마감 전' if live and g == '국내' else ''})" if t and g in ("국내", "미국 업종 ETF") else ""
+            lines.append(f"- {g}{when}: {text}")
     if local[1]:
         lines.insert(1, f"- 국내 업종 ({int(local[0][5:7])}/{int(local[0][8:10])} 종가, 업종 ETF): " + ", ".join(f"{k} {v:+.2f}%" for k, v in local[1].items()))
     kr, us = at("국내"), at("미국 업종 ETF")
@@ -234,7 +241,10 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
     items, refs, src = _items(stories, ids, fx, fx_ids)
     state = "" if closed else "미국장은 아직 열려 있음: 미국 숫자는 마감 전 장중 값이니 '마감'이라고 쓰지 않는다.\n"
-    market, us_old = _market_text(quotes, local)
+    live = kr_live(quotes, now)   # 예약 실행이 늦어 장중에 쓰는 날 — 장중 숫자를 '마감'으로 쓴 일 (12/22)
+    if live:
+        state += "국내 장은 지금 열려 있음: 코스피·코스닥 숫자는 장중 값이니 '마감'이라고 쓰지 않고 '장중'이라고 쓴다. 국내 업종 숫자는 전 거래일 종가라 오늘 장중 흐름과 다를 수 있으니 섞지 않는다.\n"
+    market, us_old = _market_text(quotes, local, live)
     sig = "" if us_old else ", ".join(f"{n} {v}({why})" for n, v, why in signals or [] if v != "중립")
     sig = f"업종 시그널(규칙 계산, 방향은 이와 다르게 쓰지 않음): {sig}\n\n" if sig else ""
     user = f"{_today_text(now)}{state}{market}\n\n{sig}{_calendar_text(calendar, now)}뉴스:\n{items}"
@@ -309,6 +319,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "입력에 없는 날짜" if _bad_date(t, allowed_md, allowed_m)
                    else "입력에 없는 숫자" if any(x not in known_nums for x in t_nums)
                    else "시세와 방향 반대" if wrong_way
+                   else "장중인데 마감" if live and bc.closed_while_live(t)
                    else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
                    else "출처가 다른 얘기" if lost and not r and not quote

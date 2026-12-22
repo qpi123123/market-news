@@ -314,6 +314,21 @@ class BriefCheck(unittest.TestCase):
         self.assertIn("국내 업종 (12/8 종가, 업종 ETF): 바이오 +3.29%", text)
         self.assertIn("- 미국 업종 ETF", text)
 
+    def test_kr_live_market_is_not_closed(self):
+        from sources import Quote
+        now = datetime(2026, 12, 22, 11, 51)
+        kr = Quote("국내", "코스피", "", 5196.77, -93.0, -1.77); kr.as_of = now - timedelta(minutes=2)
+        self.assertTrue(briefing.kr_live([kr], now))
+        self.assertFalse(briefing.kr_live([kr], now.replace(hour=16)))
+        kr.as_of = now - timedelta(days=1)   # 휴장일: 시세가 전날 것
+        self.assertFalse(briefing.kr_live([kr], now))
+        kr.as_of = now
+        text, _ = briefing._market_text([kr], ("2026-12-21", {"반도체": 3.27}), True)
+        self.assertIn("장중, 아직 마감 전", text)
+        self.assertTrue(self.bc.closed_while_live("코스피·코스닥 모두 전일 대비 하락 마감했으며, 반도체도 약세"))
+        self.assertFalse(self.bc.closed_while_live("다우·S&P·나스닥 모두 상승 마감했습니다."))
+        self.assertFalse(self.bc.closed_while_live("코스피가 장중 1.77% 하락 중임"))
+
     def test_fx_is_written_by_rule(self):
         from sources import Quote
         self.assertIn("수출주에는 불리, 수입·항공에는 유리", self.bc.fx_line(self.q))
