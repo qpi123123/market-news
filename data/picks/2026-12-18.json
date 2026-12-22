@@ -34,7 +34,9 @@
 "priced": true,
 "entry": 14340.0,
 "ret1": -1.26,
-"ret1_bench": 0.47
+"ret1_bench": 0.47,
+"ret3": -1.53,
+"ret3_bench": 0.64
 },
 {
 "title": "바이오솔루션, 국내서 반려됐던 ‘카티로이드’ 임상 美서 도전",
@@ -180,7 +182,9 @@
 "entry_type": "close",
 "entry": 213500.0,
 "ret1": -2.34,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": -0.94,
+"ret3_bench": 0.64
 },
 {
 "title": "주사 약물 흡수 돕는 효소제…휴온스랩, 독자 개발 제품 국내 허가",
@@ -192,7 +196,9 @@
 "entry_type": "open",
 "entry": 15990.0,
 "ret1": 0.94,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": 2.13,
+"ret3_bench": 0.09
 },
 {
 "title": "반년새 43만원에서 16만원…신사업 윤곽 LG전자 “지금은 사야할 때”[오늘 나온 보고서]",
@@ -216,7 +222,9 @@
 "entry_type": "close",
 "entry": 97900.0,
 "ret1": 4.6,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": 7.46,
+"ret3_bench": 0.64
 },
 {
 "title": "HK이노엔 케이캡, 日 이어 유럽까지…최대 7631억원 규모 기술수출",
@@ -228,7 +236,9 @@
 "entry_type": "close",
 "entry": 42050.0,
 "ret1": 0.83,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": 2.14,
+"ret3_bench": 0.64
 },
 {
 "title": "[동서남북] 무례한 AI, 버르장머리 고치는 법",
@@ -240,7 +250,9 @@
 "entry_type": "open",
 "entry": 25750.0,
 "ret1": -1.17,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": -3.11,
+"ret3_bench": 0.09
 },
 {
 "title": "두산밥캣, 美정부에 관세 환급 소송 제기…\"관세·이자 돌려달라\"",
@@ -252,7 +264,9 @@
 "entry_type": "open",
 "entry": 46600.0,
 "ret1": -0.64,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": 1.72,
+"ret3_bench": 0.09
 },
 {
 "title": "기아·네이버·종근당 등 42개사, 공정거래 자율준수 우수 평가",
@@ -264,7 +278,9 @@
 "entry_type": "open",
 "entry": 96400.0,
 "ret1": 0.93,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": 11.46,
+"ret3_bench": 0.09
 },
 {
 "title": "아모레퍼시픽, 제1회 반기문글로벌환경상 대상",
@@ -276,7 +292,9 @@
 "entry_type": "open",
 "entry": 139100.0,
 "ret1": -1.51,
-"ret1_bench": 0.55
+"ret1_bench": 0.55,
+"ret3": -2.08,
+"ret3_bench": 0.09
 },
 {
 "title": "본시스템즈, CES서 로봇 구동 기술 공개",

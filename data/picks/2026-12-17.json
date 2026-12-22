@@ -34,7 +34,7 @@
 "entry_day": "2026-12-16",
 "entry_type": "close",
 "priced": false,
-"entry": 5600.0,
+"entry": 5400.0,
 "ret1": 6.61,
 "ret1_bench": -0.12
 },
@@ -110,7 +110,9 @@
 "priced": true,
 "entry": 179000.0,
 "ret1": 0.45,
-"ret1_bench": 1.09
+"ret1_bench": 1.09,
+"ret3": 1.06,
+"ret3_bench": 0.64
 },
 {
 "title": "페니트리움바이오, 美 법인에 100억원 출자…항암제 임상 확대",
@@ -127,7 +129,9 @@
 "priced": false,
 "entry": 6770.0,
 "ret1": 2.07,
-"ret1_bench": 1.09
+"ret1_bench": 1.09,
+"ret3": -7.09,
+"ret3_bench": 0.64
 },
 {
 "title": "하나證 “이엔셀, 희귀질환 신약 임상 성과 내년 발표…줄기세포 신사업도 본격화”",
@@ -144,7 +148,9 @@
 "priced": false,
 "entry": 7000.0,
 "ret1": 1.14,
-"ret1_bench": 1.09
+"ret1_bench": 1.09,
+"ret3": 10.43,
+"ret3_bench": 0.09
 },
 {
 "title": "퓨쳐켐, 美 임상 2a상 결과보고서 수령",
@@ -161,7 +167,9 @@
 "priced": false,
 "entry": 6080.0,
 "ret1": -0.49,
-"ret1_bench": 1.09
+"ret1_bench": 1.09,
+"ret3": -3.78,
+"ret3_bench": 0.09
 },
 {
 "title": "아스트라제네카, 美 리듬 112억달러에 인수…희소 비만치료제 시장 공략",
@@ -178,7 +186,9 @@
 "priced": false,
 "entry": 4915.0,
 "ret1": 1.32,
-"ret1_bench": 1.09
+"ret1_bench": 1.09,
+"ret3": -2.03,
+"ret3_bench": 0.64
 }
 ],
 "control": [

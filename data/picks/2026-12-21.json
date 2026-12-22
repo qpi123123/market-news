@@ -49,7 +49,10 @@
 "first": "2026-12-21T15:50+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 68700.0,
+"ret1": -2.33,
+"ret1_bench": -1.49
 },
 {
 "title": "바이오솔루션, 무릎연골 세포치료제 '카티로이드' FDA 임상 1/2상 신청",
@@ -64,7 +67,10 @@
 "first": "2026-12-21T08:59+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4820.0,
+"ret1": -3.32,
+"ret1_bench": -1.44
 },
 {
 "title": "SK바이오사이언스, RSV 예방항체 임상 1b상 승인",
@@ -79,7 +85,10 @@
 "first": "2026-12-21T08:33+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 36800.0,
+"ret1": 1.49,
+"ret1_bench": -1.44
 },
 {
 "title": "건설주 LNG 5조 수주·SOC 투자 겹호재…\"톱픽은 GS건설·계룡건설\"",
@@ -93,7 +102,10 @@
 "first": "2026-12-21T16:57+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 31100.0,
+"ret1": -0.8,
+"ret1_bench": -1.49
 },
 {
 "title": "에이비엘바이오, 담도암 신약 임상 기술료 80억원 받는다",
@@ -107,7 +119,10 @@
 "first": "2026-12-21T11:47+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 52600.0,
+"ret1": 1.33,
+"ret1_bench": -1.44
 },
 {
 "title": "SDN, 167억 규모 '운남 BESS' EPC 수주",
@@ -121,7 +136,10 @@
 "first": "2026-12-21T13:12+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4305.0,
+"ret1": 0.46,
+"ret1_bench": -1.44
 },
 {
 "title": "민테크, 푸른기술에너지와 34억원 규모 SOFC 평가시스템 공급계약",
@@ -135,7 +153,10 @@
 "first": "2026-12-21T14:05+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1104.0,
+"ret1": -0.72,
+"ret1_bench": -1.44
 },
 {
 "title": "효성중공업 2553억 규모 오피스 신축공사 수주, 서울 청담동에 업무시설 건설",
