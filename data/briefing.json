@@ -1,26 +1,26 @@
 {
  "date": "2026-12-22",
- "at": "11:51",
+ "at": "14:07",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥 모두 전일 대비 하락 마감했으며, 반도체·2차전지·바이오 등 주요 업종도 약세 흐름을 보임",
+     "text": "코스피는 장중 -2.17%, 코스닥은 장중 -1.90% 밀리며 동반 하락세임.",
      "refs": [
-      "0a93b3800f",
       "@시세"
      ]
     },
     {
-     "text": "외국인·기관 매도세 확대와 미국 하원 AI 반도체 수출 규제 법안 통과가 반도체 관련주 약세에 영향을 미침",
+     "text": "미국의 대중 반도체 수출 규제 법안 통과로 외국인과 기관 매도세가 겹쳐 대형 반도체주가 하락한 영향임.",
      "refs": [
-      "0a93b3800f"
+      "498d496c70"
      ]
     },
     {
-     "text": "방산·원전 업종은 미국 방산 ETF 상승과 국내 방산·원전 (+5.02%, +2.22%) 상승세가 지속될 가능성을 시사함",
+     "text": "다음 거래일에는 미국 10년물 국채 금리의 5% 안착 여부와 바이오 개별 임상 재료의 주가 반영을 지켜볼 필요가 있음.",
      "refs": [
+      "71a6cee596",
       "@시세"
      ]
     }
@@ -30,18 +30,58 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "왜 오늘 코스피가 하락했나요?",
+     "text": "반도체 대형주가 오늘 왜 이렇게 밀리나요?",
+     "refs": []
+    },
+    {
+     "text": "미국 국채 금리가 다시 올랐다는데 시장에 영향이 클까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "왜 오늘 코스피가 하락했나요?",
+     "q": "반도체 대형주가 오늘 왜 이렇게 밀리나요?",
      "a": [
       {
-       "text": "외국인·기관 매도와 미국 AI 반도체 수출 규제 법안 통과가 반도체 관련주 약세를 견인했기 때문입니다.",
+       "text": "미국의 대중국 반도체 수출 통제 법안 통과 여파로 외국인과 기관의 매도세가 집중된 탓입니다.",
+       "refs": [
+        "bedb7d7ff2"
+       ]
+      },
+      {
+       "text": "미국 하원은 AI 반도체 추적 의무를 부과하고 장비 제조국에 수출 규제를 적용하는 법안을 가결했습니다.",
+       "refs": [
+        "498d496c70"
+       ]
+      },
+      {
+       "text": "삼성전자와 SK하이닉스 등 반도체 대형주가 약세를 보이며 지수 하락을 이끌고 있습니다.",
        "refs": [
         "0a93b3800f"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "미국 국채 금리가 다시 올랐다는데 시장에 영향이 클까요?",
+     "a": [
+      {
+       "text": "단기적으로는 금리 상승이 성장주와 바이오 업종에 부담이고 주요 물가 지표 발표가 변수입니다.",
+       "refs": [
+        "71a6cee596"
+       ]
+      },
+      {
+       "text": "미국 10년물 국채 금리는 추가 금리 인상 경계감 속에 다시 5% 선을 넘어 5.01%를 기록했습니다.",
+       "refs": [
+        "71a6cee596",
+        "@시세"
+       ]
+      },
+      {
+       "text": "금리 부담 속에서도 개별 기업의 미국 임상 신청 등 바이오 모멘텀이 시장에서 소화되는지 관찰할 필요가 있습니다.",
+       "refs": [
+        "4ac0155bd9"
        ]
       }
      ]
@@ -52,20 +92,27 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "연준이 대형 복합 은행에 대한 추가 자본 규제를 동결 발표했지만, 금리 인상 기대감이 여전히 남아 있음",
+     "text": "다우(+0.45%), S&P500(+0.66%), 나스닥(+0.52%)은 올랐으나 필라델피아 반도체 지수는 0.67% 하락함.",
      "refs": [
-      "8ac1f878cb"
+      "@시세"
      ]
     },
     {
-     "text": "미국 하원 AI 반도체 수출 통제 법안 통과 소식이 아시아 증시 상승을 제한했으며, 이는 국내 반도체·AI 관련주에 부정적 영향을 미칠 가능성이 있음",
+     "text": "미국 국채 10년물 금리가 5.01%로 상승해 국내 성장주 및 바이오 업종에 부담으로 작용할 가능성이 있음.",
      "refs": [
-      "bedb7d7ff2",
-      "d373617476"
+      "71a6cee596",
+      "@시세"
      ]
     },
     {
-     "text": "원/달러 0.31% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "text": "미국 방산 ETF가 1.94% 상승하고 이란의 미군 기지 미사일 공격 소식이 전해져 국내 방산주 흐름에 영향을 줄 수 있음.",
+     "refs": [
+      "e53bb4b071",
+      "@시세"
+     ]
+    },
+    {
+     "text": "원/달러 0.21% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
      "refs": [
       "@시세"
      ]
@@ -76,22 +123,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체·AI 관련주: 미국 AI 수출 규제 법안 통과 영향 지속 여부 관찰 필요",
+     "text": "미국 하원의 대중 AI 반도체 수출 규제 법안 통과 이후 국내 대형 반도체 종목의 수급 변화.",
      "refs": [
-      "0a93b3800f"
+      "498d496c70"
      ]
     },
     {
-     "text": "방산·원전: 미국 방산 ETF 상승과 국내 방산·원전 (+5.02%, +2.22%) 상승세가 지속될 가능성 점검",
+     "text": "중국 국채 금리가 사상 최저치로 떨어지며 장기 침체 우려가 제기된 점이 국내 관련 업종 심리에 미칠 영향.",
      "refs": [
-      "@시세"
+      "d567986267"
      ]
     },
     {
-     "text": "바이오: 최근 바이오톡스텍·바이오솔루션 등 신규 임상·수주 소식이 있으나, 전반적 시장 약세가 영향을 줄 수 있음",
+     "text": "셀트리온, 바이오솔루션, 리가켐바이오의 미국 임상시험계획(IND) 신청 등 개별 바이오 신약 모멘텀.",
      "refs": [
-      "83d08a7ca5",
       "4ac0155bd9"
+     ]
+    },
+    {
+     "text": "미국 국채 10년물 금리가 5%를 다시 돌파함에 따라 고금리가 기술주와 바이오주 밸류에이션에 미치는 부담 수준.",
+     "refs": [
+      "71a6cee596",
+      "@시세"
      ]
     }
    ]
@@ -100,104 +153,83 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국 AI 반도체 수출 규제 강화가 지속될 경우 반도체·AI 연관 주식의 추가 하락 위험",
+     "text": "미국 국채 10년물 금리가 5.01%로 올라 긴축 기조 장기화에 따른 성장주 전반의 밸류에이션 부담이 커짐.",
      "refs": [
-      "0a93b3800f"
+      "71a6cee596",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국의 대중국 반도체 추가 규제 법안 통과로 외국인과 기관의 반도체 대형주 매도세가 이어질 위험이 있음.",
+     "refs": [
+      "498d496c70"
      ]
     }
    ]
   }
  ],
- "v": 14,
+ "v": 15,
  "off": false,
  "next": "2026-12-22",
  "dropped": {
-  "환율 영향": 3,
-  "근거 없음": 4
+  "근거 없음": 2
  },
  "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "답변 말투",
-  "환율 영향"
+  "환율 영향",
+  "권유 표현"
  ],
  "bad": [
   {
-   "t": "다음 거래일에는 원/달러 환율이 약세(원화 강세)로 전환될 경우 수출주와 원전·방산 등 수출·방산 연관 업종의 변동성을 주시할 필요가 있음",
-   "why": "환율 영향"
-  },
-  {
-   "t": "금리 상승은 기업의 차입 비용을 높여 성장주·바이오에 부담이 될 가능성이 있습니다.",
+   "t": "단기적으로는 금리 상승이 성장주와 바이오 업종에 부담 요인으로 작용할 수 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "원화 강세는 수출주에 부담을 줄 수 있어 관련 업종의 주가 압력 요인으로 작용할 수 있습니다.",
-   "why": "환율 영향"
-  },
-  {
-   "t": "미국 다우·S&P·나스닥 모두 상승했으며, 특히 기술주가 소폭 상승함",
+   "t": "미국 하원이 적대국에 첨단 반도체 및 장비 수출을 제한하는 법안을 가결해 국내 반도체 대형주에 하방 압력을 줌.",
    "why": "근거 없음"
   },
   {
-   "t": "수출주(자동차·조선): 원화 강세가 진행될 경우 매출·수익성 변동성 점검",
-   "why": "환율 영향"
-  },
-  {
-   "t": "방산·원전: 미국 방산 ETF 상승세가 국내 방산·원전 업종에 긍정적 신호가 될 수 있음",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금리 상승 압력이 성장주·바이오에 부담을 가중시킬 가능성",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금리 상승은 기업 차입 비용을 높여 성장주·바이오에 부담이 될 가능성이 있습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "다우·S&P·나스닥 모두 상승했으며, 특히 기술주가 소폭 상승했습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "미국 다우·S&P·나스닥 모두 상승했으며, 기술주가 소폭 상승함",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금리 상승 압력이 성장주·바이오에 부담을 가중시킬 가능성",
+   "t": "미국 하원이 적대국에 첨단 반도체 및 장비 수출을 제한하는 법안을 가결해 국내 반도체 대형주에 하방 압력을 가함.",
    "why": "근거 없음"
   }
  ],
  "src": {
+  "d567986267": {
+   "o": "CNBC",
+   "t": "중국 국채 금리 사상 최저치… 일본식 장기 침체 우려 자극",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOa3Rma01kSmFpMjhyc2swTmVYN3VMSDd4UVlzYkFFT0laYXlPbG11NHduU2owbVBxbW1FN29LR0VKbE1qTldjdXg1S2g3ZG8tYUtMdU15WTVjZjhsbk9PdVBvZXcxNXZYeVdra0R3R2pINDJZY1JSckJsckhTekY3NC1n0gGHAUFVX3lxTE1HcmNyYVYyZ2VWdEdpMFlQMmZEcy11N3dXcGlKcTY5RmdmQlRhME1HWWpYbmpsOUFjVVpVMV9sZ1BkZkFnTVNUeUxCV1dkMFNEM0xwa1piVWpabk1PZFpWY3VYT0hHSUJYSU1oSVNOS2xibklmckZYejAtYmFOOGxGZEIxMkR6SQ?oc=5"
+  },
   "bedb7d7ff2": {
    "o": "CNBC",
    "t": "미 하원, AI 수출 통제 법안 통과… 엔비디아 논란 속 트럼프에게로",
    "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBLT2FwLU1QVVJndlNKZXQ1ODZBSUJCNUY0QkUzdUpGN25Hd3F0SGFuZ2hMenRjNG1XNW1aaW5VcEdqWTluTXFVN2JWZVFXMTlLaHlxczFldjdvcFRsQ2VQUkl6SDAxSV84Q1FxRnZsaXZqZnJSUThhYzE1QzjSAYIBQVVfeXFMT3J2aGtXdzZOdHBEWDVhcXlRVF9qWG04Ui12V0tzYlh5eWdIWEd3MG9hVzd5aVlKNkNmM3Z6c0RLNUlxVHpZSUxBaVpicS1teXJVMU5aNG1lVnp6UlJqSUFCa0pPQ0FSTnM1Qm9oQk1vaFh5RkxpcDRVeUR6QXBSYUdKUQ?oc=5"
-  },
-  "8ac1f878cb": {
-   "o": "Federal Reserve",
-   "t": "연준, 대형 복잡 은행 추가 자본 규제 2027년 말까지 동결 발표",
-   "u": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
-  },
-  "d373617476": {
-   "o": "Reuters",
-   "t": "인플레이션과 엔비디아 리스크 속 아시아 증시 상승",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5"
-  },
-  "83d08a7ca5": {
-   "o": "아시아경제",
-   "t": "바이오톡스텍, 모·자회사 동반 분기 흑자 전환…\"연결 수주잔고 599억, 시가총액 1.3배\"",
-   "u": "https://view.asiae.co.kr/article/2026122209043865210"
   },
   "4ac0155bd9": {
    "o": "머니투데이",
    "t": "[더벨]바이오솔루션, '카티로이드' 미국 FDA 임상 1·2상 IND 신청",
    "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBwOXgxLW85cGdkeTh1TlhlMF9OWkV2QTNwME13X1hkVjNybHhid0dMT1hkcGNmcV9VWkVrejlOTkZDZ052QkZCalViS1liQkZKNFBOM0ZpbkYxT1ltWU04ZWFYQlpxSm140gFuQVVfeXFMTzFiOGZlSzVIT0RJQlh3ZHhjTENJN2owSDBOaHdBRjBqaWo2aUhReGtWU081czFuZ1Rwd1d5cEl3UWxvdTFmY0tUd1lhWEluVHRicW11dU1jUl9pMVd1QTM1UDBQMXUtajllMU5wbkE?oc=5"
   },
+  "498d496c70": {
+   "o": "연합뉴스",
+   "t": "美 하원, 대중 AI 반도체 수출 규제 강화 법안 가결-[굿모닝 글로벌 이슈]",
+   "u": "https://www.yna.co.kr/view/AKR20261222024300008"
+  },
   "0a93b3800f": {
    "o": "파이낸셜뉴스",
    "t": "삼전닉스, 프리마켓서 약세…美 대중 반도체 수출규제 강화",
    "u": "https://www.fnnews.com/news/202612220830164243"
+  },
+  "e53bb4b071": {
+   "o": "연합뉴스",
+   "t": "[속보] 이란 \"미국이 영공 침범…미군 쿠웨이트 기지 공격\"",
+   "u": "https://www.yna.co.kr/view/AKR20261222024800009"
+  },
+  "71a6cee596": {
+   "o": "파이낸셜뉴스",
+   "t": "美 국채 10년물 금리 다시 5% 돌파…물가 발표 앞두고 긴축 우려",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIVTZWX2E3R1BROEFCRU05TzZISGJjU1h2V05vVDZ2aXBWTzY4aEV4NTdia19FcEV6cWptbDJlOUNxUWhaM0hnVTljNk9nZHV3V25aZkt0ZkVoQQ?oc=5"
   }
  }
 }
