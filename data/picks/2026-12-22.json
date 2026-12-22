@@ -1,6 +1,6 @@
 {
 "date": "2026-12-22",
-"saved": "12-22 12:52",
+"saved": "12-22 19:01",
 "picks": [
 {
 "title": "에이비엘바이오, 담도암 치료제 임상 완료…80억 기술료 수령",
@@ -14,37 +14,10 @@
 "first": "2026-12-21T14:07+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "바이오톡스텍, 모·자회사 동반 분기 흑자 전환…\"연결 수주잔고 599억, 시가총액 1.3배\"",
-"name": "바이오톡스텍",
-"code": "086040",
-"market": "코스닥",
-"mom": 23.0,
-"catalysts": [
-"수주",
-"흑자전환"
-],
-"first": "2026-12-22T09:04+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[더벨]바이오솔루션, '카티로이드' 미국 FDA 임상 1·2상 IND 신청",
-"name": "바이오솔루션",
-"code": "086820",
-"market": "코스닥",
-"mom": 22.5,
-"catalysts": [
-"임상",
-"FDA"
-],
-"first": "2026-12-22T08:43+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 52600.0,
+"ret1": 0.76,
+"ret1_bench": -1.97
 },
 {
 "title": "리가켐바이오, 다발성골수종 치료제 美 임상 1상 신청",
@@ -81,50 +54,6 @@
 "ret1_bench": -1.56
 },
 {
-"title": "\"HLB이노베이션, 임상 1상 데이터 예상보다 훨씬 좋다 ... 상승 여력 62%\"",
-"name": "HLB이노베이션",
-"code": "024850",
-"market": "코스닥",
-"mom": 20.0,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-22T09:31+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "온코크로스, 더더블유의원과 연구용역계약 체결…최대 5억원 규모",
-"name": "온코크로스",
-"code": "382150",
-"market": "코스닥",
-"mom": 20.0,
-"catalysts": [
-"계약"
-],
-"first": "2026-12-22T11:11+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "셀트리온 \"4중작용 비만 신약 후보 'CT-G32' 독성시험 완료 … 1월 美 IND 제출\"",
-"name": "셀트리온",
-"code": "068270",
-"market": "유가",
-"mom": 19.5,
-"catalysts": [
-"임상",
-"FDA",
-"세계 최초"
-],
-"first": "2026-12-22T11:18+09:00",
-"entry_day": "2026-12-22",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "SK바이오사이언스, 남아공서 RSV 예방항체 임상 1b상 승인받아",
 "name": "SK바이오사이언스",
 "code": "302440",
@@ -137,7 +66,10 @@
 "first": "2026-12-21T08:33+09:00",
 "entry_day": "2026-12-21",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 36800.0,
+"ret1": 1.9,
+"ret1_bench": -1.97
 },
 {
 "title": "GS건설 올 재건축 수주 11조 돌파",
@@ -155,6 +87,78 @@
 "entry": 31100.0,
 "ret1": 0.0,
 "ret1_bench": -1.56
+},
+{
+"title": "바이오톡스텍, 모·자회사 동반 분기 흑자 전환…\"연결 수주잔고 599억, 시가총액 1.3배\"",
+"name": "바이오톡스텍",
+"code": "086040",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [
+"수주",
+"흑자전환"
+],
+"first": "2026-12-22T09:04+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "상상인, 올해 70억 들여 자사주 매입…보유분 401만주 전량 소각",
+"name": "상상인",
+"code": "038540",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"자사주 매입"
+],
+"first": "2026-12-22T15:05+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "[더벨]바이오솔루션, '카티로이드' 미국 FDA 임상 1·2상 IND 신청",
+"name": "바이오솔루션",
+"code": "086820",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상",
+"FDA"
+],
+"first": "2026-12-22T08:43+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "펄어비스, 1천억원 규모 자사주 소각…\"기업가치 제고\"",
+"name": "펄어비스",
+"code": "263750",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"자사주 소각"
+],
+"first": "2026-12-22T16:51+09:00",
+"entry_day": "2026-12-23",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "제이티, 삼성전자와 121억원 규모 공급계약",
+"name": "제이티",
+"code": "089790",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"공급계약"
+],
+"first": "2026-12-22T14:53+09:00",
+"entry_day": "2026-12-22",
+"entry_type": "close",
+"priced": false
 }
 ],
 "control": [
@@ -225,7 +229,10 @@
 "market": "유가",
 "first": "2026-12-21T12:59+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 20300.0,
+"ret1": 7.39,
+"ret1_bench": -1.97
 },
 {
 "title": "대신증권, 숏폼 동영상 플랫폼에 IR채널 개설…\"다양한 투자 정보 제공\"",
