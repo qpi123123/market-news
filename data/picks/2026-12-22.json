@@ -254,7 +254,10 @@
 "market": "유가",
 "first": "2026-12-21T09:15+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 22800.0,
+"ret1": 0.22,
+"ret1_bench": -3.23
 },
 {
 "title": "美, 한국산 반도체 장비까지 中 수출 옥죈다… 한미반도체·주성엔지니어링 영향권",
@@ -263,7 +266,10 @@
 "market": "유가",
 "first": "2026-12-21T12:41+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 179800.0,
+"ret1": -6.51,
+"ret1_bench": -3.23
 },
 {
 "title": "아이엠바이오로직스, 일라이릴리 AI 신약개발 플랫폼 공식 참여",
@@ -272,7 +278,10 @@
 "market": "코스닥",
 "first": "2026-12-21T10:24+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 18380.0,
+"ret1": -0.05,
+"ret1_bench": -3.23
 },
 {
 "title": "‘회생 졸업’ 동성제약, 공급계약 줄줄이 무산…갈 길 먼 경영 정상화",
@@ -281,7 +290,10 @@
 "market": "유가",
 "first": "2026-12-22T06:00+09:00",
 "entry_day": "2026-12-22",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 999.0,
+"ret1": -0.4,
+"ret1_bench": -1.47
 }
 ]
 }

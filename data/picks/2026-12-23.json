@@ -1,34 +1,17 @@
 {
 "date": "2026-12-23",
-"saved": "12-23 10:43",
+"saved": "12-23 12:17",
 "picks": [
 {
-"title": "리브스메드, '스타크' 품목허가 재신청…임상·상용화 '투트랙' 추진",
-"name": "리브스메드",
-"code": "491000",
-"market": "코스닥",
-"mom": 19.5,
-"catalysts": [
-"임상",
-"허가"
-],
-"first": "2026-12-23T10:08+09:00",
-"entry_day": "2026-12-23",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "현대바이오 ‘페니트리움’, 임상시험 밖 상급종합병원도 사용승인 신청 [건강한겨레]",
-"name": "현대바이오",
-"code": "048410",
-"market": "코스닥",
+"title": "삼진제약·아리바이오, 알츠하이머 치료제 임상 3상 성과 국내 공개",
+"name": "삼진제약",
+"code": "005500",
+"market": "유가",
 "mom": 18.0,
 "catalysts": [
-"임상",
-"승인",
-"M&A"
+"임상"
 ],
-"first": "2026-12-23T10:23+09:00",
+"first": "2026-12-23T10:07+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
 "priced": false
@@ -49,29 +32,15 @@
 "priced": false
 },
 {
-"title": "삼진제약·아리바이오, 알츠하이머 치료제 임상 3상 성과 국내 공개",
-"name": "삼진제약",
-"code": "005500",
-"market": "유가",
-"mom": 17.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-23T10:07+09:00",
-"entry_day": "2026-12-23",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "루멘스바이오스, 마이크로LED 디스플레이 신제품 개발 완료",
-"name": "루멘스바이오스",
-"code": "038060",
+"title": "아이엠바이오로직스, 美 JPM서 자가면역질환 신약 기술이전 추진",
+"name": "아이엠바이오로직스",
+"code": "493280",
 "market": "코스닥",
 "mom": 17.5,
 "catalysts": [
-"신제품"
+"기술이전"
 ],
-"first": "2026-12-23T08:58+09:00",
+"first": "2026-12-23T08:18+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
 "priced": false
@@ -89,21 +58,10 @@
 "first": "2026-12-22T11:08+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "아이엠바이오로직스, 美 JPM서 자가면역질환 신약 기술이전 추진",
-"name": "아이엠바이오로직스",
-"code": "493280",
-"market": "코스닥",
-"mom": 17.0,
-"catalysts": [
-"기술이전"
-],
-"first": "2026-12-23T08:18+09:00",
-"entry_day": "2026-12-23",
-"entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 13310.0,
+"ret1": -0.45,
+"ret1_bench": -1.47
 },
 {
 "title": "펩트론, 월 1회 비만치료제 후보물질 임상 1상 투여",
@@ -115,6 +73,20 @@
 "임상"
 ],
 "first": "2026-12-23T08:56+09:00",
+"entry_day": "2026-12-23",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "루멘스바이오스, 마이크로LED 디스플레이 신제품 개발 완료",
+"name": "루멘스바이오스",
+"code": "038060",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"신제품"
+],
+"first": "2026-12-23T08:58+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
 "priced": false
@@ -145,7 +117,36 @@
 "first": "2026-12-22T12:53+09:00",
 "entry_day": "2026-12-22",
 "entry_type": "close",
+"priced": false,
+"entry": 2270.0,
+"ret1": -1.76,
+"ret1_bench": -1.47
+},
+{
+"title": "동아에스티, 美 인테론과 면역·염증 질환 치료제 공동개발 계약",
+"name": "동아에스티",
+"code": "170900",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"공동개발"
+],
+"first": "2026-12-23T10:10+09:00",
+"entry_day": "2026-12-23",
+"entry_type": "close",
 "priced": false
+},
+{
+"title": "특징주, 퀀텀레일-유심(USIM) 테마 상승세에 14.5% ↑",
+"name": "퀀텀레일",
+"code": "070300",
+"market": "코스닥",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-23T09:13+09:00",
+"entry_day": "2026-12-23",
+"entry_type": "close",
+"priced": true
 }
 ],
 "control": [
@@ -156,7 +157,8 @@
 "market": "코스닥",
 "first": "2026-12-23T06:00+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 5540.0
 },
 {
 "title": "[클릭 e종목]\"LG생활건강, 단기 모멘텀 회복 쉽지 않아…목표가↓\"",
@@ -165,7 +167,10 @@
 "market": "유가",
 "first": "2026-12-22T17:57+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 235000.0,
+"ret1": 0.85,
+"ret1_bench": -1.47
 },
 {
 "title": "씨유메디칼, '3천만불 수출의 탑' 수상… 4년 만에 1천만불 ↑",
@@ -174,7 +179,10 @@
 "market": "코스닥",
 "first": "2026-12-21T09:00+09:00",
 "entry_day": "2026-12-21",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1945.0,
+"ret1": 0.41,
+"ret1_bench": -3.23
 },
 {
 "title": "아이텍, 넥스플렉스 인수 위한 유상증자 ‘난항’... 대출 카드까지 만지작",
@@ -183,7 +191,8 @@
 "market": "코스닥",
 "first": "2026-12-23T08:00+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 4615.0
 },
 {
 "title": "외국인 관광객 소비 47% 급증…글로벌텍스프리, 목표주가 9000원 제시",
@@ -192,7 +201,10 @@
 "market": "코스닥",
 "first": "2026-12-22T14:57+09:00",
 "entry_day": "2026-12-22",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 6300.0,
+"ret1": -3.49,
+"ret1_bench": -1.47
 },
 {
 "title": "케이엔알시스템, 600kg 들어 올리는 '슈퍼휴머노이드' 실물 공개",
