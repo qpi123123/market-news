@@ -17,7 +17,8 @@
 "priced": false,
 "entry": 147900.0,
 "ret1": -1.08,
-"ret1_bench": 0.36
+"ret1_bench": 0.36,
+"ret3": 1.69
 },
 {
 "title": "[특징주] 삼기, 휴머노이드 로봇 부품 추가 수주에 上",
@@ -53,7 +54,8 @@
 "priced": false,
 "entry": 4690.0,
 "ret1": 2.13,
-"ret1_bench": 0.36
+"ret1_bench": 0.36,
+"ret3": 2.67
 },
 {
 "title": "[특징주] 비만치료제 기술이전 기대감?…관련 제약·바이오주 강세",
@@ -70,7 +72,8 @@
 "priced": true,
 "entry": 60600.0,
 "ret1": -4.79,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": -11.06
 },
 {
 "title": "타임X AI, 반도체 장비 리퍼비시 사업 첫 납품 완료",
@@ -87,7 +90,8 @@
 "priced": false,
 "entry": 1815.0,
 "ret1": -0.17,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": -6.39
 },
 {
 "title": "“카나프테라퓨틱스, 황반변성 신약 임상 준비 속도…기술수출 협의 중”",
@@ -104,7 +108,8 @@
 "priced": false,
 "entry": 13500.0,
 "ret1": 3.33,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": -3.7
 },
 {
 "title": "엠게임, 자사주 41만여주 소각…발행주식 2.22% 규모",
@@ -121,7 +126,8 @@
 "priced": false,
 "entry": 4600.0,
 "ret1": 0.33,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": 3.04
 },
 {
 "title": "제너셈, SK하이닉스와 80억원 공급계약",
@@ -138,7 +144,8 @@
 "priced": false,
 "entry": 5570.0,
 "ret1": -0.36,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": -2.33
 },
 {
 "title": "삼성전자 텍사스에 181조 투자 확대...\"HBM 공급망 강화\"",
@@ -153,7 +160,8 @@
 "priced": false,
 "entry": 178100.0,
 "ret1": 0.67,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": 2.58
 },
 {
 "title": "특징주, 한국첨단소재-광통신(광케이블/광섬유 등) 테마 상승세에 7.87% ↑",
@@ -168,7 +176,8 @@
 "priced": true,
 "entry": 2715.0,
 "ret1": 1.47,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": -10.5
 }
 ],
 "control": [
@@ -210,7 +219,8 @@
 "entry_type": "close",
 "entry": 161700.0,
 "ret1": 8.6,
-"ret1_bench": 1.7
+"ret1_bench": 1.7,
+"ret3": 3.71
 },
 {
 "title": "한국공항공사, 英스카이포츠와 UAM 버티포트 기술협력",
