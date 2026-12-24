@@ -1,28 +1,27 @@
 {
- "date": "2026-12-23",
- "at": "10:43",
+ "date": "2026-12-24",
+ "at": "10:51",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥이 각각 -0.80%·-2.30% 하락하며 장중 약세를 보임.",
+     "text": "코스피는 1.72% 상승, 코스닥은 0.67% 하락하며 업종별로는 원전·방산이 강세, 바이오·반도체가 약세임",
      "refs": [
-      "8107ca51dd",
       "@시세"
      ]
     },
     {
-     "text": "반도체·AI 수출 규제 법안 통과와 엔비디아 신용등급 하향이 반도체주 매도 압력으로 작용했음.",
+     "text": "외국인·기관 순매수와 SK하이닉스·삼성전자의 AI·반도체 투자 확대 기대가 코스피 상승을 견인함",
      "refs": [
-      "40d0d70c2b",
-      "17ad9e74bb"
+      "b459903f0d"
      ]
     },
     {
-     "text": "다음 거래일에 반도체·AI 관련 ETF와 국내 반도체 대형주의 흐름을 주시할 필요가 있음.",
+     "text": "다음 거래일에는 원전·방산·수출주(자동차·조선) 흐름과 AI·반도체 투자 소식에 주목 필요",
      "refs": [
-      "89f1cf659c"
+      "fd9e03c8e4",
+      "e03595bf06"
      ]
     }
    ]
@@ -31,7 +30,7 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "왜 오늘 코스피가 크게 떨어졌나요?",
+     "text": "왜 코스피는 올랐고 코스닥은 떨어졌나요?",
      "refs": []
     },
     {
@@ -41,19 +40,12 @@
    ],
    "qa": [
     {
-     "q": "왜 오늘 코스피가 크게 떨어졌나요?",
+     "q": "왜 코스피는 올랐고 코스닥은 떨어졌나요?",
      "a": [
       {
-       "text": "반도체주 급락이 주요 원인입니다.",
+       "text": "코스피는 외국인·기관 순매수와 AI·반도체 투자 확대 기대가 상승 요인입니다.",
        "refs": [
-        "40d0d70c2b"
-       ]
-      },
-      {
-       "text": "미국 의회의 AI·반도체 수출 규제 법안 통과와 엔비디아 신용등급 하향이 투자심리를 위축시켰습니다.",
-       "refs": [
-        "40d0d70c2b",
-        "17ad9e74bb"
+        "b459903f0d"
        ]
       }
      ]
@@ -64,13 +56,7 @@
       {
        "text": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있습니다.",
        "refs": [
-        "90f8aac1b0"
-       ]
-      },
-      {
-       "text": "금리 상승은 기업의 차입비용을 높여 미래 성장 기대치를 낮출 수 있습니다.",
-       "refs": [
-        "90f8aac1b0"
+        "dd1863447d"
        ]
       }
      ]
@@ -81,19 +67,20 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 주요 지수가 전일 대비 소폭 하락했으며, 특히 나스닥이 -1.08% 하락함.",
+     "text": "미국 다우는 50,106.46 (+0.65%), S&P 500은 7,378.44 (+0.82%), 나스닥은 25,028.96 (+1.14%) 상승했으며, 반도체 지수(SOX)는 9,831.26 (+1.75%) 상승함",
      "refs": [
+      "e03595bf06",
       "@시세"
      ]
     },
     {
-     "text": "반도체 지수(SOX)가 -4.57% 급락, 이는 미국 의회의 AI·반도체 수출 규제 법안 통과와 연관됨.",
+     "text": "미국 증시 상승은 기술·AI 관련 기업 호재가 반영된 것으로 보이며, 이는 국내 기술·AI 관련 업종에 긍정적 심리 전이 가능성",
      "refs": [
-      "40d0d70c2b"
+      "e724948552"
      ]
     },
     {
-     "text": "원/달러 0.48% 상승, 원화 약세 — 통상 수출주에는 유리, 수입·항공에는 부담.",
+     "text": "VIX가 15.68 (-9.63%) 하락해 변동성 위축이 확인됐으며, 이는 위험 회피 심리 완화와 연관될 수 있음",
      "refs": [
       "@시세"
      ]
@@ -104,20 +91,14 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체·AI 관련 ETF(예: XLK, LIT)와 국내 반도체 대형주(삼성전자·SK하이닉스) 추이 관찰 필요.",
+     "text": "AI·반도체 투자 관련 소식: SK하이닉스·삼성전자의 투자 확대 발표가 추가로 나오면 관련 주가에 영향 가능",
      "refs": [
-      "89f1cf659c"
+      "fd9e03c8e4",
+      "e03595bf06"
      ]
     },
     {
-     "text": "바이오·인터넷·게임·SW 업종은 -0.24%·-0.72% 하락했으나, 금리 변동이 추가 압력으로 작용할 가능성 있음.",
-     "refs": [
-      "90f8aac1b0",
-      "@시세"
-     ]
-    },
-    {
-     "text": "방산·원전 업종은 각각 +2.33%·-1.44% 움직임, 수출 규제와 금리 환경 변화에 따라 변동성 주시 필요.",
+     "text": "수출주(자동차·조선): 전일 1.12% 상승 배경을 유지하는지 확인",
      "refs": [
       "@시세"
      ]
@@ -128,15 +109,15 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국의 AI·반도체 수출 규제 강화가 반도체·AI 관련 주식에 지속적인 하방 압력을 가할 수 있음.",
+     "text": "금리 상승 기대가 지속될 경우 성장주·바이오에 부담이 가중될 가능성",
      "refs": [
-      "40d0d70c2b"
+      "dd1863447d"
      ]
     },
     {
-     "text": "금리 상승이 성장주·바이오에 부담을 주어 해당 섹터의 단기 변동성을 확대할 가능성이 있음.",
+     "text": "미중 무역 휴전 연장이 연장될 경우 무역 관련 변동성 감소가 기대되지만, 규제 이슈가 재점화될 경우 반도체·수출주에 부정적 영향을 줄 수 있음",
      "refs": [
-      "90f8aac1b0"
+      "9c1ff685d6"
      ]
     }
    ]
@@ -144,65 +125,86 @@
  ],
  "v": 15,
  "off": false,
- "next": "2026-12-23",
+ "next": "2026-12-24",
  "dropped": {
-  "근거 없음": 3,
-  "원인에 출처 없음": 1
+  "근거 없음": 4,
+  "입력에 없는 숫자": 1
  },
  "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "환율 영향",
-  "권유 표현"
+  "권유 표현",
+  "답변 말투"
  ],
  "bad": [
   {
-   "t": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있습니다.",
+   "t": "코스닥은 반도체·바이오 등 주요 테마가 전일 대비 하락세를 보였기 때문입니다.",
    "why": "근거 없음"
   },
   {
-   "t": "금리 상승은 기업의 차입비용을 높여 미래 성장 기대치를 낮출 수 있습니다.",
+   "t": "다만 현재 금리 변동폭은 미미해 단기적 압력은 제한적일 수 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "기술주 전반에 대한 매도세가 확대되면서 MSCI 한국(EWY) 등 한국 관련 ETF도 -2.20% 하락함.",
-   "why": "원인에 출처 없음"
+   "t": "미국 다우·S&P·나스닥이 모두 0.6~1.1% 상승했으며, 반도체 지수(SOX)도 1.75% 상승함",
+   "why": "입력에 없는 숫자"
   },
   {
-   "t": "금리 상승이 성장주·바이오에 부담을 주어 해당 섹터의 단기 변동성을 확대할 가능성이 있음.",
+   "t": "원전·방산 업종: 전일 대비 큰 상승세 유지 여부 확인",
    "why": "근거 없음"
   },
   {
-   "t": "기술주 전반에 대한 매도세가 확대되면서 MSCI 한국(EWY) 등 한국 관련 ETF도 -2.20% 하락함.",
-   "why": "원인에 출처 없음"
+   "t": "바이오·반도체 업종: 전일 하락세가 지속되는지 관찰 필요",
+   "why": "근거 없음"
+  },
+  {
+   "t": "코스닥은 반도체·바이오 등 주요 테마가 전일 대비 하락세를 보였기 때문입니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "다만 현재 금리 변동폭은 미미해 단기적 압력은 제한적일 수 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "원전·방산 업종: 전일 대비 큰 상승세 유지 여부 확인",
+   "why": "근거 없음"
+  },
+  {
+   "t": "바이오·반도체 업종: 전일 하락세가 지속되는지 관찰 필요",
+   "why": "근거 없음"
   }
  ],
  "src": {
-  "17ad9e74bb": {
-   "o": "CNBC",
-   "t": "S&P, 잠재적 수출 위반 및 경영진 통제 부족을 이유로 엔비디아 신용등급 하향 조정",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5"
+  "fd9e03c8e4": {
+   "o": "Reuters",
+   "t": "SK하이닉스, AI·반도체에 100억 달러 투자",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczZlUjlKajdLaWZrQmN2QXh3WjFLcFM5cnZhQ21vN3pMaEZVbmEyRjBOSGtwWDhsRTRJSmVlTlMyVl9MZEJqUjR3cTBobmhDdXQtelAteG5tcmE3Tm8zc3VEZE9yQjhuNHJ2QjJMbFZ3TVN4YUQ2Qm1JNU45aFJ3MVlkRVZveUFzTVIxRlVxUWNrbC11MnQ2SWtaQTFfUEFheXBSdjVaUQ?oc=5"
   },
-  "90f8aac1b0": {
-   "o": "Barron's",
-   "t": "인플루언서 둔화 기대에도 연준 추가 금리 인상 가능성 제기",
-   "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSWRoOE4zTzRjeHdORTJneTRIQnBwWm5TWUhEVFpiVEs2X2JqZ19waWJkTFBuR2hoNC13MkZCcDN4OUgzam5GWkc5Y1FHX3ZPTS1YcFpsRWs4VXMtT3RKZno4WGJlcXA3VlJzbEh6V3pPU0dLRmNHblQ5SjdWQVZ5Mk1aV1NYMmx0Q2c?oc=5"
+  "9c1ff685d6": {
+   "o": "Axios",
+   "t": "미중 무역 휴전 6개월 연장 합의",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZQmxCVWZSVjhGeVF1VFZKMHRMc1NORW83cDZfVmZldjdFOGlFS2Z3eE5SbV9JX1BCWkJmZGZSUFZ5LWVKRnh6dll4RVJXVk9YUm1hZDN4Y25ibGFfR1pJTUJyX2Q5N1E?oc=5"
   },
-  "40d0d70c2b": {
-   "o": "CNBC",
-   "t": "하원, AI 수출 통제 강화 법안 통과 후 반도체주 하락",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNX3Y2bTB3NE5BZ1FYOXpXRTZZZldSVkZfa1c3QWI1VGQ0bUhENnJNbW8xaTdmTENkSnAwQkRWOEhTS3hIMkxJNnhDeVFXeDd3bzBHQmlibUhjWG1jSWVhTXdHRnB0MkxFbl83VjA4NmdpUl9QZjBYOXBSdlZ2Q2VtN3JkeDPSAYoBQVVfeXFMTk9WQ2lCeU5fem9VOHRmZ25VNWk3M09oRDdQZ2pfaGNscUowUVR0SnB5Q2lsc0VjTm1oNElkMl85S0NVUVp3VDB0STMwV0picnpITnhScmNYM3N0a3hHMnJYNHdkTkZnNmhodnh5OWtHeUN4ZjVDV1I2NzdsS1JpeWIwZVdPZmVpQkJ3?oc=5"
+  "dd1863447d": {
+   "o": "Reuters",
+   "t": "트레이더들, 2027년 연준 추가 금리 인상에 베팅",
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5"
   },
-  "8107ca51dd": {
+  "e03595bf06": {
+   "o": "WSJ",
+   "t": "삼성전자, 미국 반도체 투자 계획 1330억 달러로 상향",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTXBMQVA3MlVzT0lqTDlNdV93aWhURHREUmk4TEhhd0k4ZUhnMTVkLWdjek9QLTUyMHA5R2JzQjItdkhpQlNuaDNXRk9FVXlEYlZPNGhEa1ZLTkc0SEFzaWZTTUw2blN4Z09kRTJoX0ljMTRhWlRaVDBhNVNBN01aZ2U5c0M3UVdLdFBWX0hhQ1FTbDRHYU1JU05ZVHZ2WG8?oc=5"
+  },
+  "b459903f0d": {
    "o": "연합뉴스",
-   "t": "코스피, 장중 1%대 약세…삼전닉스, 2~4%대로 낙폭 확대",
-   "u": "https://www.yna.co.kr/view/AKR20261222086800008"
+   "t": "삼전, 美반도체 급락에도 1%대 상승마감…SK하이닉스는 0.4%↓(종합)",
+   "u": "https://www.yna.co.kr/view/AKR20261223037651008"
   },
-  "89f1cf659c": {
-   "o": "BBC 코리아",
-   "t": "미 의회, '엔비디아 스캔들' 이후 AI 반도체 수출 규제 법안 통과",
-   "u": "https://www.bbc.com/korean/articles/cjp33997ql5qo?at_medium=RSS&at_campaign=rss"
+  "e724948552": {
+   "o": "머니투데이",
+   "t": "생성형 AI 솔루션 기업 제논, 코스닥 상장 첫날 180% 급등",
+   "u": "https://www.mt.co.kr/stock/2026/12/24/2026122409073437441"
   }
  }
 }
