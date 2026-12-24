@@ -1,6 +1,6 @@
 {
 "date": "2026-12-24",
-"saved": "12-24 10:51",
+"saved": "12-24 12:12",
 "picks": [
 {
 "title": "아스트로젠, 자폐 치료제 'AST-001' 美 FDA 임상 1상 승인…글로벌 임상개발 본격화",
@@ -34,43 +34,41 @@
 "priced": false
 },
 {
-"title": "아이엘, 산업용 휴머노이드 넘어 로봇 대중화 도전…2027년 성장전략 공개",
+"title": "아이엘, 소비자용 로봇 시장 진출…2027년 1분기 휴머노이드 출시 계획",
 "name": "아이엘",
 "code": "307180",
 "market": "코스닥",
-"mom": 17.0,
+"mom": 18.5,
 "catalysts": [
 "출시"
 ],
-"first": "2026-12-23T11:20+09:00",
+"first": "2026-12-23T13:05+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "알테오젠, 아일리아 시밀러 내년 출시…전태연 \"'고용량' 기술 확보 지속\"",
-"name": "알테오젠",
-"code": "196170",
-"market": "코스닥",
-"mom": 17.0,
+"title": "삼성전자 180조 투자…AI 인프라 수주 쓸어담을 '이곳' 뜬다",
+"name": "삼성전자",
+"code": "005930",
+"market": "유가",
+"mom": 17.5,
 "catalysts": [
-"출시"
+"수주"
 ],
-"first": "2026-12-24T10:00+09:00",
+"first": "2026-12-24T10:28+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "HEM파마, 암웨이 공동개발 프로바이오틱스 美 첫 수출",
-"name": "HEM파마",
-"code": "376270",
+"title": "[오늘 이 종목] 위성통신 · 방산 두 마리 토끼 'RFHIC' · 삼성 로봇 손 '대성하이텍'",
+"name": "RFHIC",
+"code": "218410",
 "market": "코스닥",
-"mom": 17.0,
-"catalysts": [
-"공동개발"
-],
-"first": "2026-12-24T09:23+09:00",
+"mom": 17.5,
+"catalysts": [],
+"first": "2026-12-24T11:51+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
 "priced": false
@@ -87,7 +85,22 @@
 "first": "2026-12-23T11:29+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4550.0,
+"ret1": 0.55,
+"ret1_bench": -1.22
+},
+{
+"title": "[특징주] 비에이치, 내년 휴머노이드 사업 본격화 기대감에 22% 급등",
+"name": "비에이치",
+"code": "090460",
+"market": "유가",
+"mom": 16.0,
+"catalysts": [],
+"first": "2026-12-24T09:29+09:00",
+"entry_day": "2026-12-24",
+"entry_type": "close",
+"priced": true
 },
 {
 "title": "대우건설, 수소연료전지 신에너지사업 강화…성장동력 확보",
@@ -115,32 +128,19 @@
 "first": "2026-12-23T14:16+09:00",
 "entry_day": "2026-12-23",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1096.0,
+"ret1": 2.01,
+"ret1_bench": -1.22
 },
 {
-"title": "\"자사주 소각도 배당세 혜택 기준에 포함\"…삼전닉스 재평가 기대",
-"name": "삼성전자",
-"code": "005930",
+"title": "LG전자, CES '휴머노이드' 공개 기대감에 5% 강세[핫종목]",
+"name": "LG전자",
+"code": "066570",
 "market": "유가",
-"mom": 15.0,
-"catalysts": [
-"자사주 소각"
-],
-"first": "2026-12-24T07:42+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "KB證 “한전기술, APR1400 후속 수주가 관건…목표가 12만8000원으로 하향\"",
-"name": "한전기술",
-"code": "052690",
-"market": "유가",
-"mom": 15.0,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-24T08:58+09:00",
+"mom": 15.5,
+"catalysts": [],
+"first": "2026-12-24T10:50+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
 "priced": false
@@ -154,7 +154,8 @@
 "market": "코스닥",
 "first": "2026-12-24T08:28+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 22950.0
 },
 {
 "title": "우리은행, 더본코리아와 지역상권 침체 대응 상생협력 업무협약",
@@ -163,7 +164,8 @@
 "market": "유가",
 "first": "2026-12-24T09:51+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 13970.0
 },
 {
 "title": "엔비디아 코앞으로 간 SK하이닉스…왜?",
@@ -172,7 +174,10 @@
 "market": "유가",
 "first": "2026-12-23T15:49+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 1201000.0,
+"ret1": -1.92,
+"ret1_bench": -1.22
 },
 {
 "title": "더블유씨피 누적 40% 떨어졌는데 \"사유없다\"… 장중 -10% '비명'",
@@ -181,7 +186,8 @@
 "market": "코스닥",
 "first": "2026-12-24T09:55+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3615.0
 },
 {
 "title": "[장중수급포착] 지니언스, 외국인 5일 연속 순매수행진... 주가 +10.64%",
@@ -190,7 +196,8 @@
 "market": "코스닥",
 "first": "2026-12-24T10:15+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 73600.0
 },
 {
 "title": "SOOP, 유망 브랜드에 투자하고 성과 나눈다…'수피어' 출범",

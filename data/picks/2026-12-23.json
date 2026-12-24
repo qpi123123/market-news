@@ -240,7 +240,10 @@
 "market": "코스닥",
 "first": "2026-12-22T11:22+09:00",
 "entry_day": "2026-12-22",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 14060.0,
+"ret1": 1.99,
+"ret1_bench": -0.91
 },
 {
 "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
@@ -249,7 +252,10 @@
 "market": "유가",
 "first": "2026-12-23T07:57+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 290000.0,
+"ret1": 3.45,
+"ret1_bench": -1.22
 },
 {
 "title": "CJ대한통운 \"2029년까지 연평균 10∼15% 성장 목표\"",
@@ -258,7 +264,10 @@
 "market": "유가",
 "first": "2026-12-22T14:00+09:00",
 "entry_day": "2026-12-22",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 68100.0,
+"ret1": 1.91,
+"ret1_bench": -0.91
 },
 {
 "title": "한화證 \"삼전·닉스 다시 달린다…美 연준 내년 1월 마지막 금리 인상\"",
@@ -267,7 +276,10 @@
 "market": "유가",
 "first": "2026-12-23T08:20+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 98100.0,
+"ret1": -0.31,
+"ret1_bench": -1.22
 },
 {
 "title": "유진증권, 삼성중공업 목표가↓…\"조선업종 큰폭 조정 영향\"",
@@ -276,7 +288,10 @@
 "market": "유가",
 "first": "2026-12-23T08:49+09:00",
 "entry_day": "2026-12-23",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3770.0,
+"ret1": 1.59,
+"ret1_bench": -1.22
 }
 ]
 }
