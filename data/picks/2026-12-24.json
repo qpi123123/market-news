@@ -1,6 +1,6 @@
 {
 "date": "2026-12-24",
-"saved": "12-24 19:07",
+"saved": "12-24 23:19",
 "picks": [
 {
 "title": "아스트로젠, 자폐 치료제 'AST-001' 美 FDA 임상 1상 승인…글로벌 임상개발 본격화",
@@ -16,20 +16,6 @@
 "first": "2026-12-24T08:21+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
-"name": "동부건설",
-"code": "005960",
-"market": "유가",
-"mom": 19.0,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-24T16:44+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
 "priced": false
 },
 {
@@ -65,15 +51,17 @@
 "priced": false
 },
 {
-"title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
-"name": "와이바이오로직스",
-"code": "338840",
-"market": "코스닥",
-"mom": 17.0,
-"catalysts": [],
-"first": "2026-12-24T14:26+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
+"title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
+"name": "동부건설",
+"code": "005960",
+"market": "유가",
+"mom": 17.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-24T16:44+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
 "priced": false
 },
 {
@@ -125,6 +113,32 @@
 "priced": false
 },
 {
+"title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
+"name": "와이바이오로직스",
+"code": "338840",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [],
+"first": "2026-12-24T14:26+09:00",
+"entry_day": "2026-12-24",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "P&G 공급계약 눈앞…코오롱생명과학, 1조원대 美시장 겨냥",
+"name": "코오롱생명과학",
+"code": "102940",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [
+"공급계약"
+],
+"first": "2026-12-24T09:13+09:00",
+"entry_day": "2026-12-24",
+"entry_type": "close",
+"priced": false
+},
+{
 "title": "일동제약, 위식도역류질환 치료제 '큐라잔' 식약처 품목허가 신청",
 "name": "일동제약",
 "code": "249420",
@@ -135,20 +149,6 @@
 "공동개발"
 ],
 "first": "2026-12-24T10:04+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "엠플러스, 전기차 부진 딛고 방산·전고체로 수주 반등",
-"name": "엠플러스",
-"code": "259630",
-"market": "코스닥",
-"mom": 14.5,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-24T13:09+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
 "priced": false
@@ -214,7 +214,8 @@
 "market": "코스닥",
 "first": "2026-12-24T09:44+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 35800.0
 },
 {
 "title": "[클릭 e종목]\"LG, 주주환원 강화 기대감…내년 성장 전망 밝아\"",
