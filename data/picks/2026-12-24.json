@@ -16,7 +16,8 @@
 "first": "2026-12-24T08:21+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4760.0
 },
 {
 "title": "아이엘, 소비자용 로봇 시장 진출…2027년 1분기 휴머노이드 출시 계획",
@@ -48,7 +49,8 @@
 "first": "2026-12-24T08:11+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 6080.0
 },
 {
 "title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
@@ -110,7 +112,8 @@
 "first": "2026-12-24T10:28+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 183700.0
 },
 {
 "title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
@@ -122,7 +125,8 @@
 "first": "2026-12-24T14:26+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 13380.0
 },
 {
 "title": "P&G 공급계약 눈앞…코오롱생명과학, 1조원대 美시장 겨냥",
@@ -136,7 +140,8 @@
 "first": "2026-12-24T09:13+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 11800.0
 },
 {
 "title": "일동제약, 위식도역류질환 치료제 '큐라잔' 식약처 품목허가 신청",
@@ -151,7 +156,8 @@
 "first": "2026-12-24T10:04+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 13300.0
 }
 ],
 "control": [
