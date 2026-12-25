@@ -1,6 +1,6 @@
 {
 "date": "2026-12-28",
-"saved": "12-25 10:46",
+"saved": "12-25 12:01",
 "picks": [
 {
 "title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
@@ -14,6 +14,18 @@
 "first": "2026-12-24T16:44+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
+"priced": false
+},
+{
+"title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
+"name": "와이바이오로직스",
+"code": "338840",
+"market": "코스닥",
+"mom": 15.0,
+"catalysts": [],
+"first": "2026-12-24T14:26+09:00",
+"entry_day": "2026-12-24",
+"entry_type": "close",
 "priced": false
 },
 {
@@ -68,7 +80,8 @@
 "first": "2026-12-24T11:46+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1178000.0
 },
 {
 "title": "일동·대원제약, 공동개발 P-CAB 신약 ‘파도프라잔’ 허가 신청…각자 이름 걸고 승부",
@@ -122,20 +135,6 @@
 "first": "2026-12-25T09:09+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
-"priced": false
-},
-{
-"title": "넥스플렉스 인수에 2190억 투입하는 아이텍...자금 조달 어떻게 하나",
-"name": "아이텍",
-"code": "119830",
-"market": "코스닥",
-"mom": 12.5,
-"catalysts": [
-"M&A"
-],
-"first": "2026-12-24T15:28+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
 "priced": false
 }
 ],
@@ -192,7 +191,8 @@
 "market": "코스닥",
 "first": "2026-12-24T11:30+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3260.0
 },
 {
 "title": "금양그린파워 \"강동그린에너지 주식 156억원에 추가취득\"",
