@@ -1,17 +1,32 @@
 {
 "date": "2026-12-28",
-"saved": "12-25 12:01",
+"saved": "12-25 19:17",
 "picks": [
 {
-"title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
+"title": "동부건설, AI 반도체 시설 7189억원 수주…플랜트 성장 '청신호'",
 "name": "동부건설",
 "code": "005960",
 "market": "유가",
-"mom": 17.0,
+"mom": 18.0,
 "catalysts": [
 "수주"
 ],
-"first": "2026-12-24T16:44+09:00",
+"first": "2026-12-25T07:42+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "'하늘길 독점' 대한항공, 아시아나 합병에 4.5만원까지?[종목e슈]",
+"name": "대한항공",
+"code": "003490",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"독점",
+"M&A"
+],
+"first": "2026-12-25T06:00+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
 "priced": false
@@ -26,7 +41,8 @@
 "first": "2026-12-24T14:26+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 13380.0
 },
 {
 "title": "[더벨]시지메드텍, 동종진피 주입형 의료기기 내년 임상 추진",
@@ -119,20 +135,6 @@
 "임상"
 ],
 "first": "2026-12-25T06:30+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "'한화 외인 뜨자마자' 韓행 루머 돌던 '前 다저스' 아웃맨, STL 마이너 계약 체결",
-"name": "한화",
-"code": "000880",
-"market": "유가",
-"mom": 12.5,
-"catalysts": [
-"계약"
-],
-"first": "2026-12-25T09:09+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
 "priced": false
