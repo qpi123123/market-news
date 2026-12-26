@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-26",
+ "at": "10:43",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피는 전일 대비 +0.44% 상승했으며, 로봇·AI 업종이 +3.14% 상승함.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "로봇·AI ETF(BOTZ) 상승 (+1.82%)이 구리 가격 상승 (+1.89%)과 맞물려 로봇·AI 업종에 긍정적 분위기를 형성함.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "다음 거래일(12/28)에는 연준 의사록 발표와 미국 반도체 규제 관련 뉴스가 국내 반도체·AI 관련 주에 영향을 미칠 가능성을 주시할 필요가 있음.",
+     "refs": [
+      "5bace69e76",
+      "09f7b379b3"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "“다음 주 연준 의사록이 우리 시장에 어떤 변수가 될까요?”",
+     "refs": []
+    },
+    {
+     "text": "“반도체 규제 소식이 우리 투자에 어떤 영향을 줄까요?”",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "“다음 주 연준 의사록이 우리 시장에 어떤 변수가 될까요?”",
+     "a": [
+      {
+       "text": "연준 의사록은 변동성 확대와 금리 정책 방향을 가늠하게 하여 성장주·바이오에 부담을 줄 수 있습니다.",
+       "refs": [
+        "5bace69e76"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "“반도체 규제 소식이 우리 투자에 어떤 영향을 줄까요?”",
+     "a": [
+      {
+       "text": "미국의 대중국 반도체 규제가 강화될 경우 위험 선호가 위축돼 반도체·AI 관련 주가 단기적으로 압박을 받을 가능성이 있습니다.",
+       "refs": [
+        "09f7b379b3",
+        "bbb1689cef"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "미국 다우 +0.86%, S&P500 +0.71%, 나스닥 +0.63% 상승했으며, 반도체 지수(SOX)만 -0.90% 하락함.",
+     "refs": [
+      "bbb1689cef",
+      "@시세"
+     ]
+    },
+    {
+     "text": "반도체 지수 하락은 미국의 대중국 반도체 규제 강화 전망과 연관될 가능성이 높으며, 이는 국내 반도체·AI 업종에 부정적 압력으로 작용할 수 있음.",
+     "refs": [
+      "09f7b379b3",
+      "bbb1689cef"
+     ]
+    },
+    {
+     "text": "VIX가 -5.48% 하락해 변동성 감소가 기대되지만, 연준 의사록 발표 전후 변동성 재확산 위험이 남아 있어 주의가 필요합니다.",
+     "refs": [
+      "5bace69e76",
+      "6548343a60"
+     ]
+    },
+    {
+     "text": "원/달러 0.26% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "금리·채권 시장: 국고채 10년물 금리 소폭 하락(-0.02%p)으로 금리 상승 부담이 완화될 가능성을 검토할 필요가 있음.",
+     "refs": [
+      "@시세"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "미국 대중국 반도체 규제 강화 소식이 지속될 경우 국내 반도체·AI 주가에 하방 압력이 가해질 위험이 있음.",
+     "refs": [
+      "09f7b379b3",
+      "bbb1689cef"
+     ]
+    },
+    {
+     "text": "연준 의사록 발표 후 변동성 확대 가능성이 남아 있어 단기적인 시장 변동성에 주의가 필요합니다.",
+     "refs": [
+      "5bace69e76",
+      "6548343a60"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 15,
+ "off": true,
+ "next": "2026-12-28",
+ "dropped": {
+  "근거 없음": 2,
+  "입력에 없는 숫자": 1
+ },
+ "pre": false,
+ "learned": [
+  "근거 없음",
+  "원인에 출처 없음",
+  "권유 표현",
+  "답변 말투"
+ ],
+ "bad": [
+  {
+   "t": "로봇·AI ETF가 상승하면서 구리 가격도 상승해 로봇·AI 관련 기업에 대한 매수 심리가 강화된 것으로 보입니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "로봇·AI 업종: 로봇·AI ETF 상승과 구리 가격 상승이 지속될지 관찰 필요.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "반도체·AI 업종: 미국 반도체 규제 관련 뉴스(5,6)와 연준 의사록(2) 발표 전후 흐름을 주시할 것.",
+   "why": "입력에 없는 숫자"
+  },
+  {
+   "t": "로봇·AI ETF가 상승하면서 구리 가격도 상승해 로봇·AI 관련 기업에 대한 매수 심리가 강화된 것으로 보입니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "로봇·AI 업종: 로봇·AI ETF 상승과 구리 가격 상승이 지속될지 관찰 필요.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "반도체·AI 업종: 미국 반도체 규제 관련 뉴스(5,6)와 연준 의사록(2) 발표 전후 흐름을 주시할 것.",
+   "why": "입력에 없는 숫자"
+  }
+ ],
+ "src": {
+  "5bace69e76": {
+   "o": "Reuters",
+   "t": "뉴욕증시 주간 전망: 변동성 장세 마무리 앞두고 연준 의사록 주목",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRWphYURCLU93bWx4YWhhN1Vib1JmSy1ZSmRBTExEdnFDcFA4U2VjSmJNNVd6bkNncWptbXBvN0lGUHIwWEl5ZF94U0JJYVJmTmdscFB3RTlrOWdrOXVWWDdvM3VmQkdCejFGTTRObHo4WENsMHVydEtmUFo0US1qY21OV0J6OVVad1JicUxBNk5sLWtmQ3dUOHZyRmh2QW1ORVg3X1MyeTZyMWhER05EYmNYTldrWDNYOFZpOUxWaTI?oc=5"
+  },
+  "09f7b379b3": {
+   "o": "NYT",
+   "t": "미국의 대중국 반도체 규제, AI 경쟁에서 시간 벌어줄 수 있어",
+   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUGJCNFBQbEc2YXJLREJTMVpRLUxLQXJBOU5EWjlPN2RaVG9vYUxwbmp5ZTh4bk9jX3NHbDNvdk1LcnRod0VaTF9qMmVjRjM0VXhmSGNLeHBXcXY3S3hXRHNsOTd0dmh3N3F3cS1rbjRLWExvR2xmNWE1anRFc0pERWtrczZfdFlN?oc=5"
+  },
+  "bbb1689cef": {
+   "o": "Bloomberg",
+   "t": "중국, 미국 반도체 규제는 역효과를 낳아 돌파구를 만들 것",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaVllNlNmRlJKeVBaSkxUVXNpSEdHM2Y4OVNNWUZaeWh4bG9nUlVRd1FkYmtsUWN1c1VyZWZuUEJfMVoxMW5ZZ1JhMkItTDNwenotSTc5dkdVbFlvUVJZUVFYaEg1WWZvNXNsMGFQelk2bEhRSW9PcGRkWlF4Ul8wY09wMDlJa21QaGNBbjJON2NwQzgwanp3bXVpYlVaUE94UkFib1FXcFpBVzdaS01uT0d3?oc=5"
+  },
+  "6548343a60": {
+   "o": "아시아경제",
+   "t": "연말이라고 방심 금물…시장이 FOMC 의사록 주목하는 이유[주末머니]",
+   "u": "https://view.asiae.co.kr/article/2026122411135747930"
+  }
+ }
+}

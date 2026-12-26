@@ -1,6 +1,6 @@
 {
 "date": "2026-12-28",
-"saved": "12-25 23:16",
+"saved": "12-26 10:43",
 "picks": [
 {
 "title": "동부건설, AI 반도체 시설 7189억원 수주…플랜트 성장 '청신호'",
@@ -32,6 +32,20 @@
 "priced": false
 },
 {
+"title": "[숏폼] 마이크론, 5세대 HBM 본격 양산 삼성·SK '추격' 넘어 '추월' 노린다",
+"name": "SK",
+"code": "034730",
+"market": "유가",
+"mom": 15.5,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-26T01:11+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
 "name": "와이바이오로직스",
 "code": "338840",
@@ -54,6 +68,20 @@
 "임상"
 ],
 "first": "2026-12-25T05:25+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "“신학기 맞아 대목\" 교과서 납품하는 아이스크림미디어 주목",
+"name": "아이스크림미디어",
+"code": "461300",
+"market": "코스닥",
+"mom": 14.5,
+"catalysts": [
+"납품"
+],
+"first": "2026-12-26T08:30+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
 "priced": false
@@ -110,32 +138,6 @@
 "entry_type": "close",
 "priced": false,
 "entry": 1178000.0
-},
-{
-"title": "일동·대원제약, 공동개발 P-CAB 신약 ‘파도프라잔’ 허가 신청…각자 이름 걸고 승부",
-"name": "대원제약",
-"code": "003220",
-"market": "유가",
-"mom": 13.0,
-"catalysts": [
-"공동개발"
-],
-"first": "2026-12-24T16:04+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "삼성, 차세대 CXL 메모리 국내 출하 착수…SK와 상용화 경쟁",
-"name": "SK",
-"code": "034730",
-"market": "유가",
-"mom": 13.0,
-"catalysts": [],
-"first": "2026-12-24T13:03+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
