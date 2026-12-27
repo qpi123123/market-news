@@ -1,6 +1,6 @@
 {
 "date": "2026-12-28",
-"saved": "12-26 10:43",
+"saved": "12-27 10:00",
 "picks": [
 {
 "title": "동부건설, AI 반도체 시설 7189억원 수주…플랜트 성장 '청신호'",
@@ -12,6 +12,20 @@
 "수주"
 ],
 "first": "2026-12-25T07:42+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "SK하이닉스, 7세대 고대역폭메모리 HBM4E 개발 완료…양산 개시",
+"name": "SK하이닉스",
+"code": "000660",
+"market": "유가",
+"mom": 17.5,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-27T08:34+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
 "priced": false
@@ -87,6 +101,20 @@
 "priced": false
 },
 {
+"title": "퓨쳐켐 ‘FC705’ 美 임상서 ORR 63.6%…1차지표선 38.9%",
+"name": "퓨쳐켐",
+"code": "220100",
+"market": "코스닥",
+"mom": 14.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-27T08:16+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "대웅제약 나보타, 태국 임상서 안면 리프팅·피부 개선 가능성 확인",
 "name": "대웅제약",
 "code": "069620",
@@ -113,31 +141,6 @@
 "entry_day": "2026-12-24",
 "entry_type": "close",
 "priced": false
-},
-{
-"title": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
-"name": "삼성전자",
-"code": "005930",
-"market": "유가",
-"mom": 13.5,
-"catalysts": [],
-"first": "2026-12-25T05:00+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "반도체로 번 돈, AI에 쓴다…SK하이닉스 100억달러 베팅",
-"name": "SK하이닉스",
-"code": "000660",
-"market": "유가",
-"mom": 13.0,
-"catalysts": [],
-"first": "2026-12-24T11:46+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false,
-"entry": 1178000.0
 }
 ],
 "control": [

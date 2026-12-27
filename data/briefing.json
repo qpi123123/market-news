@@ -1,27 +1,27 @@
 {
- "date": "2026-12-26",
- "at": "10:43",
+ "date": "2026-12-27",
+ "at": "10:00",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 +0.44% 상승했으며, 로봇·AI 업종이 +3.14% 상승함.",
+     "text": "코스피는 전일 대비 +0.44% 상승했으며 로봇·AI 업종이 +3.14% 등 우호적인 흐름을 보임",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "로봇·AI ETF(BOTZ) 상승 (+1.82%)이 구리 가격 상승 (+1.89%)과 맞물려 로봇·AI 업종에 긍정적 분위기를 형성함.",
+     "text": "로봇·AI 펀드(BOTZ)가 +1.82% 상승한 것이 로봇 업종 강세와 구리 가격 상승(+1.89%)에 기인함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "다음 거래일(12/28)에는 연준 의사록 발표와 미국 반도체 규제 관련 뉴스가 국내 반도체·AI 관련 주에 영향을 미칠 가능성을 주시할 필요가 있음.",
+     "text": "다음 거래일(12/28)에는 반도체·HBM4E 양산 소식과 미국 연준 의사록 발표가 변동성 요인으로 작용할 가능성이 있음",
      "refs": [
-      "5bace69e76",
-      "09f7b379b3"
+      "17945d20a8",
+      "5c755992b2"
      ]
     }
    ]
@@ -30,34 +30,19 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "“다음 주 연준 의사록이 우리 시장에 어떤 변수가 될까요?”",
-     "refs": []
-    },
-    {
-     "text": "“반도체 규제 소식이 우리 투자에 어떤 영향을 줄까요?”",
+     "text": "반도체 주가가 하락했는데, 내년 전망은 어떻습니까?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "“다음 주 연준 의사록이 우리 시장에 어떤 변수가 될까요?”",
+     "q": "반도체 주가가 하락했는데, 내년 전망은 어떻습니까?",
      "a": [
       {
-       "text": "연준 의사록은 변동성 확대와 금리 정책 방향을 가늠하게 하여 성장주·바이오에 부담을 줄 수 있습니다.",
+       "text": "반도체는 전일 -0.43% 하락했으며, 내년 HBM4E 양산이 경쟁을 촉진할 것으로 예상됩니다.",
        "refs": [
-        "5bace69e76"
-       ]
-      }
-     ]
-    },
-    {
-     "q": "“반도체 규제 소식이 우리 투자에 어떤 영향을 줄까요?”",
-     "a": [
-      {
-       "text": "미국의 대중국 반도체 규제가 강화될 경우 위험 선호가 위축돼 반도체·AI 관련 주가 단기적으로 압박을 받을 가능성이 있습니다.",
-       "refs": [
-        "09f7b379b3",
-        "bbb1689cef"
+        "45ed3006e2",
+        "@시세"
        ]
       }
      ]
@@ -68,24 +53,23 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우 +0.86%, S&P500 +0.71%, 나스닥 +0.63% 상승했으며, 반도체 지수(SOX)만 -0.90% 하락함.",
+     "text": "미국 다우와 S&P500이 각각 +0.86%, +0.71% 상승했으며, 이는 연준 의사록 공개 전 기대감이 반영된 결과입니다.",
      "refs": [
-      "bbb1689cef",
+      "5c755992b2",
       "@시세"
      ]
     },
     {
-     "text": "반도체 지수 하락은 미국의 대중국 반도체 규제 강화 전망과 연관될 가능성이 높으며, 이는 국내 반도체·AI 업종에 부정적 압력으로 작용할 수 있음.",
+     "text": "나스닥이 +0.63% 상승했지만 반도체 지수(SOX)는 -0.90% 하락, 이는 미국 반도체 수출규제 강화 전망과 연관될 수 있습니다.",
      "refs": [
-      "09f7b379b3",
-      "bbb1689cef"
+      "033e6e7496",
+      "@시세"
      ]
     },
     {
-     "text": "VIX가 -5.48% 하락해 변동성 감소가 기대되지만, 연준 의사록 발표 전후 변동성 재확산 위험이 남아 있어 주의가 필요합니다.",
+     "text": "VIX가 -5.48% 하락했으며, 변동성 감소는 국내 항공·운송 업종에 약간의 호재가 될 수 있습니다.",
      "refs": [
-      "5bace69e76",
-      "6548343a60"
+      "@시세"
      ]
     },
     {
@@ -100,9 +84,15 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "금리·채권 시장: 국고채 10년물 금리 소폭 하락(-0.02%p)으로 금리 상승 부담이 완화될 가능성을 검토할 필요가 있음.",
+     "text": "반도체 HBM4E 양산 발표가 있을 경우, 관련 대형주에 변동성이 확대될 가능성이 있습니다.",
      "refs": [
-      "@시세"
+      "17945d20a8"
+     ]
+    },
+    {
+     "text": "미국 연준 의사록 공개가 금리 전망에 영향을 미칠 것이므로, 성장주·바이오에 부담 요인으로 작용할 수 있습니다.",
+     "refs": [
+      "5c755992b2"
      ]
     }
    ]
@@ -111,17 +101,15 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국 대중국 반도체 규제 강화 소식이 지속될 경우 국내 반도체·AI 주가에 하방 압력이 가해질 위험이 있음.",
+     "text": "연준 의사록에서 인플레이션 대응이 강화될 경우, 금리 상승 압력이 성장주와 바이오에 부담이 될 수 있습니다.",
      "refs": [
-      "09f7b379b3",
-      "bbb1689cef"
+      "5c755992b2"
      ]
     },
     {
-     "text": "연준 의사록 발표 후 변동성 확대 가능성이 남아 있어 단기적인 시장 변동성에 주의가 필요합니다.",
+     "text": "미국 반도체 수출규제 강화 소식이 지속될 경우, 국내 반도체 관련 주가 하방 압력이 지속될 가능성이 있습니다.",
      "refs": [
-      "5bace69e76",
-      "6548343a60"
+      "033e6e7496"
      ]
     }
    ]
@@ -131,62 +119,53 @@
  "off": true,
  "next": "2026-12-28",
  "dropped": {
-  "근거 없음": 2,
-  "입력에 없는 숫자": 1
+  "근거 없음": 2
  },
  "pre": false,
  "learned": [
   "근거 없음",
   "원인에 출처 없음",
-  "권유 표현",
-  "답변 말투"
+  "답변 말투",
+  "권유 표현"
  ],
  "bad": [
   {
-   "t": "로봇·AI ETF가 상승하면서 구리 가격도 상승해 로봇·AI 관련 기업에 대한 매수 심리가 강화된 것으로 보입니다.",
+   "t": "로봇·AI 펀드가 상승하면서 로봇 업종이 상승했습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "로봇·AI 업종: 로봇·AI ETF 상승과 구리 가격 상승이 지속될지 관찰 필요.",
+   "t": "로봇·AI 펀드(BOTZ)와 구리 가격 동향을 주시할 필요가 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "반도체·AI 업종: 미국 반도체 규제 관련 뉴스(5,6)와 연준 의사록(2) 발표 전후 흐름을 주시할 것.",
-   "why": "입력에 없는 숫자"
-  },
-  {
-   "t": "로봇·AI ETF가 상승하면서 구리 가격도 상승해 로봇·AI 관련 기업에 대한 매수 심리가 강화된 것으로 보입니다.",
+   "t": "로봇·AI 펀드가 상승하면서 로봇 업종이 상승했습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "로봇·AI 업종: 로봇·AI ETF 상승과 구리 가격 상승이 지속될지 관찰 필요.",
+   "t": "로봇·AI 펀드(BOTZ)와 구리 가격 동향을 주시할 필요가 있습니다.",
    "why": "근거 없음"
-  },
-  {
-   "t": "반도체·AI 업종: 미국 반도체 규제 관련 뉴스(5,6)와 연준 의사록(2) 발표 전후 흐름을 주시할 것.",
-   "why": "입력에 없는 숫자"
   }
  ],
  "src": {
-  "5bace69e76": {
-   "o": "Reuters",
-   "t": "뉴욕증시 주간 전망: 변동성 장세 마무리 앞두고 연준 의사록 주목",
-   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRWphYURCLU93bWx4YWhhN1Vib1JmSy1ZSmRBTExEdnFDcFA4U2VjSmJNNVd6bkNncWptbXBvN0lGUHIwWEl5ZF94U0JJYVJmTmdscFB3RTlrOWdrOXVWWDdvM3VmQkdCejFGTTRObHo4WENsMHVydEtmUFo0US1qY21OV0J6OVVad1JicUxBNk5sLWtmQ3dUOHZyRmh2QW1ORVg3X1MyeTZyMWhER05EYmNYTldrWDNYOFZpOUxWaTI?oc=5"
+  "5c755992b2": {
+   "o": "AP",
+   "t": "휴장 앞둔 주간, 연준 의사록이 인플레이션 대응 향방 가를 것",
+   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5"
   },
-  "09f7b379b3": {
-   "o": "NYT",
-   "t": "미국의 대중국 반도체 규제, AI 경쟁에서 시간 벌어줄 수 있어",
-   "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUGJCNFBQbEc2YXJLREJTMVpRLUxLQXJBOU5EWjlPN2RaVG9vYUxwbmp5ZTh4bk9jX3NHbDNvdk1LcnRod0VaTF9qMmVjRjM0VXhmSGNLeHBXcXY3S3hXRHNsOTd0dmh3N3F3cS1rbjRLWExvR2xmNWE1anRFc0pERWtrczZfdFlN?oc=5"
+  "17945d20a8": {
+   "o": "연합뉴스",
+   "t": "SK하이닉스, 7세대 고대역폭메모리 HBM4E 개발 완료…양산 개시",
+   "u": "https://www.yna.co.kr/view/AKR20261227012100003"
   },
-  "bbb1689cef": {
-   "o": "Bloomberg",
-   "t": "중국, 미국 반도체 규제는 역효과를 낳아 돌파구를 만들 것",
-   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPaVllNlNmRlJKeVBaSkxUVXNpSEdHM2Y4OVNNWUZaeWh4bG9nUlVRd1FkYmtsUWN1c1VyZWZuUEJfMVoxMW5ZZ1JhMkItTDNwenotSTc5dkdVbFlvUVJZUVFYaEg1WWZvNXNsMGFQelk2bEhRSW9PcGRkWlF4Ul8wY09wMDlJa21QaGNBbjJON2NwQzgwanp3bXVpYlVaUE94UkFib1FXcFpBVzdaS01uT0d3?oc=5"
+  "45ed3006e2": {
+   "o": "전자신문",
+   "t": "내년 D램 매출 1조 달러 돌파 전망…HBM4E 조기 양산으로 삼성·SK 경쟁 본격화",
+   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9vMUZqb1lBbnI1dDBFa090N0V6dWp0OEJSRUFQNjBvcmVOc3ExdHpxQWw5SVRTYkF2OW1xXzl6WWdRR2d4VWNQM2t3dVdMQQ?oc=5"
   },
-  "6548343a60": {
-   "o": "아시아경제",
-   "t": "연말이라고 방심 금물…시장이 FOMC 의사록 주목하는 이유[주末머니]",
-   "u": "https://view.asiae.co.kr/article/2026122411135747930"
+  "033e6e7496": {
+   "o": "이데일리",
+   "t": "美 반도체 수출규제 강화 추진…\"中과 AI 격차 2개월 이상 확대 가능\"",
+   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAzbkl3NzZLRnUwY1NGNXdrVHNHUFZiSDY4RURmek96NEV6b2VMcEZidGlrdW9kN1ZhbEllNWNQaWxXZUJNUkExdmRQZFNMMm1rQUZNU1JiRG53SEhvUGxJazRKQmV4SHlrYXQwUXFtUzhCMzVvT1U0QUx3?oc=5"
   }
  }
 }
