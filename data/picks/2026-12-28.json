@@ -1,7 +1,21 @@
 {
 "date": "2026-12-28",
-"saved": "12-27 10:00",
+"saved": "12-28 10:41",
 "picks": [
+{
+"title": "삼기에너지솔루션즈, ESS용 PCS 냉각 부품 샘플 제작 수주",
+"name": "삼기에너지솔루션즈",
+"code": "419050",
+"market": "코스닥",
+"mom": 18.5,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-28T09:13+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "동부건설, AI 반도체 시설 7189억원 수주…플랜트 성장 '청신호'",
 "name": "동부건설",
@@ -14,21 +28,81 @@
 "first": "2026-12-25T07:42+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 7090.0,
+"ret1": -1.83,
+"ret1_bench": 1.2
 },
 {
-"title": "SK하이닉스, 7세대 고대역폭메모리 HBM4E 개발 완료…양산 개시",
+"title": "SK하이닉스, 7세대 HBM4E 양산 개시...차세대 AI 메모리 경쟁 격화",
 "name": "SK하이닉스",
 "code": "000660",
 "market": "유가",
-"mom": 17.5,
+"mom": 18.0,
 "catalysts": [
 "양산"
 ],
-"first": "2026-12-27T08:34+09:00",
+"first": "2026-12-27T14:51+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "open",
 "priced": false
+},
+{
+"title": "[특징주] 모더나 암백신 임상 성과에 관련주 강세…소마젠 22% 급등",
+"name": "소마젠",
+"code": "950200",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-28T09:55+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": true
+},
+{
+"title": "동운아나텍, '디썰라이프' 식약처 사전검토 완료…\"임상 토대 확보\"",
+"name": "동운아나텍",
+"code": "094170",
+"market": "코스닥",
+"mom": 17.5,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-28T08:44+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "타임X AI \"'알츠온 플러스' 美 메디케어 급여 기대…FDA 혁신의료기기 지정 확보\"",
+"name": "타임X AI",
+"code": "304840",
+"market": "코스닥",
+"mom": 17.0,
+"catalysts": [
+"FDA",
+"지정"
+],
+"first": "2026-12-28T10:37+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "\"로보티즈, 테슬라 휴머노이드 양산 수혜…기업가치 10조 이상\"-하나",
+"name": "로보티즈",
+"code": "108490",
+"market": "코스닥",
+"mom": 16.0,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-28T08:13+09:00",
+"entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": true
 },
 {
 "title": "'하늘길 독점' 대한항공, 아시아나 합병에 4.5만원까지?[종목e슈]",
@@ -60,85 +134,16 @@
 "priced": false
 },
 {
-"title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
-"name": "와이바이오로직스",
-"code": "338840",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [],
-"first": "2026-12-24T14:26+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false,
-"entry": 13380.0
-},
-{
-"title": "[더벨]시지메드텍, 동종진피 주입형 의료기기 내년 임상 추진",
-"name": "시지메드텍",
-"code": "056090",
-"market": "코스닥",
-"mom": 14.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-25T05:25+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "“신학기 맞아 대목\" 교과서 납품하는 아이스크림미디어 주목",
-"name": "아이스크림미디어",
-"code": "461300",
-"market": "코스닥",
-"mom": 14.5,
-"catalysts": [
-"납품"
-],
-"first": "2026-12-26T08:30+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "퓨쳐켐 ‘FC705’ 美 임상서 ORR 63.6%…1차지표선 38.9%",
-"name": "퓨쳐켐",
-"code": "220100",
-"market": "코스닥",
-"mom": 14.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-27T08:16+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "대웅제약 나보타, 태국 임상서 안면 리프팅·피부 개선 가능성 확인",
-"name": "대웅제약",
-"code": "069620",
+"title": "셀트리온, '트룩시마' 日 품목허가 획득…\"항암제 시너지 강화\"",
+"name": "셀트리온",
+"code": "068270",
 "market": "유가",
-"mom": 14.0,
+"mom": 15.5,
 "catalysts": [
-"임상"
+"허가"
 ],
-"first": "2026-12-24T10:54+09:00",
-"entry_day": "2026-12-24",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "시노펙스, 100억원 규모 자사주 매입 추진",
-"name": "시노펙스",
-"code": "025320",
-"market": "코스닥",
-"mom": 13.5,
-"catalysts": [
-"자사주 매입"
-],
-"first": "2026-12-24T11:48+09:00",
-"entry_day": "2026-12-24",
+"first": "2026-12-28T09:23+09:00",
+"entry_day": "2026-12-28",
 "entry_type": "close",
 "priced": false
 }
@@ -197,7 +202,9 @@
 "first": "2026-12-24T11:30+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"entry": 3260.0
+"entry": 3260.0,
+"ret1": 21.01,
+"ret1_bench": 0.26
 },
 {
 "title": "금양그린파워 \"강동그린에너지 주식 156억원에 추가취득\"",

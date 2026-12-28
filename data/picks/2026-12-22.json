@@ -109,7 +109,9 @@
 "priced": false,
 "entry": 2735.0,
 "ret1": 6.76,
-"ret1_bench": -0.62
+"ret1_bench": -0.62,
+"ret3": 44.24,
+"ret3_bench": -0.69
 },
 {
 "title": "포스코퓨처엠, 국내 첫 LFP 양극재 대량 양산 출하",
@@ -126,7 +128,9 @@
 "priced": false,
 "entry": 175200.0,
 "ret1": -0.68,
-"ret1_bench": -0.62
+"ret1_bench": -0.62,
+"ret3": -1.94,
+"ret3_bench": -0.87
 },
 {
 "title": "SK이노·SKIET 양사 합병승인…내년 2월 1일 합병 예정",
@@ -144,7 +148,9 @@
 "priced": false,
 "entry": 93500.0,
 "ret1": -0.43,
-"ret1_bench": -0.62
+"ret1_bench": -0.62,
+"ret3": -1.39,
+"ret3_bench": -0.87
 },
 {
 "title": "특징주, 한화에어로스페이스-우주항공산업(누리호/인공위성 등) 테마 상승세에 5.87% ↑",
@@ -159,7 +165,9 @@
 "priced": true,
 "entry": 726000.0,
 "ret1": 3.58,
-"ret1_bench": -0.62
+"ret1_bench": -0.62,
+"ret3": 0.96,
+"ret3_bench": -0.69
 },
 {
 "title": "키움증권 \"더블유게임즈, 자회사 보유 현금으로 대규모 인수합병 여건 마련\"",
@@ -176,7 +184,9 @@
 "priced": false,
 "entry": 249500.0,
 "ret1": 0.4,
-"ret1_bench": -0.62
+"ret1_bench": -0.62,
+"ret3": -0.6,
+"ret3_bench": -0.69
 }
 ],
 "control": [
@@ -307,7 +317,9 @@
 "entry_type": "close",
 "entry": 999.0,
 "ret1": -0.4,
-"ret1_bench": -1.47
+"ret1_bench": -1.47,
+"ret3": -0.9,
+"ret3_bench": -0.69
 }
 ]
 }

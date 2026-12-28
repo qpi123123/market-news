@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-28",
+ "at": "10:41",
+ "sections": [
+  {
+   "title": "오늘 시장 3줄 요약",
+   "lines": [
+    {
+     "text": "코스피는 0.95% 하락, 코스닥은 0.70% 상승하며 업종 간 흐름이 분화됨",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "반도체 수출 규제 법안 자동 발효 가능성(트럼프)과 SK하이닉스 HBM4E 양산 소식이 각각 반도체·반도체 장비 주가에 영향을 미침",
+     "refs": [
+      "dfa8912e63",
+      "c23c9221c1"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "고객 질문",
+   "lines": [
+    {
+     "text": "왜 코스피가 하락했나요?",
+     "refs": []
+    }
+   ],
+   "qa": [
+    {
+     "q": "왜 코스피가 하락했나요?",
+     "a": [
+      {
+       "text": "코스피 하락은 반도체 수출 규제 법안 자동 발효 기대감이 반도체 관련 주에 매도 압력을 가했기 때문입니다.",
+       "refs": [
+        "dfa8912e63"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "간밤 해외",
+   "lines": [
+    {
+     "text": "미국 다우 50,539.15 (+0.86%), S&P500 7,430.93 (+0.71%), 나스닥 25,187.15 (+0.63%)이 모두 상승했고, 반도체(SOX) 9,743.25 (-0.90%)이 하락함",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 증시 변동성 확대와 연준 의사록 주시 분위기가 투자 심리를 진정시키는 역할을 했음",
+     "refs": [
+      "2ccdc5c82f"
+     ]
+    },
+    {
+     "text": "미국 반도체 수출 제한 법안 관망세가 국내 반도체 관련 주에 부정적 영향을 미칠 가능성이 있어, 반도체·AI 장비 섹터에 압력으로 작용함",
+     "refs": [
+      "f141d5b213"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "오늘 국내 체크포인트",
+   "lines": [
+    {
+     "text": "반도체·반도체 장비: 트럼프 법안 자동 발효 가능성과 SK하이닉스 HBM4E 양산 소식으로 변동성 확대 예상",
+     "refs": [
+      "f141d5b213"
+     ]
+    },
+    {
+     "text": "로봇·AI: 로보티즈 휴머노이드 양산 기대감과 BOTZ ETF 상승(시세)으로 주목",
+     "refs": [
+      "467013f28a"
+     ]
+    },
+    {
+     "text": "수출주(자동차·조선): 원/달러 강세(시세)와 연말 수출 지표 발표가 실적에 영향을 줄 수 있음",
+     "refs": [
+      "a065014280"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "반도체 수출 규제 법안이 실제 발효될 경우 반도체 및 관련 부품 주가가 추가 하락할 위험이 있음",
+     "refs": [
+      "dfa8912e63"
+     ]
+    }
+   ]
+  }
+ ],
+ "v": 15,
+ "off": false,
+ "next": "2026-12-28",
+ "dropped": {
+  "근거 없음": 3,
+  "입력에 없는 숫자": 1
+ },
+ "pre": false,
+ "learned": [
+  "근거 없음",
+  "원인에 출처 없음",
+  "답변 말투",
+  "권유 표현"
+ ],
+ "bad": [
+  {
+   "t": "다음 거래일에는 원/달러 강세와 금리 변동이 수출주와 성장주에 미치는 영향을 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승은 성장주와 바이오 섹터에 자금 비용 부담을 늘려 단기적 약세 요인이 될 가능성이 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "미국 다우·S&P·나스닥이 모두 0.6~0.9% 상승했으며, 반도체 지수(SOX)는 0.9% 하락함",
+   "why": "입력에 없는 숫자"
+  },
+  {
+   "t": "금리 상승 압력이 지속되면 성장주·바이오 섹터가 자금 흐름 감소로 약세를 보일 가능성이 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "다음 거래일에는 원/달러 강세와 금리 변동이 수출주와 성장주에 미치는 영향을 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승은 성장주와 바이오 섹터에 자금 비용 부담을 늘려 단기적 약세 요인이 될 가능성이 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승 압력이 지속되면 성장주·바이오 섹터가 자금 흐름 감소로 약세를 보일 가능성이 있음",
+   "why": "근거 없음"
+  }
+ ],
+ "src": {
+  "f141d5b213": {
+   "o": "CNBC",
+   "t": "트럼프, 서명 없이 반도체 수출 통제 법안 발효 허용 방침",
+   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+  },
+  "c23c9221c1": {
+   "o": "Bloomberg",
+   "t": "SK하이닉스, 삼성과의 경쟁 속 HBM4E 조기 양산 돌입",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZnozbmtRTkRKZ1I4YXE2bTVtNlU4Yi1xal9mV2drSFpqYkhxSVdud1BDb3dFQnFhQjN3ejR6OUo2OTRnNmtKRjZQaEt2WE9rRnN3a2JDNmkzS0RQZVdSbW9BbGFFYk9qSThDSDJ4cjVMSVZLQmg1TTFUSDdtLWRfT1ZpZVpDTXkydlFvd2gxSTdMUDUyckhLS2wzVzdCazVzT0ZPa3lMcXh4aTRxSVR0TDJZU28?oc=5"
+  },
+  "2ccdc5c82f": {
+   "o": "Reuters",
+   "t": "뉴욕증시 주간 전망: 변동성 장세 속 연준 의사록 주목",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5"
+  },
+  "467013f28a": {
+   "o": "한국경제",
+   "t": "\"로보티즈, 테슬라 휴머노이드 양산 수혜…기업가치 10조 이상\"-하나",
+   "u": "https://www.hankyung.com/article/2026122846916"
+  },
+  "dfa8912e63": {
+   "o": "연합뉴스",
+   "t": "“규제 소식 하나에 5% 급락”…이번 주 삼전닉스 주가 변수는? [잇슈 머니]",
+   "u": "https://www.yna.co.kr/view/AKR20261228034100008"
+  },
+  "a065014280": {
+   "o": "뉴스핌",
+   "t": "[미리보는 증시재료] 연말 수급 변수에 출렁일까…FOMC·수출 지표 주목",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9YUmEwVGxWOGU3SFZQdm95YjJPYkRtSE92Sm1JdFpmOTVWZTNCYnpBODctUUJrenRmV2VtaU51ZTV2dUVDS0pYcEtWa0ktY25pVnUyMlhsZGpUZ3B0?oc=5"
+  }
+ }
+}

@@ -36,7 +36,9 @@
 "priced": false,
 "entry": 13310.0,
 "ret1": -0.45,
-"ret1_bench": -1.47
+"ret1_bench": -1.47,
+"ret3": 0.75,
+"ret3_bench": -0.69
 },
 {
 "title": "아이엘, 산업용 휴머노이드 넘어 로봇 대중화 도전…2027년 성장전략 공개",
@@ -102,7 +104,9 @@
 "priced": false,
 "entry": 2270.0,
 "ret1": -1.76,
-"ret1_bench": -1.47
+"ret1_bench": -1.47,
+"ret3": -1.76,
+"ret3_bench": -0.69
 },
 {
 "title": "아이엠바이오로직스, 美 JPM서 자가면역질환 신약 기술이전 추진",
@@ -194,7 +198,9 @@
 "entry_type": "open",
 "entry": 235000.0,
 "ret1": 0.85,
-"ret1_bench": -1.47
+"ret1_bench": -1.47,
+"ret3": 0.85,
+"ret3_bench": -0.87
 },
 {
 "title": "씨유메디칼, '3천만불 수출의 탑' 수상… 4년 만에 1천만불 ↑",
@@ -231,7 +237,9 @@
 "entry_type": "close",
 "entry": 6300.0,
 "ret1": -3.49,
-"ret1_bench": -1.47
+"ret1_bench": -1.47,
+"ret3": -2.86,
+"ret3_bench": -0.69
 },
 {
 "title": "에프앤가이드, 글로벌 RWA 플랫폼 플룸과 맞손…지수 토큰화 기술검증",
@@ -243,7 +251,9 @@
 "entry_type": "close",
 "entry": 14060.0,
 "ret1": 1.99,
-"ret1_bench": -0.91
+"ret1_bench": -0.91,
+"ret3": -2.63,
+"ret3_bench": -0.69
 },
 {
 "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
@@ -267,7 +277,9 @@
 "entry_type": "close",
 "entry": 68100.0,
 "ret1": 1.91,
-"ret1_bench": -0.91
+"ret1_bench": -0.91,
+"ret3": 4.85,
+"ret3_bench": -0.69
 },
 {
 "title": "한화證 \"삼전·닉스 다시 달린다…美 연준 내년 1월 마지막 금리 인상\"",

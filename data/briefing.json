@@ -1,27 +1,21 @@
 {
- "date": "2026-12-27",
- "at": "10:00",
+ "date": "2026-12-28",
+ "at": "10:41",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 +0.44% 상승했으며 로봇·AI 업종이 +3.14% 등 우호적인 흐름을 보임",
+     "text": "코스피는 0.95% 하락, 코스닥은 0.70% 상승하며 업종 간 흐름이 분화됨",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "로봇·AI 펀드(BOTZ)가 +1.82% 상승한 것이 로봇 업종 강세와 구리 가격 상승(+1.89%)에 기인함",
+     "text": "반도체 수출 규제 법안 자동 발효 가능성(트럼프)과 SK하이닉스 HBM4E 양산 소식이 각각 반도체·반도체 장비 주가에 영향을 미침",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "다음 거래일(12/28)에는 반도체·HBM4E 양산 소식과 미국 연준 의사록 발표가 변동성 요인으로 작용할 가능성이 있음",
-     "refs": [
-      "17945d20a8",
-      "5c755992b2"
+      "dfa8912e63",
+      "c23c9221c1"
      ]
     }
    ]
@@ -30,19 +24,18 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "반도체 주가가 하락했는데, 내년 전망은 어떻습니까?",
+     "text": "왜 코스피가 하락했나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "반도체 주가가 하락했는데, 내년 전망은 어떻습니까?",
+     "q": "왜 코스피가 하락했나요?",
      "a": [
       {
-       "text": "반도체는 전일 -0.43% 하락했으며, 내년 HBM4E 양산이 경쟁을 촉진할 것으로 예상됩니다.",
+       "text": "코스피 하락은 반도체 수출 규제 법안 자동 발효 기대감이 반도체 관련 주에 매도 압력을 가했기 때문입니다.",
        "refs": [
-        "45ed3006e2",
-        "@시세"
+        "dfa8912e63"
        ]
       }
      ]
@@ -53,29 +46,21 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우와 S&P500이 각각 +0.86%, +0.71% 상승했으며, 이는 연준 의사록 공개 전 기대감이 반영된 결과입니다.",
-     "refs": [
-      "5c755992b2",
-      "@시세"
-     ]
-    },
-    {
-     "text": "나스닥이 +0.63% 상승했지만 반도체 지수(SOX)는 -0.90% 하락, 이는 미국 반도체 수출규제 강화 전망과 연관될 수 있습니다.",
-     "refs": [
-      "033e6e7496",
-      "@시세"
-     ]
-    },
-    {
-     "text": "VIX가 -5.48% 하락했으며, 변동성 감소는 국내 항공·운송 업종에 약간의 호재가 될 수 있습니다.",
+     "text": "미국 다우 50,539.15 (+0.86%), S&P500 7,430.93 (+0.71%), 나스닥 25,187.15 (+0.63%)이 모두 상승했고, 반도체(SOX) 9,743.25 (-0.90%)이 하락함",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "원/달러 0.26% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "text": "미국 증시 변동성 확대와 연준 의사록 주시 분위기가 투자 심리를 진정시키는 역할을 했음",
      "refs": [
-      "@시세"
+      "2ccdc5c82f"
+     ]
+    },
+    {
+     "text": "미국 반도체 수출 제한 법안 관망세가 국내 반도체 관련 주에 부정적 영향을 미칠 가능성이 있어, 반도체·AI 장비 섹터에 압력으로 작용함",
+     "refs": [
+      "f141d5b213"
      ]
     }
    ]
@@ -84,15 +69,21 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체 HBM4E 양산 발표가 있을 경우, 관련 대형주에 변동성이 확대될 가능성이 있습니다.",
+     "text": "반도체·반도체 장비: 트럼프 법안 자동 발효 가능성과 SK하이닉스 HBM4E 양산 소식으로 변동성 확대 예상",
      "refs": [
-      "17945d20a8"
+      "f141d5b213"
      ]
     },
     {
-     "text": "미국 연준 의사록 공개가 금리 전망에 영향을 미칠 것이므로, 성장주·바이오에 부담 요인으로 작용할 수 있습니다.",
+     "text": "로봇·AI: 로보티즈 휴머노이드 양산 기대감과 BOTZ ETF 상승(시세)으로 주목",
      "refs": [
-      "5c755992b2"
+      "467013f28a"
+     ]
+    },
+    {
+     "text": "수출주(자동차·조선): 원/달러 강세(시세)와 연말 수출 지표 발표가 실적에 영향을 줄 수 있음",
+     "refs": [
+      "a065014280"
      ]
     }
    ]
@@ -101,25 +92,20 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "연준 의사록에서 인플레이션 대응이 강화될 경우, 금리 상승 압력이 성장주와 바이오에 부담이 될 수 있습니다.",
+     "text": "반도체 수출 규제 법안이 실제 발효될 경우 반도체 및 관련 부품 주가가 추가 하락할 위험이 있음",
      "refs": [
-      "5c755992b2"
-     ]
-    },
-    {
-     "text": "미국 반도체 수출규제 강화 소식이 지속될 경우, 국내 반도체 관련 주가 하방 압력이 지속될 가능성이 있습니다.",
-     "refs": [
-      "033e6e7496"
+      "dfa8912e63"
      ]
     }
    ]
   }
  ],
  "v": 15,
- "off": true,
+ "off": false,
  "next": "2026-12-28",
  "dropped": {
-  "근거 없음": 2
+  "근거 없음": 3,
+  "입력에 없는 숫자": 1
  },
  "pre": false,
  "learned": [
@@ -130,42 +116,64 @@
  ],
  "bad": [
   {
-   "t": "로봇·AI 펀드가 상승하면서 로봇 업종이 상승했습니다.",
+   "t": "다음 거래일에는 원/달러 강세와 금리 변동이 수출주와 성장주에 미치는 영향을 주시할 필요가 있음",
    "why": "근거 없음"
   },
   {
-   "t": "로봇·AI 펀드(BOTZ)와 구리 가격 동향을 주시할 필요가 있습니다.",
+   "t": "금리 상승은 성장주와 바이오 섹터에 자금 비용 부담을 늘려 단기적 약세 요인이 될 가능성이 있습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "로봇·AI 펀드가 상승하면서 로봇 업종이 상승했습니다.",
+   "t": "미국 다우·S&P·나스닥이 모두 0.6~0.9% 상승했으며, 반도체 지수(SOX)는 0.9% 하락함",
+   "why": "입력에 없는 숫자"
+  },
+  {
+   "t": "금리 상승 압력이 지속되면 성장주·바이오 섹터가 자금 흐름 감소로 약세를 보일 가능성이 있음",
    "why": "근거 없음"
   },
   {
-   "t": "로봇·AI 펀드(BOTZ)와 구리 가격 동향을 주시할 필요가 있습니다.",
+   "t": "다음 거래일에는 원/달러 강세와 금리 변동이 수출주와 성장주에 미치는 영향을 주시할 필요가 있음",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승은 성장주와 바이오 섹터에 자금 비용 부담을 늘려 단기적 약세 요인이 될 가능성이 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "금리 상승 압력이 지속되면 성장주·바이오 섹터가 자금 흐름 감소로 약세를 보일 가능성이 있음",
    "why": "근거 없음"
   }
  ],
  "src": {
-  "5c755992b2": {
-   "o": "AP",
-   "t": "휴장 앞둔 주간, 연준 의사록이 인플레이션 대응 향방 가를 것",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWTltYVpidEhHVVVlSkFIZTdIRktDSkxBbUxnaFRfTWtabjVJTUxqX1hxMmNhcjM4QzJNQjVRMmpRVlBENEd0X0dVU1dfWTJMLWplMFF0bWVveUlHYk90NFlxNEJYemF4YXF1VHZuM1R2OVNreHdiVUpfSDNDT1FCX0VTenNMbndhX3pQRnFJQlFXMm9XNU94bUczQ0FpbnY5MEZTNUxoczM?oc=5"
+  "f141d5b213": {
+   "o": "CNBC",
+   "t": "트럼프, 서명 없이 반도체 수출 통제 법안 발효 허용 방침",
+   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
   },
-  "17945d20a8": {
+  "c23c9221c1": {
+   "o": "Bloomberg",
+   "t": "SK하이닉스, 삼성과의 경쟁 속 HBM4E 조기 양산 돌입",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZnozbmtRTkRKZ1I4YXE2bTVtNlU4Yi1xal9mV2drSFpqYkhxSVdud1BDb3dFQnFhQjN3ejR6OUo2OTRnNmtKRjZQaEt2WE9rRnN3a2JDNmkzS0RQZVdSbW9BbGFFYk9qSThDSDJ4cjVMSVZLQmg1TTFUSDdtLWRfT1ZpZVpDTXkydlFvd2gxSTdMUDUyckhLS2wzVzdCazVzT0ZPa3lMcXh4aTRxSVR0TDJZU28?oc=5"
+  },
+  "2ccdc5c82f": {
+   "o": "Reuters",
+   "t": "뉴욕증시 주간 전망: 변동성 장세 속 연준 의사록 주목",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaEVOMlNKclRQcGxOSU1fTkhrQmRvc2FiQ2FiQ2c1TTNUUy1JcUR5QndOMHZhSFFjQ2JUNXFJMUhRQjdSVG50WjJySFVQcy1sUzZXRTU1NUJqQ0ZXazhSN0p1NXRTLV9VS2ZiLXBEMTdUbF90cTlXWEFfc0RXaXFBdGJIX2FqZ3BUcFc1emlKd0E1MEtVbnpaVTZpTEJqR1d1clZWaXBIUmZhNGJDS2N3QUJxMFg4SmNlWnBTSnpkOHY?oc=5"
+  },
+  "467013f28a": {
+   "o": "한국경제",
+   "t": "\"로보티즈, 테슬라 휴머노이드 양산 수혜…기업가치 10조 이상\"-하나",
+   "u": "https://www.hankyung.com/article/2026122846916"
+  },
+  "dfa8912e63": {
    "o": "연합뉴스",
-   "t": "SK하이닉스, 7세대 고대역폭메모리 HBM4E 개발 완료…양산 개시",
-   "u": "https://www.yna.co.kr/view/AKR20261227012100003"
+   "t": "“규제 소식 하나에 5% 급락”…이번 주 삼전닉스 주가 변수는? [잇슈 머니]",
+   "u": "https://www.yna.co.kr/view/AKR20261228034100008"
   },
-  "45ed3006e2": {
-   "o": "전자신문",
-   "t": "내년 D램 매출 1조 달러 돌파 전망…HBM4E 조기 양산으로 삼성·SK 경쟁 본격화",
-   "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9vMUZqb1lBbnI1dDBFa090N0V6dWp0OEJSRUFQNjBvcmVOc3ExdHpxQWw5SVRTYkF2OW1xXzl6WWdRR2d4VWNQM2t3dVdMQQ?oc=5"
-  },
-  "033e6e7496": {
-   "o": "이데일리",
-   "t": "美 반도체 수출규제 강화 추진…\"中과 AI 격차 2개월 이상 확대 가능\"",
-   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAzbkl3NzZLRnUwY1NGNXdrVHNHUFZiSDY4RURmek96NEV6b2VMcEZidGlrdW9kN1ZhbEllNWNQaWxXZUJNUkExdmRQZFNMMm1rQUZNU1JiRG53SEhvUGxJazRKQmV4SHlrYXQwUXFtUzhCMzVvT1U0QUx3?oc=5"
+  "a065014280": {
+   "o": "뉴스핌",
+   "t": "[미리보는 증시재료] 연말 수급 변수에 출렁일까…FOMC·수출 지표 주목",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9YUmEwVGxWOGU3SFZQdm95YjJPYkRtSE92Sm1JdFpmOTVWZTNCYnpBODctUUJrenRmV2VtaU51ZTV2dUVDS0pYcEtWa0ktY25pVnUyMlhsZGpUZ3B0?oc=5"
   }
  }
 }
