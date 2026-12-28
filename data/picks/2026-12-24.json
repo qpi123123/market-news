@@ -255,7 +255,10 @@
 "market": "유가",
 "first": "2026-12-23T18:11+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 107800.0,
+"ret1": 0.28,
+"ret1_bench": -1.25
 },
 {
 "title": "헌재 재판소원 첫 인용…'녹십자 입찰담합' 대법 판결 취소 결정(종합)",
@@ -264,7 +267,10 @@
 "market": "유가",
 "first": "2026-12-23T17:01+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 124400.0,
+"ret1": -1.29,
+"ret1_bench": -1.25
 },
 {
 "title": "아이씨에이치, 50억 유상증자로 재무구조 개선…로보틱스 신사업 확대",
@@ -273,7 +279,10 @@
 "market": "코스닥",
 "first": "2026-12-24T09:28+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 3630.0,
+"ret1": -0.83,
+"ret1_bench": 0.06
 },
 {
 "title": "금양그린파워 \"강동그린에너지 주식 156억원에 추가취득\"",
@@ -282,7 +291,12 @@
 "market": "코스닥",
 "first": "2026-12-16T21:00+09:00",
 "entry_day": "2026-12-17",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 9470.0,
+"ret1": -1.8,
+"ret1_bench": 0.21,
+"ret3": -2.75,
+"ret3_bench": 2.33
 }
 ]
 }
