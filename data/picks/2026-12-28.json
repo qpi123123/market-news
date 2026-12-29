@@ -193,7 +193,10 @@
 "market": "유가",
 "first": "2026-12-24T17:17+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 89500.0,
+"ret1": -1.68,
+"ret1_bench": 1.0
 },
 {
 "title": "[특징주] 현대오토에버, 아틀라스·로보택시 영상으로 기대…8%대 상승",
@@ -202,7 +205,10 @@
 "market": "유가",
 "first": "2026-12-24T14:10+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 500000.0,
+"ret1": -4.0,
+"ret1_bench": 0.06
 },
 {
 "title": "레인보우로보틱스, 美 로봇 규제 문턱 넘었다",
@@ -211,7 +217,10 @@
 "market": "코스닥",
 "first": "2026-12-24T10:52+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 536000.0,
+"ret1": 0.56,
+"ret1_bench": 0.06
 },
 {
 "title": "더라미, 경영권 매각 추진… 탄탄한 재무에도 ‘몸값’이 걸림돌",
@@ -220,7 +229,10 @@
 "market": "코스닥",
 "first": "2026-12-24T17:03+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 2650.0,
+"ret1": 3.02,
+"ret1_bench": 1.0
 },
 {
 "title": "AI 신약 개발이 키우는 비임상 시장…바이오톡스텍 \"성장 청신호\"",
@@ -255,7 +267,10 @@
 "market": "코스닥",
 "first": "2026-12-24T13:49+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 1495.0,
+"ret1": -9.63,
+"ret1_bench": 0.06
 },
 {
 "title": "[더벨]휴머노이드 부품 공급 HT로보틱스, 그리퍼로 사업 확장",
@@ -264,7 +279,10 @@
 "market": "코스닥",
 "first": "2026-12-24T10:08+09:00",
 "entry_day": "2026-12-24",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 5510.0,
+"ret1": 0.36,
+"ret1_bench": 0.06
 },
 {
 "title": "[고래사냥] 'LS·대원전선·쏠리드'! 내일장 고래 종목은?!",
@@ -273,7 +291,10 @@
 "market": "유가",
 "first": "2026-12-25T00:06+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 235500.0,
+"ret1": -4.25,
+"ret1_bench": 1.0
 }
 ]
 }
