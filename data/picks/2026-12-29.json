@@ -1,6 +1,6 @@
 {
 "date": "2026-12-29",
-"saved": "12-29 13:37",
+"saved": "12-29 19:45",
 "picks": [
 {
 "title": "지아이이노베이션, 유한양행에 알레르기 신약 기술 이전…최대 5035억원 규모",
@@ -20,44 +20,31 @@
 "ret1_bench": 1.79
 },
 {
-"title": "앱클론 혈액암 치료제, 임상 2상서 유효성 확인…환자 67% 완전관해",
+"title": "앱클론, CAR-T 임상 2상 유효성 입증…국산 2호 도전",
 "name": "앱클론",
 "code": "174900",
 "market": "코스닥",
 "mom": 22.5,
 "catalysts": [
-"임상"
+"임상",
+"허가"
 ],
-"first": "2026-12-29T07:38+09:00",
+"first": "2026-12-29T08:45+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
 "priced": false
 },
 {
-"title": "셀트리온, 식약처·미국 FDA에 자가면역질환신약 임상1상 신청",
-"name": "셀트리온",
-"code": "068270",
+"title": "JW중외제약, 비만치료제 3상 임상계획 승인",
+"name": "JW중외제약",
+"code": "001060",
 "market": "유가",
 "mom": 21.0,
 "catalysts": [
 "임상",
-"FDA"
+"승인"
 ],
-"first": "2026-12-29T09:31+09:00",
-"entry_day": "2026-12-29",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "아리바이오랩-라메디텍, '바늘 없는 대상포진 백신 개발' MOU",
-"name": "라메디텍",
-"code": "462510",
-"market": "코스닥",
-"mom": 21.0,
-"catalysts": [
-"MOU"
-],
-"first": "2026-12-29T08:04+09:00",
+"first": "2026-12-29T14:59+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
 "priced": false
@@ -81,18 +68,46 @@
 "ret1_bench": 2.32
 },
 {
-"title": "아이엘, 위세아이텍과 '피데이텀 2.0' 공동개발…피지컬AI 고도화",
-"name": "아이엘",
-"code": "307180",
+"title": "올릭스, 황반변성 치료제 미국 임상 2a상 승인",
+"name": "올릭스",
+"code": "226950",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"임상",
+"승인"
+],
+"first": "2026-12-29T16:13+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "퓨쳐켐, JP모건 헬스케어 콘퍼런스서 전립선암 치료제 'FC705' 기술이전 추진",
+"name": "퓨쳐켐",
+"code": "220100",
 "market": "코스닥",
 "mom": 20.0,
 "catalysts": [
-"MOU",
-"공동개발"
+"기술이전"
 ],
-"first": "2026-12-29T09:54+09:00",
+"first": "2026-12-29T13:46+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
+"priced": false
+},
+{
+"title": "엘앤씨바이오, '메가카티' 임상서 정상 연골 유사 조직 형성 비율 3배",
+"name": "엘앤씨바이오",
+"code": "290650",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-29T16:49+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "open",
 "priced": false
 },
 {
@@ -107,6 +122,23 @@
 ],
 "first": "2026-12-28T08:53+09:00",
 "entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": false,
+"entry": 1643.0,
+"ret1": 4.75,
+"ret1_bench": 3.27
+},
+{
+"title": "카카오게임즈 '오딘Q', 한국·대만·일본 사전예약…내년 1월 26일 출시",
+"name": "카카오게임즈",
+"code": "293490",
+"market": "코스닥",
+"mom": 19.5,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-29T12:45+09:00",
+"entry_day": "2026-12-29",
 "entry_type": "close",
 "priced": false
 },
@@ -126,32 +158,6 @@
 "entry": 5230.0,
 "ret1": 29.83,
 "ret1_bench": 2.32
-},
-{
-"title": "뉴로메카, CES 2027서 휴머노이드 공개…피지컬 AI 기술 시연",
-"name": "뉴로메카",
-"code": "348340",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [],
-"first": "2026-12-29T09:29+09:00",
-"entry_day": "2026-12-29",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "신한증권, 삼성E&A 목표가↑…\"내년에도 외형 성장 가능\"",
-"name": "삼성E&A",
-"code": "028050",
-"market": "유가",
-"mom": 17.5,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-29T08:18+09:00",
-"entry_day": "2026-12-29",
-"entry_type": "close",
-"priced": false
 }
 ],
 "control": [
