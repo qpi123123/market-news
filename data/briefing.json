@@ -1,27 +1,27 @@
 {
- "date": "2026-12-29",
- "at": "12:58",
+ "date": "2026-12-30",
+ "at": "00:25",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 장중 5,229.56(+1.76%), 코스닥은 장중 754.59(+2.29%)를 기록 중임.",
+     "text": "코스피·코스닥이 전일 대비 각각 +1.93%·+3.27% 상승하며 전반적인 강세를 보임",
      "refs": [
-      "c5a4e59eda",
       "@시세"
      ]
     },
     {
-     "text": "미국의 대중국 반도체 수출통제 법안 불확실성이 지속되며 반도체 투자심리가 위축된 상태임.",
+     "text": "반도체·바이오·2차전지·전기차 등 성장주가 상승했으며, 이는 미국 쿠바 공습과 연준 의사록 대기 속 금리 상승 우려가 반도체 수출통제와 연계돼 투자심리가 변동했기 때문임",
      "refs": [
-      "c5a4e59eda"
+      "f7e0add27a",
+      "a08da0a95a"
      ]
     },
     {
-     "text": "다음 거래일은 미국의 AI 반도체 수출 제한 발언에 따른 관련주 변동을 관찰할 필요가 있음.",
+     "text": "다음 거래일에는 구리 상승이 전선·비철금속 우호 신호가 될 가능성이 있으니 해당 업종을 주시할 필요가 있음",
      "refs": [
-      "3926f4bf8c"
+      "@시세"
      ]
     }
    ]
@@ -30,46 +30,39 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "삼성전자랑 SK하이닉스는 왜 빠졌어요?",
+     "text": "코스피가 급등했는데 왜 이렇게 상승했나요?",
      "refs": []
     },
     {
-     "text": "금리 오르면 성장주는 어떻게 보나요?",
+     "text": "금리 상승이 성장주에 어떤 영향을 미칠까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "삼성전자랑 SK하이닉스는 왜 빠졌어요?",
+     "q": "코스피가 급등했는데 왜 이렇게 상승했나요?",
      "a": [
       {
-       "text": "미국의 대중국 반도체 수출통제 법안을 둘러싼 불확실성이 지속된 영향입니다.",
+       "text": "외국인 순매수와 개인 투자자 매수가 확대돼 코스피가 상승했습니다.",
        "refs": [
-        "c5a4e59eda"
-       ]
-      },
-      {
-       "text": "인공지능 산업의 자금조달 우려가 겹치면서 반도체 대형주 투자심리가 위축되었습니다.",
-       "refs": [
-        "c5a4e59eda"
+        "6864abeb2a"
        ]
       }
      ]
     },
     {
-     "q": "금리 오르면 성장주는 어떻게 보나요?",
+     "q": "금리 상승이 성장주에 어떤 영향을 미칠까요?",
      "a": [
       {
-       "text": "미 국채 10년 금리는 5.04(+0.01%p)를 기록했습니다.",
+       "text": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있습니다.",
        "refs": [
-        "@시세"
+        "a08da0a95a"
        ]
       },
       {
-       "text": "단기적으로는 미국 연준의 금리 정책 경로가 변수입니다.",
+       "text": "다만 현재 금리 상승 압력이 아직 초기 단계이며, 시장은 금리 변동성을 관망하고 있습니다.",
        "refs": [
-        "e8bfb6307d",
-        "ae7d3f7e0f"
+        "5c9578c1d2"
        ]
       }
      ]
@@ -80,21 +73,16 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우 50,481.92(-0.11%), S&P500 7,418.97(-0.16%), 나스닥 25,090.63(-0.38%)은 반도체 수출통제 강화법과 쿠바 공습을 주시하며 하락 마감함.",
+     "text": "미국 다우·S&P·나스닥이 소폭 하락했으며, 이는 쿠바 공습과 연준 의사록 대기 속 금리 상승 기대감이 투자심리를 위축시켰기 때문임",
      "refs": [
-      "475abe83b2"
+      "f7e0add27a",
+      "a08da0a95a"
      ]
     },
     {
-     "text": "반도체(SOX) 지수는 9,825.07(+0.84%)을 기록했으나 대중국 AI 수출 통제 강화 우려가 제기됨.",
+     "text": "미국 에너지(ETF XLE)가 +0.80% 상승했으며, 이는 쿠바 공습 후 국제유가가 일시 하락했음에도 불구하고 에너지 수요 회복 기대감이 반영됐기 때문임",
      "refs": [
-      "3926f4bf8c",
-      "@시세"
-     ]
-    },
-    {
-     "text": "미 국채 10년 금리 5.04(+0.01%p) 상승은 국내 성장주와 바이오 업종에 부담 요인임.",
-     "refs": [
+      "577b5d35f2",
       "@시세"
      ]
     }
@@ -104,27 +92,23 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "골드만삭스가 전망한 연준의 기준금리 두 차례 인상 후 깜짝 인하 시나리오가 국내 미보도 상태로 금리 민감주 변동 요인임.",
+     "text": "전선·비철금속: 구리 가격이 +1.50% 상승했으므로 전선·비철금속 업종이 우호 흐름을 유지할 가능성이 높음",
      "refs": [
-      "ae7d3f7e0f"
+      "@시세"
      ]
     },
     {
-     "text": "유한양행이 지아이이노베이션으로부터 최대 5035억원 규모 알레르기 질환 치료제 후보물질 3종을 기술도입함.",
+     "text": "바이오: 바이오 ETF가 +4.91% 상승했으며, 앱클론·JW중외제약·올릭스 등 신규 임상·승인 소식이 지속적인 관심을 끌 수 있음",
      "refs": [
-      "b94951ab09"
+      "af46a1f9eb",
+      "ff21903d7d",
+      "60041f3820"
      ]
     },
     {
-     "text": "앱클론은 혈액암 치료제 CAR-T 임상 2상에서 환자 67% 완전관해 유효성을 확인함.",
+     "text": "원전·방산: 원전·우라늄 ETF가 +0.39% 상승하고 방산 ETF가 -0.26% 하락했으나, 국내 원전·방산 업종이 전일 +5.03%·+5.59% 상승했음에 주목할 필요가 있음",
      "refs": [
-      "1db39e3180"
-     ]
-    },
-    {
-     "text": "셀트리온은 식약처와 미국 FDA에 자가면역질환 신약 후보물질 임상 1상을 신청함.",
-     "refs": [
-      "95f816e6af"
+      "@시세"
      ]
     }
    ]
@@ -133,15 +117,9 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국의 대중국 AI 반도체 수출 제한 법안 발언으로 중국 보복 가능성이 제기되어 생태계 타격 우려가 있음.",
+     "text": "국제 지정학적 긴장(쿠바 공습, 호르무즈 해협 충돌)으로 인해 변동성이 확대될 위험이 존재함",
      "refs": [
-      "3926f4bf8c"
-     ]
-    },
-    {
-     "text": "국고채 3년 금리 3.47(+0.01%p) 및 미 국채 10년 금리 5.04(+0.01%p) 상승세는 성장주와 바이오 업종에 부담 요인임.",
-     "refs": [
-      "@시세"
+      "6e03144ceb"
      ]
     }
    ]
@@ -149,80 +127,68 @@
  ],
  "v": 15,
  "off": false,
- "next": "2026-12-29",
+ "next": "2026-12-30",
  "dropped": {
-  "근거 없음": 3,
-  "입력에 없는 숫자": 1
+  "기사와 반대": 1
  },
- "pre": false,
+ "pre": true,
  "learned": [
   "근거 없음",
   "입력에 없는 숫자",
-  "환율 영향",
-  "답변 말투"
+  "답변 말투",
+  "권유 표현"
  ],
  "bad": [
   {
-   "t": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "미국 다우·S&P·나스닥이 모두 0.1~0.4% 하락했으며, 반도체 지수(SOX)는 0.84% 상승했습니다.",
-   "why": "입력에 없는 숫자"
-  },
-  {
-   "t": "이와 같은 미국 시장 약세는 국내 반도체·AI 관련 ETF와 연계된 투자심리 위축으로 이어질 가능성이 있습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금리 상승이 지속될 경우 성장주·바이오 섹터에 추가적인 부담이 발생할 가능성이 있음",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금리 상승은 성장주와 바이오 업종에 부담으로 작용할 가능성이 있습니다.",
-   "why": "근거 없음"
+   "t": "또한 미국 쿠바 공습과 연준 의사록 대기 상황이 반도체·바이오 등 성장주에 대한 매수세를 촉진했으며, 이는 전일 코스피 상승에 기여했습니다.",
+   "why": "기사와 반대"
   }
  ],
  "src": {
-  "3926f4bf8c": {
-   "o": "MarketWatch",
-   "t": "대중국 AI 수출 통제 강화, 광범위한 AI 생태계 타격 우려",
-   "u": "https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories"
-  },
-  "e8bfb6307d": {
+  "a08da0a95a": {
    "o": "CNBC",
-   "t": "트럼프 \"연준이 미국의 가장 위험한 적\"... 금리 인하 거듭 압박",
-   "u": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+   "t": "연준 의사록 대기 속 미 국채 금리 상승... 10년물 금리 5% 상회",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hYnhlVmdsRzBiYzN1NHpnd3VFRmdscm1wUXBaeFdiVEJQeEhpQlRKN0RkMk5mNkQ0a3RMdEFHcm9GNnhvRXZLd2FFMUxvQ1MyREdDRzlUQzBQdWV6UDM2ZmtOWkZMZDltUkZ4Nk1JMDYxb0HSAXhBVV95cUxNMC03ZG1SeWk2Nkk5ZFlaRHluRnJ4WDVtQzJVX21YMTZVNWR6clFGWVdPSktyQnduYWdnanBzdk5BWkluTTdSWUJ3cUxNMS1TdEppbGdnbVZYTmhsR3JDWU1XNTNXSXpDLXo2WnVadlRWdmE0WW9SY1o?oc=5"
   },
-  "ae7d3f7e0f": {
+  "6e03144ceb": {
+   "o": "CNBC",
+   "t": "트럼프 \"미국이 호르무즈 통제\"… 이란은 대화 의구심 표명",
+   "u": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
+  },
+  "5c9578c1d2": {
    "o": "MarketWatch",
-   "t": "기준금리 두 차례 인상 후 깜짝 인하? 골드만 사의 2027년 새 전망",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQkVTdWpVREV3WmVvcXRUM0dRcnpIdm9sMkpGTm1WRUprYTUyUzRSdFpnSllnOEVkbGtLQkZtc2Vsb0pYYXhJbWFraDFBeFd3Qy01dmozWktjVTN3OUxHUG1ZQ0wtQjZia05FRjBET0ZneFNFM2VnSXpkTjNGWG5yQ2I5NGxSaDQ2c2FRU0pMOW5yaTl2RG1yTGRNNzd5c0lTYmppMTRyRUUzM2Etd2NHUG9ob2NlQQ?oc=5"
+   "t": "트럼프, 연준을 미국의 최대 적이라 비판... 그 이유와 금리 인상을 막을 수 없는 배경",
+   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOek15Y281VUZsSTBqMGRkZUk2Z2RnT3BURGtHejEwMnk5MkNCNnp1RllXSU5JZ01kX241ejhIWkhwZDdUVXJ1NW45WGZkcTA2VlBRQnZmeVdKYTNSXy1hT2N6RVhlakVDcUh1ekVHb2JJQ2N6UXNYaC1HMGwzalFwaHpCYzRUQ1VjUEZhdHNKUWtlemhoOHkzT242WmpBQ3NBcTRuNEFqUlNjeVEwYTl5RXFjakpyLTE1V19sT0VOTmk2TVFDTnc?oc=5"
   },
-  "b94951ab09": {
-   "o": "아시아경제",
-   "t": "지아이이노베이션, 유한양행에 알레르기 신약 기술 이전…최대 5035억원 규모",
-   "u": "https://view.asiae.co.kr/article/2026122818360571041"
-  },
-  "1db39e3180": {
-   "o": "한국경제",
-   "t": "앱클론 혈액암 치료제, 임상 2상서 유효성 확인…환자 67% 완전관해",
-   "u": "https://www.hankyung.com/article/202612297495i"
-  },
-  "95f816e6af": {
+  "af46a1f9eb": {
    "o": "연합뉴스",
-   "t": "셀트리온, 식약처·미국 FDA에 자가면역질환신약 임상1상 신청",
-   "u": "https://www.yna.co.kr/view/AKR20261229041600017"
+   "t": "앱클론, CAR-T 임상 2상 유효성 입증…국산 2호 도전",
+   "u": "https://www.yna.co.kr/view/AKR20261229028400017"
   },
-  "c5a4e59eda": {
-   "o": "아시아경제",
-   "t": "코스피, 장중 1%대 약세 지속…코스닥은 강세",
-   "u": "https://view.asiae.co.kr/article/2026122813113886231"
+  "ff21903d7d": {
+   "o": "파이낸셜뉴스",
+   "t": "JW중외제약, 비만치료제 3상 임상계획 승인",
+   "u": "https://www.fnnews.com/news/202612291454027344"
   },
-  "475abe83b2": {
-   "o": "매일경제",
-   "t": "나스닥 선물 하락 … 원화값도 1340원대로 떨어져",
-   "u": "https://www.mk.co.kr/news/economy/12244422"
+  "60041f3820": {
+   "o": "연합뉴스",
+   "t": "올릭스, 황반변성 치료제 미국 임상 2a상 승인",
+   "u": "https://www.yna.co.kr/view/AKR20261229140700017"
+  },
+  "f7e0add27a": {
+   "o": "연합뉴스",
+   "t": "[속보] 뉴욕증시 일제히 하락…반도체·빅테크 약세에 나스닥 0.38%↓",
+   "u": "https://www.yna.co.kr/view/AKR20261229010300072"
+  },
+  "6864abeb2a": {
+   "o": "연합인포맥스",
+   "t": "코스피 급등락에 개인 28.7조 손실…외국인 48.3조 벌었다",
+   "u": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451739"
+  },
+  "577b5d35f2": {
+   "o": "연합뉴스",
+   "t": "국제유가 1% 안팎 하락…美 쿠바 공습에도 원유 공급 영향 제한적",
+   "u": "https://www.yna.co.kr/view/AKR20261229009800072"
   }
  }
 }
