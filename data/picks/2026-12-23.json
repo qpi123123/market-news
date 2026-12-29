@@ -18,7 +18,9 @@
 "priced": true,
 "entry": 27500.0,
 "ret1": -14.73,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": -8.73,
+"ret3_bench": 1.93
 },
 {
 "title": "와이바이오로직스, 7억8000만달러 기술수출 이끈 글로벌 BD 전문가 영입",
@@ -55,7 +57,9 @@
 "priced": false,
 "entry": 4060.0,
 "ret1": -1.23,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 0.62,
+"ret3_bench": 1.93
 },
 {
 "title": "케이엔알시스템, 600kg 들어 올리는 '슈퍼휴머노이드' 실물 공개",
@@ -70,7 +74,9 @@
 "priced": false,
 "entry": 18900.0,
 "ret1": 0.53,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 2.12,
+"ret3_bench": 1.93
 },
 {
 "title": "삼진제약·아리바이오, 알츠하이머 치료제 임상 3상 성과 국내 공개",
@@ -87,7 +93,9 @@
 "priced": false,
 "entry": 20350.0,
 "ret1": 0.0,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": -2.46,
+"ret3_bench": 1.93
 },
 {
 "title": "탑런토탈솔루션, 페로브스카이트 디스플레이 국책과제 참여…최대 200억 지원",
@@ -123,7 +131,9 @@
 "priced": false,
 "entry": 18180.0,
 "ret1": -5.72,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 4.79,
+"ret3_bench": 1.93
 },
 {
 "title": "\"글로벌에스엠, 보유 현금이 시총 웃돌아…로봇 부품 양산 주목\"",
@@ -140,7 +150,9 @@
 "priced": false,
 "entry": 1096.0,
 "ret1": 1.37,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 3.38,
+"ret3_bench": 1.93
 },
 {
 "title": "[종목상담 주식민원처리반] 성수동 부지 대규모 복합개발사업 재심 기대감 '삼표시멘트'",
@@ -155,7 +167,9 @@
 "priced": false,
 "entry": 7200.0,
 "ret1": 1.53,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": -3.61,
+"ret3_bench": 1.11
 },
 {
 "title": "펩트론, 월 1회 비만치료제 후보물질 임상 1상 투여",
@@ -172,7 +186,9 @@
 "priced": false,
 "entry": 100200.0,
 "ret1": 5.99,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 5.19,
+"ret3_bench": 1.93
 }
 ],
 "control": [
@@ -186,7 +202,9 @@
 "entry_type": "close",
 "entry": 5560.0,
 "ret1": 1.08,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": 3.96,
+"ret3_bench": 1.93
 },
 {
 "title": "[클릭 e종목]\"LG생활건강, 단기 모멘텀 회복 쉽지 않아…목표가↓\"",
@@ -225,7 +243,9 @@
 "entry_type": "close",
 "entry": 4550.0,
 "ret1": 1.43,
-"ret1_bench": -0.92
+"ret1_bench": -0.92,
+"ret3": -0.22,
+"ret3_bench": 1.93
 },
 {
 "title": "외국인 관광객 소비 47% 급증…글로벌텍스프리, 목표주가 9000원 제시",
@@ -265,7 +285,9 @@
 "entry_type": "close",
 "entry": 290000.0,
 "ret1": 3.45,
-"ret1_bench": -1.22
+"ret1_bench": -1.22,
+"ret3": 0.0,
+"ret3_bench": 1.93
 },
 {
 "title": "CJ대한통운 \"2029년까지 연평균 10∼15% 성장 목표\"",
@@ -291,7 +313,9 @@
 "entry_type": "close",
 "entry": 98100.0,
 "ret1": -0.31,
-"ret1_bench": -1.22
+"ret1_bench": -1.22,
+"ret3": 1.53,
+"ret3_bench": 1.93
 },
 {
 "title": "유진증권, 삼성중공업 목표가↓…\"조선업종 큰폭 조정 영향\"",
@@ -303,7 +327,9 @@
 "entry_type": "close",
 "entry": 3770.0,
 "ret1": 1.59,
-"ret1_bench": -1.22
+"ret1_bench": -1.22,
+"ret3": -0.13,
+"ret3_bench": 1.93
 }
 ]
 }

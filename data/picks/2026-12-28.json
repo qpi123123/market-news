@@ -14,7 +14,10 @@
 "first": "2026-12-28T18:17+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 10610.0,
+"ret1": 7.54,
+"ret1_bench": 1.79
 },
 {
 "title": "“아이엠바이오로직스, 내년이 기대된다 … 1.8조 기술이전 신약 임상 결과 주목”",
@@ -29,7 +32,10 @@
 "first": "2026-12-28T14:20+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 18910.0,
+"ret1": 0.74,
+"ret1_bench": 2.32
 },
 {
 "title": "[특징주] 모더나 암백신 임상 성과에 관련주 강세…소마젠 22% 급등",
@@ -43,7 +49,10 @@
 "first": "2026-12-28T09:55+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 5230.0,
+"ret1": 29.83,
+"ret1_bench": 2.32
 },
 {
 "title": "동운아나텍, '디썰라이프' 식약처 사전검토 완료…\"임상 토대 확보\"",
@@ -57,7 +66,10 @@
 "first": "2026-12-28T08:44+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 18090.91,
+"ret1": 2.1,
+"ret1_bench": 2.32
 },
 {
 "title": "동부건설, AI 반도체 시설 7189억원 수주…플랜트 성장 '청신호'",
@@ -105,7 +117,10 @@
 "first": "2026-12-28T08:13+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": true
+"priced": true,
+"entry": 286500.0,
+"ret1": 0.17,
+"ret1_bench": 2.32
 },
 {
 "title": "타임X AI \"'알츠온 플러스' 美 메디케어 급여 기대…FDA 혁신의료기기 지정 확보\"",
@@ -120,7 +135,10 @@
 "first": "2026-12-28T10:37+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1560.0,
+"ret1": 0.83,
+"ret1_bench": 2.32
 },
 {
 "title": "영우디에스피, 12억 규모 자사주 소각 결정…주주가치 제고",
@@ -134,7 +152,10 @@
 "first": "2026-12-28T14:23+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 1005.0,
+"ret1": -1.0,
+"ret1_bench": 2.32
 },
 {
 "title": "킵스파마, '난소암 치료' 사각지대 겨냥…신약 적용 범위 넓힌다",
@@ -146,7 +167,10 @@
 "first": "2026-12-28T15:12+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4450.0,
+"ret1": 2.25,
+"ret1_bench": 2.32
 }
 ],
 "control": [
@@ -158,7 +182,9 @@
 "first": "2026-12-24T11:10+09:00",
 "entry_day": "2026-12-24",
 "entry_type": "close",
-"entry": 52200.0
+"entry": 52200.0,
+"ret1": -3.64,
+"ret1_bench": 0.06
 },
 {
 "title": "현대건설, 디에이치 반포124 갤러리 개관…내년 1월 분양",

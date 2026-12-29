@@ -1,6 +1,6 @@
 {
 "date": "2026-12-29",
-"saved": "12-29 02:13",
+"saved": "12-29 12:58",
 "picks": [
 {
 "title": "지아이이노베이션, 유한양행에 알레르기 신약 기술 이전…최대 5035억원 규모",
@@ -14,6 +14,67 @@
 "first": "2026-12-28T18:17+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "open",
+"priced": false,
+"entry": 10610.0,
+"ret1": 7.54,
+"ret1_bench": 1.79
+},
+{
+"title": "아이엘, 위세아이텍과 '피데이텀 2.0' 공동개발…피지컬AI 고도화",
+"name": "아이엘",
+"code": "307180",
+"market": "코스닥",
+"mom": 23.0,
+"catalysts": [
+"MOU",
+"공동개발"
+],
+"first": "2026-12-29T09:54+09:00",
+"entry_day": "2026-12-29",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "앱클론 혈액암 치료제, 임상 2상서 유효성 확인…환자 67% 완전관해",
+"name": "앱클론",
+"code": "174900",
+"market": "코스닥",
+"mom": 22.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-29T07:38+09:00",
+"entry_day": "2026-12-29",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "셀트리온, 식약처·미국 FDA에 자가면역질환신약 임상1상 신청",
+"name": "셀트리온",
+"code": "068270",
+"market": "유가",
+"mom": 21.0,
+"catalysts": [
+"임상",
+"FDA"
+],
+"first": "2026-12-29T09:31+09:00",
+"entry_day": "2026-12-29",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "아리바이오랩-라메디텍, '바늘 없는 대상포진 백신 개발' MOU",
+"name": "라메디텍",
+"code": "462510",
+"market": "코스닥",
+"mom": 21.0,
+"catalysts": [
+"MOU"
+],
+"first": "2026-12-29T08:04+09:00",
+"entry_day": "2026-12-29",
+"entry_type": "close",
 "priced": false
 },
 {
@@ -28,6 +89,35 @@
 ],
 "first": "2026-12-28T14:20+09:00",
 "entry_day": "2026-12-28",
+"entry_type": "close",
+"priced": false,
+"entry": 18910.0,
+"ret1": 0.74,
+"ret1_bench": 2.32
+},
+{
+"title": "지엘팜텍, 안구건조증 신약 태국 공급…167억원 규모 계약",
+"name": "지엘팜텍",
+"code": "204840",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [],
+"first": "2026-12-29T11:04+09:00",
+"entry_day": "2026-12-29",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "카카오게임즈 '오딘Q', 한국·대만·일본 사전예약…내년 1월 26일 출시",
+"name": "카카오게임즈",
+"code": "293490",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"출시"
+],
+"first": "2026-12-29T12:45+09:00",
+"entry_day": "2026-12-29",
 "entry_type": "close",
 "priced": false
 },
@@ -58,89 +148,10 @@
 "first": "2026-12-28T09:55+09:00",
 "entry_day": "2026-12-28",
 "entry_type": "close",
-"priced": true
-},
-{
-"title": "동운아나텍, '디썰라이프' 식약처 사전검토 완료…\"임상 토대 확보\"",
-"name": "동운아나텍",
-"code": "094170",
-"market": "코스닥",
-"mom": 18.5,
-"catalysts": [
-"임상"
-],
-"first": "2026-12-28T08:44+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "SK하이닉스, HBM4E 양산 개시…'삼전닉스' 7세대 경쟁 본격화",
-"name": "SK하이닉스",
-"code": "000660",
-"market": "유가",
-"mom": 18.0,
-"catalysts": [
-"양산",
-"세계 최초"
-],
-"first": "2026-12-28T08:36+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "타임X AI \"'알츠온 플러스' 美 메디케어 급여 기대…FDA 혁신의료기기 지정 확보\"",
-"name": "타임X AI",
-"code": "304840",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [
-"FDA",
-"지정"
-],
-"first": "2026-12-28T10:37+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "영우디에스피, 12억 규모 자사주 소각 결정…주주가치 제고",
-"name": "영우디에스피",
-"code": "143540",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [
-"자사주 소각"
-],
-"first": "2026-12-28T14:23+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "엔솔바이오 골관절염 신약 후보 국제 학술지서 소개",
-"name": "LG에너지솔루션",
-"code": "373220",
-"market": "유가",
-"mom": 16.0,
-"catalysts": [],
-"first": "2026-12-28T08:30+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "킵스파마, '난소암 치료' 사각지대 겨냥…신약 적용 범위 넓힌다",
-"name": "킵스파마",
-"code": "256940",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [],
-"first": "2026-12-28T15:12+09:00",
-"entry_day": "2026-12-28",
-"entry_type": "close",
-"priced": false
+"priced": true,
+"entry": 5230.0,
+"ret1": 29.83,
+"ret1_bench": 2.32
 }
 ],
 "control": [
@@ -196,7 +207,10 @@
 "market": "코스닥",
 "first": "2026-12-28T15:01+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 77600.0,
+"ret1": -1.74,
+"ret1_bench": 2.32
 },
 {
 "title": "조현준 효성 회장, 미국 전력망에 베팅…‘백년효성’의 초석 놓다 [2026 올해의 CEO]",
