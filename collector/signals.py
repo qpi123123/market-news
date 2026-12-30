@@ -90,7 +90,7 @@ def update(path: Path, now: datetime, quick: bool) -> tuple[dict, SourceStatus |
             pct[s] = _pct(c)
         except Exception:
             pass
-    sectors = {}
+    sectors, behind = {}, False
     for name, refs, local in SECTOR_SIGNALS:
         if any(symbols[n] not in pct for n, _ in refs) or any(s not in pct for s in local):
             if name in saved.get("sectors", {}):
@@ -100,7 +100,10 @@ def update(path: Path, now: datetime, quick: bool) -> tuple[dict, SourceStatus |
         if rows:
             d, sig, ret = rows[-1]
             sectors[name] = {**judge(rows), "last": [d.isoformat(), round(sig, 2), round(ret, 2)]}
-    out = {"stamp": stamp if len(sectors) == len(SECTOR_SIGNALS) else "", "sectors": sectors}
+            old = saved.get("sectors", {}).get(name)
+            if old and old["last"][0] > d.isoformat():   # 이미 채점한 날이 이번 응답에 없음 (12/31 00:10, 12/30 → 12/29) → 뒤로 가지 않게
+                sectors[name], behind = old, True
+    out = {"stamp": stamp if len(sectors) == len(SECTOR_SIGNALS) and not behind else "", "sectors": sectors}
     path.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
     cut = sum(v["thr"] != BASE for v in sectors.values())
     return out, SourceStatus("업종 시그널 채점 (Yahoo 1년)", bool(sectors), len(sectors), f"기준을 올리거나 끈 업종 {cut}개")

@@ -305,6 +305,26 @@ class BriefCheck(unittest.TestCase):
         for t in ("간밤 미국 반도체가 떨어졌는데 괜찮나요?", "반도체가 왜 올랐나요?", "반도체 하락 가능성 주시", "바이오가 왜 떨어졌나요?"):
             self.assertFalse(self.bc.against_local(t, local), t)
 
+    def test_sector_list_direction(self):
+        up = {"반도체": -0.77, "바이오": 3.8, "2차전지·전기차": 4.08}
+        for t in ("반도체·바이오 등 성장주 약세는 미국 국채금리 상승과 반도체주 약세 영향", "바이오 업종이 약세를 보였습니다.", "2차전지·바이오 동반 약세가 이어짐"):
+            self.assertTrue(self.bc.against_local(t, up), t)
+        for t in ("2차전지·전기차와 바이오가 특히 강세를 보임", "반도체 약세는 미국 금리 상승 영향", "바이오 약세 가능성 주시", "미국 바이오 약세가 국내 심리에 부담",
+                  "바이오 약세가 지속될 경우 위험", "간밤 반도체·바이오 약세"):
+            self.assertFalse(self.bc.against_local(t, up), t)
+        self.assertFalse(self.bc.against_local("반도체·바이오 등 성장주 약세", {}))   # 장중이거나 날짜가 다르면 대조하지 않음
+
+    def test_cost_muddled_retro(self):
+        self.assertTrue(self.bc.reversed_effect("구리 상승이 원재료 비용 개선에 기여할 수 있음"))
+        self.assertTrue(self.bc.reversed_effect("유가 하락으로 항공사 원가 증가가 예상됨"))
+        self.assertFalse(self.bc.reversed_effect("구리 상승으로 원재료 비용 증가 가능성"))
+        self.assertFalse(self.bc.reversed_effect("구리 +2.21% 상승으로 전선·비철금속 우호 흐름 확인"))
+        self.assertTrue(self.bc.muddled("미국 증시 상승·하락이 반도체·바이오 관련 국내 업종에 각각 약세·강세 영향을 미침"))
+        self.assertFalse(self.bc.muddled("코스피와 코스닥이 각각 2.00%, 3.15% 상승함"))
+        self.assertTrue(self.bc.RETRO.search("하루 만에 12% 폭락·18% 폭등…급락장엔 개미, 반등장엔 외국인이 샀다 [2026 코스피 연대기②]"))
+        for t in ("12월 결산법인 배당락일 주의", "연말 결산배당 노린 매수세", "코스피 급락 하루 만에 반등"):
+            self.assertFalse(self.bc.RETRO.search(t), t)
+
     def test_market_text_split_by_country(self):
         from sources import Quote
         kr = Quote("국내", "코스피", "", 5328.41, 104.0, 2.0); kr.as_of = NOW
@@ -383,6 +403,22 @@ class SectorSignals(unittest.TestCase):
         us = {d[0]: 2.0, d[1]: -3.0, d[2]: 1.5}
         kr = {d[0]: 0.1, d[1]: 1.0, d[2]: -1.0, d[3]: 0.5}
         self.assertEqual(signals.grade([us], [1], [kr]), [(d[1], 2.0, 1.0), (d[2], -3.0, -1.0), (d[3], 1.5, 0.5)])
+
+    def test_last_day_never_goes_back(self):
+        import json, signals, tempfile
+        from datetime import date
+        from pathlib import Path
+        from unittest import mock
+        days = [date(2026, 12, x) for x in (24, 28, 29, 30)]
+        candles = lambda n: [(d, 100.0, 100.0 + i) for i, d in enumerate(days[:n])]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "signals.json"
+            with mock.patch.object(signals, "_candles", lambda s, span: candles(4)):
+                signals.update(p, datetime(2026, 12, 30, 19, 43), False)
+            with mock.patch.object(signals, "_candles", lambda s, span: candles(3)):
+                out, _ = signals.update(p, datetime(2026, 12, 31, 0, 10), False)
+            self.assertEqual(signals.local_moves(out)[0], "2026-12-30")
+            self.assertEqual(json.loads(p.read_text(encoding="utf-8"))["stamp"], "")   # 다음 전체 수집에서 다시 채점
 
     def test_judge(self):
         import signals

@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 15   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 16   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -62,6 +62,7 @@ SCHEDULE = re.compile(r"일정|예정|앞두고|발표 ?(?:날|일)|이번 ?주|
 
 def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = None,
            fx_ids: dict[int, str] | None = None) -> tuple[str, dict[int, str]]:
+    stories = [s for s in stories if not bc.RETRO.search(s.lead.title)]
     mom = sorted([s for s in stories if s.momentum > 0], key=lambda s: -s.momentum)[:8]
     taken = {id(s) for s in mom}
     rel = sorted([s for s in stories if s.stock_related and id(s) not in taken and not s.is_world], key=lambda s: -s.score)[:8]
@@ -245,6 +246,9 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     if live:
         state += "국내 장은 지금 열려 있음: 코스피·코스닥 숫자는 장중 값이니 '마감'이라고 쓰지 않고 '장중'이라고 쓴다. 국내 업종 숫자는 전 거래일 종가라 오늘 장중 흐름과 다를 수 있으니 섞지 않는다.\n"
     market, us_old = _market_text(quotes, local, live)
+    # 업종 방향 대조는 국내 업종 숫자가 코스피와 같은 날 종가일 때만. 장중에는 전날 종가라 오늘 흐름과 다를 수 있음
+    kospi = next((q.as_of for q in quotes if q.name == "코스피" and q.as_of), None)
+    moves = local[1] if not live and kospi and kospi.date().isoformat() == local[0] else {}
     sig = "" if us_old else ", ".join(f"{n} {v}({why})" for n, v, why in signals or [] if v != "중립")
     sig = f"업종 시그널(규칙 계산, 방향은 이와 다르게 쓰지 않음): {sig}\n\n" if sig else ""
     user = f"{_today_text(now)}{state}{market}\n\n{sig}{_calendar_text(calendar, now)}뉴스:\n{items}"
@@ -322,10 +326,11 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "장중인데 마감" if live and bc.closed_while_live(t)
                    else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
+                   else "방향이 뒤섞임" if bc.muddled(t)
+                   else "업종 방향 반대" if bc.against_local(t, moves)
                    else "출처가 다른 얘기" if lost and not r and not quote
                    else "근거 없음" if not r and not quote
                    else "원인에 출처 없음" if not r and bc.NEEDS_ARTICLE.search(t)
-                   else "국내·미국 혼동" if bc.against_local(t, local[1])
                    else "기사와 반대" if bc.against_article(t, [src[x]["t"] for x in r if x in src])
                    else "")
             if why:
@@ -357,7 +362,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
                 if m:
                     q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
-                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, local[1])                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
+                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, moves)                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
                     if why:   # 질문을 버리면 그 답도 버림
                         drop(q, why)
                         skip_answer = True
