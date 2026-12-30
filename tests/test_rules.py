@@ -325,6 +325,21 @@ class BriefCheck(unittest.TestCase):
         for t in ("12월 결산법인 배당락일 주의", "연말 결산배당 노린 매수세", "코스피 급락 하루 만에 반등"):
             self.assertFalse(self.bc.RETRO.search(t), t)
 
+    def test_holidays_and_title(self):
+        from datetime import date
+        import render
+        self.assertEqual(briefing.next_trading_day(datetime(2027, 2, 5, 16, 0)), date(2027, 2, 10))
+        self.assertEqual(briefing.next_trading_day(datetime(2027, 9, 13, 16, 0)), date(2027, 9, 17))
+        self.assertEqual([render.brief_title(o, date(2026, 12, d)) for o, d in ((True, 31), (True, 26), (False, 30))],
+                         ["휴장일 정리", "주말 정리", "모닝 브리핑"])
+
+    def test_edge_verdict(self):
+        import render
+        t = {"days": 17, "need": 20, "active": False, "weights": {}}
+        html = lambda d: render.render_perf({"days": 18, "tune": {**t, "edge": {"diff": d, "se": 0.5, "n": 17}}})
+        self.assertIn("증거는 아직 없음", html(0.3))
+        self.assertIn("우연으로 보기 어려운", html(-1.4))
+
     def test_market_text_split_by_country(self):
         from sources import Quote
         kr = Quote("국내", "코스피", "", 5328.41, 104.0, 2.0); kr.as_of = NOW

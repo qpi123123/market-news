@@ -10,6 +10,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
+from brief_check import RETRO
 import keywords as kw
 from sources import KST, Article
 
@@ -345,13 +346,13 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     #    제목과 시세가 반대면 반응 점수 대신 −6 (momentum.price_checks)
     # ⑤ AI 판단: 단기 주가 반응 가능성 × 1.5, 주식과 무관 −3 (ai.py)
     # ⑥ 신선도 (0~3): 마지막 보도가 최근일수록
-    # ⑦ 감점: 14일 넘은 재료 −4 · 시장 분야·종목·테마 없는 사회 이슈 −4
+    # ⑦ 감점: 14일 넘은 재료 −4 · 시장 분야·종목·테마 없는 사회 이슈 −4 · 지난 1년을 돌아보는 연재·결산 −8
     coverage = min(config.COVERAGE_MAX, sum(config.OUTLET_WEIGHT.get(o, config.OUTLET_DEFAULT) for o in s.outlets))
     scope = (2.5 * min(len(kw.find(title_text, kw.INDEX_MOVERS)), 2) + 1.0 * min(len(market_cats), 3)
              + (1.0 if s.themes else 0.0))
     code = s.stocks[0][1] if s.stocks else ""
     size = 0.0 if not code else 3.0 if code in config.LARGE_CAPS else (1.0 if (matcher and matcher.market.get(code) == "코스닥") else 1.5)
-    penalty = old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0)
+    penalty = old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0) + (8.0 if RETRO.search(s.lead.title) else 0.0)
     s.score_parts = {"보도": round(coverage, 1), "시장 범위": round(scope, 1), "종목 크기": size,
                      "신선도": round(0.5 * fresh, 1), "감점": -penalty}
     s.score = coverage + scope + size + 0.5 * fresh - penalty

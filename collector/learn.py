@@ -36,12 +36,17 @@ def _by_day(rows: list[dict]) -> list[tuple[str, float]]:
 
 
 def tune(folder: Path) -> dict:
-    """{"days", "need", "active", "weights": {촉매: 배수}}"""
+    """{"days", "need", "active", "weights": {촉매: 배수}, "edge": 대조군과의 차이}"""
     rows, ctrl = load_records(folder, WINDOW)
     rows = [r for r in rows if "ret1" in r and "ret1_bench" in r]
     ctrl = [r for r in ctrl if "ret1" in r and "ret1_bench" in r]
     days = len({r["entry_day"] for r in rows})
     out = {"days": days, "need": MIN_DAYS, "active": days >= MIN_DAYS and len(ctrl) >= MIN_CONTROL, "weights": {}}
+    # 같은 날끼리 비교한 점수 상위 종목 − 무작위 종목 (첫 종가, 지수 대비). 하루를 1개 표본으로 봄
+    a, b = dict(_by_day(rows)), dict(_by_day(ctrl))
+    gaps = [a[d] - b[d] for d in a.keys() & b.keys()]
+    if len(gaps) >= MIN_CAT_DAYS:
+        out["edge"] = {"diff": round(mean(gaps), 2) + 0.0, "se": round(stdev(gaps) / len(gaps) ** 0.5, 2), "n": len(gaps)}
     if not out["active"]:
         return out
     base = mean(v for _, v in _by_day(ctrl))

@@ -471,6 +471,10 @@ def render_qa(sec: dict | None, chips) -> str:
             + items + '</div>')
 
 
+def brief_title(off: bool, day) -> str:
+    return "모닝 브리핑" if not off else "주말 정리" if day.weekday() >= 5 else "휴장일 정리"
+
+
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
                  valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None,
@@ -501,11 +505,11 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
         meta = (f'AI 작성 {brief["date"][5:].replace("-", "/")} {brief["at"]} · 수집한 기사·시세만 근거 · 투자 권유 아님'
                 + (" · 미국장 마감 전 작성" if brief.get("pre") else "") + (" · 오늘 브리핑 아님" if stale else ""))
     else:
-        meta = "AI 문장은 아침 전체 수집(06:30·08:00) 때 생성 · 숫자·재료·공시는 지금 기준"
+        meta = "AI 문장은 아침 전체 수집 때 생성 · 숫자·재료·공시는 지금 기준"
     off = (brief or {}).get("off", now.weekday() >= 5)
     nxt = (brief or {}).get("next")
     nxt_txt = f'{int(nxt[5:7])}/{int(nxt[8:10])}' if nxt else ""
-    title = "주말 정리" if off else "모닝 브리핑"
+    title = brief_title(off, now)
     past = "".join(f'<option value="brief/{d}.html">{int(d[5:7])}/{int(d[8:10])} ({"월화수목금토일"[datetime.fromisoformat(d).weekday()]})</option>'
                    for d in (past_dates or [])[::-1])
     pick = ('<select class="b-past" aria-label="지난 브리핑 보기" onchange="if(this.value)location.href=this.value">'
@@ -646,7 +650,7 @@ def render_brief_page(brief: dict) -> str:
         top = ('<div class="b-concl"><small>' + escape(summ["title"]) + '</small><ol class="b-three">'
                + "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in summ["lines"][:3]) + "</ol></div>")
     body = (f'<p class="b-back"><a href="../index.html">← 오늘 화면</a></p>'
-            f'<div class="b-head"><h2>{"주말 정리" if brief.get("off") else "모닝 브리핑"} <span>{d.month}/{d.day} {"월화수목금토일"[d.weekday()]}</span></h2>'
+            f'<div class="b-head"><h2>{brief_title(brief.get("off"), d)} <span>{d.month}/{d.day} {"월화수목금토일"[d.weekday()]}</span></h2>'
             f'<p>AI 작성 {brief.get("at", "")} · 수집한 기사·시세만 근거 · 투자 권유 아님 · 지난 브리핑 보관본</p></div>'
             + top + render_qa(next((x for x in brief.get("sections", []) if "qa" in x), None), chips)
             + sec("간밤 해외", "지난 미국장·해외" if brief.get("off") else None)
@@ -689,6 +693,12 @@ def render_perf(perf: dict | None) -> str:
         tune_note = "자동 조정: " + " · ".join(f"{escape(c)} ×{w:g}" for c, w in sorted(t["weights"].items(), key=lambda kv: -kv[1]))
     else:
         tune_note = "자동 조정: 아직 뚜렷한 차이가 없어 점수 그대로"
+    e = t.get("edge")
+    if e:
+        gap = f'대조군보다 하루 평균 {e["diff"]:+.2f}%p'
+        verdict = (f'{gap} — 우연으로 볼 수 있는 차이라 점수가 쓸모 있다는 증거는 아직 없음' if abs(e["diff"]) < 2 * e["se"]
+                   else f'{gap} — 우연으로 보기 어려운 차이')
+        tune_note = f'{verdict} · {tune_note}' if tune_note else verdict
     if tune_note:
         tune_note = f'<p class="fl-note" title="촉매별 성과가 대조군보다 꾸준히 좋거나 나쁠 때만 점수를 0.5~1.5배로 조정">{tune_note}</p>'
     return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}거래일 · 상위 10개 재료 · 매수가는 첫 보도 뒤 처음 살 수 있는 가격 · 코스피·코스닥 종목은 각 지수와 비교 · 매수 추천 아님</small></h2>'
@@ -849,7 +859,7 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
         f'(AI 작성 {n_ai}건 제외) → 사건 {len(stories):,}개, 그중 주식 관련 {n_rel:,}개 · 언론사 {n_outlets}곳 · {health}</summary>'
         f'<p>주식 관련: AI 판별(Groq)이 된 기사는 그 결과, 안 된 기사는 키워드 규칙(시장 검색어·종목·테마·시장 키워드·언론사 5곳 이상). '
         f'모멘텀 = 촉매 단어·신선도·종목 거론(코스닥 가산)·테마 급증·AI 단기 반응 가능성 합산 점수 {MOM_MIN:.0f}점 이상. ★ = 2곳 이상 보도한 주식 관련 사건 중 영향순 상위 {STAR_N}건 (최신순·보도순에서만 표시). 영향순 산식: {SORT_TIP}. 해외 = 여러 언론사 보도 + 분쟁·테러·정치·외교·경제 키워드 + AI 중요도 상위 {config.WORLD_TOP_N}건. '
-        f'시각 = 첫 보도 시각(KST). AI는 분류만 하고 기사·요약은 쓰지 않음. 평일 장중 15분마다 빠른 갱신(언론사 RSS·시세), 하루 4번 전체 수집.</p>'
+        f'시각 = 첫 보도 시각(KST). AI는 분류만 하고 기사·요약은 쓰지 않음. 장중 빠른 갱신(언론사 RSS·시세)과 전체 수집을 예약해 두지만, GitHub 사정으로 하루 몇 번만 늦게 실행되는 날이 많음 → 위쪽 갱신 시각 확인.</p>'
         f'<table><thead><tr><th></th><th>소스</th><th>건수</th><th>비고</th></tr></thead><tbody>{rows}</tbody></table>'
         f'<p>자동 수집 결과. 투자 판단 전 원문 확인.</p></details>'
     )
