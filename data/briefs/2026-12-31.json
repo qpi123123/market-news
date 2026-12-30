@@ -1,26 +1,20 @@
 {
  "date": "2026-12-31",
- "at": "00:10",
+ "at": "01:40",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 1.16% 하락, 코스닥은 2.27% 상승했음",
+     "text": "코스피는 5,177.80(-1.16%)로 하락하고 코스닥은 779.11(+2.27%)로 상승함.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "반도체·바이오 등 성장주 약세는 미국 국채금리 상승과 반도체주 약세 영향",
+     "text": "다음 거래일에는 미국 반도체 지수 약세와 SK하이닉스 장비 투자 뉴스 영향을 살펴볼 필요가 있음.",
      "refs": [
-      "07d2b3371a"
-     ]
-    },
-    {
-     "text": "다음 거래일(2027‑01‑04)에는 2차전지·전선·비철금속 업종이 구리·LIT 상승에 따라 주목될 가능성 있음",
-     "refs": [
-      "@시세"
+      "f0c7dc0dd5"
      ]
     }
    ]
@@ -29,33 +23,45 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "왜 코스피가 하락했나요?",
+     "text": "코스피가 왜 이렇게 빠졌나요?",
      "refs": []
     },
     {
-     "text": "금리 상승이 성장주에 어떤 영향을 미치나요?",
+     "text": "반도체 주는 다음에 어떻게 될까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "왜 코스피가 하락했나요?",
+     "q": "코스피가 왜 이렇게 빠졌나요?",
      "a": [
       {
-       "text": "미국 국채금리 상승과 반도체주 약세가 투자심리를 위축시켰기 때문입니다.",
+       "text": "미국 증시 약세와 연준 의사록 대기 분위기가 매도 압력으로 작용했습니다.",
        "refs": [
-        "07d2b3371a"
+        "9c90576354"
+       ]
+      },
+      {
+       "text": "거래대금이 10조원대에 머물며 매수세가 위축된 것이 하락을 부추겼습니다.",
+       "refs": [
+        "8ec710ea73"
        ]
       }
      ]
     },
     {
-     "q": "금리 상승이 성장주에 어떤 영향을 미치나요?",
+     "q": "반도체 주는 다음에 어떻게 될까요?",
      "a": [
       {
-       "text": "금리 상승은 기업의 차입비용을 높여 성장주·바이오에 부담이 될 수 있습니다.",
+       "text": "미국 반도체 지수가 -1.12% 하락해 단기적으로 부담이 있습니다.",
        "refs": [
         "@시세"
+       ]
+      },
+      {
+       "text": "SK하이닉스가 ASML에 9조3천억원 규모 장비를 구매한다는 소식이 방어 요인으로 작용할지 관찰이 필요합니다.",
+       "refs": [
+        "80080f9f30"
        ]
       }
      ]
@@ -66,25 +72,25 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "다우는 0.16% 하락, S&P500은 0.02% 하락, 나스닥은 0.10% 상승했음",
+     "text": "미국 다우는 -0.66%, S&P500은 -0.60%, 나스닥은 -0.70% 등 전반적 약세를 보임.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 국채 10년물 금리가 5.06%를 돌파하며 상승세를 보였음",
+     "text": "미국 국채 가격 하락과 쿠바 공격 우려가 시장 긴장감을 높였음.",
      "refs": [
-      "0c8b019368"
+      "61225fb98a"
      ]
     },
     {
-     "text": "미국 증시 상승·하락이 반도체·바이오 관련 국내 업종에 각각 약세·강세 영향을 미침",
+     "text": "미국 반도체 지수가 -1.12% 하락해 국내 반도체 업종에 부담 가능성이 있음.",
      "refs": [
-      "76945e1c15"
+      "@시세"
      ]
     },
     {
-     "text": "원/달러 0.23% 하락, 원화 강세 — 통상 수출주에는 불리, 수입·항공에는 유리.",
+     "text": "미국 바이오 ETF(XBI)가 -2.04% 하락해 국내 바이오 업종에 부정적 영향이 우려됨.",
      "refs": [
       "@시세"
      ]
@@ -95,31 +101,61 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "2차전지·전기차 업종: LIT ETF가 +1.04% 상승했으며 구리 가격도 +2.88% 상승해 우호적 흐름이 지속될 가능성",
+     "text": "연준 중립금리 재검토 논의가 금리와 성장주에 미칠 영향을 살펴볼 필요가 있음.",
+     "refs": [
+      "1cf2cbacd6"
+     ]
+    },
+    {
+     "text": "관세 우려로 아시아산 수입 핵심 항구 물동량이 사상 최대를 기록해 통상 이슈를 주시해야 함.",
+     "refs": [
+      "7ad66ab839"
+     ]
+    },
+    {
+     "text": "SK하이닉스가 ASML과 9조3천억원 규모 DUV 장비 구매 계약을 체결한 소식이 반도체 업종 흐름에 영향을 줄지 관찰.",
+     "refs": [
+      "99caae33da"
+     ]
+    },
+    {
+     "text": "삼성SDI가 스텔란티스 합작법인 지분 1조원 인수 소식이 2차전지 업종에 미칠 영향을 점검할 필요가 있음.",
+     "refs": [
+      "4bf7b0fc85"
+     ]
+    },
+    {
+     "text": "공정위가 네이버파이낸셜·두나무 기업결합을 불허해 핀테크·인터넷 업종 변동성을 주시해야 함.",
+     "refs": [
+      "a150730a32"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "리스크",
+   "lines": [
+    {
+     "text": "달러인덱스 상승과 원화 약세가 수입·원자재 가격에 압력을 가할 가능성이 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "전선·비철금속 업종: 구리 상승이 원재료 비용 개선에 기여할 수 있음",
+     "text": "트럼프의 쿠바 공습 관련 지정학적 긴장이 시장 변동성을 확대할 위험이 존재함.",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "반도체 업종: 미국 국채금리 상승과 반도체주 약세가 지속될 경우 추가 하락 위험 존재",
-     "refs": [
-      "07d2b3371a"
+      "eb59d85e29"
      ]
     }
    ]
   }
  ],
- "v": 15,
+ "v": 16,
  "off": true,
  "next": "2027-01-04",
  "dropped": {
-  "환율 영향": 1
+  "근거 없음": 3,
+  "출처가 다른 얘기": 1
  },
  "pre": true,
  "learned": [
@@ -130,25 +166,81 @@
  ],
  "bad": [
   {
-   "t": "원/달러 환율이 1,334.01로 약 0.23% 하락해 원화 강세가 수출주에 부정적 영향을 줄 가능성 있음",
-   "why": "환율 영향"
+   "t": "다음 거래일에는 미국 반도체 지수 약세와 대형주 투자 뉴스 반영 여부를 관찰할 필요가 있음.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "미국 주요 지수 하락과 국채금리 상승에 따른 긴장감이 주된 원인입니다.",
+   "why": "출처가 다른 얘기"
+  },
+  {
+   "t": "SK하이닉스의 대규모 장비 투자 소식이 하방을 방어하는 재료로 작용할지 지켜볼 필요가 있습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "SK하이닉스가 ASML로부터 9조3천억원 규모의 노광장비를 구매하기로 해 반도체 장비 관련 흐름을 지켜볼 필요가 있음.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "미국 주요 지수 하락과 국채금리 상승이 전반적 위험심리를 높였음.",
+   "why": "근거 없음"
   }
  ],
  "src": {
-  "07d2b3371a": {
-   "o": "파이낸셜뉴스",
-   "t": "하루 만에 12% 폭락·18% 폭등…급락장엔 개미, 반등장엔 외국인이 샀다 [2026 코스피 연대기②]",
-   "u": "https://www.fnnews.com/news/202612271903507185"
+  "80080f9f30": {
+   "o": "Bloomberg",
+   "t": "SK하이닉스, ASML 칩제작 장비 70억 달러 투자 계획",
+   "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMEhuTVR2S0pHVjZqdF9TeWw2RGhNQzl1TmItZFhvRHpLeXR4QUYyRGFrRDdsUWJjSlZQdVFOVTdtZW8tYTVnVGhpTHlUdGJiNUZ5ZVNPWVRNNzlYYnVvUW92QThaYW9vRXdWZmJqOXZJcXNtel9HeE9XUXdsR0tSQUNabmxvS2RKQXNrb2xoT2VUYTFhcnlHamEtX1ZWWFdRdWRSXzJtQURfNmtq?oc=5"
   },
-  "76945e1c15": {
+  "1cf2cbacd6": {
+   "o": "FT",
+   "t": "연준의 중립금리 추정치 재검토",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9TelR4eTExMjZaRE5QejlLUlRxRzFpcVpTLTBpY2UwcjV5ckJHLWZYVG5fdXJFT0pTay1rSVo4anBEaFczdW44cFlTYnRZZWc0V2dxa3JUcTl1Z3hFWWF5TXhVVVROdlNyT01WRFNrQm4?oc=5"
+  },
+  "9c90576354": {
+   "o": "Reuters",
+   "t": "연준 의사록 공개 앞두고 달러화 22개월 만에 최고치 기록",
+   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOLUpxcXQyY1N1MjQ4TURQYm1IUndMR1pUUF8yWHBMNmVvcU9ueXAxV1VnOElfYmtlRW5maUdabndsZUZ4ZGNWMUNtazZ3TS1hbWRzUGtSaW5sc0ZvbnBwMGVvSUJSME1ZNmpaTFZlM2RQMUNfUFhvcHZGX2lyNGZza3FJNlMzZUw4YW5sWFFSUHVKeGVEVTZXbzFZejVkSm1sbjBFYkZlMV9oNHlrZU0xNDBFZjVyQ3Uy?oc=5"
+  },
+  "61225fb98a": {
+   "o": "Bloomberg",
+   "t": "미국 국채 가격 하락, 쿠바 공격으로 재정·인플레이션 우려 증대",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0pBbkhqWC1rSmhUUDVyaDhjdlpuWjVnQkJ6TXZlVHZFYU1qN0o3MTEyb2RwemJnWjhaNlVCc3NsX2lrcFZuUTFna0xQZXFUOHRhNFdWR1M3ZFYxZVRWNEExd0pHMGx5S1hJWDRvalJOODZ1clB0WndMTm5JS2V3aXoyalhHeGJsaEJJWmd4MGJXc2NDRHpMZDdvYURCdmhuNURoeUg2MTJ0dnNRLV9QbjM0TQ?oc=5"
+  },
+  "7ad66ab839": {
+   "o": "FT",
+   "t": "관세 우려로 미 아시아산 수입 핵심 항구 물동량 사상 최대 기록",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNT3VySFZCWGxYWlFjVjZwcnc0aXdKQjc5U3B5V2kyV3l0d1JJOGxyNEpZQmNGczZOVlVORmRuTHNHNmFOQUl1Qmllbld3c3FLZlczNzhrZ1Y5bzBwUDZreldkcXJ2WWc1cy1PU294NDM5NlBreUpVSmxqNGlvY2ZJaEF6anQ?oc=5"
+  },
+  "eb59d85e29": {
+   "o": "SCMP",
+   "t": "트럼프의 쿠바 타격, 관세 우려하는 동남아를 시험대에 올리다",
+   "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcUNaWC1WaDVtQ0lmejJ1cTM2aGxlWTZHSjFGLXdyeXJ5U3RUOVJSZ25QaUxsQ2ViMXhNQ29CRnZ2UTVQdmhBWE9rR1pyRlhObFlMUjN6em54SnRjcjhmOUQyUUU3ZDdUeG1aRU9qendaUklCbF9BVHdncS1mSnd2QVd0MXNOaEFiSWtKMWJyeVdxN2FOdWNKNmRDVjhSSG54dzRJOVFrNHM0Uk9JeGhWZGFuVFVwNHF5bEF1aE45ckx0VzlhM01OTmhJbUvSAcwBQVVfeXFMUFZjclQ1bkVIeExtNmNpLTc0YzFSbVEwNkVJSU5ZSjdzWFlHMFg3UmE5Qlk4bnBaclE1QVVYdnhURDM2aTR6SDd3aE9qRDVnOFBVVzIwTml4bXlHcXZVcUw3NU0ta01UYTVqUk15MXFOcmhOSEd6Rk1Zdlg4UDdEQ21wTi1iUkNPbXdwbDhrQ2ttSDI1OVdqclB6Vi1SX242cHRLWGRaeUR6a0lJVjlTQ1lHc29MSExZMlFRc2hCbU5KZUVPZDREV3Z3MW1X?oc=5"
+  },
+  "f0c7dc0dd5": {
    "o": "연합뉴스",
-   "t": "삼전·SK하닉, 프리마켓서 2%대 동반 하락…美반도체 약세 여파",
-   "u": "https://www.yna.co.kr/view/AKR20261230025500008"
+   "t": "동부건설, SK하이닉스 용인서 3213억원 수주…반도체 산업시설 수주 1조 돌파",
+   "u": "https://www.yna.co.kr/view/AKR20261230089400003"
   },
-  "0c8b019368": {
-   "o": "뉴스1",
-   "t": "미 국채금리 상승…연준 의사록 앞두고 10년물 5.06% 돌파",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ZNFBTOTExeFhLWmVrSnh6T2prakVTWHVhYV9KdVV5SEY4NjRZa3VzSzl2SVkySzZ5eEwxMWFiSF94TWIxUF9PNU5qRDVaNFhSSDBoRmFpNHJnWXpqeHlNazdlNmNTRFk?oc=5"
+  "4bf7b0fc85": {
+   "o": "연합인포맥스",
+   "t": "삼성SDI, 美 스텔란티스 보유 합작법인 지분 1조에 인수",
+   "u": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451965"
+  },
+  "99caae33da": {
+   "o": "연합뉴스",
+   "t": "SK하이닉스, ASML과 9.3조 규모 DUV 노광장비 구매 계약",
+   "u": "https://www.yna.co.kr/view/AKR20261230154200003"
+  },
+  "8ec710ea73": {
+   "o": "연합뉴스",
+   "t": "[속보] '9천' 찍었던 코스피, 5,177.8로 올해 거래 마감",
+   "u": "https://www.yna.co.kr/view/AKR20261230132200008"
+  },
+  "a150730a32": {
+   "o": "뉴시스",
+   "t": "[속보]공정위, 네이버파이낸셜·두나무 기업결합 불허",
+   "u": "https://www.newsis.com/view/NISX20261230_0003929260"
   }
  }
 }
