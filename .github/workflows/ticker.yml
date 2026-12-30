@@ -1,0 +1,42 @@
+name: 갱신 시계
+
+# GitHub 예약은 몇 시간씩 늦거나 빠짐 (2026-12: 15분 예약이 하루 5~8번만 실행). 그래서 한 번 켜지면 15분마다 스스로 다음 실행을 부름.
+# 15분은 환경 'tick'의 대기 타이머로 기다림 → 기다리는 동안 서버를 쓰지 않음.
+# 예약은 시계를 켜는 용도라 여러 번 걸어 둠 (이미 돌고 있으면 concurrency로 하나만 남음). 할 일은 collector/ticker.py가 정함.
+on:
+  schedule:                  # 시각은 UTC
+    - cron: "17 14 * * *"    # 23:17 KST
+    - cron: "17 16 * * *"    # 01:17 KST
+    - cron: "47 17 * * *"    # 02:47 KST
+    - cron: "47 20 * * *"    # 05:47 KST
+    - cron: "47 22 * * 0-4"  # 평일 07:47 KST
+  workflow_dispatch:
+
+permissions:
+  actions: write             # 수집과 다음 시계 실행 요청
+  contents: read
+
+concurrency:
+  group: ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: tick        # 대기 타이머 15분
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: plan
+        run: python3 collector/ticker.py >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.mode != ''
+        run: |
+          echo "수집 요청: ${{ steps.plan.outputs.mode }}"
+          gh workflow run collect.yml -R "$GITHUB_REPOSITORY" -f mode=${{ steps.plan.outputs.mode }}
+      - if: always() && steps.plan.outputs.next == 'yes'
+        run: gh workflow run ticker.yml -R "$GITHUB_REPOSITORY"

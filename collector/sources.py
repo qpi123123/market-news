@@ -424,7 +424,7 @@ def fetch_quotes() -> list[Quote]:
 # ---------------------------------------------------------------------------
 # 전체 수집
 # ---------------------------------------------------------------------------
-def collect(now: datetime, quick: bool = False) -> tuple[list[Article], list[SourceStatus], list[Quote], list[SourceStatus]]:
+def collect(now: datetime, quick: bool = False, kept: list[Quote] | None = None) -> tuple[list[Article], list[SourceStatus], list[Quote], list[SourceStatus]]:
     """반환: (기사, 소스 상태, 시세, 검색 소스 상태)
     quick=True(빠른 갱신): 언론사 RSS와 시세만. 구글·네이버 검색은 건너뜀."""
     since = now - timedelta(hours=config.WINDOW_HOURS)
@@ -436,7 +436,7 @@ def collect(now: datetime, quick: bool = False) -> tuple[list[Article], list[Sou
         rss_jobs = [pool.submit(fetch_rss, o, s, u, since) for o, s, u in config.RSS_FEEDS]
         rss_jobs += [pool.submit(fetch_rss, o, s, u, since, True) for o, s, u in config.WORLD_FEEDS]
         search_jobs = [] if quick else [pool.submit(fetch_google, since), pool.submit(fetch_naver, since)]
-        quotes_job = pool.submit(fetch_quotes)
+        quotes_job = None if kept else pool.submit(fetch_quotes)   # kept: 빠른 갱신에서 다시 쓰는 직전 시세
 
         for job in search_jobs:
             found, status = job.result()
@@ -446,6 +446,6 @@ def collect(now: datetime, quick: bool = False) -> tuple[list[Article], list[Sou
             found, status = job.result()
             articles += found
             statuses.append(status)
-        quotes = quotes_job.result()
+        quotes = kept or quotes_job.result()
 
     return articles, search_statuses + statuses, quotes, search_statuses

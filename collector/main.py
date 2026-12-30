@@ -46,6 +46,7 @@ from enrich import fill_leads  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from learn import tune  # noqa: E402
 import signals  # noqa: E402
+import quotecache  # noqa: E402
 from process import process  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
@@ -74,7 +75,9 @@ def main() -> None:
     articles_json = ROOT / "docs" / "articles.json"
 
     stock_list, stock_msg = load_stocks(ROOT / "data" / "stocks.json")
-    articles, statuses, quotes, search_statuses = collect(now, quick)
+    brief_path, quote_path = ROOT / "data" / "briefing.json", ROOT / "data" / "quotes.json"
+    kept = quotecache.load(quote_path, now, quick, json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None)
+    articles, statuses, quotes, search_statuses = collect(now, quick, kept and kept[0])
     meta = {"full_at": now.isoformat(), "search_statuses": [asdict(st) for st in search_statuses]}
     if quick:
         # 빠른 갱신: 구글·네이버로 찾았던 기사는 직전 실행 결과에서 이어받음
@@ -113,7 +116,11 @@ def main() -> None:
     stock_markets = {st["code"]: st["market"] for st in stock_list}
     tuned = tune(data / "picks")   # 복기 기록이 20거래일 쌓이면 촉매별 점수를 성과에 맞춰 조정
     score_momentum(stories, prev_log, stock_markets, now, disclosures, tuned["weights"])
-    moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
+    if kept:
+        moves, move_status = kept[1], SourceStatus("시세 (Yahoo, 지연)", True, len(kept[1]), "직전 값 사용 — 2시간에 한 번 이하로 받음")
+    else:
+        moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
+        quotecache.save(quote_path, now, quotes, moves)
     # 지연 시세로 하는 판단(제목·시세 불일치, '이미 반영', 영향순 주가 반응)은 실시간 데이터를 받기 전까지 끔.
     # 등락률은 아침 브리핑(장 마감 기준)에만 씀 — momentum.price_checks, process.add_reaction
     statuses.append(move_status)

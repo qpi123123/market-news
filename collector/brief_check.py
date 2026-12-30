@@ -201,6 +201,43 @@ def related(t: str, article: str) -> bool:
     return len(hits) >= 2
 
 
+def _stems(text: str) -> set[str]:
+    out = set()
+    for w in _TOK.findall(text):
+        w = w.lower()
+        stem = _JOSA.sub("", w) if len(w) >= 3 else w
+        if len(stem) >= 2 and w not in GENERIC and stem not in GENERIC:
+            out.add(stem)
+    return out
+
+
+def best_source(t: str, cited: str, articles: dict[str, str]) -> str:
+    """단 출처보다 훨씬 잘 맞는 기사가 목록에 있으면 그 기사로 바꿈 ('SK하이닉스 장비 투자' 문장에 동부건설 수주 기사를 단 12/31).
+    여러 기사에 나오는 흔한 단어(하이닉스·반도체)는 가볍게, 드문 단어(장비)는 무겁게 셈."""
+    low, stems = t.lower(), {k: _stems(v) for k, v in articles.items()}
+    df: dict[str, int] = {}
+    for ws in stems.values():
+        for w in ws:
+            df[w] = df.get(w, 0) + 1
+    fit = {k: sum(1 / df[w] for w in ws if w in low) for k, ws in stems.items()}
+    top = max(fit, key=fit.get, default=cited)
+    return top if fit.get(top, 0) >= 1.5 * fit.get(cited, 0) + 0.2 else cited
+
+
+def summary_fill(lines: list[dict], quotes: list, moves: dict[str, float], live: bool) -> list[dict]:
+    """3줄 요약에서 틀린 문장을 지워 모자라면 시세만으로 확인되는 문장으로 채움."""
+    said, q = " ".join(l["text"] for l in lines), {x.name: x for x in quotes if x.pct is not None}
+    extra = []
+    if "코스피" not in said and {"코스피", "코스닥"} <= q.keys():
+        extra.append(f"코스피는 {'장중 ' if live else ''}{q['코스피'].pct:+.2f}%, 코스닥은 {q['코스닥'].pct:+.2f}%")
+    if len(moves) >= 4:
+        r = sorted(moves.items(), key=lambda kv: -kv[1])
+        extra.append(f"국내 업종 중 {r[0][0]}({r[0][1]:+.2f}%)이 가장 강했고 {r[-1][0]}({r[-1][1]:+.2f}%)이 가장 약했음")
+    if not re.search(r"다우|S&P|나스닥", said) and {"S&P500", "나스닥"} <= q.keys():
+        extra.append(f"미국은 S&P500 {q['S&P500'].pct:+.2f}%, 나스닥 {q['나스닥'].pct:+.2f}%")
+    return lines + [{"text": x, "refs": ["@시세"]} for x in extra[:max(0, 3 - len(lines))]]
+
+
 _UPBEAT = re.compile(r"급등|상승|강세|반등|끌어올|견인")
 _GLOOM = re.compile(r"급락|하락|폭락|무너|추락|고꾸라|약세|쇼크|우려|보릿고개|위기|부진|실패")
 _OTHER = re.compile(r"금리|VIX|변동성|환율|원/달러|유가|물가|위험|리스크")

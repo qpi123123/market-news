@@ -333,6 +333,47 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual([render.brief_title(o, date(2026, 12, d)) for o, d in ((True, 31), (True, 26), (False, 30))],
                          ["휴장일 정리", "주말 정리", "모닝 브리핑"])
 
+    def test_quote_cache(self):
+        import quotecache as qc, tempfile
+        from pathlib import Path
+        from sources import Quote, KST
+        now = datetime(2027, 1, 4, 9, 15, tzinfo=KST)
+        good = {"date": "2027-01-04", "pre": False}
+        q = Quote("국내", "코스피", "", 5177.8, -60.6, -1.16); q.as_of = now
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "quotes.json"
+            qc.save(p, now, [q], {"005930": {"pct": -2.0}})
+            later = now + timedelta(minutes=30)
+            self.assertEqual(qc.load(p, later, True, good), ([q], {"005930": {"pct": -2.0}}))
+            for args in ((later, False, good), (later, True, {**good, "pre": True}), (later, True, None), (now + timedelta(hours=2), True, good)):
+                self.assertIsNone(qc.load(p, *args))
+
+    def test_ticker(self):
+        from ticker import decide
+        good, pre = {"date": "2027-01-04", "pre": False}, {"date": "2027-01-04", "pre": True}
+        at = lambda h, m, day=4: datetime(2027, 1, day, h, m)
+        self.assertEqual(decide(at(0, 10), None), ("", False))
+        self.assertEqual(decide(at(3, 0), None), ("", True))
+        self.assertEqual(decide(at(6, 30), pre), ("full", True))
+        self.assertEqual(decide(at(6, 45), good), ("", True))
+        self.assertEqual(decide(at(9, 15), good), ("quick", True))
+        self.assertEqual(decide(at(15, 50), good), ("", False))
+        self.assertEqual(decide(at(6, 30, 3), None), ("full", True))      # 일요일: 브리핑까지만
+        self.assertEqual(decide(at(6, 45, 3), {"date": "2027-01-03"}), ("", False))
+        self.assertEqual(decide(at(9, 15, 3), None), ("", False))
+
+    def test_best_source_and_summary_fill(self):
+        from sources import Quote
+        arts = {"a": "동부건설, SK하이닉스 용인서 3213억원 수주…반도체 산업시설 수주 1조 돌파", "b": "SK하이닉스, ASML 칩제작 장비 70억 달러 투자 계획",
+                "c": "삼전·SK하닉 하락…반도체 약세 여파", "d": "SK하이닉스 반도체 증설"}
+        self.assertEqual(self.bc.best_source("미국 반도체 지수 약세와 SK하이닉스 장비 투자 뉴스 영향을 살펴볼 필요", "a", arts), "b")
+        self.assertEqual(self.bc.best_source("동부건설이 SK하이닉스 용인 공사를 수주함", "a", arts), "a")
+        q = [Quote("국내", "코스피", "", 1, 1, -1.16), Quote("국내", "코스닥", "", 1, 1, 2.27), Quote("미국", "S&P500", "", 1, 1, -0.6), Quote("미국", "나스닥", "", 1, 1, -0.7)]
+        out = self.bc.summary_fill([{"text": "코스피 하락", "refs": []}], q, {"반도체": -0.8, "바이오": 3.8, "방산": -1.0, "로봇": 0.1}, False)
+        self.assertEqual(len(out), 3)
+        self.assertIn("바이오(+3.80%)이 가장 강했고 방산(-1.00%)", out[1]["text"])
+        self.assertEqual(len(self.bc.summary_fill([{"text": "x", "refs": []}] * 3, q, {}, False)), 3)
+
     def test_edge_verdict(self):
         import render
         t = {"days": 17, "need": 20, "active": False, "weights": {}}

@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 16   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 17   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -316,6 +316,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             cited = bool(r)
             r = [x for x in r if bc.related(t, article.get(x) or src.get(x, {}).get("t", ""))]   # 문장과 다른 얘기인 출처는 뗌
             lost = cited and not r
+            if len(r) == 1:
+                r = [bc.best_source(t, r[0], {k: article.get(k) or v["t"] for k, v in src.items()})]
             if not r:
                 r = match_ref(t)
             has_num = any(x in quote_nums for x in t_nums)
@@ -425,6 +427,12 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
             pass   # 한도 초과 등 → 첫 결과 그대로
     sections, first_dropped, _ = result
     fx_text, abroad = bc.fx_line(quotes), next((sec for sec in sections if sec["title"] == "간밤 해외"), None)
+    head = next((sec for sec in sections if sec["title"] == "오늘 시장 3줄 요약"), None)
+    if head is None and sections:
+        head = {"title": "오늘 시장 3줄 요약", "lines": []}
+        sections.insert(0, head)
+    if head:
+        head["lines"] = bc.summary_fill(head["lines"], quotes, moves, live)
     if fx_text and abroad:
         abroad["lines"].append({"text": fx_text, "refs": ["@시세"]})
     if not sections:

@@ -1920,7 +1920,7 @@ a.ref.src{text-decoration:none;display:inline-block}
 .b-back{margin:0 0 8px;font-size:13px}.b-back a{color:var(--ink2);text-decoration:none}
 /* 종목 칩 기준일 ('12/4 종가') */
 .skd{font-size:10.5px;font-weight:500;color:var(--faint);letter-spacing:0}
-.meta{grid-template-columns:196px 64px 34px}
+.meta{grid-template-columns:150px 54px 34px;gap:6px}
 .frow .meta{grid-template-columns:96px 92px 34px!important}
 /* 1100px 이하(패널이 열리면 목록이 좁아짐)·휴대폰: 종목 칩·촉매를 제목 아래 줄로 → 제목이 폭 전체 */
 @media (min-width:761px) and (max-width:1100px){
