@@ -155,7 +155,10 @@
 "first": "2026-12-29T12:45+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 12870.0,
+"ret1": 4.58,
+"ret1_bench": 1.39
 },
 {
 "title": "[특징주] 모더나 암백신 임상 성과에 관련주 강세…소마젠 22% 급등",
@@ -183,7 +186,10 @@
 "market": "유가",
 "first": "2026-12-28T10:16+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 6790.0,
+"ret1": -3.24,
+"ret1_bench": 3.27
 },
 {
 "title": "정약용 후손이 취역기 게양…최신예 이지스구축함 ‘다산정약용함’ 부산서 취역…北 탄도미사일 찾아내 격추",
@@ -192,7 +198,10 @@
 "market": "코스닥",
 "first": "2026-12-28T08:43+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 4190.0,
+"ret1": 1.43,
+"ret1_bench": 3.27
 },
 {
 "title": "애플·삼성과 손잡았다…비에이치 주가 '불기둥' [애프터마켓 리뷰]",
@@ -201,7 +210,10 @@
 "market": "유가",
 "first": "2026-12-28T07:04+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 20200.0,
+"ret1": -0.5,
+"ret1_bench": 3.27
 },
 {
 "title": "현대로템, 해병대에도 K-2 전차 공급",
@@ -210,7 +222,10 @@
 "market": "유가",
 "first": "2026-12-28T18:22+09:00",
 "entry_day": "2026-12-29",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 71200.0,
+"ret1": 6.04,
+"ret1_bench": 2.73
 },
 {
 "title": "한양증권, 신용융자·주식담보대출 금리 연 4.79% 우대",
@@ -219,7 +234,10 @@
 "market": "유가",
 "first": "2026-12-28T09:08+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 19680.0,
+"ret1": 0.1,
+"ret1_bench": 3.27
 },
 {
 "title": "지니언스 “내년 AI 자율형 해킹 확산…산업시설 피해 우려”",
@@ -240,7 +258,10 @@
 "market": "유가",
 "first": "2026-12-28T07:58+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 155100.0,
+"ret1": -0.26,
+"ret1_bench": 3.27
 },
 {
 "title": "[적중! 대박 예감] '바이오니아 제논 미래에셋벤처투자' 내일장 예감 좋은 대박 종목?",
@@ -249,7 +270,10 @@
 "market": "코스닥",
 "first": "2026-12-29T00:13+09:00",
 "entry_day": "2026-12-29",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 9530.0,
+"ret1": 1.68,
+"ret1_bench": 1.39
 },
 {
 "title": "대신證 \"한전KPS, 원전 정비 확대에 실적 반등…목표가 4만9000원\"",
@@ -258,7 +282,10 @@
 "market": "유가",
 "first": "2026-12-28T08:02+09:00",
 "entry_day": "2026-12-28",
-"entry_type": "close"
+"entry_type": "close",
+"entry": 37450.0,
+"ret1": -1.2,
+"ret1_bench": 3.27
 },
 {
 "title": "IPARK현대산업개발, 용산 강변강서아파트 공공재건축 수주",
@@ -267,7 +294,10 @@
 "market": "유가",
 "first": "2026-12-28T16:05+09:00",
 "entry_day": "2026-12-29",
-"entry_type": "open"
+"entry_type": "open",
+"entry": 27200.0,
+"ret1": 0.74,
+"ret1_bench": 2.73
 }
 ]
 }
