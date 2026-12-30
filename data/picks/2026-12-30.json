@@ -1,7 +1,22 @@
 {
 "date": "2026-12-30",
-"saved": "12-30 00:25",
+"saved": "12-30 11:12",
 "picks": [
+{
+"title": "프레스티지바이오파마, 아바스틴 시밀러 美 상업화 시동…FDA 품목허가 신청",
+"name": "프레스티지바이오파마",
+"code": "950210",
+"market": "유가",
+"mom": 24.5,
+"catalysts": [
+"FDA",
+"허가"
+],
+"first": "2026-12-30T08:38+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "close",
+"priced": false
+},
 {
 "title": "앱클론, CAR-T 임상 2상 유효성 입증…국산 2호 도전",
 "name": "앱클론",
@@ -14,6 +29,37 @@
 ],
 "first": "2026-12-29T08:45+09:00",
 "entry_day": "2026-12-29",
+"entry_type": "close",
+"priced": false,
+"entry": 25100.0,
+"ret1": 6.77,
+"ret1_bench": 1.32
+},
+{
+"title": "위메이드, 중국계 컨소시엄에 인수 완료…'미르' IP 향방 관심",
+"name": "위메이드",
+"code": "112040",
+"market": "코스닥",
+"mom": 20.5,
+"catalysts": [
+"M&A"
+],
+"first": "2026-12-30T08:59+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "링크솔루션, 대전 3D프린팅 파운드리 가동…로봇·AI 핵심 부품 양산 추진",
+"name": "링크솔루션",
+"code": "474650",
+"market": "코스닥",
+"mom": 20.0,
+"catalysts": [
+"양산"
+],
+"first": "2026-12-30T10:05+09:00",
+"entry_day": "2026-12-30",
 "entry_type": "close",
 "priced": false
 },
@@ -44,7 +90,10 @@
 "first": "2026-12-29T14:59+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 25950.0,
+"ret1": -0.58,
+"ret1_bench": 1.32
 },
 {
 "title": "올릭스, 황반변성 치료제 미국 임상 2a상 승인",
@@ -59,7 +108,10 @@
 "first": "2026-12-29T16:13+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 117400.0,
+"ret1": -3.32,
+"ret1_bench": 1.32
 },
 {
 "title": "퓨쳐켐, JP모건 헬스케어 콘퍼런스서 전립선암 치료제 'FC705' 기술이전 추진",
@@ -73,7 +125,10 @@
 "first": "2026-12-29T13:46+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 5640.0,
+"ret1": 11.17,
+"ret1_bench": 1.32
 },
 {
 "title": "엘앤씨바이오, '메가카티' 임상서 정상 연골 유사 조직 형성 비율 3배",
@@ -87,60 +142,22 @@
 "first": "2026-12-29T16:49+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 18850.0,
+"ret1": 4.3,
+"ret1_bench": 1.32
 },
 {
-"title": "삼성바이오로직스 노사 임단협 잠정 합의…장기 분규 봉합 수순",
-"name": "삼성바이오로직스",
-"code": "207940",
+"title": "한화시스템, 1천491억원 규모 전차 포수조준경 양산 계약",
+"name": "한화시스템",
+"code": "272210",
 "market": "유가",
-"mom": 17.5,
+"mom": 18.0,
 "catalysts": [
-"수주",
-"M&A"
+"양산"
 ],
-"first": "2026-12-29T09:02+09:00",
-"entry_day": "2026-12-29",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "아리바이오랩, 라메디텍과 업무협약…\"주사 바늘 없는 백신 개발\"",
-"name": "라메디텍",
-"code": "462510",
-"market": "코스닥",
-"mom": 16.5,
-"catalysts": [
-"MOU"
-],
-"first": "2026-12-29T08:24+09:00",
-"entry_day": "2026-12-29",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "[종목상담 주식민원처리반] 미-중 태양광 규제 분쟁 속 수혜 기대감 'OCI홀딩스'",
-"name": "OCI홀딩스",
-"code": "010060",
-"market": "유가",
-"mom": 15.5,
-"catalysts": [
-"정책 수혜"
-],
-"first": "2026-12-29T19:38+09:00",
+"first": "2026-12-30T10:46+09:00",
 "entry_day": "2026-12-30",
-"entry_type": "open",
-"priced": false
-},
-{
-"title": "[단독] 전태연 알테오젠 대표 \"내년에도 빅딜 추진…2031년 SC 제품 11개 상업화\"",
-"name": "알테오젠",
-"code": "196170",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [],
-"first": "2026-12-29T14:34+09:00",
-"entry_day": "2026-12-29",
 "entry_type": "close",
 "priced": false
 }

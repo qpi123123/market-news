@@ -86,7 +86,8 @@
 "priced": false,
 "entry": 7090.0,
 "ret1": -1.83,
-"ret1_bench": 1.2
+"ret1_bench": 1.2,
+"ret3": -1.83
 },
 {
 "title": "SK하이닉스, 7세대 HBM4E 양산 개시...차세대 AI 메모리 경쟁 격화",
@@ -103,7 +104,8 @@
 "priced": false,
 "entry": 1148000.0,
 "ret1": -1.22,
-"ret1_bench": 1.0
+"ret1_bench": 1.0,
+"ret3": -2.96
 },
 {
 "title": "\"로보티즈, 테슬라 휴머노이드 양산 수혜…기업가치 10조 이상\"-하나",
@@ -184,7 +186,8 @@
 "entry_type": "close",
 "entry": 52200.0,
 "ret1": -3.64,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": 0.57
 },
 {
 "title": "현대건설, 디에이치 반포124 갤러리 개관…내년 1월 분양",
@@ -196,7 +199,8 @@
 "entry_type": "open",
 "entry": 89500.0,
 "ret1": -1.68,
-"ret1_bench": 1.0
+"ret1_bench": 1.0,
+"ret3": 1.23
 },
 {
 "title": "[특징주] 현대오토에버, 아틀라스·로보택시 영상으로 기대…8%대 상승",
@@ -208,7 +212,8 @@
 "entry_type": "close",
 "entry": 500000.0,
 "ret1": -4.0,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": -4.2
 },
 {
 "title": "레인보우로보틱스, 美 로봇 규제 문턱 넘었다",
@@ -220,7 +225,8 @@
 "entry_type": "close",
 "entry": 536000.0,
 "ret1": 0.56,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": 1.68
 },
 {
 "title": "더라미, 경영권 매각 추진… 탄탄한 재무에도 ‘몸값’이 걸림돌",
@@ -232,7 +238,8 @@
 "entry_type": "open",
 "entry": 2650.0,
 "ret1": 3.02,
-"ret1_bench": 1.0
+"ret1_bench": 1.0,
+"ret3": -0.38
 },
 {
 "title": "AI 신약 개발이 키우는 비임상 시장…바이오톡스텍 \"성장 청신호\"",
@@ -244,7 +251,8 @@
 "entry_type": "close",
 "entry": 3260.0,
 "ret1": 21.01,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 54.29
 },
 {
 "title": "금양그린파워 \"강동그린에너지 주식 156억원에 추가취득\"",
@@ -270,7 +278,8 @@
 "entry_type": "close",
 "entry": 1495.0,
 "ret1": -9.63,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": -5.48
 },
 {
 "title": "[더벨]휴머노이드 부품 공급 HT로보틱스, 그리퍼로 사업 확장",
@@ -282,7 +291,8 @@
 "entry_type": "close",
 "entry": 5510.0,
 "ret1": 0.36,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": 5.44
 },
 {
 "title": "[고래사냥] 'LS·대원전선·쏠리드'! 내일장 고래 종목은?!",
@@ -294,7 +304,8 @@
 "entry_type": "open",
 "entry": 235500.0,
 "ret1": -4.25,
-"ret1_bench": 1.0
+"ret1_bench": 1.0,
+"ret3": -1.49
 }
 ]
 }

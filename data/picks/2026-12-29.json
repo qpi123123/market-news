@@ -32,7 +32,10 @@
 "first": "2026-12-29T08:45+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 25100.0,
+"ret1": 6.77,
+"ret1_bench": 1.32
 },
 {
 "title": "JW중외제약, 비만치료제 3상 임상계획 승인",
@@ -47,7 +50,10 @@
 "first": "2026-12-29T14:59+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 25950.0,
+"ret1": -0.58,
+"ret1_bench": 1.32
 },
 {
 "title": "“아이엠바이오로직스, 내년이 기대된다 … 1.8조 기술이전 신약 임상 결과 주목”",
@@ -80,7 +86,10 @@
 "first": "2026-12-29T16:13+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 117400.0,
+"ret1": -3.32,
+"ret1_bench": 1.32
 },
 {
 "title": "퓨쳐켐, JP모건 헬스케어 콘퍼런스서 전립선암 치료제 'FC705' 기술이전 추진",
@@ -94,7 +103,10 @@
 "first": "2026-12-29T13:46+09:00",
 "entry_day": "2026-12-29",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 5640.0,
+"ret1": 11.17,
+"ret1_bench": 1.32
 },
 {
 "title": "엘앤씨바이오, '메가카티' 임상서 정상 연골 유사 조직 형성 비율 3배",
@@ -108,7 +120,10 @@
 "first": "2026-12-29T16:49+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "open",
-"priced": false
+"priced": false,
+"entry": 18850.0,
+"ret1": 4.3,
+"ret1_bench": 1.32
 },
 {
 "title": "삼기에너지솔루션즈, 국내 전력기기 대기업 ESS용 부품 개발",

@@ -19,7 +19,8 @@
 "priced": false,
 "entry": 4760.0,
 "ret1": -0.21,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 9.66
 },
 {
 "title": "아이엘, 소비자용 로봇 시장 진출…2027년 1분기 휴머노이드 출시 계획",
@@ -56,7 +57,8 @@
 "priced": false,
 "entry": 6080.0,
 "ret1": 2.63,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 1.97
 },
 {
 "title": "동부건설, 앰코 광주사업장 4446억원 규모 증축공사 수주",
@@ -73,7 +75,8 @@
 "priced": false,
 "entry": 7090.0,
 "ret1": -1.83,
-"ret1_bench": 1.2
+"ret1_bench": 1.2,
+"ret3": -1.83
 },
 {
 "title": "아이텍, 넥스플렉스 인수에 900억 유증…AI 반도체·첨단소재 시너지 기대",
@@ -128,7 +131,8 @@
 "priced": false,
 "entry": 183700.0,
 "ret1": -1.85,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": -4.3
 },
 {
 "title": "“와이바이오로직스, 키트루다보다 긴 PD-1 결합 지속성…다중항체 경쟁력”",
@@ -143,7 +147,8 @@
 "priced": false,
 "entry": 13380.0,
 "ret1": 0.22,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 4.04
 },
 {
 "title": "P&G 공급계약 눈앞…코오롱생명과학, 1조원대 美시장 겨냥",
@@ -160,7 +165,8 @@
 "priced": false,
 "entry": 11800.0,
 "ret1": 1.69,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 12.63
 },
 {
 "title": "일동제약, 위식도역류질환 치료제 '큐라잔' 식약처 품목허가 신청",
@@ -178,7 +184,8 @@
 "priced": false,
 "entry": 13300.0,
 "ret1": 0.23,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 3.31
 }
 ],
 "control": [
@@ -192,7 +199,8 @@
 "entry_type": "close",
 "entry": 22950.0,
 "ret1": -2.61,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": -2.18
 },
 {
 "title": "우리은행, 더본코리아와 지역상권 침체 대응 상생협력 업무협약",
@@ -204,7 +212,8 @@
 "entry_type": "close",
 "entry": 13880.0,
 "ret1": -0.58,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 4.47
 },
 {
 "title": "엔비디아 코앞으로 간 SK하이닉스…왜?",
@@ -230,7 +239,8 @@
 "entry_type": "close",
 "entry": 3565.0,
 "ret1": -7.85,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 10.24
 },
 {
 "title": "[장중수급포착] 지니언스, 외국인 5일 연속 순매수행진... 주가 +10.64%",
@@ -242,7 +252,8 @@
 "entry_type": "close",
 "entry": 75000.0,
 "ret1": 1.07,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": 16.13
 },
 {
 "title": "SOOP, 유망 브랜드에 투자하고 성과 나눈다…'수피어' 출범",
@@ -254,7 +265,8 @@
 "entry_type": "close",
 "entry": 35800.0,
 "ret1": 0.98,
-"ret1_bench": 0.26
+"ret1_bench": 0.26,
+"ret3": -4.75
 },
 {
 "title": "[클릭 e종목]\"LG, 주주환원 강화 기대감…내년 성장 전망 밝아\"",
@@ -294,7 +306,8 @@
 "entry_type": "close",
 "entry": 3630.0,
 "ret1": -0.83,
-"ret1_bench": 0.06
+"ret1_bench": 0.06,
+"ret3": 2.89
 },
 {
 "title": "금양그린파워 \"강동그린에너지 주식 156억원에 추가취득\"",

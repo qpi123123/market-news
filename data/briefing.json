@@ -1,25 +1,24 @@
 {
  "date": "2026-12-30",
- "at": "00:25",
+ "at": "11:12",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피·코스닥이 전일 대비 각각 +1.93%·+3.27% 상승하며 전반적인 강세를 보임",
+     "text": "코스피는 장중 0.52% 상승, 코스닥은 4.36% 상승하며 전반적인 강세를 보임",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "반도체·바이오·2차전지·전기차 등 성장주가 상승했으며, 이는 미국 쿠바 공습과 연준 의사록 대기 속 금리 상승 우려가 반도체 수출통제와 연계돼 투자심리가 변동했기 때문임",
+     "text": "연준 의사록 대기와 미국 10년물 국채 금리 상승이 투자심리를 위축시켜 반도체·AI 관련 주에 압박을 가함",
      "refs": [
-      "f7e0add27a",
       "a08da0a95a"
      ]
     },
     {
-     "text": "다음 거래일에는 구리 상승이 전선·비철금속 우호 신호가 될 가능성이 있으니 해당 업종을 주시할 필요가 있음",
+     "text": "다음 거래일에는 반도체·AI 관련 주와 바이오·2차전지 섹터의 변동성을 주시할 필요가 있음",
      "refs": [
       "@시세"
      ]
@@ -30,7 +29,7 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "코스피가 급등했는데 왜 이렇게 상승했나요?",
+     "text": "코스피가 왜 상승했나요?",
      "refs": []
     },
     {
@@ -40,12 +39,12 @@
    ],
    "qa": [
     {
-     "q": "코스피가 급등했는데 왜 이렇게 상승했나요?",
+     "q": "코스피가 왜 상승했나요?",
      "a": [
       {
-       "text": "외국인 순매수와 개인 투자자 매수가 확대돼 코스피가 상승했습니다.",
+       "text": "코스피는 장중 0.52% 상승했으며, 이는 전일 대비 코스닥이 4.36% 상승한 흐름과 맞물린 결과로 풀이됩니다.",
        "refs": [
-        "6864abeb2a"
+        "@시세"
        ]
       }
      ]
@@ -54,15 +53,15 @@
      "q": "금리 상승이 성장주에 어떤 영향을 미칠까요?",
      "a": [
       {
-       "text": "금리 상승은 성장주·바이오에 부담이 될 가능성이 있습니다.",
+       "text": "금리 상승은 성장주, 특히 바이오와 같은 고성장 섹터에 부담이 될 가능성이 있습니다.",
        "refs": [
-        "a08da0a95a"
+        "e9d0d25da9"
        ]
       },
       {
-       "text": "다만 현재 금리 상승 압력이 아직 초기 단계이며, 시장은 금리 변동성을 관망하고 있습니다.",
+       "text": "현재 3년물·10년물 금리가 각각 0.04%p·0.06%p 상승했으며, 이는 해당 섹터에 부정적 요인으로 작용할 수 있습니다.",
        "refs": [
-        "5c9578c1d2"
+        "@시세"
        ]
       }
      ]
@@ -73,16 +72,26 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우·S&P·나스닥이 소폭 하락했으며, 이는 쿠바 공습과 연준 의사록 대기 속 금리 상승 기대감이 투자심리를 위축시켰기 때문임",
+     "text": "미국 다우·S&P·나스닥이 각각 0.05%·0.34%·0.61% 하락했음",
      "refs": [
-      "f7e0add27a",
+      "@시세"
+     ]
+    },
+    {
+     "text": "미국 장기 국채 금리 상승이 기술·반도체 주식에 압박을 가함",
+     "refs": [
       "a08da0a95a"
      ]
     },
     {
-     "text": "미국 에너지(ETF XLE)가 +0.80% 상승했으며, 이는 쿠바 공습 후 국제유가가 일시 하락했음에도 불구하고 에너지 수요 회복 기대감이 반영됐기 때문임",
+     "text": "에너지 ETF(XLE)가 1.30% 상승했으며, 이는 원유 가격 하락에도 불구하고 에너지 섹터에 대한 투자 심리가 회복됐음을 시사함",
      "refs": [
-      "577b5d35f2",
+      "@시세"
+     ]
+    },
+    {
+     "text": "VIX가 0.78% 상승해 변동성 우려가 확대됐음",
+     "refs": [
       "@시세"
      ]
     }
@@ -92,23 +101,22 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "전선·비철금속: 구리 가격이 +1.50% 상승했으므로 전선·비철금속 업종이 우호 흐름을 유지할 가능성이 높음",
+     "text": "반도체·AI 관련 주: 미국 국채 금리 상승과 연준 의사록 대기 상황이 압박 요인으로 작용할 가능성 있음",
      "refs": [
-      "@시세"
+      "a08da0a95a"
      ]
     },
     {
-     "text": "바이오: 바이오 ETF가 +4.91% 상승했으며, 앱클론·JW중외제약·올릭스 등 신규 임상·승인 소식이 지속적인 관심을 끌 수 있음",
+     "text": "바이오·2차전지: 전일 대비 각각 +4.91%·+5.85% 상승했으며, 프레스티지바이오파마의 FDA 품목허가 신청과 앱클론 혈액암 신약 임상 2상 진전 등 신규 소식이 추가 상승을 견인할 수 있음",
      "refs": [
-      "af46a1f9eb",
-      "ff21903d7d",
-      "60041f3820"
+      "f4cc7330b3",
+      "8dc8bdb6bd"
      ]
     },
     {
-     "text": "원전·방산: 원전·우라늄 ETF가 +0.39% 상승하고 방산 ETF가 -0.26% 하락했으나, 국내 원전·방산 업종이 전일 +5.03%·+5.59% 상승했음에 주목할 필요가 있음",
+     "text": "원전·방산: 전일 +5.03%·+5.59% 상승했으며, 한화시스템의 전차 포수조준경 양산 계약 체결이 실적 기대감을 지속시킬 가능성이 있음",
      "refs": [
-      "@시세"
+      "66e87e8a99"
      ]
     }
    ]
@@ -117,9 +125,15 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "국제 지정학적 긴장(쿠바 공습, 호르무즈 해협 충돌)으로 인해 변동성이 확대될 위험이 존재함",
+     "text": "금리 상승 지속 시 성장주·바이오 섹터에 부담이 가중될 위험이 있음",
      "refs": [
-      "6e03144ceb"
+      "e9d0d25da9"
+     ]
+    },
+    {
+     "text": "미국 국채 금리 상승과 연준 의사록 대기 상황이 반도체·AI 주식에 추가 하락 압력을 가할 가능성이 있음",
+     "refs": [
+      "a08da0a95a"
      ]
     }
    ]
@@ -129,9 +143,10 @@
  "off": false,
  "next": "2026-12-30",
  "dropped": {
-  "기사와 반대": 1
+  "원인에 출처 없음": 1,
+  "근거 없음": 1
  },
- "pre": true,
+ "pre": false,
  "learned": [
   "근거 없음",
   "입력에 없는 숫자",
@@ -140,8 +155,12 @@
  ],
  "bad": [
   {
-   "t": "또한 미국 쿠바 공습과 연준 의사록 대기 상황이 반도체·바이오 등 성장주에 대한 매수세를 촉진했으며, 이는 전일 코스피 상승에 기여했습니다.",
-   "why": "기사와 반대"
+   "t": "코스피는 전반적인 매수세와 코스닥 상승 효과가 반영된 것으로 보입니다.",
+   "why": "원인에 출처 없음"
+  },
+  {
+   "t": "금리 상승은 성장주, 특히 바이오와 같은 고성장 섹터에 부담이 될 가능성이 있습니다.",
+   "why": "근거 없음"
   }
  ],
  "src": {
@@ -150,45 +169,25 @@
    "t": "연준 의사록 대기 속 미 국채 금리 상승... 10년물 금리 5% 상회",
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9hYnhlVmdsRzBiYzN1NHpnd3VFRmdscm1wUXBaeFdiVEJQeEhpQlRKN0RkMk5mNkQ0a3RMdEFHcm9GNnhvRXZLd2FFMUxvQ1MyREdDRzlUQzBQdWV6UDM2ZmtOWkZMZDltUkZ4Nk1JMDYxb0HSAXhBVV95cUxNMC03ZG1SeWk2Nkk5ZFlaRHluRnJ4WDVtQzJVX21YMTZVNWR6clFGWVdPSktyQnduYWdnanBzdk5BWkluTTdSWUJ3cUxNMS1TdEppbGdnbVZYTmhsR3JDWU1XNTNXSXpDLXo2WnVadlRWdmE0WW9SY1o?oc=5"
   },
-  "6e03144ceb": {
-   "o": "CNBC",
-   "t": "트럼프 \"미국이 호르무즈 통제\"… 이란은 대화 의구심 표명",
-   "u": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html"
+  "e9d0d25da9": {
+   "o": "Barron's",
+   "t": "연준 의사록, 1월 금리 인상 가능성 힌트 제공할까",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQemxQVE1mdEUzUVVuMnFqQk1GdnN2dGNhOVpMNDVXdHlTdUxkY3gxcmpLQjhIRjNCTXJEdzNSTFRHbC0yd1htTlVZVW83YVVWWmVoQ0JuU1U3Smp6UXFiN0JqaFBjMHlGSUVCaW1ySHFzemQ0THM5ZnB2Y190aU1HRA?oc=5"
   },
-  "5c9578c1d2": {
-   "o": "MarketWatch",
-   "t": "트럼프, 연준을 미국의 최대 적이라 비판... 그 이유와 금리 인상을 막을 수 없는 배경",
-   "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOek15Y281VUZsSTBqMGRkZUk2Z2RnT3BURGtHejEwMnk5MkNCNnp1RllXSU5JZ01kX241ejhIWkhwZDdUVXJ1NW45WGZkcTA2VlBRQnZmeVdKYTNSXy1hT2N6RVhlakVDcUh1ekVHb2JJQ2N6UXNYaC1HMGwzalFwaHpCYzRUQ1VjUEZhdHNKUWtlemhoOHkzT242WmpBQ3NBcTRuNEFqUlNjeVEwYTl5RXFjakpyLTE1V19sT0VOTmk2TVFDTnc?oc=5"
-  },
-  "af46a1f9eb": {
-   "o": "연합뉴스",
-   "t": "앱클론, CAR-T 임상 2상 유효성 입증…국산 2호 도전",
-   "u": "https://www.yna.co.kr/view/AKR20261229028400017"
-  },
-  "ff21903d7d": {
+  "f4cc7330b3": {
    "o": "파이낸셜뉴스",
-   "t": "JW중외제약, 비만치료제 3상 임상계획 승인",
-   "u": "https://www.fnnews.com/news/202612291454027344"
+   "t": "프레스티지바이오파마, 아바스틴 시밀러 美 상업화 시동…FDA 품목허가 신청",
+   "u": "https://www.fnnews.com/news/202612300853345902"
   },
-  "60041f3820": {
+  "8dc8bdb6bd": {
+   "o": "비즈니스포스트",
+   "t": "앱클론 혈액암 신약 국내 임상2상 1차 평가지표 충족, 품목허가 신청 추진",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5pdllRQWNjLWVzSEFQcFVwalY2Q3ZIT1d2aTQ1dmFkNWQwT0VxYUcySFJLR0hEbloyNzV2Sm5pb25wNk5VMVFWaVlrS0FWNWg5dXpUa25LSGNrQ1hUci14Z2VNYWgtZjlZTm1WS0xyNEdSdzQ?oc=5"
+  },
+  "66e87e8a99": {
    "o": "연합뉴스",
-   "t": "올릭스, 황반변성 치료제 미국 임상 2a상 승인",
-   "u": "https://www.yna.co.kr/view/AKR20261229140700017"
-  },
-  "f7e0add27a": {
-   "o": "연합뉴스",
-   "t": "[속보] 뉴욕증시 일제히 하락…반도체·빅테크 약세에 나스닥 0.38%↓",
-   "u": "https://www.yna.co.kr/view/AKR20261229010300072"
-  },
-  "6864abeb2a": {
-   "o": "연합인포맥스",
-   "t": "코스피 급등락에 개인 28.7조 손실…외국인 48.3조 벌었다",
-   "u": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451739"
-  },
-  "577b5d35f2": {
-   "o": "연합뉴스",
-   "t": "국제유가 1% 안팎 하락…美 쿠바 공습에도 원유 공급 영향 제한적",
-   "u": "https://www.yna.co.kr/view/AKR20261229009800072"
+   "t": "한화시스템, 1천491억원 규모 전차 포수조준경 양산 계약",
+   "u": "https://www.yna.co.kr/view/AKR20261230070100003"
   }
  }
 }
