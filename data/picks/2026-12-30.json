@@ -1,6 +1,6 @@
 {
 "date": "2026-12-30",
-"saved": "12-30 19:33",
+"saved": "12-30 23:41",
 "picks": [
 {
 "title": "앱클론, CAR-T 임상 2상 유효성 입증…국산 2호 도전",
@@ -123,18 +123,6 @@
 "ret1_bench": 1.32
 },
 {
-"title": "벡트로보틱스·슈퍼매틱스, 초전도 기술 검증 추진",
-"name": "벡트로보틱스",
-"code": "457600",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [],
-"first": "2026-12-30T13:38+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close",
-"priced": false
-},
-{
 "title": "링크솔루션, 대전 3D프린팅 파운드리 가동…로봇·AI 핵심 부품 양산 추진",
 "name": "링크솔루션",
 "code": "474650",
@@ -149,17 +137,32 @@
 "priced": false
 },
 {
-"title": "삼성SDI, 美 스텔란티스 보유 합작법인 지분 1조에 인수",
-"name": "삼성SDI",
-"code": "006400",
-"market": "유가",
+"title": "위메이드, 중국계 컨소시엄에 인수 완료…'미르' IP 향방 관심",
+"name": "위메이드",
+"code": "112040",
+"market": "코스닥",
 "mom": 17.5,
 "catalysts": [
 "M&A"
 ],
-"first": "2026-12-30T16:55+09:00",
-"entry_day": "2027-01-04",
-"entry_type": "open",
+"first": "2026-12-30T08:59+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "프레스티지바이오파마, 아바스틴 시밀러 美 상업화 시동…FDA 품목허가 신청",
+"name": "프레스티지바이오파마",
+"code": "950210",
+"market": "유가",
+"mom": 17.0,
+"catalysts": [
+"FDA",
+"허가"
+],
+"first": "2026-12-30T08:38+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "close",
 "priced": false
 }
 ],
