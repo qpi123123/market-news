@@ -1,26 +1,27 @@
 {
- "date": "2026-12-31",
- "at": "13:47",
+ "date": "2027-01-01",
+ "at": "06:26",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 1.16% 하락, 코스닥은 2.27% 상승했습니다.",
+     "text": "직전 거래일 코스피는 5,177.80(-1.16%)으로 하락 마감하고 코스닥은 779.11(+2.27%)로 상승 마감함.",
      "refs": [
+      "9274a2a1ca",
       "@시세"
      ]
     },
     {
-     "text": "반도체 업종은 0.77% 떨어졌으며, 이는 미국 수출통제법 발표가 매도세를 촉발했기 때문입니다.",
+     "text": "트럼프 대통령의 대이란 추가 공습 검토 소식에 유가와 미 국채 금리가 급등하며 시장 전반에 부담으로 작용함.",
      "refs": [
-      "d7cbc9988b"
+      "19d2ce5f27"
      ]
     },
     {
-     "text": "바이오 업종은 3.80% 상승했으며, 유한양행 임상 순항 소식이 긍정적 촉매로 작용했습니다.",
+     "text": "다음 거래일에는 미국 반도체 지수 약세와 미국의 정제 구리 관세 부과에 따른 비철금속 및 관련 업종 반응을 살펴볼 필요가 있음.",
      "refs": [
-      "18bcb36475"
+      "67372479fa"
      ]
     }
    ]
@@ -29,46 +30,57 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "코스피가 왜 하락했나요?",
+     "text": "미국 국채 금리가 다시 올랐다는데 성장주나 바이오에는 어떤 영향이 있나요?",
      "refs": []
     },
     {
-     "text": "바이오 섹터는 계속 상승할까요?",
+     "text": "트럼프가 구리에 관세를 매긴다는데 국내 증시에는 어떤 영향이 있나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "코스피가 왜 하락했나요?",
+     "q": "미국 국채 금리가 다시 올랐다는데 성장주나 바이오에는 어떤 영향이 있나요?",
      "a": [
       {
-       "text": "코스피는 반도체주 하락과 수출통제법 발표에 따른 매도세가 확대돼 전반적인 약세를 보였습니다.",
+       "text": "미 국채 10년물 금리가 5.20%로 전일 대비 0.14%p 상승하면서 금리에 민감한 성장주와 바이오 업종에 단기적인 밸류에이션 부담이 가중될 수 있습니다.",
        "refs": [
-        "d7cbc9988b"
+        "@시세"
        ]
       },
       {
-       "text": "또한 달러‑원 약세가 수출기업 네고에 영향을 주어 추가 하락 압력이 가해졌습니다.",
+       "text": "도널드 트럼프 대통령의 대이란 공습 검토와 유가 급등 영향으로 국채 금리가 오름세를 보였습니다.",
        "refs": [
-        "a5e725e3ee"
+        "19d2ce5f27"
+       ]
+      },
+      {
+       "text": "미국 증시에서도 바이오(XBI) ETF가 -0.41%, 기술(XLK) ETF가 -1.36% 하락 마감하며 약세를 기록했습니다.",
+       "refs": [
+        "@시세"
        ]
       }
      ]
     },
     {
-     "q": "바이오 섹터는 계속 상승할까요?",
+     "q": "트럼프가 구리에 관세를 매긴다는데 국내 증시에는 어떤 영향이 있나요?",
      "a": [
       {
-       "text": "단기적으로는 유한양행 임상 순항과 삼성바이오 임단협 가결이 긍정적 요인으로 작용합니다.",
+       "text": "미국의 관세 부과 발표로 국제 구리 가격이 급등하면서 인플레이션 우려가 자극되고 원자재 관련 업종의 변동성이 커질 가능성이 있습니다.",
        "refs": [
-        "18bcb36475",
-        "37f8780d79"
+        "185e2d1fbb"
        ]
       },
       {
-       "text": "다만 금리 상승이 성장·바이오에 부담을 줄 가능성이 있어 변동성을 주의해야 합니다.",
+       "text": "도널드 트럼프 대통령은 새해 1월 1일부터 수입 정제 구리에 15%의 관세를 부과하기로 결정했습니다.",
        "refs": [
-        "3c8b66ec1b"
+        "9bb95db55b"
+       ]
+      },
+      {
+       "text": "케빈 해셋 미 국가경제위원회(NEC) 국장은 이번 구리 관세가 자국 내 생산을 보호하기 위한 목적이라고 밝혔습니다.",
+       "refs": [
+        "ab0f4a4c51"
        ]
       }
      ]
@@ -79,24 +91,28 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우·S&P·나스닥이 각각 0.98%, 0.84%, 0.83% 하락했으며, 연준 추가 금리 인상 우려와 AI 불확실성이 원인입니다.",
+     "text": "지난 미국 증시에서 다우 -0.88%, S&P500 -0.90%, 나스닥 -0.96% 하락 마감함.",
      "refs": [
-      "c9f9a9d10f",
       "@시세"
      ]
     },
     {
-     "text": "미국 반도체 지수 SOX가 1.49% 하락했는데, 이는 글로벌 반도체 수요 둔화와 수출통제법 기대감이 작용했기 때문입니다.",
+     "text": "트럼프 대통령의 대이란 대규모 신규 공습 검토 소식으로 브렌트유와 WTI 선물 가격이 상승하고 미 국채 금리가 급등함.",
      "refs": [
-      "d7cbc9988b",
+      "19d2ce5f27"
+     ]
+    },
+    {
+     "text": "미 의회의 반도체 규제 통과 및 기술주 약세로 필라델피아 반도체 지수가 -1.60% 하락하여 다음 거래일 국내 반도체 업종에 부담으로 작용할 가능성이 있음.",
+     "refs": [
+      "28de987d47",
       "@시세"
      ]
     },
     {
-     "text": "미국 에너지 ETF XLE가 0.70% 하락했으며, 원유 가격 상승 억제와 연관됩니다. 반면 국내 정유·화학 섹터는 1.82% 상승해 차별적 흐름을 보였습니다.",
+     "text": "구리와 원유 가격 급등에 따른 인플레이션 우려 재부각으로 미 주가지수 선물이 하락 압력을 받음.",
      "refs": [
-      "4a79d77c18",
-      "@시세"
+      "185e2d1fbb"
      ]
     }
    ]
@@ -105,35 +121,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체·수출주: 수출통제법 발표 후 반도체주 약세 지속 가능성이 높습니다.",
+     "text": "미국이 1월 1일부터 정제 구리에 15% 관세를 부과하여 미국 내 구리 선물가격이 급등함에 따라 국내 전선·비철금속 업종의 주가 반응 여부 점검 필요.",
      "refs": [
-      "d7cbc9988b"
+      "9bb95db55b"
      ]
     },
     {
-     "text": "바이오·제약: 유한양행 임상 순항과 삼성바이오 임단협 가결이 긍정적 촉매로 작용합니다.",
+     "text": "케빈 해셋 미국 NEC 국장이 구리 관세의 목적을 국내 생산 보호라고 언급한 점이 비철금속 시장 흐름에 미칠 영향 관찰 필요.",
      "refs": [
-      "18bcb36475",
-      "37f8780d79"
+      "ab0f4a4c51"
      ]
     },
     {
-     "text": "로봇·AI: 현대차그룹의 보스턴다이나믹스 자동화 추진과 로보티즈 AI 사피엔스 공개가 로봇 섹터 관심을 끌 가능성이 있습니다.",
+     "text": "필라델피아 반도체 지수 하락(-1.60%)과 미국 의회의 대중국 반도체 규제 통과 여파가 다음 거래일 국내 반도체 대형주에 미칠 영향 확인 필요.",
      "refs": [
-      "95ef505498",
-      "0c7a53777e"
-     ]
-    },
-    {
-     "text": "원전·우라늄: 원전·우라늄 ETF가 1.99% 하락했으며, 국내 원전 섹터도 1.20% 하락해 부담이 지속됩니다.",
-     "refs": [
+      "28de987d47",
       "@시세"
      ]
     },
     {
-     "text": "금융·은행: 금리 변동이 거의 없지만, 금리 상승이 성장·바이오에 부담을 줄 수 있는 점을 주시해야 합니다.",
+     "text": "엔비디아가 삼성전기 기판 설비에 9조 원 투자를 단행한다는 단독 보도에 따른 관련 IT 부품주의 수혜 가능성 점검 필요.",
      "refs": [
-      "3c8b66ec1b"
+      "75477b46c5"
      ]
     }
    ]
@@ -142,9 +151,10 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "수출통제법 발효 앞두고 반도체주 추가 하락 위험이 존재합니다.",
+     "text": "트럼프 대통령의 대이란 공격 검토로 유가와 미 국채 10년물 금리가 5.20%(+0.14%p)로 급등하여 성장주 전반 및 항공·운송 업종에 비용 부담으로 작용할 가능성.",
      "refs": [
-      "d7cbc9988b"
+      "19d2ce5f27",
+      "@시세"
      ]
     }
    ]
@@ -154,8 +164,7 @@
  "off": true,
  "next": "2027-01-04",
  "dropped": {
-  "기사와 반대": 1,
-  "근거 없음": 5
+  "근거 없음": 1
  },
  "pre": false,
  "learned": [
@@ -166,83 +175,54 @@
  ],
  "bad": [
   {
-   "t": "반도체 업종은 0.77% 떨어졌으며, 이는 미국 수출통제법 발표 영향으로 매도세가 확대됐기 때문입니다; 바이오 업종은 3.80% 상승했으며, 유한양행 임상 순항 소식이 긍정적 촉매로 작용했습니다.",
-   "why": "기사와 반대"
-  },
-  {
-   "t": "또한 달러‑원 약세가 수출기업 네고에 영향을 주어 전반적인 약세를 보였습니다.",
+   "t": "미국의 대중국 반도체 통제법 발효에 맞서 중국이 단계적 보복에 나설 가능성이 제기되면서 글로벌 반도체 공급망 불확실성 지속 우려.",
    "why": "근거 없음"
   },
   {
-   "t": "그러나 금리 상승이 성장·바이오에 부담을 줄 수 있어 변동성이 존재합니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "이는 국내 금융·증권 섹터에 부정적 심리 전이 가능성을 시사합니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "국내 반도체 ETF와 관련주에 압력으로 작용할 전망입니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "금융·은행: 금리 변동이 거의 없지만, 금리 상승이 성장·바이오에 부담을 줄 수 있는 점을 주시해야 합니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "이는 국내 금융·증권 섹터에 부정적 심리 전이 가능성을 시사합니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "국내 반도체 ETF와 관련주에 압력으로 작용할 전망입니다.",
+   "t": "미국의 대중국 반도체 통제법 발효에 맞서 중국이 단계적 보복에 나설 가능성이 제기되면서 글로벌 반도체 공급망 불확실성 지속 우려.",
    "why": "근거 없음"
   }
  ],
  "src": {
-  "4a79d77c18": {
+  "19d2ce5f27": {
+   "o": "FT",
+   "t": "트럼프, 대이란 추가 공습 검토에 유가 및 미 국채 금리 급등",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPV0trMWVVMDNYblBMMklDU0dac3duNjR6RXY1QWhfZjNzdF9EbGVuNWY5cFRid09IajVuRUhPMjZSeW9lNkROeGUzeEVyYmRuY3IwQ1lsajRsVk9fZVl6TTMwRnlWRHhZME5iTmZwR05PT3ptWHhzQlA2R21NSk1sYmo2cXk?oc=5"
+  },
+  "9274a2a1ca": {
+   "o": "AP",
+   "t": "파란만장했던 2026년 마감 앞두고 증시 하락·유가 급등·미 국채 금리 상승",
+   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPc3NGQkF1QjBCS2dxVnFVUmxzSXhDMjVtb0dyQi1aTXBrS1ZnNmxmdTkxcGJmTXpVOVZOMHFya1RBMjFoX1dSQmRqbVctQzRjT2hzUm5nYWlidnFVYkVCMnpUM0t4MU0wVExhZTIyaFZKZTFvSm1XdGhtSVhUaHlvNWxGWjN5bjBuY1lXcUVUa3ZoUngtZzR6TnBVZEpwaktuVmp5Yw?oc=5"
+  },
+  "ab0f4a4c51": {
+   "o": "CNBC",
+   "t": "케빈 해셋 NEC 국장: 구리 관세는 국내 생산 보호 목적",
+   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQSHZGa19UMHRTeW9qZU1EOTVzdVhtd0FVU1lQMU5iYnVwZHZJM1ZVLWFzbzlOOW1FMGxLRFRzanJNQnZ3WDNrQWVxbEViejM1VWtSV05oUWh1eC1UYTFZXzJLV0dmWGdJY0l3YlFFRGd6dVBoZlhOM29NUzNJaXVXXzFJSWg2bHZrakMzRkc2MnBZM1Znb3dURUtJLVZaZkxMQk1RWkQ0NTMyblpjZ0gwQ21saXJ4OVJ5bmlBeHpQQi1MUDRPQXBqY01mbkhHZw?oc=5"
+  },
+  "185e2d1fbb": {
    "o": "Bloomberg",
-   "t": "미국, 구리 수입품 관세 부과 발표에 구리 가격 급등",
-   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZDBESm80ZFRNWFc0N0hhLXI0ck5IeHV0OXBnQzYtSnVDNGQ2UDgyYXRGYm1TRko4M2Y4N3EzNHZmNkkxeVIzblRNUWhmVm10eXpGYXh0OTJGMzlVaHVwV2RlaGJHaUh2SnZJZHlvVHVCcTh4TTZDU05sMGJBTEZraHZDcXZyaWJUZlZoS05NVVRkYl80S3pYUThRRnl1U3ZPZmk2dWViMWczOXhEREpUTDNIVkU0dw?oc=5"
+   "t": "구리와 유가 급등으로 인플레이션 우려 재부각, 미 증시 선물 급락",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcjFuejE1dmFTSVJHSzBwTi1MS1hJVEMyc0VNZ2JEM2ZyZTlsTjhuR2lqblg2UUdlZEQzZ3JOay12eDQ5TGEwSDJXYjFRRk0zbjdVMFN2eW9ERXZaZDlQcDNnU2V6SC0tWnZxeHQ5SlRDSG9CcDVqbE1tR3hNWG4xNmI4em0tcTh3TW95RFlSRTdLd3N2VmlFMWNScFZ3a3VMZTE3Nk56NXVKQi15R2lKSmVMMTU?oc=5"
   },
-  "18bcb36475": {
-   "o": "서울경제",
-   "t": "유한양행 추가 베팅…“지아이이노베이션 신약 임상 순항 방증” [Why 바이오]",
-   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9OdWNhNDNXS2hrVHQ5M3JVaERoaWNnN0NYLVdpcWN2cFNKTFEwSldlcGhHSmFYc0M1bEJWTzZrUjdHZmtzMzZfRE9VVWRzWXI4TFHSAVNBVV95cUxOeG5XdnRMS2lOMDhHYnl3MEFvSXE0akZoTUFfdG1wTnpJLWpLaGJqRnN4SmdqWUI1ZW54akZudTJ5cTZXdUFuWFBKQWVLZjlMek1BMA?oc=5"
+  "28de987d47": {
+   "o": "Barron's",
+   "t": "미 의회, 반도체 규제 통과…중국의 예상 대응 시나리오는",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaFBVTzdQMGt5LTg3RHVKdUVrb1U2RWJVcjRLbTZuNEx5NWV3RWczaUc2TmNnVk1abmd4VnhJRE41ZnREc3hTaG9tNk1YclVEZk5YM3lxU0puSXlyNTBvTUMxTlFDdld0bldfYjhXUjl1WlFYQWhJR3gwWDFCWGFwS0tmMTQzYUVMLTluaFdrTkRIbThjUWFFbncxLWo?oc=5"
   },
-  "0c7a53777e": {
-   "o": "뉴스핌",
-   "t": "로보티즈, 휴머노이드 'AI 사피엔스' 고난도 동작 공개",
-   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aN1pwU0ViN3ZuT2FWMGEyV1BhTTU2RmFuMFpPRE1nc2FCZG5Cd1ZOWHJXNC02RExDcGJUdFE1bVpsRjFOQ0ZMc2VxNXJDanY0VHpEdXZKWlZWd1Az?oc=5"
-  },
-  "95ef505498": {
-   "o": "뉴시스",
-   "t": "'로봇이 로봇 만든다'…현대차그룹 보스턴다이나믹스, 생산라인 자동화 추진",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBTQzV3YkhRbmNCOVh6MExmQW9XUkRkbWpibHBSQmNTZzgzc2g0ZWtUWGlPWHJHYURvS2pvSUQ5TnF2VC1XQjRxaTN4eVRQYUxMYkN1U0FINVF5ZTFEckEwR9IBeEFVX3lxTE9kaGNRQ2VuUnAzdk00YUFhSGlQZl9uUzNtUUludVpPS2V3TWtjQzZmUkFtVmRFRmg2WXlaZW5pSGJwMllJdk53aFUtVGJPVXN5b2Z4dkotYzJBLXpfTnNFRlY4MjBrbDQyRnZCcjZVeDl6SFZRbnBxMA?oc=5"
-  },
-  "37f8780d79": {
-   "o": "파이낸셜뉴스",
-   "t": "삼성바이오 노사, 1년 만에 임단협 타결… 임금 6.2% 인상 합의",
-   "u": "https://www.fnnews.com/news/202612301416019955"
-  },
-  "a5e725e3ee": {
+  "75477b46c5": {
    "o": "한국경제",
-   "t": "[뉴욕증시] Fed 추가 긴축 우려에 사흘째 하락…다우 5만선 붕괴",
-   "u": "https://www.hankyung.com/article/2026123124706"
+   "t": "[단독] 엔비디아, 삼성전기 기판 설비에 9조 투자",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xWklmTEdIUDlNV09Xejc1eVh1eEFySTU4RG4xWmlNR2MtZlhUb1V6N3pJQmx6aXozM2ZUSndKWmlITVoxTmdKbmNQSV9RZ19TUUNzaWV3aGpjZw?oc=5"
   },
-  "3c8b66ec1b": {
-   "o": "중앙일보",
-   "t": "[속보] 연준, 12월 금리 인상 만장일치…내년 추가 인상 시사｜Global Money Club",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE85OU1lY0QtOUhjU25RUWRwZXp0TngzRmRvYVVuZU5HRFBwdWwyWHhaM21JOVhwN1BneFUtaDNTUkxHdklaRVdzMVEtNTgzaHRfOHg2UW13Y0lIaUU?oc=5"
-  },
-  "c9f9a9d10f": {
-   "o": "연합인포맥스",
-   "t": "S&P500 선물, 매파적 FOMC 의사록·AI 불확실성에 하락",
-   "u": "https://news.einfomax.co.kr/news/articleView.html?idxno=4452091"
-  },
-  "d7cbc9988b": {
+  "9bb95db55b": {
    "o": "연합뉴스",
-   "t": "수출통제법 발효 앞두고 반도체주 일제히 하락",
-   "u": "https://www.yna.co.kr/view/AKR20261231012500009"
+   "t": "“미국으로 보내자” 너도나도 쓸어담더니…트럼프 관세 폭탄에 18% 폭등한 ‘이것’",
+   "u": "https://www.yna.co.kr/view/AKR20261231151100009"
+  },
+  "67372479fa": {
+   "o": "아주경제",
+   "t": "반도체 다음 주도주는…증권가가 꼽은 새해 유망 업종",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5wcmFjTFpzTmpHbUY3aWthd2dDUlppamg5WERHRUd0RXptUElLT3dBeE5waDVibWFDUXlPenhGczlXeFN4Mjh5VFVTTmJ3a2tUZFdCV0RMdGdLQQ?oc=5"
   }
  }
 }
