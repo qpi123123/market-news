@@ -63,11 +63,17 @@ def reversed_effect(t: str) -> bool:
     return False
 
 
+_USDKRW = re.compile(r"달러\s*[-‐‑–/·]?\s*원(?:화)?\s*(?:환율\s*)?(?:이|가|은|는|의)?\s*(?:강세|약세|상승|하락|급등|급락)")
+_FX_SUBJECT = re.compile(r"수출|수입|외국인|업종|기업|증시|코스피")
+
+
 def effect_key(t: str) -> str:
     """'원화 → 수출주'처럼 어떤 변수의 영향을 말하는 문장인가 (같은 얘기가 되풀이되는지 보려고). 없으면 빈 문자열."""
     for name, subject, _ in EFFECTS:
         if subject.search(t) and any(p.search(t) for p in DRIVERS[name]):
             return name
+    if _USDKRW.search(t) and _FX_SUBJECT.search(t):   # '달러-원 약세가 수출기업에 부담' (12/31)
+        return "원화"
     return ""
 
 
@@ -229,6 +235,8 @@ def best_source(t: str, cited: str, articles: dict[str, str]) -> str:
             df[w] = df.get(w, 0) + 1
     fit = {k: sum(1 / df[w] for w in ws if w in low) for k, ws in stems.items()}
     top = max(fit, key=fit.get, default=cited)
+    if sum(w in low for w in stems.get(top, ())) < 2:   # '가격' 하나만 겹치는 기사로는 안 바꿈
+        return cited
     return top if fit.get(top, 0) >= 1.5 * fit.get(cited, 0) + 0.2 else cited
 
 

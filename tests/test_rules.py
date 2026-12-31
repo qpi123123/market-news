@@ -338,6 +338,13 @@ class BriefCheck(unittest.TestCase):
         for ok in ("통신·유틸리티 등 방어형 업종이 강세", "반도체가 내리고 통신 등 방어주로 자금이 이동"):
             self.assertFalse(self.bc.not_defensive(ok))
 
+    def test_usdkrw_wording_and_weak_swap(self):
+        for t in ("또한 달러‑원 약세가 수출기업 네고에 영향을 주어 추가 하락 압력이 가해졌습니다.", "달러-원 환율 상승이 수출주에 우호적"):
+            self.assertEqual(self.bc.effect_key(t), "원화")
+        self.assertEqual(self.bc.effect_key("미국이 100억 달러 원전 투자로 관련 업종 상승"), "")
+        arts = {"a": "뉴욕증시 에너지주 약세", "b": "구리 수입품 관세 부과에 구리 가격 급등"}
+        self.assertEqual(self.bc.best_source("XLE가 0.70% 하락했으며 원유 가격 상승 억제와 연관됨", "a", arts), "a")
+
     def test_quote_cache(self):
         import quotecache as qc, tempfile
         from pathlib import Path
