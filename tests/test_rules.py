@@ -333,6 +333,11 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual([render.brief_title(o, date(2026, 12, d)) for o, d in ((True, 31), (True, 26), (False, 30))],
                          ["휴장일 정리", "주말 정리", "모닝 브리핑"])
 
+    def test_not_defensive(self):
+        self.assertTrue(self.bc.not_defensive("코스피는 하락했으며, 반도체·은행·증권 등 방어형 업종이 약세를 보임"))
+        for ok in ("통신·유틸리티 등 방어형 업종이 강세", "반도체가 내리고 통신 등 방어주로 자금이 이동"):
+            self.assertFalse(self.bc.not_defensive(ok))
+
     def test_quote_cache(self):
         import quotecache as qc, tempfile
         from pathlib import Path
@@ -371,7 +376,7 @@ class BriefCheck(unittest.TestCase):
         q = [Quote("국내", "코스피", "", 1, 1, -1.16), Quote("국내", "코스닥", "", 1, 1, 2.27), Quote("미국", "S&P500", "", 1, 1, -0.6), Quote("미국", "나스닥", "", 1, 1, -0.7)]
         out = self.bc.summary_fill([{"text": "코스피 하락", "refs": []}], q, {"반도체": -0.8, "바이오": 3.8, "방산": -1.0, "로봇": 0.1}, False)
         self.assertEqual(len(out), 3)
-        self.assertIn("바이오(+3.80%)이 가장 강했고 방산(-1.00%)", out[1]["text"])
+        self.assertIn("가장 강한 곳은 바이오(+3.80%), 가장 약한 곳은 방산(-1.00%)", out[1]["text"])
         self.assertEqual(len(self.bc.summary_fill([{"text": "x", "refs": []}] * 3, q, {}, False)), 3)
 
     def test_edge_verdict(self):

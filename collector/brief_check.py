@@ -105,6 +105,14 @@ def against_local(t: str, local: dict[str, float]) -> bool:
 _CLOSED_ABROAD = re.compile(r"미국|美|뉴욕|다우|S&P|나스닥|필라델피아|SOX|유럽|일본|닛케이|중국|홍콩|간밤")
 
 
+# 경기를 타는 업종을 방어주라고 부른 문장 ("반도체·은행·증권 등 방어형 업종" 12/31)
+_NOT_DEFENSIVE = re.compile(r"(?:반도체|2차전지|전기차|은행|증권|로봇|인터넷|게임|조선|자동차|화학|항공)[가-힣·,\s]{0,12}(?:등|같은|와 같은)\s*(?:경기\s*)?방어(?:형|적|주|\s*업종|\s*섹터)")
+
+
+def not_defensive(t: str) -> bool:
+    return bool(_NOT_DEFENSIVE.search(t))
+
+
 def closed_while_live(t: str) -> bool:
     """국내 장중인데 국내 얘기에 '마감'을 쓴 문장. 해외 증시 마감 얘기는 괜찮음."""
     return "마감" in t and not _CLOSED_ABROAD.search(t)
@@ -232,7 +240,7 @@ def summary_fill(lines: list[dict], quotes: list, moves: dict[str, float], live:
         extra.append(f"코스피는 {'장중 ' if live else ''}{q['코스피'].pct:+.2f}%, 코스닥은 {q['코스닥'].pct:+.2f}%")
     if len(moves) >= 4:
         r = sorted(moves.items(), key=lambda kv: -kv[1])
-        extra.append(f"국내 업종 중 {r[0][0]}({r[0][1]:+.2f}%)이 가장 강했고 {r[-1][0]}({r[-1][1]:+.2f}%)이 가장 약했음")
+        extra.append(f"국내 업종 중 가장 강한 곳은 {r[0][0]}({r[0][1]:+.2f}%), 가장 약한 곳은 {r[-1][0]}({r[-1][1]:+.2f}%)")
     if not re.search(r"다우|S&P|나스닥", said) and {"S&P500", "나스닥"} <= q.keys():
         extra.append(f"미국은 S&P500 {q['S&P500'].pct:+.2f}%, 나스닥 {q['나스닥'].pct:+.2f}%")
     return lines + [{"text": x, "refs": ["@시세"]} for x in extra[:max(0, 3 - len(lines))]]

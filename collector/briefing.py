@@ -24,7 +24,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 17   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 18   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -331,6 +331,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
                    else "방향이 뒤섞임" if bc.muddled(t)
+                   else "방어주 아님" if bc.not_defensive(t)
                    else "업종 방향 반대" if bc.against_local(t, moves)
                    else "출처가 다른 얘기" if lost and not r and not quote
                    else "근거 없음" if not r and not quote
