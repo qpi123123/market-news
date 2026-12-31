@@ -1,6 +1,6 @@
 {
 "date": "2027-01-04",
-"saved": "12-31 06:25",
+"saved": "12-31 10:55",
 "picks": [
 {
 "title": "美 휴머노이드 양산 한국피아이엠, 200% 무상증자로 기관 유입 기대",
@@ -19,6 +19,20 @@
 "entry": 32300.0
 },
 {
+"title": "유한양행 추가 베팅…“지아이이노베이션 신약 임상 순항 방증” [Why 바이오]",
+"name": "유한양행",
+"code": "000100",
+"market": "유가",
+"mom": 20.0,
+"catalysts": [
+"임상"
+],
+"first": "2026-12-31T08:36+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open",
+"priced": false
+},
+{
 "title": "앱클론, CAR-T 치료제 임상 2상 성공에 이틀째 강세…국산 2호 기대",
 "name": "앱클론",
 "code": "174900",
@@ -30,7 +44,8 @@
 "first": "2026-12-30T14:01+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 26850.0
 },
 {
 "title": "링크솔루션, 대전 3D프린팅 파운드리 가동…로봇·AI 핵심 부품 양산 추진",
@@ -44,6 +59,47 @@
 "first": "2026-12-30T10:05+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close",
+"priced": false,
+"entry": 18630.0
+},
+{
+"title": "네오위즈 ‘피망’ 해킹으로 회원 5만7000명 개인정보 유출",
+"name": "네오위즈",
+"code": "095660",
+"market": "코스닥",
+"mom": 18.0,
+"catalysts": [],
+"first": "2026-12-30T14:02+09:00",
+"entry_day": "2026-12-30",
+"entry_type": "close",
+"priced": false
+},
+{
+"title": "카카오, AI 안전 기준 강화…\"결제·계약 전 사람 승인 필수\"",
+"name": "카카오",
+"code": "035720",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"승인"
+],
+"first": "2026-12-31T10:42+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open",
+"priced": false
+},
+{
+"title": "4분기에만 1조원 수주… HD건설기계, 美 데이터센터용 발전 엔진 공략",
+"name": "HD건설기계",
+"code": "267270",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"수주"
+],
+"first": "2026-12-31T10:06+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open",
 "priced": false
 },
 {
@@ -58,7 +114,8 @@
 "first": "2026-12-30T08:59+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 16580.0
 },
 {
 "title": "프레스티지바이오파마, 아바스틴 시밀러 美 상업화 시동…FDA 품목허가 신청",
@@ -73,73 +130,23 @@
 "first": "2026-12-30T08:38+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close",
-"priced": false
+"priced": false,
+"entry": 4010.0
 },
 {
-"title": "아이엘로보틱스 \"애지봇, 세계 최초 AI 아이돌 '노라' 공개…국내 엔터 시장 공략\"",
-"name": "아이엘로보틱스",
-"code": "403810",
-"market": "코넥스",
-"mom": 16.5,
+"title": "[ET특징주]유니켐, 美 촉각센서 업체 인수 기대감에 상승세",
+"name": "유니켐",
+"code": "011330",
+"market": "유가",
+"mom": 17.0,
 "catalysts": [
-"세계 최초"
-],
-"first": "2026-12-30T10:52+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "\"패밀리팜 인수한 바이오포트, 내년 매출 50억 추가될 것\"-유안타",
-"name": "바이오포트",
-"code": "188040",
-"market": "코스닥",
-"mom": 16.0,
-"catalysts": [
+"양산",
 "M&A"
 ],
-"first": "2026-12-30T11:01+09:00",
+"first": "2026-12-30T14:16+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close",
-"priced": false
-},
-{
-"title": "로보티즈, CES 2027서 국산 휴머노이드·액추에이터 기술 공개",
-"name": "로보티즈",
-"code": "108490",
-"market": "코스닥",
-"mom": 15.5,
-"catalysts": [],
-"first": "2026-12-30T10:56+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "동부건설, SK하이닉스 용인서 3213억원 수주…반도체 산업시설 수주 1조 돌파",
-"name": "동부건설",
-"code": "005960",
-"market": "유가",
-"mom": 15.0,
-"catalysts": [
-"수주"
-],
-"first": "2026-12-30T10:43+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close",
-"priced": false
-},
-{
-"title": "'엔터프라이즈 AI 플랫폼' 티쓰리큐, 'ICT 분야' 2년 연속상",
-"name": "티쓰리",
-"code": "204610",
-"market": "코스닥",
-"mom": 15.0,
-"catalysts": [],
-"first": "2026-12-30T18:34+09:00",
-"entry_day": "2027-01-04",
-"entry_type": "open",
-"priced": false
+"priced": true
 }
 ],
 "control": [
@@ -158,15 +165,6 @@
 "code": "024110",
 "market": "유가",
 "first": "2026-12-30T14:57+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close"
-},
-{
-"title": "공정위, 네이버·카카오·구글에 개인정보 유출 '면책약관' 시정",
-"name": "카카오",
-"code": "035720",
-"market": "유가",
-"first": "2026-12-30T12:00+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close"
 },
@@ -232,6 +230,15 @@
 "first": "2026-12-30T09:51+09:00",
 "entry_day": "2026-12-30",
 "entry_type": "close"
+},
+{
+"title": "[2027 신년사] 효성 조현준 \"AI 선도 기업으로 도약하는 원년\"",
+"name": "효성",
+"code": "004800",
+"market": "유가",
+"first": "2026-12-31T10:28+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open"
 }
 ]
 }
