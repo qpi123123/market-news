@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "at": "19:50",
+ "at": "19:54",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
@@ -12,17 +12,16 @@
      ]
     },
     {
-     "text": "코스피는 5,177.80(-1.16%)으로 하락 마감했고 코스닥은 779.11(+2.27%)로 상승 마감함.",
+     "text": "직전 거래일 코스피는 5,177.80(-1.16%)으로 하락 마감했고 코스닥은 779.11(+2.27%)로 상승 마감함.",
      "refs": [
       "9bf00d6a58",
       "@시세"
      ]
     },
     {
-     "text": "미국과 이스라엘의 대이란 공습 시작으로 WTI가 80.64달러(+5.61%)로 급등하며 위험 회피 심리가 확대됨.",
+     "text": "미국과 이스라엘의 대이란 공습이 발생하며 중동 긴장 고조로 유가 상승 압력이 커졌음.",
      "refs": [
-      "d2eb6ec3b4",
-      "@시세"
+      "362190b010"
      ]
     }
    ]
@@ -31,59 +30,57 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "중동에서 공습이 터졌는데 유가랑 시장은 어떻게 보나요?",
+     "text": "미국이 이란을 공습했다는데 우리 시장에 영향이 클까요?",
      "refs": []
     },
     {
-     "text": "미국 국채 금리가 뛰었는데 바이오나 성장주는 밀릴까요?",
+     "text": "연초 로봇 관련주 흐름은 어떻게 보나요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "중동에서 공습이 터졌는데 유가랑 시장은 어떻게 보나요?",
+     "q": "미국이 이란을 공습했다는데 우리 시장에 영향이 클까요?",
      "a": [
       {
-       "text": "단기적으로는 원유 공급 차질 우려로 인한 유가 급등세가 시장 전반에 부담을 줄 수 있습니다.",
+       "text": "단기적으로는 국제유가 상승 압력에 따른 관련 업종의 변동성이 핵심 변수입니다.",
        "refs": [
-        "@시세"
+        "ffb57d4478"
        ]
       },
       {
-       "text": "미국과 이스라엘의 대이란 공습 이후 WTI가 5.61% 급등했고 유가의 100달러 재돌파 가능성까지 제기되고 있습니다.",
+       "text": "미국과 이스라엘이 대이란 합동 공습을 시작하면서 중동 전역의 항공편 운항이 차질을 빚고 유가 상승 우려가 커졌습니다.",
        "refs": [
-        "2866931589",
-        "@시세"
+        "d2eb6ec3b4"
        ]
       },
       {
-       "text": "이란 혁명수비대가 주요 해역 유조선 접안 금지를 발표해 당분간 유가 변동성이 확대될 수 있습니다.",
+       "text": "유가 상승은 국내 항공·운송 업종에 부담으로 작용할 가능성이 있습니다.",
        "refs": [
-        "74faecf477"
+        "@시세"
        ]
       }
      ]
     },
     {
-     "q": "미국 국채 금리가 뛰었는데 바이오나 성장주는 밀릴까요?",
+     "q": "연초 로봇 관련주 흐름은 어떻게 보나요?",
      "a": [
       {
-       "text": "단기적으로는 미국 국채 10년물 금리가 5.20%(+0.14%p)로 상승하면서 성장주 전반에 부담으로 작용할 수 있습니다.",
+       "text": "단기적으로는 CES 2027 일정과 주요 기업들의 휴머노이드 공개가 모멘텀 변수입니다.",
        "refs": [
-        "@시세"
+        "e68a53d743"
        ]
       },
       {
-       "text": "금리 상승은 미래 이익에 대한 할인율을 높여 성장주와 바이오 업종에 부담 요인입니다.",
+       "text": "다음 주 CES 2027에서 한국·미국·중국 기업들이 휴머노이드 분야에서 격돌할 예정입니다.",
        "refs": [
-        "@시세"
+        "e68a53d743"
        ]
       },
       {
-       "text": "지난 국내 장에서는 반도체가 흔들리자 바이오 업종(+3.80%)으로 수급이 이동하는 흐름도 나타났습니다.",
+       "text": "시장에서는 단순 기대감을 넘어 실제 공급계약과 양산 능력이 주가의 핵심 관건으로 꼽히고 있습니다.",
        "refs": [
-        "4665cb883a",
-        "@시세"
+        "e53fd3ecb0"
        ]
       }
      ]
@@ -94,19 +91,25 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "지난 미국장에서 다우(-0.88%), S&P500(-0.90%), 나스닥(-0.96%)은 중동 군사 충돌 재개 영향으로 일제히 하락 마감함.",
+     "text": "지난 미국 증시는 다우(-0.88%), S&P500(-0.90%), 나스닥(-0.96%) 모두 하락 마감함.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "필라델피아 반도체 지수가 -1.60% 하락해 다음 국내 거래일 반도체 업종에 부담 요인으로 작용할 가능성이 있음.",
+     "text": "필라델피아 반도체 지수가 1.60% 하락하고 기술주 ETF(XLK)가 1.37% 내리며 국내 반도체 및 인터넷·게임·SW 업종에 부담 요인으로 작용할 가능성이 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미 국채 10년물 금리가 5.20%(+0.14%p)로 상승해 국내 성장주와 바이오 업종에 부담을 줄 수 있음.",
+     "text": "미국과 이스라엘의 대이란 합동 공습 이후 유가 배럴당 100달러 재돌파 가능성이 제기되는 등 유가 상승 압력이 확대되어 국내 항공·운송 업종에 부담을 줄 가능성이 있음.",
+     "refs": [
+      "2866931589"
+     ]
+    },
+    {
+     "text": "미 국채 10년물 금리가 5.20%(+0.14%p)로 상승하여 국내 성장주 및 바이오 업종에 부담을 줄 가능성이 있음.",
      "refs": [
       "@시세"
      ]
@@ -123,28 +126,27 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "미국과 이스라엘의 대이란 공습으로 국제유가가 급등해 국내 정유·화학 업종과 유가 민감주의 흐름을 확인할 필요가 있음.",
-     "refs": [
-      "9bf00d6a58",
-      "@시세"
-     ]
-    },
-    {
-     "text": "구리 가격이 6.03달러(+10.92%)로 급등해 국내 전선·비철금속 업종에 우호적인 영향을 미칠지 점검할 필요가 있음.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "미국 시장에서 방산 ETF(ITA)가 -1.87% 하락해 다음 국내 거래일 방산 업종 수급을 관찰할 필요가 있음.",
-     "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "트럼프 미 대통령이 미국 내 車공장 신·증설 기업에 10% 우대관세를 적용하겠다고 밝혀 국내 자동차 업종의 반응을 지켜볼 필요가 있음.",
+     "text": "트럼프 미 대통령이 미국 내 자동차 공장을 신·증설하는 기업에 10% 우대관세를 적용하겠다고 밝혀 국내 완성차 관련주 영향 점검 필요.",
      "refs": [
       "bc7d015f5c"
+     ]
+    },
+    {
+     "text": "구리 가격이 10.92% 급등함에 따라 국내 전선·비철금속 업종에 우호적인 환경이 형성될 가능성.",
+     "refs": [
+      "@시세"
+     ]
+    },
+    {
+     "text": "다음 주 개막하는 CES 2027에서 주요 글로벌 기업들의 휴머노이드 격돌이 예정되어 있어 국내 로봇 업종의 수혜 여부 관찰 필요.",
+     "refs": [
+      "e68a53d743"
+     ]
+    },
+    {
+     "text": "미국 정부가 엔비디아 사태 이후 중국의 AI 반도체 접근 제한 강화를 추진함에 따라 국내 반도체 업종에 미칠 영향 점검 필요.",
+     "refs": [
+      "8ebaebbbe8"
      ]
     }
    ]
@@ -153,13 +155,13 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국과 이스라엘의 대이란 공습 이후 이란이 파괴적 대응을 예고해 중동 확전과 추가 유가 급등 위험이 상존함.",
+     "text": "미국과 이스라엘의 대이란 공습에 맞서 이란의 파괴적 대응 경고 및 UAE 미사일 위협 감지 등 중동 지역의 군사적 긴장 확대 리스크.",
      "refs": [
-      "74faecf477"
+      "5a330179df"
      ]
     },
     {
-     "text": "미 국채 10년물 금리가 5.20%(+0.14%p)로 상승하고 VIX 지수도 17.69(+5.17%)로 상승해 위험자산 전반에 하방 압력이 확대될 수 있음.",
+     "text": "미 국채 10년물 금리가 5.20%로 급등함에 따라 밸류에이션 부담이 큰 성장주 및 바이오 업종의 하방 압력 리스크.",
      "refs": [
       "@시세"
      ]
@@ -167,27 +169,26 @@
    ]
   }
  ],
- "v": 20,
+ "v": 21,
  "off": true,
  "next": "2027-01-04",
  "dropped": {
-  "근거 없음": 1,
-  "원인에 출처 없음": 1
+  "근거 없음": 1
  },
  "pre": false,
  "learned": [
   "근거 없음",
-  "입력에 없는 숫자",
-  "원인에 출처 없음"
+  "원인에 출처 없음",
+  "입력에 없는 숫자"
  ],
  "bad": [
   {
-   "t": "다음 거래일은 중동 군사 충돌 격화에 따른 원유 가격 변동과 국내 정유·항공 업종의 영향 여부를 확인할 필요가 있음.",
+   "t": "다음 거래일에는 국제유가 급등에 따른 항공·운송 업종 부담 여부와 CES 2027 관련 로봇 일정 수혜를 살펴볼 필요가 있음.",
    "why": "근거 없음"
   },
   {
-   "t": "금리 상승 환경은 바이오 및 성장주 전반의 투자 심리를 위축시키는 원인이 됩니다.",
-   "why": "원인에 출처 없음"
+   "t": "다음 거래일에는 국제유가 급등에 따른 항공·운송 업종 부담 여부와 CES 2027 관련 로봇 일정 수혜를 살펴볼 필요가 있음.",
+   "why": "근거 없음"
   }
  ],
  "q": {
@@ -226,6 +227,7 @@
   "key": "전쟁:이란",
   "title": "미, 이스라엘과 함께 이란 표적 공습",
   "urls": [
+   "010d6c825c",
    "016500b711",
    "01fa450b73",
    "023e65dacc",
@@ -234,7 +236,6 @@
    "03a8b579dd",
    "059e13ba95",
    "05bc374057",
-   "05d4c0b9d6",
    "065d3877ad",
    "06a07ec7d2",
    "06cccfaf66",
@@ -274,7 +275,6 @@
    "1f598b2c31",
    "21c1b7cafa",
    "21d4fcca96",
-   "2205da254b",
    "2261ad929c",
    "227bbf1920",
    "22bb7d20fb",
@@ -292,7 +292,6 @@
    "28c2283250",
    "2a460dacc5",
    "2ae59ac5f2",
-   "2bf6cc6dc4",
    "2c1ef67d25",
    "2d90257ae1",
    "2da975c9fe",
@@ -323,6 +322,7 @@
    "3d1f518caf",
    "3d5043016c",
    "3d57f44a60",
+   "3d6ba3bfdc",
    "3de0daf939",
    "3e378b6b2a",
    "3e399578f4",
@@ -343,6 +343,7 @@
    "4f6fd7d83e",
    "50257af82e",
    "5089cbd359",
+   "510bd7df09",
    "513639d40c",
    "51c7152196",
    "5279ab092f",
@@ -357,7 +358,6 @@
    "57605ac576",
    "57d9af8354",
    "587a1886a3",
-   "5982892315",
    "59eda07445",
    "5d2dc2d8e8",
    "5d654f121f",
@@ -365,7 +365,6 @@
    "5df88c7697",
    "5ed8e43dfe",
    "5f0e03b097",
-   "5fbfe07e62",
    "5fd5e3ddc6",
    "605b735f1d",
    "606ca1e01f",
@@ -571,9 +570,11 @@
    "e5fb45bfa5",
    "e609d01b75",
    "e613530e98",
+   "e65da4f856",
    "e6b134c6c2",
    "e7347249a6",
    "e79a223a50",
+   "e7de5466c3",
    "eaf8ae2e8b",
    "ebb1bc804d",
    "ebe8538f26",
@@ -608,15 +609,30 @@
    "t": "미, 이스라엘과 함께 이란 표적 공습",
    "u": "https://www.yna.co.kr/view/AKR20270102012400071"
   },
+  "8ebaebbbe8": {
+   "o": "Reuters",
+   "t": "미국, 엔비디아 사태 이후 중국의 AI 반도체 접근 제한 강화",
+   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5"
+  },
   "2866931589": {
    "o": "CNBC",
    "t": "미국의 대이란 추가 공습 우려에 유가 배럴당 100달러 재돌파 가능성 제기",
    "u": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html"
   },
+  "362190b010": {
+   "o": "CNBC",
+   "t": "미·이 갈등 고조 속 이란 국영 매체, 테헤란 등 도시 폭발음 보도",
+   "u": "https://www.cnbc.com/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-other-cities-as-us-iran-tensions-ratchet-up.html"
+  },
   "9bf00d6a58": {
    "o": "MarketWatch",
    "t": "미국과 이스라엘의 대(對)이란 공습에 유가 상승·비트코인 하락",
    "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPYlRGSjVwR0dGeGxiVlNnWlB4WjhxQkJPTWo4clBDZkxmcnp3WklGTTk1clNLNlp3YUc2aWt6Q1N3TlV6MV85VFdhTXhyMWRabFhkVWc2dkdqaTl5UENsZGpNOHlzZmlwcEJaZVdQMUVjTW9QX0lqUE56V29IZ3NuTlRmajVUVlpHRWRXYllQVkhESW5ORmk1NUVjeS1uSDlwTXhYRWNzbWhVUm8yZEZIUFlSaDNKV0dHOWRMcTRPUHczdWNNUWVNTkVNZU8za1oxQm04?oc=5"
+  },
+  "ffb57d4478": {
+   "o": "Reuters",
+   "t": "이란에 대한 재차 공습으로 국제유가 상승 압력 확대",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5"
   },
   "d2eb6ec3b4": {
    "o": "CNBC",
@@ -628,10 +644,20 @@
    "t": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
    "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxUnFhbjdoOTRaNENqM3Itc2RfSS1EWDBjYXN5elJMN3V0bmZVUUdDWDgtR2cyZll2cGVGRndJMUhVcmJ3cHBpTkN5UnZiTXdMaC1LVEdrQTduWUHSAWBBVV95cUxQWnZsN0Y1SmpJWG5BWjRWdWluUEJ5OU5oOGVWWTh0UE1ESFB4Rk1PLTh2UkZ0U2N1ajRhUnVPbWptYWlmMEVLZ3lSOW5fQnhrZjR5anA4WE5sVjk0d3hxSTg?oc=5"
   },
-  "4665cb883a": {
-   "o": "파이낸셜뉴스",
-   "t": "[이번주 증시는?]산타랠리 대신 수급 공방…반도체 흔들리자 바이오·2차전지 부상",
-   "u": "https://www.fnnews.com/news/202612311059566199"
+  "5a330179df": {
+   "o": "연합뉴스",
+   "t": "[속보] UAE \"미사일 위협 감지\"",
+   "u": "https://www.yna.co.kr/view/AKR20270102024600108"
+  },
+  "e68a53d743": {
+   "o": "서울경제",
+   "t": "다음주 韓·美·中 휴머노이드 격돌…정의선·젠슨황·리사수 총집결 [CES 2027]",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5xTHhlNDBrTzNmY2lsc3ZsQW91ajdobXB1MF9MZjRMbHNReTFxNURxRUhxdm1CYnhtLVdvRUJZbENGT21ObEtZQjVQVVlrLXFZZnfSAVNBVV95cUxQcm03OFFNQ1NNR1Y1QnJXNHMxVG5CYUxNMXJ2clZNcGwwc3lZSU9jQVNUUWM2c2VKY2dsazlHOTl4ZTVvRUJLSzNEQk1RQXA3WEFHbw?oc=5"
+  },
+  "e53fd3ecb0": {
+   "o": "뉴시스",
+   "t": "CES 앞두고 달아오른 로봇주…\"공급계약·양산 능력이 관건\"",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJN2E4N21rODNBck90dEFnUGVfZkEzaXk5bUQ1TThmS204cTZFd0JiUVJoMWx4d0gtVDdhWmJKXzA2bWpRa3prUnlKSXRscVpWSG5LN1VqSDZVQ1poVF8tTNIBeEFVX3lxTFBEX0pDeS1DQUg0M2FhLTRBenFiZC1IUURGZldfMUQxT3pVZjdtU0tKQTdaZlRsY1VkMkRVd2xfb2VMSUF0TEhCbkJrWjhxVmFjOVdvdWc1RExaTjQ3RHZKQ1VoY1RJZE9vdWtRdlNvU21OdXYxZzBubg?oc=5"
   }
  }
 }
