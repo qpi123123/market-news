@@ -6,7 +6,10 @@ name: 갱신 시계
 on:
   schedule:                  # 시각은 UTC
     - cron: "17 14 * * *"    # 23:17 KST
+    - cron: "47 15 * * *"    # 00:47 KST
     - cron: "17 16 * * *"    # 01:17 KST
+    - cron: "47 16 * * *"    # 01:47 KST
+    - cron: "17 17 * * *"    # 02:17 KST
     - cron: "47 17 * * *"    # 02:47 KST
     - cron: "47 20 * * *"    # 05:47 KST
     - cron: "47 22 * * 0-4"  # 평일 07:47 KST

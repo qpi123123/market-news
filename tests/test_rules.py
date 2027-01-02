@@ -362,17 +362,28 @@ class BriefCheck(unittest.TestCase):
 
     def test_ticker(self):
         from ticker import decide
-        good, pre = {"date": "2027-01-04", "pre": False}, {"date": "2027-01-04", "pre": True}
         at = lambda h, m, day=4: datetime(2027, 1, day, h, m)
-        self.assertEqual(decide(at(0, 10), None), ("", False))
-        self.assertEqual(decide(at(3, 0), None), ("", True))
-        self.assertEqual(decide(at(6, 30), pre), ("full", True))
+        good, old = at(6, 24), at(20, 0, 3)
+        self.assertEqual(decide(at(0, 10), old), ("", False))
+        self.assertEqual(decide(at(3, 0), old), ("", True))
+        self.assertEqual(decide(at(6, 19), old), ("", True))
+        self.assertEqual(decide(at(6, 30), at(0, 21)), ("morning", True))   # 자정 수집은 아침 수집이 아님 (2027-01-02에 빠진 일)
+        self.assertEqual(decide(at(6, 30), None), ("morning", True))
         self.assertEqual(decide(at(6, 45), good), ("", True))
         self.assertEqual(decide(at(9, 15), good), ("quick", True))
+        self.assertEqual(decide(at(9, 15), old), ("morning", True))
+        self.assertEqual(decide(at(9, 15), None), ("quick", True))
         self.assertEqual(decide(at(15, 50), good), ("", False))
-        self.assertEqual(decide(at(6, 30, 3), None), ("full", True))      # 일요일: 브리핑까지만
-        self.assertEqual(decide(at(6, 45, 3), {"date": "2027-01-03"}), ("", False))
-        self.assertEqual(decide(at(9, 15, 3), None), ("", False))
+        self.assertEqual(decide(at(6, 30, 3), at(0, 21, 3)), ("morning", True))   # 일요일: 아침 수집까지만
+        self.assertEqual(decide(at(6, 45, 3), at(6, 31, 3)), ("", False))
+        self.assertEqual(decide(at(9, 15, 3), at(6, 31, 3)), ("", False))
+
+    def test_morning_done(self):
+        import morning
+        at = lambda h, m, day=4: datetime(2027, 1, day, h, m)
+        self.assertTrue(morning.done(at(7, 8), at(6, 23)))
+        for full in (None, at(5, 59), at(0, 21), at(6, 30, 3)):
+            self.assertFalse(morning.done(at(7, 8), full))
 
     def test_best_source_and_summary_fill(self):
         from sources import Quote

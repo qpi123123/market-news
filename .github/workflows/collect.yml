@@ -2,7 +2,9 @@ name: 뉴스 수집
 
 on:
   schedule:                  # 시각은 UTC (KST -9시간). GitHub 사정으로 5~30분 늦을 수 있음
-    - cron: "37 21 * * *"    # 매일 06:37 KST — 아침 정리
+    # 아침 수집 (07:50 전에 끝내기): 늦거나 빠질 때를 대비해 여러 번. 오늘 것이 이미 끝났으면 건너뜀 (collector/morning.py)
+    - cron: "23,38,53 21 * * *"   # 매일 06:23, 06:38, 06:53 KST
+    - cron: "8,23 22 * * *"       # 매일 07:08, 07:23 KST
     - cron: "7 23 * * 0-4"   # 평일 08:07 KST — 장 시작 전
     - cron: "11 3 * * 1-5"   # 평일 12:11 KST — 점심
     - cron: "43 6 * * 1-5"   # 평일 15:43 KST — 장 마감 직후
@@ -12,9 +14,9 @@ on:
   workflow_dispatch:         # Actions 탭에서 수동 실행 버튼
     inputs:
       mode:
-        description: "full = 전체 수집, quick = 빠른 갱신"
+        description: "full = 전체 수집, quick = 빠른 갱신, morning = 오늘 아침 수집이 안 끝났을 때만 전체 수집"
         type: choice
-        options: [full, quick]
+        options: [full, quick, morning]
         default: full
 
 permissions:
@@ -27,7 +29,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run || 'yes' }}   # 확인에 실패하면 수집하는 쪽으로
+    steps:
+      - if: github.event.inputs.mode == 'morning' || github.event.schedule == '23,38,53 21 * * *' || github.event.schedule == '8,23 22 * * *'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: check
+        if: github.event.inputs.mode == 'morning' || github.event.schedule == '23,38,53 21 * * *' || github.event.schedule == '8,23 22 * * *'
+        continue-on-error: true
+        run: python3 collector/morning.py | tee -a "$GITHUB_OUTPUT"
+
   collect:
+    needs: gate
+    if: needs.gate.outputs.run == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -61,7 +80,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TZ: Asia/Seoul
           # 15분 예약이면 빠른 갱신, 나머지 예약은 전체 수집, 수동 실행은 선택한 값
-          COLLECT_MODE: ${{ (github.event.schedule == '22,37,52 23 * * 0-4' || github.event.schedule == '7,22,37,52 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode || 'full') }}
+          COLLECT_MODE: ${{ (github.event.schedule == '22,37,52 23 * * 0-4' || github.event.schedule == '7,22,37,52 0-6 * * 1-5') && 'quick' || (github.event.inputs.mode == 'quick' && 'quick' || 'full') }}
         run: python collector/main.py
 
       # 기록(작은 JSON)만 커밋. 페이지(docs/)는 커밋하지 않고 바로 게시 → 저장소 용량이 거의 늘지 않음
