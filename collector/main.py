@@ -131,7 +131,8 @@ def main() -> None:
     prev_log = json.loads(themes_path.read_text(encoding="utf-8")) if themes_path.exists() else {}
     stock_markets = {st["code"]: st["market"] for st in stock_list}
     tuned = tune(data / "picks")   # 복기 기록이 20거래일 쌓이면 촉매별 점수를 성과에 맞춰 조정
-    score_momentum(stories, prev_log, stock_markets, now, disclosures, tuned["weights"])
+    score_momentum(stories, prev_log, stock_markets, now, disclosures, tuned["weights"],
+                   misses.rising(data / "misses.json", now))
     if kept:
         moves, move_status = kept[1], SourceStatus("시세 (Yahoo, 지연)", True, len(kept[1]), "직전 값 사용 — 전체 수집 때만 새로 받음")
     else:

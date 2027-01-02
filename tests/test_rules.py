@@ -207,6 +207,17 @@ class Misses(unittest.TestCase):
             self.assertEqual(surge(title, name, others), want, title + name)
 
 
+class Rising(unittest.TestCase):
+    def test_theme(self):
+        import misses, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "m.json"
+            p.write_text(json.dumps({"2026-12-29|가": {"why": "로봇 테마", "title": "t", "url": "u", "pct": 20, "picked": False}}), encoding="utf-8")
+            f = misses.rising(p, datetime(2027, 1, 4, 8, 10, tzinfo=KST))
+            self.assertEqual([f("가나, 휴머노이드 부품 공급", []), f("가나 신제품", ["로봇"]), f("가나 임상 승인", ["바이오"])], [True, True, False])
+            self.assertFalse(misses.rising(Path(tmp) / "none.json", datetime(2027, 1, 4, 8, 10, tzinfo=KST))("가나", ["로봇"]))
+
+
 class DateStore(unittest.TestCase):
     def test_store(self):
         import pubdate, tempfile

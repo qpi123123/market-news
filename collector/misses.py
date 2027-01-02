@@ -130,6 +130,13 @@ def hot(rows: dict, today: date) -> list[dict]:
             for t, rs in sorted(groups.items(), key=lambda kv: -len({r["name"] for r in kv[1]}))][:5]
 
 
+def rising(path: Path, now: datetime):
+    """직전까지 기록한 급등으로, 새 기사가 오르는 테마에 속하는지 보는 함수."""
+    rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    names = {g["theme"] for g in hot(rows, now.date() - timedelta(days=now.hour < 9))}
+    return lambda title, themes: _why(title, [])[:-3] in names or any(t in names for t in themes)
+
+
 def summary(rows: dict) -> dict:
     if not rows:
         return {}

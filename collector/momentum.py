@@ -80,16 +80,17 @@ OPINION = re.compile(r"\[(?:칼럼|사설|시론|기고|데스크|기자수첩|�
 PROMO = re.compile(r"고래사냥|적중|대박|예감|투자본부|내일장|월요일에 선택|이 종목은|종목은\?|추천주|급등주 공개|무료 공개|리딩|수익률 \d+%|매수 타이밍|top\s*\d|TOP\s*\d")
 
 
-def flags(hours: float, ai_mom: int, outlets: int, surge: bool, disc: bool, novelty: bool) -> list[str]:
+def flags(hours: float, ai_mom: int, outlets: int, surge: bool, disc: bool, novelty: bool, rising: bool = False) -> list[str]:
     """뽑힐 때의 조건. 기록에 남겨 어떤 조건이 실제로 통했는지 learn.tune이 비교."""
     return [name for on, name in (
         (hours < 6, "6시간 안 보도"), (ai_mom >= 2, "AI 반응 2점↑"), (outlets >= 5, "언론사 5곳↑"), (outlets <= 1, "단독 보도"),
-        (surge, "테마 급증"), (disc, "호재 공시"), (novelty, "재탕 의심")) if on]
+        (surge, "테마 급증"), (disc, "호재 공시"), (novelty, "재탕 의심"), (rising, "오르는 테마")) if on]
 
 
 def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[str, str], now: datetime,
-                   disclosures: list[dict] | None = None, weights: dict[str, float] | None = None) -> None:
-    """weights: 복기 성과로 정한 촉매별 배수 (learn.tune). 비어 있으면 모두 1배."""
+                   disclosures: list[dict] | None = None, weights: dict[str, float] | None = None, rising=None) -> None:
+    """weights: 복기 성과로 정한 촉매별 배수 (learn.tune). 비어 있으면 모두 1배.
+    rising(제목, 테마들): 최근 급등 기사가 나온 테마에 속하나 (misses.rising)."""
     weights = weights or {}
     # 종목별 오늘 공시 (호재·악재)
     disc: dict[str, list[dict]] = {}
@@ -154,7 +155,8 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             continue
         if weak and not (cats or good_disc):   # 수상·표창만 있는 기사는 재료로 보지 않음
             continue
-        s.mom_flags = flags(hours, ai_mom, len(s.outlets), bool(surge), bool(good_disc), bool(s.novelty))
+        s.mom_flags = flags(hours, ai_mom, len(s.outlets), bool(surge), bool(good_disc), bool(s.novelty),
+                            bool(rising and rising(s.lead.title, s.themes)))
         score += sum(FLAG_POINTS * (weights.get(f, 1) - 1) for f in s.mom_flags)   # 성과로 검증된 조건만 가감 (최대 ±3점)
         s.momentum = round(score, 1)
         if cats:
