@@ -171,7 +171,7 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
     cat_tag = f'<span class="cat">{escape(catalyst)}</span>' if catalyst and s.momentum >= MOM_MIN else ""
     old = s.days_old >= OLD_NEWS_DAYS
     classes = ("row" + (" top" if starred else "") + (" old" if old else "")
-               + (" rel" if s.stock_related else "") + (" world" if s.is_world else "")
+               + (" rel" if s.stock_related else "") + (" world" if s.is_world else "") + (" un" if s.unclassified else "")
                + (" mom" if s.momentum >= MOM_MIN else ""))
     return (
         f'<div class="{classes}" {common_attrs(s, sid)} data-score="{s.score:.1f}" data-buzz="{s.buzz:.1f}" data-mom="{s.momentum:.1f}" '
@@ -857,7 +857,7 @@ def render_info(statuses: list[SourceStatus], n_articles: int, n_ai: int, storie
     return (
         f'<details class="info"><summary>수집 정보 · {md(now)} {now:%H:%M} · 지난 {window_hours}시간 · 기사 {n_articles:,}건 '
         f'(AI 작성 {n_ai}건 제외) → 사건 {len(stories):,}개, 그중 주식 관련 {n_rel:,}개 · 언론사 {n_outlets}곳 · {health}</summary>'
-        f'<p>주식 관련: AI 판별(Groq)이 된 기사는 그 결과, 안 된 기사는 키워드 규칙(시장 검색어·종목·테마·시장 키워드·언론사 5곳 이상). '
+        f'<p>주식 관련: AI 판별(Groq) 결과. 아직 판별 못 한 기사는 미분류에 두고 다음 수집 때 판별. 스포츠·연예·지역 사건사고는 상장사·업종 영향이 없으면 뺌. '
         f'모멘텀 = 촉매 단어·신선도·종목 거론(코스닥 가산)·테마 급증·AI 단기 반응 가능성 합산 점수 {MOM_MIN:.0f}점 이상. ★ = 2곳 이상 보도한 주식 관련 사건 중 영향순 상위 {STAR_N}건 (최신순·보도순에서만 표시). 영향순 산식: {SORT_TIP}. 해외 = 여러 언론사 보도 + 분쟁·테러·정치·외교·경제 키워드 + AI 중요도 상위 {config.WORLD_TOP_N}건. '
         f'시각 = 첫 보도 시각(KST). AI는 분류만 하고 기사·요약은 쓰지 않음. 장중 빠른 갱신(언론사 RSS·시세)과 전체 수집을 예약해 두지만, GitHub 사정으로 하루 몇 번만 늦게 실행되는 날이 많음 → 위쪽 갱신 시각 확인.</p>'
         f'<table><thead><tr><th></th><th>소스</th><th>건수</th><th>비고</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -946,6 +946,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     n_rel = sum(s.stock_related for s in stories)
     n_mom = sum(s.momentum >= MOM_MIN for s in stories)
     n_dom = sum(not s.is_world for s in stories)
+    n_un = sum(s.unclassified for s in stories)
 
     return f"""<!doctype html>
 <html lang="ko">
@@ -974,6 +975,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
           <button data-scope="rel" type="button">주식 관련<span>{n_rel:,}</span></button>
           <button data-scope="mom" type="button" title="테마주 단기 모멘텀 재료">모멘텀<span>{n_mom:,}</span></button>
           <button data-scope="dom" type="button">국내 전체<span>{n_dom:,}</span></button>
+          <button data-scope="un" type="button" title="AI가 아직 판별하지 못한 기사">미분류<span>{n_un:,}</span></button>
           <button data-scope="watch" type="button">관심 종목<span id="watchcount">0</span></button>
         </div>
       </div>
@@ -2418,6 +2420,7 @@ JS = r"""
       visible = rows.filter(r =>
         (scope === 'mom' ? r.classList.contains('mom') :
          scope === 'rel' ? r.classList.contains('rel') :
+         scope === 'un' ? r.classList.contains('un') :
          scope === 'dom' ? !r.classList.contains('world') : r.classList.contains('watch')) &&
         (!newOnly || r.classList.contains('new')) && match(r, words));
       visible.sort((a, b) => b.dataset[key] - a.dataset[key]);
@@ -2459,7 +2462,7 @@ JS = r"""
   }
 
   // ---- 2단 탭: 국내 ▾ / 해외 ▾ / 브리핑 / 복기 ----
-  const GROUP = { rel: 'kr', mom: 'kr', dom: 'kr', watch: 'kr', fx: 'fx', world: 'fx' };
+  const GROUP = { rel: 'kr', mom: 'kr', dom: 'kr', un: 'kr', watch: 'kr', fx: 'fx', world: 'fx' };
   const lastSub = load('mn_sub', { kr: 'rel', fx: 'fx' });
 
   // ---- 탭 선택 표시: 선택된 탭 아래로 흰 판이 미끄러짐 ----

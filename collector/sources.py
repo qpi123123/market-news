@@ -370,7 +370,7 @@ def fetch_quote(group: str, name: str, symbol: str | None, scale: float, unit: s
     if symbol.startswith("ecos:"):
         return fetch_ecos(q, symbol[5:])
     try:
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=5d&interval=1d"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range=1mo&interval=1d"   # 5d는 선물(유가·금)에 빈 값을 줄 때가 있음 (2026-12-31~)
         result = json.loads(http_get(url))["chart"]["result"][0]
         meta = result["meta"]
         price = meta["regularMarketPrice"]

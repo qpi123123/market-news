@@ -2,11 +2,12 @@
 
 - 기사를 쓰거나 요약하지 않음. 제목만 보고 '주식 관련 여부 / 중요도 / 해외 분류 / 단기 모멘텀 가능성'만 분류.
 - 한 번 판별한 사건은 data/ai_cache.json에 저장 → 다음 실행부터는 새 사건만 보냄 (무료 한도 절약).
-- 키(GROQ_API_KEY)가 없거나 오류·한도 초과면 그 사건은 키워드 규칙 결과를 그대로 사용.
+- 키(GROQ_API_KEY)가 없거나 오류·한도 초과로 판별 못 한 사건은 주식 목록에 넣지 않고 '미분류'로 둠 → 다음 실행에서 판별.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -47,7 +48,7 @@ def _retry_after(e: urllib.error.HTTPError, body: str) -> float | None:
 
 SYSTEM = """너는 한국 주식시장 뉴스 분류기다. 각 뉴스 제목이 국내 상장 주식(개별 종목, 업종, 코스피·코스닥 지수)의 가격이나 투자심리에 영향을 줄 수 있는지 판단한다.
 - 관련(rel=1): 기업 실적·수주·공시, 금리·환율·원자재, 정책·규제, 지정학, 해외 증시·빅테크, 그리고 사회·산업 이슈라도 특정 업종이나 기업 매출·비용·규제로 번질 수 있는 것(예: 대형 게임 흥행, AI 부정행위 논란에 따른 규제·보안 수요, 파업, 대형 사고, 소비 트렌드).
-- 무관(rel=0): 스포츠 경기 결과, 연예 가십, 지역 행정, 개인 사건사고, 날씨 일반, 인사·부고.
+- 무관(rel=0): 스포츠 경기·선수(구단 이름이 상장사여도 무관), 연예 가십, 지역 행정, 지역·개인 사건사고, 날씨 일반, 인사·부고. 단 상장사 매출·비용·규제나 업종에 번지는 것은 관련.
 - imp: 세계·국내 정세에서 이 뉴스의 중요도 0~3 (3=전쟁 발발·대형 테러·주요국 정권 교체·글로벌 시장 급변, 0=가십).
 - wcat: 해외 뉴스면 "경제", "분쟁·전쟁", "테러·안보", "정치", "외교" 중 하나, 국내 뉴스면 빈 문자열.
 - mom: 테마주 관점에서 특정 종목·테마에 며칠 안에 강한 매수세(단기 급등)를 부를 가능성 0~3.
@@ -124,7 +125,10 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     by_sid = {ids[id(s)]: s for s in stories}
     reused = 0
     for sid, s in by_sid.items():
-        if sid in cache:
+        # 묶기가 바뀌어 대표 기사가 달라져도, 묶음 안 기사 중 판별된 것이 있으면 그 결과를 씀
+        hit = next((k for k in [sid] + [hashlib.md5(a.url.encode()).hexdigest()[:10] for a in s.articles] if k in cache), None)
+        if hit:
+            cache[sid] = cache[hit]
             _apply(s, cache[sid])
             reused += 1
 
@@ -138,7 +142,7 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     done, error, bad_batches, waits = 0, "", 0, 0
     low_reasoning = True
     if pending and not key:
-        error = "GROQ_API_KEY 없음 — 새 기사는 키워드 규칙 사용"
+        error = "GROQ_API_KEY 없음 — 새 기사는 미분류"
     elif pending:
         for n, i in enumerate(range(0, min(len(pending), BATCH * MAX_REQUESTS), BATCH)):
             if time.time() + PAUSE > deadline:      # 시간 상한 → 다음 실행에서 이어서
@@ -186,10 +190,15 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
+    for s in stories:
+        if s.ai is None:
+            s.unclassified = not is_noise(s)
+            s.stock_related = False
+
     left = len(pending) - done
     note = f"저장된 결과 {reused}건 재사용 · 새로 {done}건 판별 · 규칙상 잡음 {skipped}건은 AI 생략"
     if left > 0:
-        note += f" · 미판별 {left}건(키워드 규칙, 다음 실행에서 이어서)"
+        note += f" · 미분류 {left}건(다음 실행에서 이어서)"
     if bad_batches:
         note += f" · 응답 형식 오류로 건너뛴 묶음 {bad_batches}개"
     if waits:

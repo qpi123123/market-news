@@ -4,6 +4,7 @@
 (외부 패키지·네트워크 없이 돌아감. GitHub Actions에서도 수집 전에 실행)
 """
 
+import json
 import sys
 import unittest
 from datetime import datetime, timedelta
@@ -344,6 +345,62 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual(self.bc.effect_key("미국이 100억 달러 원전 투자로 관련 업종 상승"), "")
         arts = {"a": "뉴욕증시 에너지주 약세", "b": "구리 수입품 관세 부과에 구리 가격 급등"}
         self.assertEqual(self.bc.best_source("XLE가 0.70% 하락했으며 원유 가격 상승 억제와 연관됨", "a", arts), "a")
+
+    def _arts(self, *rows):
+        from sources import Article, KST
+        import inspect
+        out = []
+        for i, (title, outlet, *rest) in enumerate(rows):
+            kw = {"title": title, "url": f"https://x/{i}", "outlet": outlet, "published": datetime(2027, 1, 2, 9, i, tzinfo=KST),
+                  "summary": rest[0] if rest else ""}
+            for name, p in inspect.signature(Article).parameters.items():
+                if name not in kw and p.default is inspect.Parameter.empty:
+                    kw[name] = ""
+            out.append(Article(**kw))
+        return out
+
+    def test_same_event_merges_outlets(self):
+        import process as P
+        fill = [(f"{w} 소식 {i}번째 이야기", "기타") for i, w in enumerate(("감자", "바다", "연필", "구름", "시계", "창문", "모자", "기차"))]
+        arts = self._arts(("[속보] 테슬라 로봇, 드리블에 슛까지 성공", "가"), ("[美 이란공격 재개] 테슬라 로봇, 드리블에 슛까지 성공(종합)", "나"),
+                          ("진짜 사람 같은 테슬라 로봇…드리블에 슛까지", "다"), ("對中 무역 4년 만에 흑자…반도체 빼면 적자", "라"),
+                          ("日 무역수지 6년 연속 적자…경상수지 흑자", "마"), *fill)
+        st = P.merge_rare(P.merge_events(P.group_stories(arts)))
+        robot = [s for s in st if "로봇" in s.lead.title]
+        self.assertEqual([len(s.outlets) for s in robot], [3])
+        self.assertEqual(len([s for s in st if "무역" in s.lead.title]), 2)
+
+    def test_offtopic(self):
+        import process as P
+        def off(title, summary="", stocks=()):
+            a = self._arts((title, "가", summary))
+            return P.is_noise(P.Story(articles=a, first_published=a[0].published, latest_published=a[0].published, stocks=list(stocks)))
+        kepco = [("한국전력", "015760", "전기")]
+        self.assertTrue(off("한국전력 날개 방강호의 성장", "개인 한 경기 최다 득점 기록을 세웠다.", kepco))
+        self.assertFalse(off("한국전력, 4분기 실적 개선", "프로배구단도 운영한다.", kepco))
+        self.assertTrue(off("박보영·공명 열애 인정"))
+        self.assertFalse(off("하이브 주가, 소속 아이돌 열애설에 급락", "", [("하이브", "352820", "엔터")]))
+        self.assertTrue(off("KTX 진입중인 서울역 선로에 들어간 20대 남성 중상"))
+        self.assertFalse(off("순천 제강공장서 불…생산 중단"))
+        self.assertFalse(off("러시아 미사일에 민간인 숨져"))
+
+    def test_unclassified_not_in_stock_list(self):
+        import ai, os, tempfile
+        import process as P
+        from pathlib import Path
+        a = self._arts(("반도체 업황 개선 기대", "가"), ("반도체 수출 증가", "나"))
+        st = [P.Story(articles=[x], first_published=x.published, latest_published=x.published, stock_related=True) for x in a]
+        ids = {id(s): f"id{i}" for i, s in enumerate(st)}
+        key = os.environ.pop("GROQ_API_KEY", None)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                p = Path(tmp) / "c.json"
+                p.write_text(json.dumps({"id0": {"rel": True, "imp": 1, "wcat": "", "mom": 1, "at": datetime.now(ai.KST).isoformat()}}), encoding="utf-8")
+                ai.classify(st, ids, p)
+        finally:
+            if key:
+                os.environ["GROQ_API_KEY"] = key
+        self.assertEqual([(s.stock_related, s.unclassified) for s in st], [(True, False), (False, True)])
 
     def test_quote_cache(self):
         import quotecache as qc, tempfile

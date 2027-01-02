@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -39,6 +40,7 @@ class Story:
     score: float = 0.0                                    # 시장 영향 점수 (기본 정렬·★)
     buzz: float = 0.0                                     # 보도량 점수 (매체 수·최신)
     stock_related: bool = False  # 주식 관련 판별 결과
+    unclassified: bool = False   # AI가 아직 판별 못 함 → 주식 목록에 넣지 않고 '미분류'에 둠
     stocks: list[tuple[str, str, str]] = field(default_factory=list)  # (종목명, 종목코드, 업종)
     ai: dict | None = None       # AI 판별 결과 {"rel", "imp", "wcat", "mom"}
     related_stocks: list[tuple[str, str]] = field(default_factory=list)  # 관련 종목 후보 (themestocks.py)
@@ -79,9 +81,13 @@ class Story:
 EN_STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "after", "over", "into", "says", "will", "its", "are"}
 
 
+# 비교할 때 떼는 말: [속보]·[美 이란공격 재개]·【】·(종합)·(2보)·(종합1보)·(상보)·'속보:'
+HEAD = re.compile(r"\[[^\]]*\]|【[^】]*】|\((?:종합\d*보?|\d+보|상보|속보|영상|사진)[^)]*\)|^\s*(?:속보|단독|종합)\s*[:：|]")
+
+
 def bigrams(title: str) -> frozenset[str]:
     """제목 비교 단위. 한글 제목은 글자쌍, 영어 제목은 단어 (영어 글자쌍은 흔한 조합이 많아 오판이 잦음)."""
-    t = re.sub(r"\[[^\]]*\]|【[^】]*】", "", title)      # [특징주] 같은 말머리 제거
+    t = HEAD.sub("", title)                              # [특징주] 같은 말머리 제거
     t = re.sub(r"\s*[｜|]\s*[^｜|]*$", "", t)            # '｜Global Money Club' 같은 연재·매체 꼬리 제거
     if len(re.findall(r"[가-힣]", t)) < 3:
         words = re.findall(r"[a-z0-9]{3,}", t.lower())
@@ -100,7 +106,7 @@ _GENERIC_SUBJ = {"매체", "외신", "정부", "당국", "국내", "업계", "�
 
 def subject(title: str) -> str:
     """제목 맨 앞 주어(회사·기관명 등). '11번가서 …' → '11번', '개인정보위, …' → '개인정보위'. 한글 제목만."""
-    t = re.sub(r"\[[^\]]*\]|【[^】]*】|\([^)]*\)", " ", title)
+    t = re.sub(r"\([^)]*\)", " ", HEAD.sub(" ", title))
     t = re.sub(r"^[\s\"'“”‘’<《「]*(?:(?:美|中|日|韓|北|英|獨|佛|EU)\s*)?", "", t)
     m = re.match(r"[0-9A-Za-z가-힣·&]+", t)
     if not m or len(re.findall(r"[가-힣]", title)) < 3:
@@ -145,11 +151,11 @@ class SimilarIndex:
         for g in grams:
             for idx in self.index.get(g, ()):
                 shared[idx] += 1
-        best, best_overlap = None, min_overlap
-        for idx, n in shared.items():
-            overlap = n / min(len(grams), len(self.grams[idx]))
-            if n >= min_shared and overlap >= best_overlap and (accept is None or accept(self.keys[idx])):
-                best, best_overlap = self.keys[idx], overlap
+        best, best_rank = None, (min_overlap, 0)
+        for idx, n in sorted(shared.items()):   # 순서를 고정: 동점일 때 실행마다 다른 묶음에 들어가 매체 수가 바뀌던 문제
+            rank = (n / min(len(grams), len(self.grams[idx])), n)
+            if n >= min_shared and rank > best_rank and (accept is None or accept(self.keys[idx])):
+                best, best_rank = self.keys[idx], rank
         return best
 
 
@@ -173,8 +179,33 @@ NOISE = re.compile(
     r"|호우(?:주의보|경보|특보)|강풍(?:주의보|경보)|풍랑(?:주의보|경보)|대설(?:주의보|경보)|건조(?:주의보|경보)|빙판길|눈비 가능성")
 
 
+# 상장사·업종에 영향이 있다는 말 → 아래 세 가지 잡음이어도 남김
+IMPACT = re.compile(r"주가|관련주|수혜|특징주|테마주|실적|매출|영업이익|상장|공시|급등|급락|상한가|하한가|증시|코스피|코스닥|과징금|보험|산업|업계|업종|"
+                    r"공장|배터리|ESS|데이터센터|반도체|항공기|여객기|유조선|조선소|제철|제강|원전|발전소|리콜|중대재해|물류센터|전기차|건설|해킹|개인정보|파업|의약품|백신|중계권|스폰서")
+SPORT = re.compile(r"프로배구|프로농구|프로야구|프로축구|여자농구|여자배구|V-?리그|K리그|KBO|KBL|WKBL|KOVO|NBA|MLB|LPGA|올스타전|현장리뷰|정규리그|경기 최다 득점")
+SHOW = re.compile(r"열애|비공개 결혼|파혼|이혼설|예능|시청률|박스오피스|컴백|팬미팅|배우 [가-힣]{2,3}|개그맨|아이돌|걸그룹|보이그룹|방송 복귀|안방극장")
+INCIDENT = re.compile(r"숨져|숨진|사상사고|선로(?:에| )|추락해|중상|음주운전|칼부림|흉기|살인(?!적)|성폭행|절도|실종|교통사고|추돌|차량 전복|인명피해|서 화재|서 불(?:[…\s]|$)|"
+                      r"온수관 파열|정전 (?:잇따|사고|피해)|폭설 피해|강풍에 피해")
+WAR = re.compile(r"이란|이스라엘|공습|미사일|러시아|우크라|북한|전쟁|테러")
+
+
+def is_offtopic(s: "Story") -> bool:
+    """스포츠·연예·지역 사건사고. 상장사·업종에 영향이 있다는 말이 제목에 있으면 아님.
+    스포츠는 구단 이름이 상장사인 경우가 많아(한국전력·삼성생명) 종목이 잡혀도 뺌 — 제목에 리그 이름이 없으면 본문 첫머리로 확인."""
+    titles = " ".join(a.title for a in s.articles[:5])
+    if IMPACT.search(titles):
+        return False
+    if SPORT.search(s.lead.title) or SPORT.search(f"{s.summary[:200]} {s.lead_text[:200]}"):
+        return True
+    if s.stocks:
+        return False
+    return bool(SHOW.search(s.lead.title)) or (not WAR.search(titles) and bool(INCIDENT.search(s.lead.title)))
+
+
 def is_noise(s: "Story") -> bool:
-    """스포츠·날씨·부고·사진만 있는 사건 → 주식 관련에서 뺌 (종목이 직접 거론되면 예외)."""
+    """스포츠·연예·사건사고·날씨·부고·사진만 있는 사건 → 주식 관련에서 뺌."""
+    if is_offtopic(s):
+        return True
     titles = [a.title for a in s.articles[:5]]
     if all(PHOTO.search(t) for t in titles):
         return not s.stocks
@@ -278,13 +309,84 @@ def merge_events(stories: list[Story], matcher=None) -> list[Story]:
             if key:
                 seen.setdefault(key, []).append(s)
             continue
-        arts = sorted(tgt.articles + s.articles, key=lambda a: (a.published, a.via == "구글", a.url))
-        body = [a for a in arts if not PHOTO.search(a.title) and not is_caption(a.title)]
-        if body and body[0] is not arts[0]:
-            arts = [body[0]] + [a for a in arts if a is not body[0]]
-        tgt.articles = arts
-        tgt.first_published = min(tgt.first_published, s.first_published)
-        tgt.latest_published = max(tgt.latest_published, s.latest_published)
+        _absorb(tgt, s)
+    return out
+
+
+def _absorb(tgt: Story, s: Story) -> None:
+    """s의 기사를 tgt에 합침 (매체 수는 articles에서 계산되므로 함께 합쳐짐)."""
+    arts = sorted(tgt.articles + s.articles, key=lambda a: (a.published, a.via == "구글", a.url))
+    body = [a for a in arts if not PHOTO.search(a.title) and not is_caption(a.title)]
+    if body and body[0] is not arts[0]:
+        arts = [body[0]] + [a for a in arts if a is not body[0]]
+    tgt.articles = arts
+    tgt.first_published = min(tgt.first_published, s.first_published)
+    tgt.latest_published = max(tgt.latest_published, s.latest_published)
+
+
+# 3차 묶기: 표현이 달라도 드문 단어가 여럿 겹치면 같은 사건
+# 예) '진짜 사람 같은 테슬라 로봇…드리블에 슛까지' · '원격조종 없이 드리블에 슛까지…테슬라 로봇 충격 영상'
+# 흔한 단어(이란·공습)는 가볍게, 드문 단어(드리블)는 무겁게 셈. 기준은 2027-01-02 기사 1,418건으로 정함:
+# 더 낮추면 '對中 무역 흑자' ↔ '日 무역 적자', '집값 전망'끼리 묶임
+_TOKEN = re.compile(r"[가-힣]+|[A-Za-z][A-Za-z0-9]+|\d[\d.,]*[가-힣%]*")
+_HANJA = {"美": "미국", "英": "영국", "中": "중국", "日": "일본", "韓": "한국", "北": "북한"}
+_SYN = {"미": "미국", "재공습": "공습", "재공격": "공습", "공격": "공습", "타격": "공습"}
+_COMMON = {"속보", "종합", "새해", "올해", "지난해", "작년", "내년", "오늘", "첫날", "위해", "대한", "관련", "가능성", "미국",
+           "트럼프", "정부", "한국", "국내", "이번", "이후", "다시"}
+_JOSA = re.compile(r"(?:으로|에서|까지|부터|에게|이라|라고|[은는이가을를의에도서와과로만])$")
+
+
+def _tokens(title: str) -> set[str]:
+    t = re.sub(r"[美英中日韓北]", lambda m: _HANJA[m[0]] + " ", HEAD.sub(" ", title))
+    out = set()
+    for w in _TOKEN.findall(t):
+        w = w.lower()
+        w = _JOSA.sub("", w) if len(w) >= 3 else w
+        w = _SYN.get(w, w)
+        if len(w) >= 2:
+            out.add(w)
+    return out - _COMMON
+
+
+def merge_rare(stories: list[Story], matcher=None) -> list[Story]:
+    titles = [_tokens(a.title) for s in stories for a in s.articles]
+    n = max(len(titles), 2)
+    df: dict[str, int] = defaultdict(int)
+    for ws in titles:
+        for w in ws:
+            df[w] += 1
+    idf = {w: math.log(n / c) / math.log(n) for w, c in df.items()}   # 한 번만 나온 단어 = 1
+    frequent = {w for w, c in df.items() if c > max(5, 0.03 * n)}
+
+    def weight(ws) -> float:
+        return sum(idf.get(w, 0.0) for w in ws)
+
+    out: list[Story] = []
+    info: list[tuple[list[set[str]], set[str]]] = []   # 사건별 (합쳐진 대표 제목들의 단어, 종목코드)
+    for s in sorted(stories, key=lambda s: s.first_published):
+        ws = _tokens(s.lead.title)
+        codes = {f[1] for f in matcher.find(s.lead.title)} if matcher else set()
+        best, best_r = None, 0.0
+        for i, t in enumerate(out):
+            if abs((s.first_published - t.first_published).total_seconds()) > MERGE_HOURS * 3600:
+                continue
+            if codes and info[i][1] and not codes & info[i][1]:   # 서로 다른 상장사 얘기
+                continue
+            for other in info[i][0]:
+                shared = ws & other
+                if len(shared - frequent) < 3:
+                    continue
+                w = weight(shared)
+                r = w / max(min(weight(ws), weight(other)), 0.01)
+                if (r >= 0.40 and w >= 1.9 or r >= 0.35 and w >= 2.2) and r > best_r:
+                    best, best_r = i, r
+        if best is None:
+            out.append(s)
+            info.append(([ws], codes))
+        else:
+            _absorb(out[best], s)
+            info[best][0].append(ws)
+            info[best][1].update(codes)
     return out
 
 
@@ -387,7 +489,7 @@ def process(articles: list[Article], history_path: Path, now: datetime, matcher=
     # 국내 주요 뉴스는 분야와 상관없이 전부 남김 (AI 작성 기사만 제외).
     # 시장 영향은 거르지 않고 중요도 점수·★로 표시.
     ai_written = [a for a in articles if is_ai_written(a)]
-    stories = merge_events(group_stories([a for a in articles if not is_ai_written(a)]), matcher)
+    stories = merge_rare(merge_events(group_stories([a for a in articles if not is_ai_written(a)]), matcher), matcher)
     apply_history(stories, history_path, now)
     for s in stories:
         tag_and_score(s, now, matcher)
