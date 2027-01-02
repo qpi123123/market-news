@@ -99,15 +99,14 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
     old_data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     control = _control(stories, codes, markets, rec, old_data.get("control", []))
     if f.exists() and rec != now.date():   # 주말·휴장일 기록 → 다음 거래일 파일에 합침
-        old = json.loads(f.read_text(encoding="utf-8")).get("picks", [])
+        old = [p for p in old_data.get("picks", []) if not bad_news(p["title"])]   # 아직 매수 전 기록은 지금 악재 규칙으로 다시 거름
         merged = {p["code"]: p for p in old}
         for p in picks:
             if p["code"] not in merged or p["mom"] > merged[p["code"]]["mom"]:
                 merged[p["code"]] = p
         picks = sorted(merged.values(), key=lambda p: -p["mom"])[:TOP_N]
     elif f.exists() and rec == now.date():   # 거래일 당일: 주말에 쌓인 기록은 남기고 오늘 실행 결과로 갱신
-        old = [p for p in json.loads(f.read_text(encoding="utf-8")).get("picks", [])
-               if date.fromisoformat(p["first"][:10]) < rec]
+        old = [p for p in old_data.get("picks", []) if date.fromisoformat(p["first"][:10]) < rec and not bad_news(p["title"])]
         merged = {p["code"]: p for p in old}
         for p in picks:
             if p["code"] not in merged or p["mom"] > merged[p["code"]]["mom"]:
