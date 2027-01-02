@@ -1,6 +1,6 @@
 {
 "date": "2027-01-04",
-"saved": "01-02 20:48",
+"saved": "01-02 20:51",
 "picks": [
 {
 "title": "美 휴머노이드 양산 한국피아이엠, 200% 무상증자로 기관 유입 기대",
@@ -64,19 +64,6 @@
 "entry_type": "close",
 "priced": false,
 "entry": 18630.0
-},
-{
-"title": "네오위즈 ‘피망’ 해킹으로 회원 5만7000명 개인정보 유출",
-"name": "네오위즈",
-"code": "095660",
-"market": "코스닥",
-"mom": 18.0,
-"catalysts": [],
-"first": "2026-12-30T14:02+09:00",
-"entry_day": "2026-12-30",
-"entry_type": "close",
-"priced": false,
-"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNX2R4VjZNQUxfeHBDcGdLbFp5WE82TDNaVEZhNnlmV05hZG1acWRVTkZoNEthbm1mb05vUTNDYkNSbEJOQWNvc2M3ck5NYU9iSnQ1bkdGeWpjd0VDZlpFZ1l0T2lSQ2JQcU5hWHA2aHBEay1MSFpEVDFZeVBLZHp1ZnV30gGWAUFVX3lxTE10cnRLTW5aNDdaZVROUDRHdEcxVTEzMUZMdnlMbVdaSURiTE5Pd05ybkthT0I5dXJmTXNCakZKLUVJVHAwVk9ITm9VZ2hlRG83WjIwTGZ0aXJZXzZKTXhDY2hvQzF2dFoyS1V6aF90ekJHbDJfTGRnZWhGcFpweVZieWFuWWZJNDFLeHF0QVNrNUtGeG9IQQ?oc=5"
 },
 {
 "title": "카카오, AI 안전 기준 강화…\"결제·계약 전 사람 승인 필수\"",
@@ -151,6 +138,24 @@
 "entry_type": "open",
 "priced": false,
 "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aN1pwU0ViN3ZuT2FWMGEyV1BhTTU2RmFuMFpPRE1nc2FCZG5Cd1ZOWHJXNC02RExDcGJUdFE1bVpsRjFOQ0ZMc2VxNXJDanY0VHpEdXZKWlZWd1Az?oc=5"
+},
+{
+"title": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
+"url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxUnFhbjdoOTRaNENqM3Itc2RfSS1EWDBjYXN5elJMN3V0bmZVUUdDWDgtR2cyZll2cGVGRndJMUhVcmJ3cHBpTkN5UnZiTXdMaC1LVEdrQTduWUHSAWBBVV95cUxQWnZsN0Y1SmpJWG5BWjRWdWluUEJ5OU5oOGVWWTh0UE1ESFB4Rk1PLTh2UkZ0U2N1ajRhUnVPbWptYWlmMEVLZ3lSOW5fQnhrZjR5anA4WE5sVjk0d3hxSTg?oc=5",
+"name": "현대차",
+"code": "005380",
+"market": "유가",
+"mom": 10.5,
+"catalysts": [
+"정책 수혜"
+],
+"first": "2027-01-01T20:55+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open",
+"priced": false,
+"flags": [
+"언론사 5곳↑"
+]
 }
 ],
 "control": [
