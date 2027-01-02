@@ -42,6 +42,12 @@ LABELS = [
 MAIN = "공습·현지 상황"
 
 
+def about(key: str, title: str) -> bool:
+    """제목이 그 큰 사건(key '전쟁:이란')이나 그 파장을 말하나."""
+    who, effect = ACTORS.get(key.split(":", 1)[-1], ("$^", "$^"))
+    return bool(re.search(f"{who}|{effect}", title))
+
+
 def label(title: str) -> str:
     return next((name for name, pat in LABELS if pat.search(title)), MAIN)
 

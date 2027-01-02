@@ -687,6 +687,20 @@ class StockTail(unittest.TestCase):
         self.assertTrue(_CAT_RE["승인"].search("JW중외제약, 비만치료제 3상 임상계획 승인"))
 
 
+class Basis(unittest.TestCase):
+    def test_basis(self):
+        from render import brief_basis
+        self.assertEqual(brief_basis({"date": "2027-01-02", "at": "20:12"}), "국내 12/30 종가 기준")
+        self.assertEqual(brief_basis({"date": "2027-01-05", "at": "08:09"}), "국내 1/4 종가 기준")
+
+    def test_stale_hidden(self):
+        from render import render_brief_board
+        from sources import KST, Quote
+        q = Quote("금리", "미 국채 2년", "%", 4.82, None, None, datetime(2026, 12, 21, tzinfo=KST))
+        q.flags.append("stale")
+        self.assertEqual(render_brief_board([q]), "")
+
+
 class OtherTitle(unittest.TestCase):
     def test_other(self):
         from process import Story

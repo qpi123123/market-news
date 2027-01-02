@@ -20,6 +20,7 @@ from html import escape
 import config
 import keywords as kw
 import signals
+from bigevents import about
 from foreign import KEY_MIN
 from themestocks import top_for_theme
 from process import OLD_NEWS_DAYS, Story
@@ -251,7 +252,7 @@ def _lag_text(minutes: int) -> str:
     return f"{minutes // 60}시간 {minutes % 60}분" if minutes >= 120 else f"{minutes}분"
 
 
-def render_fx_row(s: Story, sid: str, now: datetime) -> str:
+def render_fx_row(s: Story, sid: str, now: datetime, fold: bool = False) -> str:
     """해외 원문 한 줄: 시각 · 매체 · 번역 제목 · 국내 대비 · 테마 · 보도 수."""
     ai = s.ai or {}
     theme = ai.get("theme", "")
@@ -266,7 +267,7 @@ def render_fx_row(s: Story, sid: str, now: datetime) -> str:
     search = escape(" ".join([ai.get("ko", ""), s.lead.title, ai.get("sum", ""), *s.outlets, theme]).lower())
     return (
         f'<div class="row frow{" top" if key else ""}" data-id="{sid}" data-time="{s.first_published.timestamp():.0f}" '
-        f'data-imp="{ai.get("imp", 0)}" data-search="{search}">'
+        f'data-imp="{ai.get("imp", 0)}"{" data-fold=1 hidden" if fold else ""} data-search="{search}">'
         f'<span class="tm" title="첫 보도 {md(s.first_published)} {s.first_published:%H:%M} (KST)">{short_time(s.first_published, now)}</span>'
         f'<span class="src">{escape(s.lead.outlet)}</span>'
         f'<span class="ti" title="{escape(s.lead.title)}">{escape(ai.get("ko") or s.lead.title)}</span>'
@@ -276,7 +277,10 @@ def render_fx_row(s: Story, sid: str, now: datetime) -> str:
     )
 
 
-def render_fx_list(fx: list[Story], ids: dict[int, str], now: datetime) -> tuple[str, int]:
+FX_BIG_KEEP = 3   # 해외 원문: 같은 큰 사건은 이만큼만 펼쳐 두고 나머지는 접음
+
+
+def render_fx_list(fx: list[Story], ids: dict[int, str], now: datetime, big: list[str] | None = None) -> tuple[str, int]:
     """'지금 볼 것'(핵심 · 최근 12시간 · 국내보다 빠르거나 미보도) + 전체(최신순). 반환: (HTML, 지금 볼 것 수)"""
     def fresh_edge(s):
         lag = _fx_lag(s)
@@ -288,8 +292,15 @@ def render_fx_list(fx: list[Story], ids: dict[int, str], now: datetime) -> tuple
     if hot:
         out.append('<div class="fx-h">지금 볼 것<small>국내보다 빠르거나 국내 미보도 · 12시간 이내</small></div>')
         out += [render_fx_row(s, ids[id(s)], now) for s in hot]
-    out.append('<div class="fx-h">전체<small>최신순</small></div>')
-    out += [render_fx_row(s, ids[id(s)], now) for s in rest]
+    folded, names = set(), []
+    for key in big or []:
+        same = sorted([s for s in rest if id(s) not in folded and about(key, (s.ai or {}).get("ko") or "")], key=lambda s: -s.score)
+        if len(same) >= FX_BIG_KEEP + 2:
+            folded |= {id(s) for s in same[FX_BIG_KEEP:]}
+            names.append(key.split(":", 1)[-1])
+    more = f'<button type="button" id="fxfold" aria-expanded="false">{escape("·".join(names))} 소식 {len(folded)}건 더</button>' if folded else ""
+    out.append(f'<div class="fx-h">전체<small>최신순</small>{more}</div>')
+    out += [render_fx_row(s, ids[id(s)], now, id(s) in folded) for s in rest]
     return "".join(out), len(hot)
 
 
@@ -415,6 +426,16 @@ def _chg(q: Quote) -> tuple[str, str]:
     return f"{v:+.2f}%", "up" if v > 0 else "down" if v < 0 else ""
 
 
+def brief_basis(brief: dict) -> str:
+    """브리핑을 쓸 때 마지막 국내 종가가 어느 날 것이었나 ('국내 12/30 종가 기준')."""
+    from briefing import is_trading_day
+    d = datetime.fromisoformat(f'{brief["date"]}T{brief["at"]}')
+    day = d.date() if (d.hour, d.minute) >= (15, 30) else d.date() - timedelta(days=1)
+    while not is_trading_day(day):
+        day -= timedelta(days=1)
+    return f"국내 {day.month}/{day.day} 종가 기준"
+
+
 def render_brief_board(quotes: list[Quote]) -> str:
     qm = _qmap(quotes)
     cols = []
@@ -422,7 +443,7 @@ def render_brief_board(quotes: list[Quote]) -> str:
         rows = []
         for n in names:
             q = qm.get(n)
-            if not q:
+            if not q or "stale" in q.flags:   # 며칠 지난 값은 최신처럼 보이지 않게 뺌
                 continue
             chg, cls = _chg(q)
             val = f"{q.price:.2f}%" if q.unit == "%" else fmt_number(q.price)
@@ -591,14 +612,16 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     concl = sections.get("한 줄 결론")   # 예전 형식
     concl_html = ""
     if summ:
-        concl_html = ('<div class="b-concl"><small>오늘 시장 3줄 요약</small><ol class="b-three">'
+        concl_html = ('<div class="b-concl"><small>시장 3줄 · ' + brief_basis(brief) + '</small><ol class="b-three">'
                       + "".join(f'<li>{escape(l["text"])}{chips(l["refs"])}</li>' for l in summ[:3]) + "</ol></div>")
     elif concl:
         concl_html = f'<div class="b-concl"><small>한 줄 결론</small><p>{escape(concl[0]["text"])}</p></div>'
     qa_html = render_qa(next((x for x in (brief or {}).get("sections", []) if "qa" in x), None), chips)
 
     board = render_brief_board(quotes)
-    board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>직전 종가 대비 · 지연 시세</small></h3>{board}{render_movers(moved)}</div>' if board else ""
+    dow = next((q.as_of for q in quotes if q.name == "다우" and q.as_of), None)
+    us_day = f"미국 {md(dow - timedelta(hours=12))} 마감 · " if dow and (now - dow).days < 7 and dow.hour < 9 else ""
+    board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>{us_day}지연 시세</small></h3>{board}{render_movers(moved)}</div>' if board else ""
 
     # 간밤 해외: AI 요약 + 국내 미보도 원문
     fx_html = ""
@@ -978,7 +1001,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
                 key=lambda f: f.first_published, reverse=True)
     fx_pending = sum(1 for f in (foreign or []) if not f.ai)
     fx_ids = {id(f): story_id(f) for f in fx}
-    fx_rows, fx_hot = render_fx_list(fx, fx_ids, now)
+    fx_rows, fx_hot = render_fx_list(fx, fx_ids, now, [s.big["key"] for s in stories if s.big])
     for f in fx:
         ds = getattr(f, "dom_story", None)
         panel[fx_ids[id(f)]] = fx_panel_data(f, theme_map, ids.get(id(ds)) if ds is not None else None)
@@ -2121,6 +2144,9 @@ body[data-scope="mom"] .subs{padding-left:86px}
 .b-sec ul:is(.b-list,.b-cal,.b-disc){padding-left:0;margin-left:0}
 /* 낱말 중간에서 줄이 끊기지 않게 */
 .ti,.why,#panel h2,#panel li,.p-lead,.wcard h3,.wl,.b-sec li,.b-three li,.b-concl p,.mvs a,.pb-t,.pb-say,.ph-top button,.qa-a,.sig-flat,.fl-note{word-break:keep-all;overflow-wrap:anywhere}
+.fx-h{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.fx-h small{display:inline;margin:0}
+body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl :is(#filterbtn,select){display:none!important}   /* 해외에선 못 쓰는 필터 */
+#fxfold{margin-left:auto;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;cursor:pointer}
 #earlier>.div{padding-left:24px}
 .erl{list-style:none;margin:0 16px;padding:0 16px;background:#fff;border-radius:16px;box-shadow:var(--card-shadow)}
 .erl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 0}.erl .sk{justify-self:start;max-width:100%}.erl li+li{border-top:1px solid var(--line)}
@@ -2479,13 +2505,17 @@ JS = r"""
     }
   }
   const isMobile = () => window.matchMedia('(max-width:760px)').matches;
+  if ($('fxfold')) {
+    const b = $('fxfold'), t = b.textContent;
+    b.addEventListener('click', () => { fxOpen = !fxOpen; b.textContent = fxOpen ? '접기' : t; b.setAttribute('aria-expanded', fxOpen); render(); });
+  }
   function emptyPanel() {
     // 빈 칸 대신: 뉴스 탭 → 브리핑 3줄·일정, 브리핑·고객 탭 → 지금 핵심 5건 (같은 내용이 한 화면에 두 번 나오지 않게)
     const box = el('div', { class: 'p-home' });
     const sec = (title, node) => { const d = el('div', { class: 'ph-sec' }); d.append(el('h3', {}, title), node); box.append(d); };
     if (scope === 'brief' || scope === 'pb') {
       const ul = el('ul', { class: 'ph-top' });
-      [...list.querySelectorAll('.row.rel')].sort((a, b) => b.dataset.score - a.dataset.score).slice(0, 5).forEach(r => {
+      rows.filter(r => r.classList.contains('rel')).sort((a, b) => b.dataset.score - a.dataset.score).slice(0, 5).forEach(r => {
         const b = el('button', { type: 'button' }, r.querySelector('.ti').textContent.trim());
         b.addEventListener('click', () => openPanel(r));
         const li = el('li'); li.append(b); ul.append(li);
@@ -2495,7 +2525,7 @@ JS = r"""
       const three = document.querySelector('#brief .b-three'), cal = document.querySelector('#brief .b-cal');
       if (three) {
         const c = three.cloneNode(true); c.querySelectorAll('.ref').forEach(x => x.remove());
-        sec('오늘 시장 3줄', c);
+        sec(document.querySelector('#brief .b-concl small').textContent, c);
       }
       if (cal) {
         const c = cal.cloneNode(true); [...c.children].slice(5).forEach(x => x.remove());
@@ -2565,6 +2595,7 @@ JS = r"""
       (!theme.value || (r.dataset.themes || '').split(' ').includes(theme.value)) &&
       words.every(w => hay(r).includes(w));
   }
+  let fxOpen = false;   // 해외 원문: 접어 둔 큰 사건 소식을 펼쳤나
   function render() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     document.body.dataset.scope = scope;
@@ -2586,7 +2617,8 @@ JS = r"""
     }
     if (isFx) {
       worldBox.hidden = true;
-      visible = frows.filter(r => words.every(w => hay(r).includes(w)));
+      visible = frows.filter(r => words.every(w => hay(r).includes(w)) && (words.length || fxOpen || !r.dataset.fold));
+      if ($('fxfold')) $('fxfold').hidden = !!words.length;
       frows.forEach(r => r.hidden = !visible.includes(r)); markGroups($('fxlist'));
     } else if (isWorld) {
       visible = cards.filter(c => words.every(w => hay(c).includes(w)));
