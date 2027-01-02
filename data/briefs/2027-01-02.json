@@ -1,26 +1,28 @@
 {
  "date": "2027-01-02",
- "at": "00:21",
+ "at": "19:35",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
    "lines": [
     {
-     "text": "코스피는 전일 대비 1.16% 하락했으며, 코스닥은 2.27% 상승함.",
+     "text": "지금 가장 큰 사건: 미, 이스라엘과 함께 이란 표적 공습",
+     "refs": [
+      "74faecf477"
+     ]
+    },
+    {
+     "text": "코스피는 전일 대비 1.16% 하락했으며 반도체·방산·은행·증권 등 방어·수출주 중심으로 약세를 보임.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "반도체 ETF(SOX) -1.60% 하락이 반도체 업종 흐름에 부정적 영향을 미침.",
+     "text": "다음 거래일(1월 4일)에는 유가 상승 압력과 미국 중동 공습 관련 리스크가 항공·운송·에너지 섹터에 변동성을 줄 가능성이 있음.",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "2차전지·전기차 ETF(LIT) +1.29% 상승이 해당 업종 흐름에 긍정적 영향을 미침.",
-     "refs": [
-      "@시세"
+      "2866931589",
+      "9bf00d6a58",
+      "ffb57d4478"
      ]
     }
    ]
@@ -29,20 +31,20 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "2차전지·전기차 업종은 왜 상승했나요?",
+     "text": "“코스피가 왜 하락했나요?”",
      "refs": []
     },
     {
-     "text": "금리 변동이 없는데 성장주에 어떤 영향을 줄까요?",
+     "text": "“유가 상승이 국내 주식에 어떤 영향을 줄까요?”",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "2차전지·전기차 업종은 왜 상승했나요?",
+     "q": "“코스피가 왜 하락했나요?”",
      "a": [
       {
-       "text": "2차전지·전기차 업종은 2차전지 ETF가 +1.29% 상승한 흐름을 반영했습니다.",
+       "text": "전일 반도체 SOX 지수가 1.6% 하락하면서 반도체 관련 주가 압박이 코스피 하락에 기여했습니다.",
        "refs": [
         "@시세"
        ]
@@ -50,12 +52,18 @@
      ]
     },
     {
-     "q": "금리 변동이 없는데 성장주에 어떤 영향을 줄까요?",
+     "q": "“유가 상승이 국내 주식에 어떤 영향을 줄까요?”",
      "a": [
       {
-       "text": "금리 변동이 없으므로 현재 성장주에 직접적인 부담은 크지 않으나, 인플레이션 리스크 상승에 대한 연준 금리 인상 기대로 인해 장기적으로는 주의가 필요합니다.",
+       "text": "유가가 5.61% 상승하면서 항공·운송 섹터는 단기적으로 비용 부담이 커질 가능성이 있습니다.",
        "refs": [
-        "3ec56aacdb"
+        "@시세"
+       ]
+      },
+      {
+       "text": "동시에 정유·화학 섹터는 유가 상승에 따라 마진 개선 기대감으로 상승했습니다.",
+       "refs": [
+        "@시세"
        ]
       }
      ]
@@ -66,19 +74,20 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우·S&P·나스닥 모두 0.88~0.96% 하락했으며, 반도체 지수(SOX)도 -1.60% 하락함.",
+     "text": "미국 다우는 49,520.78(-0.88%)에, S&P500은 7,265.61(-0.90%)에, 나스닥은 24,493.17(-0.96%)에 각각 하락했습니다.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "트럼프 대통령의 이란 공습 검토 소식으로 유가가 7% 급등했으며, 이는 미국 증시 전반 하락에 영향을 미쳤을 가능성이 있습니다.",
+     "text": "미국 기술 ETF(XLK)는 1.37% 하락했고, 반도체 SOX는 1.60% 하락했습니다.",
      "refs": [
-      "77407f4b7d"
+      "8ebaebbbe8",
+      "@시세"
      ]
     },
     {
-     "text": "유가 상승은 항공·운송 업종에 부담을 줄 수 있으나, 국내 항공·운송은 2.09% 상승한 점을 고려하면 단기적 반등 요인이 작용했을 가능성이 있습니다.",
+     "text": "미국 에너지 ETF(XLE)는 0.11% 상승했지만, 유가가 5.61% 급등하면서 에너지 관련 원자재 가격 상승 압력이 국내 정유·화학 섹터에 긍정적 영향을 줄 수 있습니다.",
      "refs": [
       "@시세"
      ]
@@ -95,20 +104,27 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체 업종: SOX -1.60% 하락이 지속적인 하방 압력으로 작용할 수 있음.",
+     "text": "반도체·방산: 미국 SOX·ITA 하락과 연계된 추가 매도 압력 관찰 필요.",
+     "refs": [
+      "8ebaebbbe8"
+     ]
+    },
+    {
+     "text": "항공·운송: 중동 공습 재개로 항공편 차질이 발생하면서 운송비 상승 위험이 존재.",
+     "refs": [
+      "d2eb6ec3b4"
+     ]
+    },
+    {
+     "text": "정유·화학: 유가 급등이 마진 개선으로 이어질 가능성 검토.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "2차전지·전기차 업종: LIT +1.29% 상승이 긍정적 흐름을 유지할 가능성이 있음.",
+     "text": "2차전지·전기차: LIT ETF가 1.3% 상승했으며, 국내 2차전지 ETF도 상승세 지속 여부 관찰.",
      "refs": [
-      "@시세"
-     ]
-    },
-    {
-     "text": "인터넷·게임·SW 업종: 기술 ETF(XLK) -1.37% 하락이 부담 요인으로 작용할 수 있음.",
-     "refs": [
+      "156c84cb52",
       "@시세"
      ]
     }
@@ -118,63 +134,502 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "트럼프 대통령의 이란 관련 발언으로 유가 변동성이 지속될 경우 항공·운송 업종에 부담이 될 수 있음.",
+     "text": "미국 기술·반도체 섹터 약세가 국내 동일 업종에 추가 하락 압력으로 작용 가능성.",
      "refs": [
-      "77407f4b7d"
-     ]
-    },
-    {
-     "text": "인플레이션 리스크 상승과 연준 금리 인상 기대로 성장주 전반에 부담이 확대될 가능성이 있음.",
-     "refs": [
-      "3ec56aacdb"
+      "8ebaebbbe8"
      ]
     }
    ]
   }
  ],
- "v": 18,
+ "v": 19,
  "off": true,
  "next": "2027-01-04",
  "dropped": {
   "환율 영향": 1,
   "근거 없음": 1,
-  "원인에 출처 없음": 1
+  "입력에 없는 숫자": 1,
+  "시세표와 다름": 1
  },
  "pre": false,
  "learned": [
   "근거 없음",
-  "입력에 없는 숫자",
   "원인에 출처 없음",
-  "답변 말투"
+  "입력에 없는 숫자"
  ],
  "bad": [
   {
-   "t": "다음 거래일(1월 4일)에는 원/달러 환율이 0.51% 하락한 원화 강세와 금리 변동이 없는 상황을 고려해 수출·수입 관련 업종 변동을 주시할 필요가 있음.",
+   "t": "원/달러는 0.51% 하락해 원화 강세가 지속되었으며, 이는 수출주(자동차·조선) 상승에 제한적 영향을 미침.",
    "why": "환율 영향"
   },
   {
-   "t": "반도체 업종: SOX -1.6% 영향으로 추가 하락 가능성 관찰.",
+   "t": "또한 방산 ITA ETF가 1.9% 하락해 방산 섹터도 약세를 보였습니다.",
    "why": "근거 없음"
   },
   {
-   "t": "2차전지·전기차 업종: LIT +1.29% 영향으로 지속적인 매수세 확인 필요.",
-   "why": "원인에 출처 없음"
+   "t": "미국 다우·S&P·나스닥이 모두 0.9% 내외 하락했으며, 이는 중동에서 미·이스라엘이 이란을 공습한 소식이 투자 심리를 위축시켰기 때문입니다.",
+   "why": "입력에 없는 숫자"
   },
   {
-   "t": "코스피는 전일 대비 1.16% 하락했으며, 반도체 ETF가 -1.60% 하락한 것이 주요 원인으로 작용했습니다.",
-   "why": "원인에 출처 없음"
+   "t": "원/달러: 원화 강세가 지속되면서 수출주 상승 여력이 제한될 수 있음.",
+   "why": "시세표와 다름"
+  },
+  {
+   "t": "원/달러는 0.51% 하락해 원화 강세가 지속되었으며, 이는 수출주(자동차·조선) 상승에 제한적 영향을 미침.",
+   "why": "환율 영향"
+  },
+  {
+   "t": "또한 방산 ITA ETF가 1.9% 하락해 방산 섹터도 약세를 보였습니다.",
+   "why": "근거 없음"
+  },
+  {
+   "t": "원/달러: 원화 강세가 지속되면서 수출주 상승 여력이 제한될 수 있음.",
+   "why": "시세표와 다름"
   }
  ],
+ "q": {
+  "코스피": "1.16",
+  "코스닥": "2.27",
+  "다우": "0.88",
+  "S&P500": "0.90",
+  "나스닥": "0.96",
+  "반도체(SOX)": "1.60",
+  "VIX": "5.17",
+  "MSCI 한국(EWY)": "0.32",
+  "기술(XLK)": "1.37",
+  "2차전지(LIT)": "1.29",
+  "바이오(XBI)": "0.41",
+  "에너지(XLE)": "0.11",
+  "금융(XLF)": "0.96",
+  "방산(ITA)": "1.87",
+  "원전·우라늄(URA)": "0.78",
+  "로봇·AI(BOTZ)": "0.10",
+  "닛케이225": "0.50",
+  "상해종합": "0.76",
+  "항셍": "0.22",
+  "WTI": "5.61",
+  "브렌트": "3.71",
+  "금": "1.56",
+  "구리": "10.92",
+  "천연가스": "1.86",
+  "원/달러": "0.51",
+  "원/엔(100엔)": "0.97",
+  "달러인덱스": "0.42",
+  "국고채 3년": "0.00",
+  "국고채 10년": "0.00",
+  "미 국채 10년": "0.14"
+ },
+ "top": {
+  "key": "전쟁:이란",
+  "title": "미, 이스라엘과 함께 이란 표적 공습",
+  "urls": [
+   "016500b711",
+   "01fa450b73",
+   "023e65dacc",
+   "0351a18451",
+   "039c3cb3bb",
+   "03a8b579dd",
+   "059e13ba95",
+   "05bc374057",
+   "065d3877ad",
+   "06a07ec7d2",
+   "06cccfaf66",
+   "0705b7865b",
+   "070e48c5cc",
+   "071f0ed022",
+   "07d33ca488",
+   "07d67588b9",
+   "0861f43248",
+   "09026eb675",
+   "09274e4645",
+   "09bb8af59c",
+   "0a93ad292d",
+   "0ad37fbc89",
+   "0c06b0aff1",
+   "0cebcd7bce",
+   "0db23d28da",
+   "0dd2790a1f",
+   "0ea62f18f5",
+   "0fcfda5fde",
+   "105bbe64f7",
+   "10d94a15a7",
+   "11d84a3682",
+   "1283978e1c",
+   "142c5420c9",
+   "1594879107",
+   "15a5387e66",
+   "15b8218efa",
+   "15e82edca7",
+   "16e00261aa",
+   "1ac15773f3",
+   "1ad01c73ae",
+   "1dafd4bd63",
+   "1e041a5332",
+   "1e5616d593",
+   "1e89db03e7",
+   "1f598b2c31",
+   "21c1b7cafa",
+   "21d4fcca96",
+   "2261ad929c",
+   "227bbf1920",
+   "22bb7d20fb",
+   "2356bfea8f",
+   "23581af702",
+   "235cee36b3",
+   "239b83319c",
+   "241cea4b36",
+   "26cd87ceb6",
+   "272384c38a",
+   "2762d30156",
+   "276583a35a",
+   "279b275ca9",
+   "28c2283250",
+   "2a460dacc5",
+   "2ae59ac5f2",
+   "2c1ef67d25",
+   "2d90257ae1",
+   "2da975c9fe",
+   "2e2a7a86c0",
+   "2e83668a72",
+   "2fb76d0a28",
+   "3122ce87c5",
+   "3187f53487",
+   "31c9f9393d",
+   "320dd9673c",
+   "33da5b58b2",
+   "34fde2f5cc",
+   "351d00d42d",
+   "3546a177b2",
+   "355d6b5131",
+   "35c4a435bd",
+   "3605e7ea1e",
+   "370979db43",
+   "37100ff73a",
+   "38d5f35a84",
+   "39856d88da",
+   "39a24a7b5c",
+   "3a19993eea",
+   "3a44d06e31",
+   "3b45f2737b",
+   "3b6cbd7448",
+   "3c010d6d2d",
+   "3cccc2e9a5",
+   "3d1f518caf",
+   "3d5043016c",
+   "3d57f44a60",
+   "3de0daf939",
+   "3e378b6b2a",
+   "3e399578f4",
+   "3f0e9f3aff",
+   "3f40015bd8",
+   "40ef823ef4",
+   "43506f227a",
+   "436a811fe9",
+   "440aa2a43c",
+   "4438410552",
+   "45195ef423",
+   "47d59ac36d",
+   "47ece5526d",
+   "49114857da",
+   "4d1c4a4b71",
+   "4e6f9053bd",
+   "4ebfcb007f",
+   "4f6fd7d83e",
+   "50257af82e",
+   "5089cbd359",
+   "513639d40c",
+   "51c7152196",
+   "5279ab092f",
+   "52bf888f99",
+   "53070a69b1",
+   "536d8b62fa",
+   "548a9231f2",
+   "54ee34b9fc",
+   "56a16cb35e",
+   "56fed0ccd2",
+   "57605ac576",
+   "57d9af8354",
+   "587a1886a3",
+   "5982892315",
+   "59eda07445",
+   "5d2dc2d8e8",
+   "5d654f121f",
+   "5d802947ca",
+   "5df88c7697",
+   "5ed8e43dfe",
+   "5f0e03b097",
+   "5fd5e3ddc6",
+   "605b735f1d",
+   "620c17ddc8",
+   "620f8ffec4",
+   "6307d8ad18",
+   "63910669bf",
+   "63beb990ea",
+   "65a7385d23",
+   "660b06ffcb",
+   "66e2338e74",
+   "673631953d",
+   "683b48158c",
+   "6853c97fde",
+   "68c8255a5e",
+   "6966e939d5",
+   "6ba9aad29d",
+   "6c265cba6c",
+   "6c5afc0138",
+   "6cc1fd4b3a",
+   "6d60d6196e",
+   "6db617c9fd",
+   "6ea733ad78",
+   "6f409a628a",
+   "6f878c5276",
+   "7006c90aa4",
+   "720a3e1b4a",
+   "73e38b622b",
+   "753168927f",
+   "75339b7e2b",
+   "754e54615d",
+   "7643630de7",
+   "764972bd12",
+   "780a54b2ab",
+   "7aa09fd64c",
+   "7b1bbd53cf",
+   "7c7f8a9bdc",
+   "800e4591f8",
+   "80ae363787",
+   "811a7a9a56",
+   "812aa967c7",
+   "81732a0153",
+   "818aaa9981",
+   "81a6bc45cb",
+   "81abe88093",
+   "81cd110669",
+   "8261d25473",
+   "8270ae4535",
+   "8322ef5930",
+   "8344e1d2a7",
+   "83fd7a2dd5",
+   "8416945e04",
+   "8492e99c4d",
+   "8541c296ba",
+   "85abe96993",
+   "8750522a55",
+   "8782101516",
+   "87840836d4",
+   "887645d15a",
+   "88b05223ff",
+   "89c95bad25",
+   "8a110e51c1",
+   "8a3d6d6dc4",
+   "8a4e0bae73",
+   "8aeb1a1ea9",
+   "8b958140fc",
+   "8c2ea355d1",
+   "8cb75ffee9",
+   "8d2bc1545a",
+   "8ddead744a",
+   "8eb241cc07",
+   "8eb365bbc3",
+   "8ebb5d33a7",
+   "8efc95d42c",
+   "8f2639cac0",
+   "8f6e91db17",
+   "90465e0574",
+   "9072b29acf",
+   "90d1ff8807",
+   "9110efb27c",
+   "91486caa2c",
+   "917946a77c",
+   "91abbd2303",
+   "91b3faa84e",
+   "920b2fd107",
+   "925334fbf0",
+   "927796207a",
+   "9284b23a25",
+   "932a9b6074",
+   "93aca8b108",
+   "9414334398",
+   "947e772357",
+   "95a1bcd35e",
+   "95e86a3b85",
+   "95f83ae0a9",
+   "9600be84cc",
+   "9648ff0805",
+   "969b1cd56b",
+   "97288a919e",
+   "982eca82dd",
+   "9872ab6817",
+   "9899eb8c3c",
+   "991a659279",
+   "9a7c5208f6",
+   "9a7f5c4715",
+   "9abde27aef",
+   "9ad63ed36c",
+   "9b24a07564",
+   "9c6d5df611",
+   "9d579412ed",
+   "9da483865e",
+   "9e001d4634",
+   "9e3d770b50",
+   "9e99b08bc2",
+   "9ebb266713",
+   "9f38683c7c",
+   "9fc07fe836",
+   "a2a5b423be",
+   "a2fe95d0ca",
+   "a367899208",
+   "a4fc4027e9",
+   "a740a68acb",
+   "a7769f3485",
+   "a8d589c5f2",
+   "aa99b368c1",
+   "aae04983c9",
+   "abd2b9e34d",
+   "acf550f99d",
+   "adea3ea6a7",
+   "ae94689415",
+   "aef8761adc",
+   "af5ddf8866",
+   "afea4c777d",
+   "affd0c8a11",
+   "b0b2a19631",
+   "b125d0da06",
+   "b1f0513ce0",
+   "b22087af26",
+   "b290fc2e39",
+   "b2db435746",
+   "b33f3bef8c",
+   "b35b19051d",
+   "b3d85d8da5",
+   "b42a5bec07",
+   "b4a426f36d",
+   "b4f27abdad",
+   "b57f0b325c",
+   "b877a6e4fa",
+   "ba31a55a75",
+   "ba6b53da81",
+   "bab8323bb9",
+   "babd5c1873",
+   "bc1883aa39",
+   "bd1745bd4f",
+   "bdf4813fcb",
+   "be06c90fff",
+   "be598a2f96",
+   "bea5b7ee4f",
+   "bf3c18592b",
+   "bf67fb2943",
+   "bfa9dc04f6",
+   "c17dbd89b7",
+   "c1e6dc7145",
+   "c25e27b751",
+   "c267f410bd",
+   "c294304689",
+   "c3137158ed",
+   "c3a68f60cf",
+   "c652c19562",
+   "c698e5ec71",
+   "c704c040f9",
+   "c73d1ee6ef",
+   "c7a2acfb7a",
+   "c87f8c88ec",
+   "c8d23d35cb",
+   "ca4857443d",
+   "cb70b221ef",
+   "cb9e8334cc",
+   "cc2f1ff1ff",
+   "cc3bdfa0d5",
+   "cc5a79346b",
+   "cde3e4f036",
+   "cde55a2c8d",
+   "cf506759c3",
+   "d31b51d3bf",
+   "d55091603d",
+   "d6f56a1f08",
+   "d82b9885b4",
+   "d891e0bcbd",
+   "d8ed9b1916",
+   "d95a07aad4",
+   "db3c3e9764",
+   "dc4ba1e800",
+   "de4cd068bc",
+   "e05dd75210",
+   "e086604932",
+   "e12100bb04",
+   "e1429b94c3",
+   "e16328a5b3",
+   "e23181ffd1",
+   "e2631f4fc5",
+   "e3cd0c4abb",
+   "e4dbaab257",
+   "e571eca2fe",
+   "e5eb3c69c2",
+   "e5fb45bfa5",
+   "e609d01b75",
+   "e613530e98",
+   "e65da4f856",
+   "e6b134c6c2",
+   "e7347249a6",
+   "e79a223a50",
+   "eaf8ae2e8b",
+   "ebb1bc804d",
+   "ebe8538f26",
+   "ecfd205238",
+   "ed50406c55",
+   "ef490157ff",
+   "ef4cea416c",
+   "efb7e4e9cc",
+   "f0f601ed16",
+   "f1e0a03869",
+   "f2538b29dd",
+   "f26b35cfb9",
+   "f2d015d775",
+   "f2e035ca01",
+   "f2f322daf7",
+   "f36a1f0366",
+   "f440ef2b0b",
+   "f958e18d86",
+   "fba686d31d",
+   "fcfdcb5541",
+   "ff0aab23ff",
+   "ff479c4d6d",
+   "ffcebdca1a"
+  ]
+ },
+ "rev": 0,
  "src": {
-  "3ec56aacdb": {
-   "o": "Reuters",
-   "t": "트레이더들, 인플레이션 리스크 상승 속 6월까지 연준의 세 차례 금리 인상 예상",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5"
+  "74faecf477": {
+   "o": "연합뉴스",
+   "t": "미, 이스라엘과 함께 이란 표적 공습",
+   "u": "https://www.yna.co.kr/view/AKR20270102012400071"
   },
-  "77407f4b7d": {
+  "8ebaebbbe8": {
    "o": "Reuters",
-   "t": "트럼프의 대이란 공습 검토 소식에 유가 7% 급등",
-   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
+   "t": "미국, 엔비디아 사태 이후 중국의 AI 반도체 접근 제한 강화",
+   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5"
+  },
+  "2866931589": {
+   "o": "CNBC",
+   "t": "미국의 대이란 추가 공습 우려에 유가 배럴당 100달러 재돌파 가능성 제기",
+   "u": "https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html"
+  },
+  "9bf00d6a58": {
+   "o": "MarketWatch",
+   "t": "미국과 이스라엘의 대(對)이란 공습에 유가 상승·비트코인 하락",
+   "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPYlRGSjVwR0dGeGxiVlNnWlB4WjhxQkJPTWo4clBDZkxmcnp3WklGTTk1clNLNlp3YUc2aWt6Q1N3TlV6MV85VFdhTXhyMWRabFhkVWc2dkdqaTl5UENsZGpNOHlzZmlwcEJaZVdQMUVjTW9QX0lqUE56V29IZ3NuTlRmajVUVlpHRWRXYllQVkhESW5ORmk1NUVjeS1uSDlwTXhYRWNzbWhVUm8yZEZIUFlSaDNKV0dHOWRMcTRPUHczdWNNUWVNTkVNZU8za1oxQm04?oc=5"
+  },
+  "ffb57d4478": {
+   "o": "Reuters",
+   "t": "이란에 대한 재차 공습으로 국제유가 상승 압력 확대",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5"
+  },
+  "d2eb6ec3b4": {
+   "o": "CNBC",
+   "t": "미·이스라엘의 대이란 공습 재개로 중동 전역 항공편 운항 차질",
+   "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeWg4VUt6VjJnSjBLa3hTZWJaU3lYUHVYS1Z0ZU11cGVMMXRiQnljTDFvWkhEblZWT3plOGk5RE5pN2xSNEsxNE5KUTF2U01sbW5fZHhPMlJMV2V1TlVOV3dhcThNbklMdzBiQXh0RU9CSTRfQm5CUDhJdy1jVVdPZjEzZmMwU0hrdzBFd2FpaTJlQWdsSUo3SWhHeFpfN2VrUFVwLWpHSdIBrAFBVV95cUxOQllaSndoLTlNQWRxSGhOZkxQNWJKS1VTMlJuMDZHRDlQMTlJbUEySV9vNHpaSS1RUTk2b2xCYTkwUjN2Y1hhYVJySk4yTHp2MDZLeXlYYzJMRmFwd0NCM1B4M1dSSGhCRWJZMVFBdkdRdEY4V2U3UlFMNlB5all5UWtvSHdCNmRUMVplQzIyemwwTjd4WGtKd0EtVG1kYzQ3aUZPanJRNFFUMHJu?oc=5"
+  },
+  "156c84cb52": {
+   "o": "뉴시스",
+   "t": "'韓침공' BYD·지커 작년 국내 11개월 판매, 현대차·기아 中현지 전기차 실적의 7배",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1yQTNldTE2Y1h4OGdoLTEyTDByU3RTdXF6Y0x2dC12eGNKOXdoTGJqTENTMWg3bVoyWGN2U2ZmaGJKeTN4UlJna2lZRngwNXpXSVZrSktxS0VvT3pKSjB6MdIBeEFVX3lxTFBrRDFBZGhhbjlFbmNNSXprMEpidXI5cndCYzY3cmtfOTFqRmpRWlZNRUNYWGxqU1NOV1RJakl5TS1RMVZMdm1yUWhRU1Ftd1QtZFZLSHFSc2lKUllSdXlSeGFBRVVfaXRFb3ZENFhEZm5xVnRFbXdXeQ?oc=5"
   }
  }
 }
