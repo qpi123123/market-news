@@ -405,6 +405,13 @@ def render_earlier(e: dict | None) -> str:
     return f'<section id="earlier" hidden><div class="div">앞서 나온 재료 · {day.month}/{day.day} 장 전</div><ul class="erl">{li}</ul></section>'
 
 
+def trading_days(now: datetime) -> str:
+    """오늘부터 열흘 안의 거래일 — 갱신이 멈췄는지 화면에서 따질 때 씀 (휴장일에는 경고하지 않게)."""
+    from briefing import is_trading_day
+    days = [now.date() + timedelta(days=i) for i in range(10)]
+    return " ".join(d.isoformat() for d in days if is_trading_day(d))
+
+
 def render_hot(groups: list | None) -> str:
     """모멘텀 탭 아래: 최근 3거래일 급등 기사가 나온 테마."""
     if not groups:
@@ -1162,7 +1169,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 
 <div class="wrap open">
   <main>
-    <p class="stamp"><span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
+    <p class="stamp"><b id="lag" data-days="{trading_days(now)}" hidden></b><span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
     {render_disclosures(disclosures or [], moves or {})}
     {brief_html}
     {render_pb(extras.get("pb"), now, set(panel))}
@@ -2156,7 +2163,7 @@ body[data-sort="score"] .top .ti::before,body[data-sort="mom"] .top .ti::before{
 
 /* 수집 시각 · 큰 사건 세부 소식 */
 .stamp{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:flex-end;margin:0;padding:10px 8px 0;font-size:12px;color:#636368;font-variant-numeric:tabular-nums lining-nums}
-.stamp b{font-weight:600;color:var(--ink)}
+.stamp b{font-weight:600;color:var(--ink)}#lag{background:var(--ink);color:#fff;border-radius:999px;padding:1px 9px}
 .subs{grid-column:1/-1;margin:-8px 0 10px;padding-left:80px;min-width:0;cursor:default}
 body[data-scope="mom"] .subs{padding-left:86px}
 .subs summary{display:inline-block;cursor:pointer;font-size:12.5px;font-weight:600;color:#515156;padding:5px 0;list-style:none}
@@ -2833,9 +2840,24 @@ JS = r"""
 
   // ---- 새 버전 확인: 열어둔 페이지가 3분마다 version.json을 보고, 새 기사가 있으면 안내 ----
   const liveBtn = $('live');
+  // 거래일 08:05~15:40에 40분 넘게 새 수집이 없으면 알림 (낡은 화면을 최신으로 착각하지 않게)
+  function lagMinutes(generated, now, days) {
+    const kst = new Date(now.getTime() + 9 * 3600e3), day = kst.toISOString().slice(0, 10), t = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+    if (!days.includes(day) || t < 485 || t > 940) return 0;
+    const open = new Date(day + 'T08:05:00+09:00');
+    return Math.floor((now - Math.max(new Date(generated), open)) / 60000);
+  }
+  function showLag(generated) {
+    const m = lagMinutes(generated, new Date(), $('lag').dataset.days.split(' '));
+    $('lag').hidden = m < 40;
+    $('lag').textContent = `갱신 ${m}분째 멈춤`;
+  }
+  window.lagMinutes = lagMinutes;
   async function checkLive() {
+    showLag(GENERATED);
     try {
       const v = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      if (v.generated) showLag(v.generated);
       if (!v.generated || v.generated === GENERATED) return false;
       const known = new Set([...document.querySelectorAll('[data-id]')].map(e => e.dataset.id));
       const n = v.ids.filter(id => !known.has(id)).length;
@@ -2868,6 +2890,7 @@ JS = r"""
     setTimeout(() => t.classList.add('out'), 1600);
     setTimeout(() => t.remove(), 2000);
   }
+  checkLive();
   setInterval(checkLive, 180000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkLive(); });
 
