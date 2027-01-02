@@ -27,7 +27,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 19   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 20   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -474,7 +474,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         except Exception:
             pass   # 한도 초과 등 → 첫 결과 그대로
     sections, first_dropped, _ = result
-    fx_text, abroad = bc.fx_line(quotes), next((sec for sec in sections if sec["title"] == "간밤 해외"), None)
+    abroad = next((sec for sec in sections if sec["title"] == "간밤 해외"), None)
     head = next((sec for sec in sections if sec["title"] == "오늘 시장 3줄 요약"), None)
     if head is None and sections:
         head = {"title": "오늘 시장 3줄 요약", "lines": []}
@@ -484,8 +484,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         if top and not any(ids[id(top)] in l["refs"] for l in head["lines"]):   # AI가 핵심 1위를 빠뜨리면 제목 그대로 넣음
             head["lines"] = [{"text": f"지금 가장 큰 사건: {top.lead.title}", "refs": [ids[id(top)]]}] + head["lines"][:2]
         head["lines"] = bc.summary_fill(head["lines"], quotes, moves, live)
-    if fx_text and abroad:
-        abroad["lines"].append({"text": fx_text, "refs": ["@시세"]})
+    if abroad:
+        bc.add_lines(abroad["lines"], quotes)
     if not sections:
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", False, 0, "형식 이상 — 이전 브리핑 유지"), False
     nd = next_trading_day(now)

@@ -134,6 +134,15 @@ def fx_line(quotes: list) -> str:
             f"수입·항공에는 {'부담' if up else '유리'}.")
 
 
+def rate_line(quotes: list) -> str:
+    """미 10년물이 크게 움직인 날의 금리 문장 — 시세표 숫자로 직접 씀 (AI가 빠뜨리거나 '변동 없음'이라고 쓰던 문제)."""
+    q = next((q for q in quotes if q.name == "미 국채 10년" and q.change is not None and q.price is not None), None)
+    if not q or abs(q.change) < 0.05:
+        return ""
+    return (f"미 국채 10년물 금리 {q.price:.2f}%({q.change:+.2f}%p) {'상승' if q.change > 0 else '하락'} — "
+            f"통상 성장주·바이오에 {'부담' if q.change > 0 else '유리'}.")
+
+
 ALIASES = {"반도체(SOX)": ["SOX", "반도체"], "S&P500": ["S&P"], "원/달러": ["원/달러", "원·달러", "환율"], "WTI": ["WTI", "유가"],
            "미 국채 10년": ["국채 10년", "10년물"], "미 국채 2년": ["국채 2년", "2년물"]}
 _NUM = re.compile(r"([+\-−]?)(\d+\.\d+)\s*(포인트|%p|bp|%|p(?![a-z]))?")
@@ -212,8 +221,9 @@ def against_table(t: str, quotes: list) -> bool:
         if any(abs(v) >= big for v in moves) and re.search(rf"(?:{word})[^,.]{{0,8}}?(?:{_FLAT})", t):
             return True
         up, down = all(v >= big for v in moves), all(v <= -big for v in moves)
-        wrong = DOWN + "|약세" if up else UP + "|강세" if down else ""
-        right = UP + "|강세" if up else DOWN + "|약세"
+        pair = "환율" in word   # '원/달러: 원화 강세'의 강세는 환율이 아니라 원화 얘기
+        wrong = DOWN + "|약세" * (not pair) if up else UP + "|강세" * (not pair) if down else ""
+        right = (UP + "|강세" if up else DOWN + "|약세") + "|원화" * pair
         for m in re.finditer(rf"(?:{word})(?:이|가|는|은|도)?\s*(?:(?!{right})[^,.]){{0,6}}?(?:{wrong}){_IF}", t) if wrong else ():
             if not re.search(r"\d+\.\d", m.group(0)):   # 숫자가 붙은 말은 check_quotes가 봄
                 return True
@@ -235,6 +245,13 @@ def outdated(t: str, old: dict[str, str], now: dict[str, str]) -> bool:
     return False
 
 
+def add_lines(lines: list[dict], quotes: list) -> None:
+    """간밤 해외 끝에 금리·환율 문장 (시세표 숫자 그대로). 이미 그 얘기가 있으면 넣지 않음."""
+    for text, word in ((rate_line(quotes), r"10년물|국채 ?10년"), (fx_line(quotes), r"원/달러")):
+        if text and not any(re.search(word, l["text"]) for l in lines):
+            lines.append({"text": text, "refs": ["@시세"]})
+
+
 def screen(brief: dict | None, quotes: list, live: bool = False) -> dict | None:
     """화면에 내보내기 직전: 지금 시세표와 어긋나는 AI 문장을 뺌 (저장된 브리핑은 그대로 둠)."""
     if not brief or "q" not in brief:
@@ -253,8 +270,8 @@ def screen(brief: dict | None, quotes: list, live: bool = False) -> dict | None:
             sec["lines"] = [l for l in sec["lines"] if ok(l["text"])]
             if sec["title"] == "오늘 시장 3줄 요약":
                 sec["lines"] = summary_fill(sec["lines"], quotes, {}, live)
-        if sec["title"] == "간밤 해외" and fx_line(quotes) and not any("원/달러" in l["text"] for l in sec["lines"]):
-            sec["lines"].append({"text": fx_line(quotes), "refs": ["@시세"]})
+        if sec["title"] == "간밤 해외":
+            add_lines(sec["lines"], quotes)
         if sec["lines"]:
             out.append(sec)
     return {**brief, "sections": out}

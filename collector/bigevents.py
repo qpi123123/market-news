@@ -14,7 +14,7 @@ from collections import Counter
 from dataclasses import replace
 from datetime import timedelta
 
-ACTION = re.compile(r"공습|공격|타격|폭격|침공|미사일|전쟁|교전|폭발음|피격|반격|보복|포격|격추")
+ACTION = re.compile(r"공습|공격|타격|폭격|침공|미사일|전쟁|교전|폭발|피격|반격|보복|포격|격추")
 # 주체 → (제목에서 찾는 말, 본문에 주체가 나올 때만 인정하는 파장)
 _OIL = r"중동|호르무즈|유가|원유|휘발유|최고가격제|유조선|청해부대|하늘길"
 ACTORS = {
@@ -27,7 +27,8 @@ ACTORS = {
     "베네수엘라": (r"베네수엘라|마두로", r"유가|원유"),
     "예멘": (r"예멘|후티", r"홍해|유가|해운"),
 }
-BURST_HOURS, BURST_OUTLETS = 2, 5
+BURST_HOURS, BURST_OUTLETS = 1, 5
+LEAD_MIN = 20        # 몰리기 직전의 첫 속보(폭발음 등)도 같은 사건으로 봄
 SPAN_HOURS = 24
 MIN_OUTLETS = 8      # 합친 뒤 이보다 적으면 큰 사건으로 보지 않음
 
@@ -87,7 +88,7 @@ def merge_big(stories: list, matcher=None) -> list:
             continue
         members = []
         for s in rest:
-            if getattr(s, "big", None) or not start <= s.first_published <= start + timedelta(hours=SPAN_HOURS):
+            if getattr(s, "big", None) or not start - timedelta(minutes=LEAD_MIN) <= s.first_published <= start + timedelta(hours=SPAN_HOURS):
                 continue
             t = s.lead.title
             if matcher is not None and matcher.find(t):   # 개별 종목 재료는 따로

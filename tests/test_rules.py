@@ -667,15 +667,24 @@ class BriefTable(unittest.TestCase):
 
     def setUp(self):
         self.quotes = [self.q("미 국채 10년", 0.144, "%"), self.q("WTI", 5.61, "$"), self.q("코스피", -1.16),
-                       self.q("코스닥", 2.27), self.q("S&P500", -0.90), self.q("나스닥", -0.96)]
+                       self.q("코스닥", 2.27), self.q("S&P500", -0.90), self.q("나스닥", -0.96), self.q("원/달러", -0.51, "원")]
 
     def test_against_table(self):
         import brief_check as bc
         for t in ("금리 변동이 없는데 성장주에 어떤 영향을 줄까요?", "국제유가 하락으로 항공 업종에 유리함", "코스피는 보합으로 마감함", "미국 금리가 안정적임"):
             self.assertTrue(bc.against_table(t, self.quotes), t)
         for t in ("미 10년물 금리 상승은 성장주에 부담", "금리가 내리면 성장주에 유리", "유가 하락 시 항공 업종에 유리", "코스피 상승 가능성은 반도체에 달림",
-                  "국고채 금리는 변동이 없음", "유가 급등에도 코스닥은 상승", "코스피 하락에도 코스닥은 상승"):
+                  "국고채 금리는 변동이 없음", "유가 급등에도 코스닥은 상승", "원/달러: 원화 강세가 이어짐", "코스피 하락에도 코스닥은 상승"):
             self.assertFalse(bc.against_table(t, self.quotes), t)
+
+    def test_rate_line(self):
+        import brief_check as bc
+        lines = []
+        bc.add_lines(lines, self.quotes)
+        self.assertIn("+0.14%p) 상승", lines[0]["text"])
+        self.assertFalse(bc.against_table(lines[0]["text"], self.quotes))
+        bc.add_lines(lines, self.quotes)
+        self.assertEqual(len(lines), 2)   # 금리·환율 한 번씩만
 
     def test_screen_drops_outdated(self):
         import brief_check as bc
