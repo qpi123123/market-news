@@ -7,7 +7,7 @@
 import json
 import sys
 import unittest
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "collector"))
@@ -190,6 +190,21 @@ class PicksControl(unittest.TestCase):
         self.assertEqual(len(a), picks.TOP_N)
         self.assertEqual([x["code"] for x in a], [x["code"] for x in b])   # 날짜로 고정
         self.assertNotIn("000001", [x["code"] for x in a])                 # 모멘텀 종목은 빠짐
+
+
+class Peak(unittest.TestCase):
+    def test_window(self):
+        c = [(date(2026, 12, d), 100, 100, h) for d, h in ((21, 150), (22, 104), (23, 109), (24, 101), (28, 130))]
+        self.assertEqual(picks._peak(c, date(2026, 12, 21), "close"), 109)   # 산 날 고가는 안 셈
+        self.assertEqual(picks._peak(c, date(2026, 12, 21), "open"), 150)
+        self.assertIsNone(picks._peak(c, date(2026, 12, 24), "close"))       # 3일이 안 지남
+
+    def test_waiting(self):
+        now = datetime(2027, 1, 4, 20, tzinfo=timezone.utc)
+        self.assertEqual([picks._waiting({"entry_day": d}, now) for d in ("2026-12-10", "2026-12-28", "2027-01-05")], [False, True, False])
+
+    def test_flags(self):
+        self.assertEqual(momentum.flags(2, 3, 6, False, True, False), ["6시간 안 보도", "AI 반응 2점↑", "언론사 5곳↑", "호재 공시"])
 
 
 class Learn(unittest.TestCase):

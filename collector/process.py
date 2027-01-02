@@ -50,6 +50,7 @@ class Story:
     novelty: tuple | None = None                          # (며칠 전, 비슷한 예전 제목) — novelty.py
     momentum: float = 0.0                                 # 단기 모멘텀 점수 (momentum.py)
     mom_reasons: list[str] = field(default_factory=list)  # 모멘텀 근거
+    mom_flags: list[str] = field(default_factory=list)    # 뽑힐 때의 조건 (복기 학습용)
     world_cats: list[str] = field(default_factory=list)  # 해외 뉴스 분류
     world_score: float = 0.0
     score_parts: dict = field(default_factory=dict)       # 영향순 점수 내역 (화면 패널에 표시)

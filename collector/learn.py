@@ -6,6 +6,7 @@
   · 기록 MIN_N건 이상, 서로 다른 매수일 MIN_CAT_DAYS일 이상
   · 같은 날 종목은 함께 움직이므로 하루를 1개 표본으로 묶어 평균이 표준오차의 2.7배를 넘음 (우연일 확률을 낮춤)
   · 기간을 반으로 나눴을 때 앞·뒤 모두 같은 방향
+- 촉매뿐 아니라 뽑힐 때의 조건(보도 속도·AI 점수·언론사 수·테마 급증·공시·재탕)도 같은 기준으로 조정.
 - 조정 폭은 표본이 적을수록 작고, 최대 0.5~1.5배. 아주 빼지는 않아서 다시 좋아지면 회복됨.
 - 저장하는 상태 없이 매번 기록(data/picks)에서 다시 계산 → 기록이 바뀌면 배수도 따라 바뀌고, 같은 기록이면 항상 같은 값.
 """
@@ -52,7 +53,7 @@ def tune(folder: Path) -> dict:
     base = mean(v for _, v in _by_day(ctrl))
     groups: dict[str, list[dict]] = {}
     for r in rows:
-        for c in r.get("catalysts") or []:
+        for c in (r.get("catalysts") or []) + (r.get("flags") or []):   # 촉매 + 뽑힐 때의 조건
             groups.setdefault(c, []).append(r)
     for cat, rs in groups.items():
         diffs = [v - base for _, v in _by_day(rs)]

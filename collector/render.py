@@ -601,7 +601,9 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     off = (brief or {}).get("off", now.weekday() >= 5)
     nxt = (brief or {}).get("next")
     nxt_txt = f'{int(nxt[5:7])}/{int(nxt[8:10])}' if nxt else ""
-    title = brief_title(off, now)
+    bday = datetime.fromisoformat(brief["date"]) if brief else now   # 새 브리핑 전에는 쓴 날짜로 표시
+    when = f'{bday.month}/{bday.day} {"월화수목금토일"[bday.weekday()]}'
+    title = brief_title(off, bday)
     past = "".join(f'<option value="brief/{d}.html">{int(d[5:7])}/{int(d[8:10])} ({"월화수목금토일"[datetime.fromisoformat(d).weekday()]})</option>'
                    for d in (past_dates or [])[::-1])
     pick = ('<select class="b-past" aria-label="지난 브리핑 보기" onchange="if(this.value)location.href=this.value">'

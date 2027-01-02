@@ -21,6 +21,7 @@ from sources import KST, SourceStatus, fetch_quote
 
 MAX_PRICE_LOOKUPS = 25   # 한 실행에 등락률을 조회할 종목 수 (Yahoo 요청 제한 대비)
 SURGE_RATIO = 1.5
+FLAG_POINTS = 6
 
 # 촉매 단어 → 패널에 보여줄 짧은 이름
 CATALYSTS = {
@@ -78,6 +79,13 @@ OPINION = re.compile(r"\[(?:칼럼|사설|시론|기고|데스크|기자수첩|�
 PROMO = re.compile(r"고래사냥|적중|대박|예감|투자본부|내일장|월요일에 선택|이 종목은|종목은\?|추천주|급등주 공개|무료 공개|리딩|수익률 \d+%|매수 타이밍|top\s*\d|TOP\s*\d")
 
 
+def flags(hours: float, ai_mom: int, outlets: int, surge: bool, disc: bool, novelty: bool) -> list[str]:
+    """뽑힐 때의 조건. 기록에 남겨 어떤 조건이 실제로 통했는지 learn.tune이 비교."""
+    return [name for on, name in (
+        (hours < 6, "6시간 안 보도"), (ai_mom >= 2, "AI 반응 2점↑"), (outlets >= 5, "언론사 5곳↑"), (outlets <= 1, "단독 보도"),
+        (surge, "테마 급증"), (disc, "호재 공시"), (novelty, "재탕 의심")) if on]
+
+
 def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[str, str], now: datetime,
                    disclosures: list[dict] | None = None, weights: dict[str, float] | None = None) -> None:
     """weights: 복기 성과로 정한 촉매별 배수 (learn.tune). 비어 있으면 모두 1배."""
@@ -101,7 +109,7 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             hot.add(t)
 
     for s in stories:
-        s.momentum, s.mom_reasons = 0.0, []
+        s.momentum, s.mom_reasons, s.mom_flags = 0.0, [], []
         if not s.stock_related or PROMO.search(s.lead.title) or OPINION.search(s.lead.title):
             continue
         if not s.stocks:   # 기사에 종목이 직접 나오지 않으면 모멘텀 아님 (테마·통계·정부 기사)
@@ -145,6 +153,8 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             continue
         if weak and not (cats or good_disc):   # 수상·표창만 있는 기사는 재료로 보지 않음
             continue
+        s.mom_flags = flags(hours, ai_mom, len(s.outlets), bool(surge), bool(good_disc), bool(s.novelty))
+        score += sum(FLAG_POINTS * (weights.get(f, 1) - 1) for f in s.mom_flags)   # 성과로 검증된 조건만 가감 (최대 ±3점)
         s.momentum = round(score, 1)
         if cats:
             s.mom_reasons.append("촉매: " + ", ".join(cats[:4]))

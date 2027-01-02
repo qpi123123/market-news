@@ -86,6 +86,7 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
             "first": s.first_published.isoformat(timespec="minutes"),
             "entry_day": day.isoformat(), "entry_type": kind,   # 가격은 그날 시세가 나온 뒤 evaluate가 채움
             "priced": any(r.startswith("이미 반영") for r in s.mom_reasons),
+            "flags": s.mom_flags,
         })
         codes.add(code)
         if len(picks) >= TOP_N:
@@ -138,22 +139,22 @@ def _control(stories: list[Story], taken: set, markets: dict[str, str], rec: dat
     return keep
 
 
-def _candles(symbol: str, span: str = "3mo") -> list[tuple[date, float | None, float]]:
-    """(날짜, 시가, 종가) 최근 span 기간."""
+def _candles(symbol: str, span: str = "3mo", high: bool = False) -> list[tuple]:
+    """(날짜, 시가, 종가) 최근 span 기간. high면 고가를 덧붙임."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?range={span}&interval=1d"
     r = json.loads(http_get(url, timeout=10, retries=1))["chart"]["result"][0]
     off = timedelta(seconds=r["meta"].get("gmtoffset", 32400))
     q = r["indicators"]["quote"][0]
     out = []
-    for t, o, c in zip(r.get("timestamp", []), q.get("open", []), q["close"]):
+    for t, o, c, h in zip(r.get("timestamp", []), q.get("open", []), q["close"], q.get("high") or q["close"]):
         if c is not None:
-            out.append(((datetime.fromtimestamp(t, timezone.utc) + off).date(), o, c))
+            out.append(((datetime.fromtimestamp(t, timezone.utc) + off).date(), o, c) + ((h or c,) if high else ()))
     return out
 
 
 def _path(candles: list, day: date, kind: str) -> tuple[float | None, list[float]]:
     """매수가와 그 뒤 종가들. open: 그날 시가 → 그날 종가부터, close: 그날 종가 → 다음 날 종가부터."""
-    for i, (d, o, c) in enumerate(candles):
+    for i, (d, o, c, *_) in enumerate(candles):
         if d == day:
             if kind == "open":
                 return o, [x[2] for x in candles[i:]]
@@ -163,21 +164,35 @@ def _path(candles: list, day: date, kind: str) -> tuple[float | None, list[float
     return None, []
 
 
+def _peak(candles: list, day: date, kind: str) -> float | None:
+    """매수 뒤 세 번째 종가까지의 장중 최고가 (고가가 있는 시세만)."""
+    i = next((i for i, x in enumerate(candles) if x[0] >= day), None)
+    if i is None:
+        return None
+    i += candles[i][0] == day and kind == "close"   # 종가에 샀으면 다음 날부터
+    days = candles[i:i + 3]
+    return max(x[3] for x in days) if len(days) == 3 and len(days[0]) > 3 else None
+
+
+def _waiting(p: dict, now: datetime) -> bool:
+    """결과를 기다리는 기록인가. 3주가 지나도 시세가 없으면 (거래정지·비상장) 더 조회하지 않음."""
+    return "ret3" not in p and "entry_day" in p and timedelta(0) <= now.date() - date.fromisoformat(p["entry_day"]) <= timedelta(days=21)
+
+
 def evaluate(folder: Path, now: datetime) -> SourceStatus:
     files = sorted(folder.glob("*.json")) if folder.exists() else []
     todo = []
     for f in files:
         data = json.loads(f.read_text(encoding="utf-8"))
-        if any("ret3" not in p and "entry_day" in p and date.fromisoformat(p["entry_day"]) <= now.date()
-               for p in data["picks"] + data.get("control", [])):
+        if any(_waiting(p, now) for p in data["picks"] + data.get("control", [])):
             todo.append((f, data))
     sym = lambda p: p["code"] + (".KQ" if p["market"] == "코스닥" else ".KS")
     codes = list(dict.fromkeys(sym(p) for _, d in todo for p in d["picks"] + d.get("control", [])
-                               if "ret3" not in p and "entry_day" in p))[:MAX_EVAL_CODES]
+                               if _waiting(p, now)))[:MAX_EVAL_CODES]
     cache: dict[str, list] = {}
     for s_ in codes + list(BENCH.values()):
         try:
-            cache[s_] = _candles(s_)
+            cache[s_] = _candles(s_, high=True)
         except Exception:
             pass
     filled = 0
@@ -198,6 +213,9 @@ def evaluate(folder: Path, now: datetime) -> SourceStatus:
                 if b_entry and len(b_after) >= n:
                     p[key + "_bench"] = round((b_after[n - 1] / b_entry - 1) * 100, 2)
                 filled += 1
+            top = _peak(cache[sym(p)], day, p["entry_type"])
+            if top:
+                p["up3"] = round((top / entry - 1) * 100, 2)   # 3거래일 안 장중 최고 상승률
         f.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
     return SourceStatus("모멘텀 성과 추적 (Yahoo 시가·종가)", True, filled, f"결과 대기 {len(todo)}일치 · 이번에 {filled}건 채움")
 
@@ -217,6 +235,12 @@ def load_records(folder: Path, days: int) -> tuple[list[dict], list[dict]]:
                     if old is None or len(p.keys() & {"ret1", "ret3"}) > len(old.keys() & {"ret1", "ret3"}):
                         seen[key] = {**p, "date": old["date"] if old else d["date"]}
     return list(out["picks"].values()), list(out["control"].values())
+
+
+def _reach(rows: list[dict], pct: float = 5) -> dict | None:
+    """3거래일 안에 장중 pct% 이상 오른 비율."""
+    v = [r["up3"] for r in rows if "up3" in r]
+    return {"n": len(v), "hit": round(sum(x >= pct for x in v) / len(v) * 100)} if v else None
 
 
 def summary(folder: Path, days: int = 30) -> dict:
@@ -241,4 +265,5 @@ def summary(folder: Path, days: int = 30) -> dict:
             "ctrl1": stats("ret1", ctrl), "ctrl3": stats("ret3", ctrl),
             "priced": stats("ret1", [r for r in rows if r.get("priced")]),
             "fresh": stats("ret1", [r for r in rows if "priced" in r and not r["priced"]]),
+            "up3": [_reach(rows), _reach(ctrl)],
             "cats": [(c, s) for c, s in cats if s][:8], "recent": [r for r in rows if "ret1" in r][-20:][::-1]}
