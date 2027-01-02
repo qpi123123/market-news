@@ -420,18 +420,25 @@ def render_movers(moved: list | None) -> str:
     return f'<h4 class="mv-h">크게 움직인 이유</h4><ul class="mvs">{"".join(rows)}</ul>' if rows else ""
 
 
-def render_sector_signals(quotes: list[Quote], graded: dict | None = None) -> str:
-    rows = []
+def render_sector_signals(quotes: list[Quote], graded: dict | None = None, started: datetime | None = None) -> str:
+    """신호가 있는 업종만 근거와 함께, 나머지는 한 줄로. started: 핵심 1위 큰 사건의 시작 — 그 전 시세로 계산했으면 알림."""
+    rows, flat = [], []
     for sector, sig, why in signals.today(quotes, graded):
+        if sig == "중립":
+            flat.append(sector)
+            continue
         g = (graded or {}).get("sectors", {}).get(sector) or {}
         tip = f' title="지난 1년 적중률 {g["hit"]}% ({g["n"]}번)"' if g.get("n") else ""
-        cls = {"우호": "up", "부담": "down"}.get(sig, "flat")
-        rows.append(f'<tr{tip}><td>{escape(sector)}</td><td><span class="sig {cls}">{sig}</span></td>'
-                    f'<td class="why">{escape(why)}</td></tr>')
-    if not rows:
+        rows.append(f'<tr{tip}><td>{escape(sector)}</td><td><span class="sig {"up" if sig == "우호" else "down"}">{sig}</span></td>'
+                    f'<td class="sw">{escape(why)}</td></tr>')
+    if not rows and not flat:
         return ""
-    return ('<div class="b-sec"><h3 title="간밤 해외 가격으로 본 국내 업종 분위기. 지난 1년간 잘 안 맞은 업종은 중립으로 표시">업종 시그널 <small>간밤 해외 가격 기준</small></h3>'
-            f'<table class="sigt"><tbody>{"".join(rows)}</tbody></table></div>')
+    us = [q.as_of for q in quotes if q.as_of and q.name in ("다우", "S&P500", "나스닥")]
+    before = bool(started and us and max(us) < started)
+    sub = "간밤 해외 가격 기준" + (" · 핵심 1위 사건 전 시세" if before else "")
+    return (f'<div class="b-sec"><h3 title="간밤 해외 가격으로 본 국내 업종 분위기. 지난 1년간 잘 안 맞은 업종은 중립으로 표시">업종 시그널 <small>{sub}</small></h3>'
+            + (f'<table class="sigt"><tbody>{"".join(rows)}</tbody></table>' if rows else "")
+            + (f'<p class="sig-flat"><b>중립</b> {escape(" · ".join(flat))}</p>' if flat else "") + '</div>')
 
 
 def render_brief_grade(graded: dict | None, briefs: list[dict] | None) -> str:
@@ -519,7 +526,7 @@ def brief_title(off: bool, day) -> str:
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
                  valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None,
-                 graded: dict | None = None, moved: list | None = None) -> str:
+                 graded: dict | None = None, moved: list | None = None, started: datetime | None = None) -> str:
     """증권사 모닝 브리핑 구성: 결론 → 숫자판 → 업종 시그널 → 간밤 해외 → 국내 체크포인트 → 오늘의 재료 → 공시 → 일정 → 리스크.
     mom: [(id, 제목, 종목, 촉매, 등락률)], fx_hot: [(id, 번역 제목, 국내 대비 표시)]."""
     quotes = quotes or []
@@ -583,7 +590,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 
     mom_html = ""
     if mom:
-        mom_html = ('<div class="b-sec"><h3>오늘의 재료 TOP 5 <small>모멘텀 점수순</small></h3><ul class="b-list">'
+        mom_html = ('<div class="b-sec"><h3>오늘의 재료 <small>모멘텀 점수순</small></h3><ul class="b-list">'
                     + "".join(
                         f'<li><button class="ref link" type="button" data-ref="{escape(i)}">{escape(t)}</button>'
                         f'<em>{escape(" · ".join(x for x in (stock, cat) if x))}'
@@ -604,7 +611,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 
     empty = "" if brief else ('<p class="fl-note">AI 문장(결론·간밤 해외·체크포인트·리스크)은 아직 없음 — '
                               'Groq 키가 있으면 아침 전체 수집 때 만들어짐.</p>')
-    body = (head + concl_html + qa_html + board_html + render_sector_signals(quotes, graded) + us_html
+    body = (head + concl_html + qa_html + board_html + render_sector_signals(quotes, graded, started) + us_html
             + ai_sec("오늘 국내 체크포인트", f"{nxt_txt} 장 기준" if off and nxt_txt else "",
                      show="다음 거래일 체크포인트" if off else None) + mom_html + disc_html
             + render_calendar(calendar or [], now)
@@ -976,7 +983,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
     brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, panel, extras.get("calendar"),
-                              extras.get("brief_dates"), extras.get("graded"), extras.get("moved"))
+                              extras.get("brief_dates"), extras.get("graded"), extras.get("moved"), extras.get("started"))
     # 기사 상세(패널) 데이터는 페이지에 넣지 않고 docs/detail.json으로 따로 씀 → 첫 화면 용량 절반 이하
     global LAST_DETAIL, LAST_DETAIL_OLD
     cut = now - timedelta(hours=DETAIL_RECENT_H)
@@ -2085,6 +2092,9 @@ body[data-scope="mom"] .subs{padding-left:86px}
 #fxlist .frow .m-cat:has(.lag:not(.done)),#fxlist .frow .m-stock:has(.sk){margin-left:10px}
 #fxlist .frow .n{display:none}#fxlist .lag.done{display:none}
 @media (max-width:760px){#fxlist .frow{grid-template-columns:38px auto auto minmax(0,1fr)!important}}
+.sigt td.sw{display:table-cell;color:var(--sub);font-size:13px;text-align:right}
+.sig-flat{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--sub)}.sig-flat b{font-weight:600;color:var(--ink2);margin-right:4px}
+.b-sec ul:is(.b-list,.b-cal,.b-disc){padding-left:0;margin-left:0}
 .mv-h{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
 .b-sec ul.mvs{list-style:none;margin:0;padding:0}
 .b-sec .mvs li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;font-size:13.5px;line-height:1.5}

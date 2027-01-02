@@ -211,7 +211,7 @@ def main() -> None:
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
                        brief=screen(brief, quotes, kr_live(quotes, now)), foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "brief_dates": brief_dates,
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
                                "graded": graded, "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
