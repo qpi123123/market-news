@@ -192,6 +192,21 @@ class PicksControl(unittest.TestCase):
         self.assertNotIn("000001", [x["code"] for x in a])                 # 모멘텀 종목은 빠짐
 
 
+class Misses(unittest.TestCase):
+    def test_surge(self):
+        from misses import surge
+        two = ["삼성전자", "SV인베스트먼트"]
+        for title, name, others, want in (
+                ("[특징주] 한샘, 300억원 자사주 추가 매입에 23% 급등", "한샘", [], 23.0),
+                ("삼성전자, 리벨리온 3000억 투자 검토 소식에…SV인베스트먼트 22% 급등", "삼성전자", two, None),
+                ("삼성전자, 리벨리온 3000억 투자 검토 소식에…SV인베스트먼트 22% 급등", "SV인베스트먼트", two, 22.0),
+                ("엑스게이트·라닉스 줄줄이 상한가…양자보안주 '들썩'", "엑스게이트", ["엑스게이트", "라닉스"], 30.0),
+                ("펩트론, 아이티켐 수주에 11%↑", "아이티켐", ["펩트론", "아이티켐"], None),
+                ("인터엑스, 코스닥 상장 첫날 공모가 대비 182% 급등", "인터엑스", [], None),
+                ("서진시스템, 영업익 40% 증가", "서진시스템", [], None)):
+            self.assertEqual(surge(title, name, others), want, title + name)
+
+
 class Peak(unittest.TestCase):
     def test_window(self):
         c = [(date(2026, 12, d), 100, 100, h) for d, h in ((21, 150), (22, 104), (23, 109), (24, 101), (28, 130))]

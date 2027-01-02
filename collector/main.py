@@ -46,6 +46,7 @@ from picks import earlier, evaluate, save_picks, summary as picks_summary  # noq
 from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
+import misses  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from learn import tune  # noqa: E402
 import signals  # noqa: E402
@@ -138,7 +139,7 @@ def main() -> None:
     if not quick:
         statuses.append(evaluate(data / "picks", now))
         save_picks(data / "picks", now, stories, moves, stock_markets)
-    perf = {**picks_summary(data / "picks"), "tune": tuned}
+    perf = {**picks_summary(data / "picks"), "tune": tuned, "misses": misses.update(data / "misses.json", data, stories, now)}
     # 해외 원문 (국내와 분리): 빠른 갱신 때는 영문 검색 기사를 직전 결과에서 이어받음
     foreign_json = ROOT / "docs" / "foreign.json"
     fx_articles, fx_statuses = collect_foreign(now, quick)
@@ -214,7 +215,7 @@ def main() -> None:
                        brief=shown_brief, foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
                                "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "earlier": earlier(data / "picks", data / "archive", now, matcher, {s.stocks[0][1] for s in stories if s.momentum > 0 and s.stocks}), "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
-                               "graded": graded, "briefs": briefs[-14:]})
+                               "graded": graded, "hot": (perf.get("misses") or {}).get("hot"), "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

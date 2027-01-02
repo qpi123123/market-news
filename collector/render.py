@@ -405,6 +405,17 @@ def render_earlier(e: dict | None) -> str:
     return f'<section id="earlier" hidden><div class="div">앞서 나온 재료 · {day.month}/{day.day} 장 전</div><ul class="erl">{li}</ul></section>'
 
 
+def render_hot(groups: list | None) -> str:
+    """모멘텀 탭 아래: 최근 3거래일 급등 기사가 나온 테마."""
+    if not groups:
+        return ""
+    li = "".join(
+        f'<li><span class="sk">{escape(g["theme"])}</span><div>'
+        + "".join(f'<a href="{escape(safe_url(u))}" target="_blank" rel="noopener">{escape(t)}</a>' for t, u in g["links"])
+        + f'</div><small>{g["day"][5:].replace("-", "/")} · {escape(" · ".join(g["names"][:5]))}</small></li>' for g in groups)
+    return f'<section id="hot" hidden><div class="div">오르는 테마 · 최근 3거래일 급등 기사</div><ul class="erl">{li}</ul></section>'
+
+
 # 브리핑 숫자판 (증권사 모닝 브리핑의 'Market' 칸) — 수집한 시세 그대로, AI 거치지 않음
 BRIEF_BOARD = [
     ("미국 증시", ["다우", "S&P500", "나스닥", "반도체(SOX)", "VIX"]),
@@ -823,6 +834,9 @@ def render_perf(perf: dict | None) -> str:
             f'<div class="pf-row">{stat("매수 후 첫 종가", perf.get("ret1"))}{stat("세 번째 종가", perf.get("ret3"))}</div>{tune_note}'
             f'<h3 class="pf-h">대조군 <small>같은 날 기사에 나온 다른 종목 10개</small></h3>'
             f'<div class="pf-row">{stat("대조군 첫 종가", perf.get("ctrl1"))}{stat("대조군 세 번째 종가", perf.get("ctrl3"))}</div>'
+            + (f'<h3 class="pf-h">급등주를 먼저 골랐나 <small>{perf["misses"]["since"][5:].replace("-", "/")}부터 · 8% 이상 급등 기사</small></h3>'
+               f'<p class="fl-note">{perf["misses"]["n"]}건 중 먼저 고른 것 <b>{perf["misses"]["picked"]}건</b> · 많이 놓친 유형: '
+               + escape(" · ".join(f"{k} {v}" for k, v in perf["misses"]["why"])) + '</p>' if perf.get("misses", {}).get("n") else "")
             + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>이미 크게 오른 재료인지</small></h3>'
                f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
                if perf.get("fresh") or perf.get("priced") else "")
@@ -1149,6 +1163,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     {brief_html}
     {render_pb(extras.get("pb"), now, set(panel))}
     <div id="list">{rows}</div>
+    {render_hot(extras.get("hot"))}
     {render_earlier(extras.get("earlier"))}
     <div id="foreign" hidden>
       <p class="wnote">로이터·블룸버그·WSJ 등 영문 원문 AI 번역{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}</p>
@@ -2173,7 +2188,7 @@ body[data-scope="mom"] .subs{padding-left:86px}
 .fx-h{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.fx-h small{display:inline;margin:0}
 body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl :is(#filterbtn,select){display:none!important}   /* 해외에선 못 쓰는 필터 */
 #fxfold{margin-left:auto;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;cursor:pointer}
-#earlier>.div{padding-left:24px}
+#earlier>.div,#hot>.div{padding-left:24px}.erl div a{display:block}.erl div a+a{margin-top:4px}
 .td{margin:0;padding-left:22px}.td li{padding:7px 0;line-height:1.5}.td a{color:var(--ink);text-decoration:none;font-weight:600}
 .td small{display:block;color:var(--sub);font-size:12px}.td p{margin:2px 0 0;font-size:14px;color:var(--ink2)}.b-back span{float:right;color:var(--sub);font-size:12px}
 .fb-bar.up{background:var(--ink)}.fb-bar.down{background:#a3a3aa}   /* 뉴스 건수는 시세가 아니라 무채색 */
@@ -2198,7 +2213,7 @@ body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl 
 /* 태블릿 너비(패널과 나란히): 제목이 너무 짧게 잘리지 않게 두 줄까지 */
 @media (min-width:761px) and (max-width:1100px){#list .row:not(.core)>.ti{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0;margin:8px 0;line-height:1.4}}
 @media (max-width:760px){
-#earlier>.div{padding-left:18px}.erl{margin:0 10px}
+#earlier>.div,#hot>.div{padding-left:18px}.erl{margin:0 10px}
 .erl li{grid-template-columns:minmax(0,1fr)}.erl .sk{justify-self:start}.erl small{grid-column:1}
 body[data-scope="mom"] #list .row>.ti{-webkit-line-clamp:3}}
 .mv-h{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
@@ -2650,6 +2665,7 @@ JS = r"""
     $('flow').hidden = scope !== 'flow'; if (scope === 'flow') document.querySelectorAll('.hm-wrap').forEach(w => w.scrollLeft = w.scrollWidth);   // 최신 날짜부터
     $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
+    if ($('hot')) $('hot').hidden = scope !== 'mom' || !!words.length;
     if ($('earlier')) $('earlier').hidden = scope !== 'mom' || !!words.length;
     catsel.disabled = isWorld || isFlow;
     theme.disabled = isWorld || isFlow; sort.disabled = isWorld || isFlow || scope === 'mom'; q.disabled = isFlow;
