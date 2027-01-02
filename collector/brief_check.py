@@ -230,6 +230,23 @@ def against_table(t: str, quotes: list) -> bool:
     return False
 
 
+_EVENT = re.compile(r"공습|공격|충돌|확전|교전|전쟁|침공|보복|군사")
+_BEFORE = re.compile(r"공격설|공습설|검토|앞두고|이전|전부터|전에")
+_MOVED = re.compile(rf"(?:유가|WTI|브렌트|금리|환율|증시|지수|코스피|다우|S&P\S*|나스닥|VIX)[^,.]{{0,8}}?(?:{UP}|{DOWN}){_IF}")
+
+
+def quote_before_event(t: str, quotes: list, started) -> bool:
+    """사건이 나기 전에 끝난 시세를 그 사건 탓으로 돌린 문장인가. started: 핵심 1위 큰 사건의 시작 시각 (없으면 None).
+    (2027-01-02 07:45 공습 → 1/1 마감 시세인 WTI +5.61%를 '공습으로 급등'이라고 씀)"""
+    if started is None or not _EVENT.search(t) or _BEFORE.search(t):
+        return False
+    old = [q for q in quotes if q.as_of and q.as_of < started and q.pct is not None]
+    if any(q.as_of and q.as_of >= started for q in quotes if q.name in ("WTI", "다우", "S&P500")):
+        return False   # 사건 뒤에 장이 다시 열림
+    nums = set(re.findall(r"\d+\.\d{2}(?!\d)", t))
+    return bool(nums & set(snapshot(old).values()) or old and _MOVED.search(t))
+
+
 def snapshot(quotes: list) -> dict[str, str]:
     """브리핑을 쓸 때의 등락 숫자 — 나중에 화면 시세가 바뀌면 그 숫자를 말한 문장을 빼기 위해 저장."""
     return {q.name: f"{abs(v):.2f}" for q in quotes for v in [q.change if q.unit == "%" else q.pct] if v is not None}
@@ -377,6 +394,7 @@ LESSONS = {
     "기사와 반대": "하락을 다룬 뉴스를 상승의 근거로 썼음. 뉴스가 말한 방향 그대로 쓸 것",
     "원인에 출처 없음": "누가 샀는지·왜 움직였는지를 [시세]만 달고 썼음. 원인은 그 원인이 적힌 뉴스 번호가 있을 때만 쓸 것",
     "국내·미국 혼동": "미국 업종 등락을 국내 업종 등락처럼 썼음. 국내 업종은 '국내 업종' 숫자로, 미국은 '미국 반도체 지수'처럼 나라를 밝힐 것",
+    "시세가 사건보다 먼저": "공습이 시작되기 전에 마감한 시세를 공습 때문에 움직였다고 썼음. 시세 숫자와 공습은 서로 다른 문장에 쓰고, 공습의 영향은 '다음 장에서 ~할 가능성'으로만 쓸 것",
     "방어주 아님": "반도체·은행·증권처럼 경기를 타는 업종을 방어주라고 불렀음. 방어주라는 말을 빼고 업종 이름만 쓸 것",
     "시세표와 다름": "시세표에서 움직인 금리·유가·환율·지수를 '변동 없음'이나 반대 방향으로 썼음. 괄호 안 숫자의 부호와 크기를 보고 쓸 것",
     "답변 말투": "고객 답변을 '~함/~임'으로 끝냈음. 답변은 모두 '~습니다'로 끝낼 것",

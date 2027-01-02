@@ -677,6 +677,20 @@ class BriefTable(unittest.TestCase):
                   "국고채 금리는 변동이 없음", "유가 급등에도 코스닥은 상승", "원/달러: 원화 강세가 이어짐", "코스피 하락에도 코스닥은 상승"):
             self.assertFalse(bc.against_table(t, self.quotes), t)
 
+    def test_quote_before_event(self):
+        import brief_check as bc
+        start = datetime(2027, 1, 2, 7, 45, tzinfo=KST)
+        for q in self.quotes:
+            q.as_of = start - timedelta(hours=25)
+        for t in ("미국과 이스라엘의 대이란 공습 시작으로 WTI가 80.64달러(+5.61%)로 급등함", "나스닥(-0.96%)은 중동 군사 충돌 재개 영향으로 하락 마감함",
+                  "대이란 공습으로 국제유가가 급등해 정유 업종 확인 필요"):
+            self.assertTrue(bc.quote_before_event(t, self.quotes, start), t)
+        for t in ("이란의 보복 예고로 유가 급등 위험이 상존함", "공습 검토 소식에 유가가 5.61% 급등함", "WTI는 5.61% 상승함", "미, 이스라엘과 함께 이란 표적 공습"):
+            self.assertFalse(bc.quote_before_event(t, self.quotes, start), t)
+        for q in self.quotes:
+            q.as_of = start + timedelta(hours=50)
+        self.assertFalse(bc.quote_before_event("공습 여파로 WTI가 5.61% 급등함", self.quotes, start))
+
     def test_every_reason_has_lesson(self):
         """설명 없는 검사 이유가 있으면 다시 쓰게 할 때 KeyError로 수집 전체가 멈춤 (2027-01-02)."""
         import re

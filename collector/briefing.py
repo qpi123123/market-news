@@ -27,7 +27,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 20   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 21   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -293,6 +293,11 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     live = kr_live(quotes, now)   # 예약 실행이 늦어 장중에 쓰는 날 — 장중 숫자를 '마감'으로 쓴 일 (12/22)
     if live:
         state += "국내 장은 지금 열려 있음: 코스피·코스닥 숫자는 장중 값이니 '마감'이라고 쓰지 않고 '장중'이라고 쓴다. 국내 업종 숫자는 전 거래일 종가라 오늘 장중 흐름과 다를 수 있으니 섞지 않는다.\n"
+    lead_event = top_story([s for s in stories if any(confirmed(a) for a in s.articles)])
+    started = lead_event.first_published if lead_event and lead_event.big else None
+    if started and not any(q.as_of and q.as_of >= started for q in quotes if q.name in ("WTI", "다우", "S&P500")):
+        state += (f"핵심 1위 사건은 {started.month}/{started.day} {started:%H:%M}에 시작됐고, 아래 시장 숫자는 모두 그 전에 끝난 값이다. "
+                  "숫자가 이 사건 때문에 움직였다고 쓰지 않는다. 사건의 영향은 다음 장에서의 가능성으로만 쓴다.\n")
     market, us_old = _market_text(quotes, local, live)
     # 업종 방향 대조는 국내 업종 숫자가 코스피와 같은 날 종가일 때만. 장중에는 전날 종가라 오늘 흐름과 다를 수 있음
     kospi = next((q.as_of for q in quotes if q.name == "코스피" and q.as_of), None)
@@ -374,6 +379,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "입력에 없는 숫자" if any(x not in known_nums for x in t_nums)
                    else "시세와 방향 반대" if wrong_way
                    else "시세표와 다름" if bc.against_table(t, quotes)
+                   else "시세가 사건보다 먼저" if bc.quote_before_event(t, quotes, started)
                    else "장중인데 마감" if live and bc.closed_while_live(t)
                    else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
@@ -414,7 +420,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
                 if m:
                     q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
-                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, moves) else "시세표와 다름" if bc.against_table(q, quotes)                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
+                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, moves) else "시세표와 다름" if bc.against_table(q, quotes) else "시세가 사건보다 먼저" if bc.quote_before_event(q, quotes, started)                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
                     if why:   # 질문을 버리면 그 답도 버림
                         drop(q, why)
                         skip_answer = True
