@@ -1,6 +1,6 @@
 {
 "date": "2027-01-04",
-"saved": "01-02 21:00",
+"saved": "01-02 21:03",
 "picks": [
 {
 "title": "美 휴머노이드 양산 한국피아이엠, 200% 무상증자로 기관 유입 기대",
@@ -96,6 +96,25 @@
 "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQUHZnRHRob2k0clRabFBoSFVOSFhPQW05RzdvM2RRR3JnRm1ZempUT0FkdFlodW04VXpaU3g2bUc4UzBoTkItVnljUHFnZTJiSzFOR3prdEpvRk9BUHFZWEtzaG9ORU5lRE85UkZwSm1PXzhMUWdEOU42bXVvV0xrMExhU3bSAZgBQVVfeXFMTXBFLTlrbVJaRzktQ2RFZDVZWEZoWU10REpBLVBZSnhHcXljQ203RkdhWEFnMDdrZTgxellpLWtXblV6QUNJTnVEbmYyWlBXajJRLS1oRWZGbXNrUmFBVWhJRzBxeDJQZVhPVzZ4VlJSWHY5UGt6eWItdWNWUzhkU3h6SUNsZTlGX3h6dGw1ZDdWMnFfUWEyWDc?oc=5"
 },
 {
+"title": "트럼프, 美 車공장 신·증설시 관세 10%…현대차 수혜 주목",
+"url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ud2llYjNicnVrdEowN3F1S05XQXFSR1hhT25Oam8wclYyV1NCcEVTem9nYUxET2l3eDMzekhZU1dVNWJLc3gyUzRXa1lrejVWcm81NFZQMG9Zdw?oc=5",
+"name": "현대차",
+"code": "005380",
+"market": "유가",
+"mom": 18.0,
+"catalysts": [
+"정책 수혜"
+],
+"first": "2027-01-01T21:15+09:00",
+"entry_day": "2027-01-04",
+"entry_type": "open",
+"priced": false,
+"flags": [
+"AI 반응 2점↑",
+"언론사 5곳↑"
+]
+},
+{
 "title": "위메이드, 중국계 컨소시엄에 인수 완료…'미르' IP 향방 관심",
 "name": "위메이드",
 "code": "112040",
@@ -138,24 +157,6 @@
 "entry_type": "open",
 "priced": false,
 "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5aN1pwU0ViN3ZuT2FWMGEyV1BhTTU2RmFuMFpPRE1nc2FCZG5Cd1ZOWHJXNC02RExDcGJUdFE1bVpsRjFOQ0ZMc2VxNXJDanY0VHpEdXZKWlZWd1Az?oc=5"
-},
-{
-"title": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
-"url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxUnFhbjdoOTRaNENqM3Itc2RfSS1EWDBjYXN5elJMN3V0bmZVUUdDWDgtR2cyZll2cGVGRndJMUhVcmJ3cHBpTkN5UnZiTXdMaC1LVEdrQTduWUHSAWBBVV95cUxQWnZsN0Y1SmpJWG5BWjRWdWluUEJ5OU5oOGVWWTh0UE1ESFB4Rk1PLTh2UkZ0U2N1ajRhUnVPbWptYWlmMEVLZ3lSOW5fQnhrZjR5anA4WE5sVjk0d3hxSTg?oc=5",
-"name": "현대차",
-"code": "005380",
-"market": "유가",
-"mom": 10.5,
-"catalysts": [
-"정책 수혜"
-],
-"first": "2027-01-01T20:55+09:00",
-"entry_day": "2027-01-04",
-"entry_type": "open",
-"priced": false,
-"flags": [
-"언론사 5곳↑"
-]
 }
 ],
 "control": [
