@@ -241,6 +241,8 @@ def quote_before_event(t: str, quotes: list, started) -> bool:
     (2027-01-02 07:45 공습 → 1/1 마감 시세인 WTI +5.61%를 '공습으로 급등'이라고 씀)"""
     if started is None or not _EVENT.search(t) or _BEFORE.search(t):
         return False
+    if not re.search(r"\d\.\d", t) and re.search(r"위험|수 있|우려|전망|가능성", t) and not re.search(r"급등(?:시|해|했|하며|함)|급락(?:시|해|했|하며|함)", t):
+        return False   # '추가 상승시킬 위험이 있다'는 앞으로의 얘기
     old = [q for q in quotes if q.as_of and q.as_of < started and q.pct is not None]
     if any(q.as_of and q.as_of >= started for q in quotes if q.name in ("WTI", "다우", "S&P500")):
         return False   # 사건 뒤에 장이 다시 열림

@@ -43,11 +43,11 @@ jobs:
         if: github.event.inputs.mode == 'morning' || github.event.schedule == '23,38,53 21 * * *' || github.event.schedule == '8,23 22 * * *'
         continue-on-error: true
         run: python3 collector/morning.py | tee -a "$GITHUB_OUTPUT"
-      # 낮 예약이 늦게 왔는데 이어달리기가 이미 전체 수집을 했으면 건너뜀
+      # 낮 예약이 늦게 왔는데 갱신 시계가 이미 전체 수집을 했으면 건너뜀
       - if: github.event.schedule == '7 23 * * 0-4' || github.event.schedule == '11 3 * * 1-5' || github.event.schedule == '43 6 * * 1-5'
         id: late
         continue-on-error: true
-        run: python3 collector/relay.py skip | tee -a "$GITHUB_OUTPUT"
+        run: python3 collector/ticker.py late | tee -a "$GITHUB_OUTPUT"
 
   collect:
     needs: gate
@@ -120,16 +120,3 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
-
-  # 이어달리기: 수집이 실패하거나 건너뛰어도 다음 것을 부름
-  next:
-    needs: [gate, collect]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run next.yml -R "$GITHUB_REPOSITORY"

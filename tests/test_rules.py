@@ -427,10 +427,14 @@ class BriefCheck(unittest.TestCase):
         self.assertEqual(decide(at(6, 30), at(0, 21)), ("morning", True))   # 자정 수집은 아침 수집이 아님 (2027-01-02에 빠진 일)
         self.assertEqual(decide(at(6, 30), None), ("morning", True))
         self.assertEqual(decide(at(6, 45), good), ("", True))
-        self.assertEqual(decide(at(9, 15), good), ("quick", True))
+        self.assertEqual(decide(at(8, 7), good), ("full", True))      # 장 시작 전 전체 수집
+        self.assertEqual(decide(at(9, 15), at(8, 8)), ("quick", True))
+        self.assertEqual(decide(at(12, 15), at(8, 8)), ("full", True))
+        self.assertEqual(decide(at(15, 41), at(12, 15)), ("full", False))
+        self.assertEqual(decide(at(15, 55), at(15, 42)), ("", False))
         self.assertEqual(decide(at(9, 15), old), ("morning", True))
         self.assertEqual(decide(at(9, 15), None), ("quick", True))
-        self.assertEqual(decide(at(15, 50), good), ("", False))
+        self.assertEqual(decide(at(16, 30), good), ("", False))
         self.assertEqual(decide(at(6, 30, 3), at(0, 21, 3)), ("morning", True))   # 일요일: 아침 수집까지만
         self.assertEqual(decide(at(6, 45, 3), at(6, 31, 3)), ("", False))
         self.assertEqual(decide(at(9, 15, 3), at(6, 31, 3)), ("", False))
@@ -710,28 +714,28 @@ class Feature(unittest.TestCase):
         self.assertEqual(unverified(["의회가 3일 낮 12시 출범한다."], src), [])
 
 
-class Relay(unittest.TestCase):
-    """GitHub 예약이 빠져도 장중 갱신이 이어지게 (2027-01-02)."""
-
-    def test_slots(self):
-        from relay import next_slot
-        at = lambda d, h, m: datetime(2027, 1, d, h, m, tzinfo=KST)
-        self.assertEqual(next_slot(at(4, 6, 40)), at(4, 7, 50))
-        self.assertEqual(next_slot(at(4, 8, 3)), at(4, 8, 10))
-        self.assertEqual(next_slot(at(4, 8, 9)), at(4, 8, 20))      # 1분도 안 남았으면 그다음
-        self.assertEqual(next_slot(at(4, 12, 31)), at(4, 12, 50))
-        self.assertIsNone(next_slot(at(4, 15, 50)))
-        self.assertIsNone(next_slot(at(4, 3, 0)))
-        self.assertIsNone(next_slot(at(2, 10, 0)))                  # 토요일
-
-    def test_full_or_quick(self):
-        from relay import full_done
-        at = lambda h, m: datetime(2027, 1, 4, h, m, tzinfo=KST)
-        self.assertTrue(full_done(at(7, 50), at(6, 23)))
-        self.assertFalse(full_done(at(8, 10), at(6, 23)))
-        self.assertTrue(full_done(at(11, 0), at(8, 10)))
-        self.assertFalse(full_done(at(12, 10), at(8, 10)))
-        self.assertFalse(full_done(at(8, 10), None))
+class GeminiRetry(unittest.TestCase):
+    def test_busy_then_ok(self):
+        import groq, os, urllib.error
+        calls = []
+        def fake(url, key, payload, timeout):
+            calls.append(payload["model"])
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(url, 503, "busy", {}, None)
+            return {"choices": [{"message": {"content": "답"}}]}
+        keep = groq._post, groq.RETRY_WAIT, os.environ.get("GEMINI_API_KEY"), dict(groq.USAGE)
+        groq._post, groq.RETRY_WAIT, os.environ["GEMINI_API_KEY"] = fake, 0, "x"
+        try:
+            self.assertEqual(groq._gemini("brief", [], 10, 0, 5), "답")
+            self.assertEqual(len(set(calls)), 1)             # 같은 모델로 다시
+            self.assertIn("HTTP 503", groq.FAILS[-1])
+        finally:
+            groq._post, groq.RETRY_WAIT = keep[0], keep[1]
+            groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear()
+            if keep[2] is None:
+                del os.environ["GEMINI_API_KEY"]
+            else:
+                os.environ["GEMINI_API_KEY"] = keep[2]
 
 
 class BriefTable(unittest.TestCase):
@@ -760,7 +764,7 @@ class BriefTable(unittest.TestCase):
         for t in ("미국과 이스라엘의 대이란 공습 시작으로 WTI가 80.64달러(+5.61%)로 급등함", "나스닥(-0.96%)은 중동 군사 충돌 재개 영향으로 하락 마감함",
                   "대이란 공습으로 국제유가가 급등해 정유 업종 확인 필요"):
             self.assertTrue(bc.quote_before_event(t, self.quotes, start), t)
-        for t in ("이란의 보복 예고로 유가 급등 위험이 상존함", "공습 검토 소식에 유가가 5.61% 급등함", "WTI는 5.61% 상승함", "미, 이스라엘과 함께 이란 표적 공습"):
+        for t in ("이란의 보복 예고로 유가 급등 위험이 상존함", "이란 공습 재개가 국제 유가를 추가 상승시켜 운송 비용을 압박할 위험이 있습니다.", "공습 검토 소식에 유가가 5.61% 급등함", "WTI는 5.61% 상승함", "미, 이스라엘과 함께 이란 표적 공습"):
             self.assertFalse(bc.quote_before_event(t, self.quotes, start), t)
         for q in self.quotes:
             q.as_of = start + timedelta(hours=50)

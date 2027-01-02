@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 from datetime import datetime
 from pathlib import Path
@@ -19,12 +20,14 @@ ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # 작업 → Gemini 모델 순서 (이름이 바뀌어 404가 나면 다음 이름으로)
 GEMINI_MODELS = {
-    "brief": ["gemini-2.5-flash", "gemini-flash-latest"],
+    "brief": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"],
     "fx": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
     "pb": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
 }
 DAYS_KEPT = 30
+RETRY_WAIT = 6.0
 
+FAILS: list[str] = []          # Gemini가 막힌 이유 (상태 줄에 남김 — 한도인지 혼잡인지 알 수 있게)
 USAGE: dict[str, dict] = {}   # "작업|모델" → {calls, in, out}
 
 
@@ -57,7 +60,7 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
     for model in GEMINI_MODELS[task]:
         payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
                    "reasoning_effort": "low" if task == "brief" else "none"}   # '생각' 토큰 최소화
-        for _ in range(2):
+        for n in range(3):
             try:
                 data = _post(GEMINI, key, payload, timeout)
                 record(task, model, data)
@@ -69,8 +72,13 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
                 if e.code == 400 and "reasoning_effort" in payload:   # 이 모델이 설정을 모름 → 빼고 재시도
                     payload.pop("reasoning_effort")
                     continue
+                FAILS.append(f"{task} {short_model(model)} HTTP {e.code}")
+                if e.code in (500, 502, 503, 504) and n < 2:   # 서버 혼잡 → 잠깐 뒤 다시
+                    time.sleep(RETRY_WAIT * (n + 1))
+                    continue
                 break   # 429(한도)·404(모델명 바뀜)·기타 → 다음 모델
-            except Exception:
+            except Exception as e:
+                FAILS.append(f"{task} {short_model(model)} {type(e).__name__}")
                 break
     return None
 
@@ -126,7 +134,7 @@ def save_usage(path: Path, now: datetime) -> SourceStatus:
     path.write_text(json.dumps(log, ensure_ascii=False), encoding="utf-8")
     tin, tout = sum(v["in"] for v in USAGE.values()), sum(v["out"] for v in USAGE.values())
     calls = sum(v["calls"] for v in USAGE.values())
-    return SourceStatus("AI 토큰 사용량 (이번 실행)", True, calls, f"입력 {tin:,} · 출력 {tout:,} 토큰")
+    return SourceStatus("AI 토큰 사용량 (이번 실행)", True, calls, f"입력 {tin:,} · 출력 {tout:,} 토큰" + (f" · Gemini 막힘: {', '.join(dict.fromkeys(FAILS))}" if FAILS else ""))
 
 
 def usage_summary(path: Path) -> list[dict]:

@@ -282,6 +282,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     want = not quick and closed and now.hour in MORNING_HOURS or not quick and now.hour >= 6 and not fresh_today
     # 미국장 마감 뒤 첫 실행이면 빠른 갱신이라도 만듦: 오늘 브리핑이 없거나, 마감 전 시세로 쓴 것뿐일 때 (예약 실행이 자주 늦거나 빠짐)
     want = want or (closed and 6 <= now.hour < 15 and (not fresh_today or saved.get("pre")))
+    # Gemini가 막혀 작은 모델로 쓴 날은 낮 12시 전 전체 수집 때 한 번 더 시도 (rev로 횟수 제한)
+    want = want or not quick and closed and now.hour < 12 and bool(fresh_today) and saved.get("by", "").startswith("Groq") and saved.get("rev", 0) < 3
     changed = bool(saved) and not want and top_changed(saved, stories, now)
     want = want or changed
     key = os.environ.get("GROQ_API_KEY", "") or os.environ.get("GEMINI_API_KEY", "")
@@ -498,7 +500,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     used_ids = {r for sec in sections for l in sec["lines"] + [a for x in sec.get("qa", []) for a in x["a"]] for r in l["refs"]}
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
              "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": first_dropped, "pre": not closed, "learned": learned, "bad": cut_log[:20],
-             "q": bc.snapshot(quotes), "top": top_info(top_story(stories)) if top_story(stories) else None,
+             "by": groq.used("brief"), "q": bc.snapshot(quotes), "top": top_info(top_story(stories)) if top_story(stories) else None,
              "rev": saved.get("rev", 0) + 1 if fresh_today else 0,
              "src": {k: v for k, v in src.items() if k in used_ids}}
     path.parent.mkdir(parents=True, exist_ok=True)
