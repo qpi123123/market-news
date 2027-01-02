@@ -663,6 +663,15 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class FxTheme(unittest.TestCase):
+    def test_fix(self):
+        from foreign import fix_theme
+        for theme, title, want in (("방산", "중동 전역 항공편 운항 차질", "항공"), ("전력기기", "이란 재차 공습으로 국제유가 상승", "정유"),
+                                   ("전력기기", "사우디, 미사일 요격", ""), ("전력기기", "데이터센터 전력 수요 급증", "전력기기"),
+                                   ("방산", "폴란드, K2 전차 추가 구매", "방산"), ("반도체", "유가 상승에도 엔비디아 강세", "반도체"), ("1", "x", ""), ("", "유가", "")):
+            self.assertEqual(fix_theme(theme, title), want, title)
+
+
 class Calendar(unittest.TestCase):
     def test_fixed(self):
         import tempfile
@@ -744,12 +753,15 @@ class GeminiRetry(unittest.TestCase):
             self.assertEqual(groq._gemini("brief", [], 10, 0, 5), "답")
             self.assertEqual(len(set(calls)), 1)             # 같은 모델로 다시
             self.assertIn("HTTP 503", groq.FAILS[-1])
+            groq.SPENT[0] = groq.GEMINI_BUDGET + 1
+            self.assertIsNone(groq._gemini("brief", [], 10, 0, 5))   # 시간을 다 쓰면 Groq로 넘김
+            groq.SPENT[0] = 0.0
             groq._post = lambda url, key, p, timeout: {"choices": [{"finish_reason": "length" if p["model"] == groq.GEMINI_MODELS["brief"][0] else "stop",
                                                                    "message": {"content": p["model"]}}]}
             self.assertEqual(groq._gemini("brief", [], 10, 0, 5), groq.GEMINI_MODELS["brief"][1])   # 잘린 답은 버리고 다음 모델
         finally:
             groq._post, groq.RETRY_WAIT = keep[0], keep[1]
-            groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear(); groq.DEAD.clear()
+            groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear(); groq.DEAD.clear(); groq.SPENT[0] = 0.0
             if keep[2] is None:
                 del os.environ["GEMINI_API_KEY"]
             else:

@@ -65,7 +65,7 @@ SYSTEM = """너는 증권사 해외 뉴스 데스크다. 영문 뉴스 제목(�
 - sum: 소개문이 있으면 그 내용만 한국어 한 문장으로. 없으면 빈칸. 원문에 없는 내용 추가 금지.
 - rel: 한국 증시(코스피·코스닥, 국내 업종·종목, 환율·금리)에 영향을 줄 수 있으면 1, 아니면 0.
 - imp: 시장 중요도 0~3 (3=연준 결정·주요국 정책 급변·빅테크 실적 쇼크·전쟁 등).
-- theme: 영향받을 국내 테마 하나 (반도체, AI, 2차전지, 바이오, 원전, 방산, 조선, 자동차, 전력기기, 로봇, 금융, 게임, 엔터, 가상자산, 우주항공, 양자 중) 또는 빈칸.
+- theme: 영향받을 국내 테마 하나 (반도체, AI, 2차전지, 바이오, 원전, 방산, 조선, 자동차, 전력기기, 로봇, 금융, 게임, 엔터, 가상자산, 우주항공, 양자, 정유, 항공, 해운 중) 또는 빈칸.
 - why: rel=1이면 국내 증시에 어떤 경로로 영향을 주는지 한 문장 (예: '엔비디아 실적 우려 → 국내 HBM 공급사 투자심리 부담 가능성'). 단정 금지, 종목 추천 금지. rel=0이면 빈칸.
 출력: 기사 하나당 한 줄, 다른 말 없이 7칸을 | 로 구분: id|ko|sum|rel|imp|theme|why"""
 
@@ -168,6 +168,22 @@ def _parse(content: str, valid: set[str]) -> dict[str, dict]:
     return out
 
 
+# AI가 고른 테마를 제목으로 바로잡음 ('항공편 운항 차질'에 방산, '유가 상승'에 전력기기가 붙던 문제)
+_THEME_FIX = [(r"항공편|항공사|항공 여행|하늘길|에어프랑스|노선 운항", "항공"), (r"유조선|해상 운송|해협|해운", "해운"), (r"유가|원유|브렌트|WTI|OPEC", "정유")]
+_THEME_NEED = {"전력기기": r"전력|변압기|전선|송전|배전|데이터센터|전기 ?수요"}
+_THEMES = set("반도체 AI 2차전지 바이오 원전 방산 조선 자동차 전력기기 로봇 금융 게임 엔터 가상자산 우주항공 양자 항공 해운 정유 화학".split())
+
+
+def fix_theme(theme: str, title: str) -> str:
+    if not theme:
+        return ""
+    if theme in ("방산", "전력기기", "에너지", "자원", "전쟁"):
+        theme = next((t for pat, t in _THEME_FIX if re.search(pat, title)), theme)
+    if theme not in _THEMES or theme in _THEME_NEED and not re.search(_THEME_NEED[theme], title):
+        return ""
+    return theme
+
+
 def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadline: float) -> SourceStatus:
     now = datetime.now().astimezone()
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
@@ -210,6 +226,9 @@ def translate(stories: list[Story], ids: dict[int, str], cache_path: Path, deadl
                     done += 1
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    for s in stories:
+        if s.ai:
+            s.ai = {**s.ai, "theme": fix_theme(s.ai.get("theme", ""), s.ai.get("ko", ""))}
     left = sum(1 for s in stories if not s.ai or s.ai.get("v") != VERSION)
     note = f"새로 {done}건 번역 · 번역 대기 {left}건" + (f" · {error}" if error else "") + ("" if key else " · GROQ_API_KEY 없음")
     return SourceStatus(f"해외 원문 번역 ({groq.used('fx') or 'Gemini·Groq'})", not error or done > 0, done, note)

@@ -28,6 +28,9 @@ GEMINI_MODELS = {
 }
 DAYS_KEPT = 30
 RETRY_WAIT = 6.0
+GEMINI_TIMEOUT = 60    # 한 번 부를 때 기다리는 한도(초)
+GEMINI_BUDGET = 180    # 한 번의 수집에서 Gemini에 쓰는 총 시간(초). 넘으면 Groq로 — 아침 수집이 장 시작 전에 끝나게
+SPENT = [0.0]
 THINK_ROOM = 4000   # Gemini 3 계열은 '생각' 토큰도 max_tokens에 들어감 → 답이 잘리지 않게 여유
 
 FAILS: list[str] = []          # Gemini가 막힌 이유 (상태 줄에 남김 — 한도인지 혼잡인지 알 수 있게)
@@ -62,13 +65,17 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
     if not key or task not in GEMINI_MODELS:
         return None
     for model in GEMINI_MODELS[task]:
-        if model in DEAD:
+        if model in DEAD or SPENT[0] > GEMINI_BUDGET:
             continue
         payload = {"model": model, "messages": messages, "max_tokens": max_tokens + THINK_ROOM, "temperature": temperature,
                    "reasoning_effort": "low" if task == "brief" else "minimal"}   # '생각' 토큰 최소화
         for n in range(3):
+            began = time.monotonic()
             try:
-                data = _post(GEMINI, key, payload, timeout)
+                try:
+                    data = _post(GEMINI, key, payload, min(timeout, GEMINI_TIMEOUT))
+                finally:
+                    SPENT[0] += time.monotonic() - began
                 record(task, model, data)
                 choice = data["choices"][0]
                 text = choice["message"].get("content") or ""

@@ -250,7 +250,7 @@ def render_fx_row(s: Story, sid: str, now: datetime) -> str:
     elif lag >= 10:
         badge = f'<span class="lag fast" title="국내 첫 보도보다 {_lag_text(lag)} 먼저 나옴">국내보다 {_lag_text(lag) if lag < 120 else str(lag // 60) + "시간"}↑</span>'
     else:
-        badge = '<span class="lag done" title="국내에서도 비슷한 시각에(또는 먼저) 보도됨">국내 보도됨</span>'
+        badge = '<span class="lag done" title="국내에서도 비슷한 시각에(또는 먼저) 보도됨"></span>'
     search = escape(" ".join([ai.get("ko", ""), s.lead.title, ai.get("sum", ""), *s.outlets, theme]).lower())
     return (
         f'<div class="row frow{" top" if key else ""}" data-id="{sid}" data-time="{s.first_published.timestamp():.0f}" '
@@ -260,7 +260,7 @@ def render_fx_row(s: Story, sid: str, now: datetime) -> str:
         f'<span class="ti" title="{escape(s.lead.title)}">{escape(ai.get("ko") or s.lead.title)}</span>'
         f'<span class="meta"><span class="m-stock">{f"<span class=sk>{escape(theme)}</span>" if theme else ""}</span>'
         f'<span class="m-cat">{badge}</span>'
-        f'<span class="n">{len(s.outlets)}곳</span></span></div>'
+        f'<span class="n">{f"{len(s.outlets)}곳" if len(s.outlets) > 1 else ""}</span></span></div>'
     )
 
 
@@ -274,9 +274,9 @@ def render_fx_list(fx: list[Story], ids: dict[int, str], now: datetime) -> tuple
     rest = sorted([s for s in fx if id(s) not in taken], key=lambda s: -s.first_published.timestamp())
     out = []
     if hot:
-        out.append('<div class="fx-h">지금 볼 것<small>핵심 재료 중 국내 기사보다 빠르거나 아직 국내 미보도 · 최근 12시간 · 중요도순</small></div>')
+        out.append('<div class="fx-h">지금 볼 것<small>국내보다 빠르거나 국내 미보도 · 12시간 이내</small></div>')
         out += [render_fx_row(s, ids[id(s)], now) for s in hot]
-    out.append('<div class="fx-h">전체<small>국내 증시 관련·중요 원문 · 최신순</small></div>')
+    out.append('<div class="fx-h">전체<small>최신순</small></div>')
     out += [render_fx_row(s, ids[id(s)], now) for s in rest]
     return "".join(out), len(hot)
 
@@ -1061,11 +1061,11 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     {render_pb(extras.get("pb"), now, set(panel))}
     <div id="list">{rows}</div>
     <div id="foreign" hidden>
-      <p class="wnote">로이터·블룸버그·WSJ·CNBC 등 영문 원문을 AI가 번역 · 국내 언론 기사와 대조해 <b>국내 미보도</b>·<b>국내보다 N분↑</b>(먼저 나온 시간)을 표시{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}. 유료 매체는 제목만 번역.</p>
+      <p class="wnote">로이터·블룸버그·WSJ 등 영문 원문 AI 번역{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}</p>
       <div id="fxlist">{fx_rows or '<p class="empty">아직 번역된 해외 원문 없음 — 다음 수집 때 채워짐</p>'}</div>
     </div>
     <div id="world" hidden>
-      <p class="wnote">여러 언론사가 다룬 해외 뉴스 중 분쟁·테러·정치·외교·경제 비중과 AI 중요도로 고른 상위 {len(world)}건. 요약은 언론사 기사 앞부분.</p>
+      <p class="wnote">여러 언론사가 다룬 해외 뉴스 상위 {len(world)}건</p>
       <div class="wgrid">{world_cards}</div>
     </div>
     {render_flow(theme_log or {}, archive_dates or [], now, perf, extras)}
@@ -1218,8 +1218,6 @@ main{min-width:0}
 .wtop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .wrank{font-weight:800;color:var(--accent);font-size:14px;min-width:18px}
 .wcat{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft2);color:var(--sub)}
-.c-분쟁·전쟁{background:#ffeef0;color:#d22030}.c-테러·안보{background:#fff1e6;color:#a34600}
-.c-정치{background:#f0edff;color:#5b3fd6}.c-외교{background:#e9f7f1;color:#0e6b49}.c-경제{background:var(--accent-soft);color:var(--accent)}
 .wmeta{color:var(--faint);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
 .wcard h3{margin:0;font-size:16px;line-height:1.45;font-weight:700}
 .wl{margin:6px 0 0;color:var(--sub);font-size:13.5px;line-height:1.6;
@@ -2067,6 +2065,16 @@ body[data-scope="mom"] .subs{padding-left:86px}
 @media (min-width:1101px) and (max-width:1700px){ .meta{grid-template-columns:auto auto 34px} }
 /* 지금 핵심 10: 제목을 끝까지 + 요약 한 줄 */
 .why{display:none}
+/* 해외 원문 줄: 윗줄 제목 전체, 아랫줄 매체·국내 대비·테마 */
+#fxlist .frow{grid-template-areas:"tm ti ti ti" "tm src cat sk"!important;grid-template-columns:42px auto auto minmax(0,1fr)!important;row-gap:2px;align-items:center;padding-top:10px;padding-bottom:10px}
+#fxlist .frow .tm{grid-area:tm;align-self:start}#fxlist .frow .meta{display:contents}
+#fxlist .frow .ti{grid-area:ti;white-space:normal;display:block;overflow:visible;line-height:1.45}
+#fxlist .frow .src{grid-area:src;display:block;font-size:12px;font-weight:500;color:var(--sub)}
+#fxlist .frow .m-cat{grid-area:cat;display:block}#fxlist .frow .m-stock{grid-area:sk;display:flex;justify-content:flex-start}
+#fxlist .frow{column-gap:0!important}#fxlist .frow .ti,#fxlist .frow .src{margin-left:12px}#fxlist .frow .ti{align-self:start;padding:2px 0 0;margin-top:0;margin-bottom:0}
+#fxlist .frow .m-cat:has(.lag:not(.done)),#fxlist .frow .m-stock:has(.sk){margin-left:10px}
+#fxlist .frow .n{display:none}#fxlist .lag.done{display:none}
+@media (max-width:760px){#fxlist .frow{grid-template-columns:38px auto auto minmax(0,1fr)!important}}
 /* 브리핑·고객·복기: 쓸 수 없는 검색·필터 줄을 숨김 */
 body:is([data-scope=brief],[data-scope=pb],[data-scope=flow]) .ctl{display:none}
 .b-head{row-gap:0}.b-head p{order:3;flex-basis:100%}
