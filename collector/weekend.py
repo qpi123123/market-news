@@ -33,7 +33,8 @@ def since_close(archive: Path, now: datetime, stories: list) -> list[dict]:
     if now - close < timedelta(hours=24):
         return []
     bigs = {s.big["key"] for s in stories if s.big}
-    have = [bigrams(s.lead.title) for s in stories if len(s.outlets) >= 2]
+    # 대표 제목만 보면 같은 사건을 놓침 → 묶인 기사 제목까지 비교. 짧은 제목은 우연히 겹치므로 뺌
+    have = [g for s in stories if len(s.outlets) >= 2 for g in {bigrams(a.title) for a in s.articles} if len(g) >= 8]
     rows: dict[str, dict] = {}
     for f in sorted(archive.glob("*.json"))[-8:]:
         d = json.loads(f.read_text(encoding="utf-8"))

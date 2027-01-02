@@ -845,6 +845,9 @@ class Weekend(unittest.TestCase):
             big.big = {"key": "전쟁:이란", "subs": []}
             self.assertEqual(len(weekend.since_close(Path(tmp), datetime(2027, 1, 4, 8, 10, tzinfo=KST), [big])), 1)
             self.assertEqual(f(2027, 1, 5, 8, 10), [])                                  # 평일 아침에는 비움
+            t = datetime(2027, 1, 4, 7, 0, tzinfo=KST)
+            dup = Story([Article("구리 관세 폭탄에 전선주 들썩", "", "u1", "연합뉴스", t, "RSS"), Article("트럼프, 정제 구리에 15% 관세 부과", "", "u2", "한국경제", t, "RSS")], t, t)
+            self.assertEqual(weekend.since_close(Path(tmp), datetime(2027, 1, 4, 8, 10, tzinfo=KST), [dup]), [])   # 본 목록에 있으면 또 보여주지 않음
             items, refs, src = B._items([], {}, since=weekend.since_close(Path(tmp), datetime(2027, 1, 4, 8, 10, tzinfo=KST), []))
         self.assertIn("1. 트럼프, 정제 구리에 15% 관세 (12/31 · 14곳 보도)", items)
         self.assertEqual(src[refs[1]]["u"], "https://a/0")
