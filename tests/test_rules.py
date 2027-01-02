@@ -677,6 +677,15 @@ class BriefTable(unittest.TestCase):
                   "국고채 금리는 변동이 없음", "유가 급등에도 코스닥은 상승", "원/달러: 원화 강세가 이어짐", "코스피 하락에도 코스닥은 상승"):
             self.assertFalse(bc.against_table(t, self.quotes), t)
 
+    def test_every_reason_has_lesson(self):
+        """설명 없는 검사 이유가 있으면 다시 쓰게 할 때 KeyError로 수집 전체가 멈춤 (2027-01-02)."""
+        import re
+        import brief_check as bc
+        code = Path(briefing.__file__).read_text(encoding="utf-8")
+        whys = set(re.findall(r'(?:why = \(?|else )"([가-힣·][^"]+)" if (?:BANNED|_bad|any|wrong|bc\.|live|lost|not r)', code)) | {"답변 말투"}
+        self.assertGreaterEqual(len(whys), 14)
+        self.assertEqual(whys - set(bc.LESSONS), set())
+
     def test_rate_line(self):
         import brief_check as bc
         lines = []

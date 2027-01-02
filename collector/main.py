@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import time
+import traceback
 from dataclasses import asdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -164,8 +165,13 @@ def main() -> None:
     graded, sig_status = signals.update(data / "signals.json", now, quick)   # 업종 시그널 채점·기준 조정 (지난 1년 시세)
     if sig_status:
         statuses.append(sig_status)
-    brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
-                                                   fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded))
+    try:
+        brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
+                                                       fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded))
+    except Exception as e:   # 브리핑 오류로 뉴스 수집·게시까지 멈추지 않게 (2027-01-02)
+        traceback.print_exc()
+        brief = json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None
+        brief_status, brief_new = SourceStatus("AI 아침 브리핑", False, 0, f"오류 ({type(e).__name__}) — 이전 브리핑 유지"), False
     statuses.append(brief_status)
     statuses.append(notify(data / "telegram_sent.json", brief, brief_new, stories, ids, site_url(), now))
     statuses.append(fill_leads(stories))
