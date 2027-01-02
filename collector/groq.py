@@ -24,6 +24,7 @@ GEMINI_MODELS = {
     # (aistudio.google.com/docs/pricing·deprecations, 2027-01-02 확인)
     "brief": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"],
     "fx": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
+    "classify": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],   # Groq 한도가 찼을 때만
     "pb": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
 }
 DAYS_KEPT = 30

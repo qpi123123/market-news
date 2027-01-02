@@ -26,6 +26,7 @@ BATCH = 25            # 요청 1회에 보내는 제목 수
 PAUSE = 20.0          # 요청 사이 간격(초) — 무료 '분당 토큰' 제한(약 6,000) 대비
 MAX_REQUESTS = 12     # 한 번 실행에 보낼 최대 요청 수 (나머지는 다음 실행에서)
 CACHE_DAYS = 14
+MAX_BACKUP = 4        # Groq 한도가 찼을 때 Gemini로 판별할 최대 요청 수 (번역·브리핑 몫을 남김)
 MAX_WAIT = 70.0       # 한도 초과 시 Groq가 알려준 대기 시간이 이 이하면 기다렸다 재시도
 MAX_RATE_RETRIES = 4  # 한 실행에서 한도 초과 재시도 최대 횟수
 
@@ -99,6 +100,14 @@ def _call(key: str, model: str, batch: list[tuple[str, str]], low_reasoning: boo
     return _parse(content, {sid for sid, _ in batch})
 
 
+def _backup(batch: list[tuple[str, str]]) -> dict[str, dict]:
+    """Groq 한도가 찼을 때 같은 기준으로 Gemini에 물어봄. 키가 없거나 막히면 {}."""
+    user = "\n".join(f"{sid}\t{title}" for sid, title in batch)
+    text = groq._gemini("classify", [{"role": "system", "content": SYSTEM},
+                                     {"role": "user", "content": f"아래 뉴스(id<TAB>제목)를 분류:\n{user}"}], 2000, 0, 45)
+    return _parse(text or "", {sid for sid, _ in batch})
+
+
 def _apply(s: Story, r: dict) -> None:
     s.ai = r
     s.stock_related = bool(s.big) or r["rel"] and not is_noise(s)
@@ -143,19 +152,19 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     skipped = sum(1 for sid, s in by_sid.items() if sid not in cache and is_noise(s))
     key = os.environ.get("GROQ_API_KEY", "")
     models = [config.AI_MODELS[0]]   # 120b는 아침 브리핑·해외 번역 몫으로 남겨둠 (Groq 한도는 모델별)
-    done, error, bad_batches, waits = 0, "", 0, 0
-    low_reasoning = True
+    done, error, bad_batches, waits, backed = 0, "", 0, 0, 0
+    low_reasoning, backup = True, 0
     if pending and not key:
         error = "GROQ_API_KEY 없음 — 새 기사는 미분류"
     elif pending:
         for n, i in enumerate(range(0, min(len(pending), BATCH * MAX_REQUESTS), BATCH)):
             if time.time() + PAUSE > deadline:      # 시간 상한 → 다음 실행에서 이어서
                 break
-            if n:
+            if n and not backup:
                 time.sleep(PAUSE)
             batch = pending[i:i + BATCH]
             results = None
-            while results is None:
+            while results is None and not backup:
                 try:
                     results = _call(key, models[0], batch, low_reasoning)
                 except urllib.error.HTTPError as e:
@@ -181,8 +190,12 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
                     break
                 except Exception:            # 응답 형식 문제 → 이 묶음만 건너뜀
                     results = {}
-            if results is None:              # 한도 초과·인증 오류 → 중단
-                break
+            if results is None:              # 한도 초과·인증 오류 → Gemini로 이어서, 그것도 막히면 중단
+                backup += 1
+                results = _backup(batch) if backup <= MAX_BACKUP else None
+                if not results:
+                    break
+                backed += len(results)
             if not results:
                 bad_batches += 1
             for sid, r in results.items():
@@ -203,6 +216,8 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     note = f"저장된 결과 {reused}건 재사용 · 새로 {done}건 판별 · 규칙상 잡음 {skipped}건은 AI 생략"
     if left > 0:
         note += f" · 미분류 {left}건(다음 실행에서 이어서)"
+    if backed:
+        note += f" · Groq가 막혀 Gemini로 {backed}건 판별"
     if bad_batches:
         note += f" · 응답 형식 오류로 건너뛴 묶음 {bad_batches}개"
     if waits:

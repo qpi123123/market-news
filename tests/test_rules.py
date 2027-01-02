@@ -417,6 +417,22 @@ class BriefCheck(unittest.TestCase):
                 os.environ["GROQ_API_KEY"] = key
         self.assertEqual([(s.stock_related, s.unclassified) for s in st], [(True, False), (False, True)])
 
+    def test_classify_backup(self):
+        import ai, groq, os, tempfile, urllib.error
+        from unittest import mock
+        import process as P
+        from pathlib import Path
+        a = self._arts(("반도체 업황 개선 기대", "가"))
+        st = [P.Story(articles=a, first_published=a[0].published, latest_published=a[0].published, stock_related=True)]
+        def full(*_):
+            raise urllib.error.HTTPError("u", 429, "limit", {}, None)
+        for answer, want in (("id0|1|2||3", (True, False)), (None, (False, True))):   # Gemini가 답하면 판별, 그것도 막히면 미분류
+            st[0].ai, st[0].unclassified, st[0].stock_related = None, False, True
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"GROQ_API_KEY": "test"}), \
+                    mock.patch.object(ai, "_call", full), mock.patch.object(groq, "_gemini", lambda *_: answer):
+                ai.classify(st, {id(st[0]): "id0"}, Path(tmp) / "c.json")
+            self.assertEqual((st[0].stock_related, st[0].unclassified), want)
+
     def test_quote_cache(self):
         import quotecache as qc, tempfile
         from pathlib import Path
