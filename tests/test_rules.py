@@ -207,6 +207,14 @@ class Misses(unittest.TestCase):
             self.assertEqual(surge(title, name, others), want, title + name)
 
 
+class Hot(unittest.TestCase):
+    def test_window(self):
+        from misses import hot
+        r = lambda why: {"why": why, "title": "t" + why, "url": why, "pct": 10, "picked": False}
+        rows = {"2026-12-24|가": r("보안 테마"), "2026-12-28|나": r("로봇 테마"), "2026-12-28|다": r("로봇 테마"), "2026-12-29|라": r("임상"), "2026-12-30|마": r("AI 테마")}
+        self.assertEqual([(g["theme"], len(g["names"])) for g in hot(rows, date(2027, 1, 3))], [("로봇", 2), ("AI", 1)])   # 12/28·29·30
+
+
 class SurgeDates(unittest.TestCase):
     def test_quick_checks_only_fresh_surge(self):
         import pubdate

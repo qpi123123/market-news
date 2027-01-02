@@ -112,11 +112,11 @@ def update(path: Path, data: Path, stories: list, now: datetime) -> dict:
     cut = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
     rows = {k: v for k, v in sorted(rows.items()) if k[:10] >= cut}
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
-    return {**summary(rows), "hot": hot(rows, now.date())}
+    return {**summary(rows), "hot": hot(rows, now.date() - timedelta(days=now.hour < 9))}
 
 
 def hot(rows: dict, today: date) -> list[dict]:
-    """최근 3거래일 안에 급등 기사가 나온 테마 (종목 많은 순). 회사 발표 재료만 보는 모멘텀 목록의 빈 곳을 채움."""
+    """최근 3거래일 안에 급등 기사가 나온 테마 (종목 많은 순). today: 장이 열린 마지막 날짜 기준. 회사 발표 재료만 보는 모멘텀 목록의 빈 곳을 채움."""
     day, left = today, 3
     while left:
         left -= is_trading_day(day)
