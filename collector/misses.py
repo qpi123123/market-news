@@ -107,7 +107,8 @@ def update(path: Path, data: Path, stories: list, now: datetime) -> dict:
             add(rows, [{"title": r["title"], "url": r["url"], "at": _at(d["date"], r.get("first", "")), "themes": r.get("themes") or [],
                         "stocks": [x if isinstance(x, str) else x[0] for x in r.get("stocks") or []]} for r in d["top"]], picked)
     add(rows, [{"title": a.title, "url": a.url, "at": a.published, "themes": s.themes,
-                "stocks": [x[0] for x in s.stocks]} for s in stories for a in s.articles], picked)
+                "stocks": [x[0] for x in s.stocks]} for s in stories for a in s.articles
+               if a.via != "구글" or a.checked == "ok"], picked)   # 발행일을 확인한 기사만 (구글이 옛 기사를 새것처럼 줄 때가 있음)
     cut = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
     rows = {k: v for k, v in sorted(rows.items()) if k[:10] >= cut}
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")

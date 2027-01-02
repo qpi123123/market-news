@@ -128,8 +128,11 @@ def stale_title(title: str, published: datetime) -> bool:
     return bool(_CLOSE.search(title) and _DOMESTIC.search(title) and not _FOREIGN.search(title))
 
 
+_SURGE = re.compile(r"특징주|상한가|급등")
+
+
 def verify(articles: list[Article], now: datetime, since: datetime, quick: bool = False) -> tuple[list[Article], SourceStatus]:
-    """구글로 찾은 기사의 시각을 언론사 시각으로 바로잡고, 옛 기사를 뺌. 사이트맵은 전체 수집 때만 받음."""
+    """구글로 찾은 기사의 시각을 언론사 시각으로 바로잡고, 옛 기사를 뺌. 빠른 갱신 때는 최근 3시간 급등 기사만 확인."""
     own = {(a.outlet, norm(a.title)): a.published for a in articles if a.via != "구글"}
     todo = []
     for a in articles:
@@ -141,7 +144,9 @@ def verify(articles: list[Article], now: datetime, since: datetime, quick: bool 
         else:
             a.checked = "no"
             todo.append(a)
-    if not quick and todo:
+    if quick:
+        todo = [a for a in todo if _SURGE.search(a.title) and now - a.published < timedelta(hours=3)]
+    if todo:
         outlets = sorted({a.outlet for a in todo} & set(SITEMAPS))
         with ThreadPoolExecutor(max_workers=8) as pool:
             listing = dict(zip(outlets, pool.map(lambda o: _listing(o, now), outlets)))

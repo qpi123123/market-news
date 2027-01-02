@@ -91,6 +91,8 @@ def main() -> None:
     if quick:
         # 빠른 갱신: 구글·네이버로 찾았던 기사는 직전 실행 결과에서 이어받음
         prev, prev_meta, where = load_previous(articles_json, now - timedelta(hours=config.WINDOW_HOURS))
+        known = {a.url for a in prev if a.via == "구글"}      # 이미 발행일을 확인한 기사는 직전 것을 그대로 씀
+        articles = [a for a in articles if not (a.via == "구글" and a.url in known)]
         new_urls = {a.url for a in articles}
         articles += [a for a in prev if a.url not in new_urls]
         meta = {"full_at": prev_meta.get("full_at", ""), "search_statuses": prev_meta.get("search_statuses", [])}

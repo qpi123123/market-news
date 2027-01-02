@@ -207,6 +207,22 @@ class Misses(unittest.TestCase):
             self.assertEqual(surge(title, name, others), want, title + name)
 
 
+class SurgeDates(unittest.TestCase):
+    def test_quick_checks_only_fresh_surge(self):
+        import pubdate
+        from unittest import mock
+        now = datetime(2027, 1, 4, 10, 0, tzinfo=KST)
+        outlet = next(iter(pubdate.SITEMAPS))
+        def art(title, hours):
+            return Article(title=title, summary="", url=title, outlet=outlet, published=now - timedelta(hours=hours), via="구글")
+        a, b, c = art("[특징주] 가나다, 10% 급등", 1), art("가나다 신제품 공개", 1), art("[특징주] 라마바, 12% 급등", 1)
+        listing = {pubdate.norm(a.title): (now - timedelta(hours=1), True), pubdate.norm(c.title): (now - timedelta(days=12), True),
+                   pubdate.norm(b.title): (now, True)}
+        with mock.patch.object(pubdate, "_listing", lambda o, n: listing):
+            kept, _ = pubdate.verify([a, b, c], now, now - timedelta(hours=24), quick=True)
+        self.assertEqual([(x.title, x.checked) for x in kept], [(a.title, "ok"), (b.title, "no")])   # 옛 급등 기사는 빠짐
+
+
 class Peak(unittest.TestCase):
     def test_window(self):
         c = [(date(2026, 12, d), 100, 100, h) for d, h in ((21, 150), (22, 104), (23, 109), (24, 101), (28, 130))]

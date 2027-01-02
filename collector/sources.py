@@ -246,10 +246,21 @@ def parse_google_rss(text: str, since: datetime, targeted: bool, world: bool = F
     return articles
 
 
-def fetch_google_query(query: str, since: datetime) -> list[Article]:
-    days = max(1, -(-config.WINDOW_HOURS // 24))  # 올림
-    params = urllib.parse.urlencode({"q": f"{query} when:{days}d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
+def fetch_google_query(query: str, since: datetime, when: str = "") -> list[Article]:
+    when = when or f"{max(1, -(-config.WINDOW_HOURS // 24))}d"  # 올림
+    params = urllib.parse.urlencode({"q": f"{query} when:{when}", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
     return parse_google_rss(decode(http_get(f"{config.GOOGLE_NEWS_URL}?{params}")), since, targeted=True)
+
+
+def fetch_surge(since: datetime) -> tuple[list[Article], list[SourceStatus]]:
+    """빠른 갱신용: 최근 2시간의 급등 기사만 검색."""
+    out, fails = [], []
+    for q in config.QUICK_QUERIES:
+        try:
+            out += fetch_google_query(q, since, "2h")
+        except Exception as e:
+            fails.append(f"{q}: {str(e)[:60]}")
+    return out, [SourceStatus(f"구글 급등 기사 검색 (검색어 {len(config.QUICK_QUERIES)}개)", len(fails) < len(config.QUICK_QUERIES), len(out), "; ".join(fails))]
 
 
 def fetch_google_topic(name: str, url: str, since: datetime) -> tuple[list[Article], SourceStatus]:
@@ -436,7 +447,7 @@ def fetch_quotes() -> list[Quote]:
 # ---------------------------------------------------------------------------
 def collect(now: datetime, quick: bool = False, kept: list[Quote] | None = None) -> tuple[list[Article], list[SourceStatus], list[Quote], list[SourceStatus]]:
     """반환: (기사, 소스 상태, 시세, 검색 소스 상태)
-    quick=True(빠른 갱신): 언론사 RSS와 시세만. 구글·네이버 검색은 건너뜀."""
+    quick=True(빠른 갱신): 언론사 RSS·시세와 급등 기사 검색만. 나머지 검색은 건너뜀."""
     since = now - timedelta(hours=config.WINDOW_HOURS)
     articles: list[Article] = []
     statuses: list[SourceStatus] = []
@@ -445,7 +456,7 @@ def collect(now: datetime, quick: bool = False, kept: list[Quote] | None = None)
     with ThreadPoolExecutor(max_workers=8) as pool:
         rss_jobs = [pool.submit(fetch_rss, o, s, u, since) for o, s, u in config.RSS_FEEDS]
         rss_jobs += [pool.submit(fetch_rss, o, s, u, since, True) for o, s, u in config.WORLD_FEEDS]
-        search_jobs = [] if quick else [pool.submit(fetch_google, since), pool.submit(fetch_naver, since)]
+        search_jobs = [pool.submit(fetch_surge, since)] if quick else [pool.submit(fetch_google, since), pool.submit(fetch_naver, since)]
         quotes_job = None if kept else pool.submit(fetch_quotes)   # kept: 빠른 갱신에서 다시 쓰는 직전 시세
 
         for job in search_jobs:
