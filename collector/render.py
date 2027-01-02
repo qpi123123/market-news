@@ -384,6 +384,16 @@ def render_disclosures(disclosures: list[dict], moves: dict) -> str:
             f'등락률은 직전 거래일 대비 지연 시세</small></h2><div class="disc-cols">{cols}</div></section>')
 
 
+def render_earlier(e: dict | None) -> str:
+    """모멘텀 탭 아래: 24시간이 지났지만 다음 장까지 남아 있는 재료 (휴장일·월요일 아침)."""
+    if not e or not e.get("rows"):
+        return ""
+    day = datetime.strptime(e["date"], "%Y-%m-%d")
+    li = "".join(f'<li><span class="sk">{escape(r["name"])}</span><a href="{escape(safe_url(r["url"]))}" target="_blank" rel="noopener">{escape(r["title"])}</a>'
+                 f'<small>{r["first"]:%m/%d %H:%M} · {escape(" · ".join(r["cats"]))}</small></li>' for r in e["rows"])
+    return f'<section id="earlier" hidden><div class="div">앞서 나온 재료 · {day.month}/{day.day} 장 전</div><ul class="erl">{li}</ul></section>'
+
+
 # 브리핑 숫자판 (증권사 모닝 브리핑의 'Market' 칸) — 수집한 시세 그대로, AI 거치지 않음
 BRIEF_BOARD = [
     ("미국 증시", ["다우", "S&P500", "나스닥", "반도체(SOX)", "VIX"]),
@@ -1090,6 +1100,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     {brief_html}
     {render_pb(extras.get("pb"), now, set(panel))}
     <div id="list">{rows}</div>
+    {render_earlier(extras.get("earlier"))}
     <div id="foreign" hidden>
       <p class="wnote">로이터·블룸버그·WSJ 등 영문 원문 AI 번역{f" · 번역 대기 {fx_pending}건" if fx_pending else ""}</p>
       <div id="fxlist">{fx_rows or '<p class="empty">아직 번역된 해외 원문 없음 — 다음 수집 때 채워짐</p>'}</div>
@@ -2110,6 +2121,17 @@ body[data-scope="mom"] .subs{padding-left:86px}
 .b-sec ul:is(.b-list,.b-cal,.b-disc){padding-left:0;margin-left:0}
 /* 낱말 중간에서 줄이 끊기지 않게 */
 .ti,.why,#panel h2,#panel li,.p-lead,.wcard h3,.wl,.b-sec li,.b-three li,.b-concl p,.mvs a,.pb-t,.pb-say,.ph-top button,.qa-a,.sig-flat,.fl-note{word-break:keep-all;overflow-wrap:anywhere}
+#earlier>.div{padding-left:24px}
+.erl{list-style:none;margin:0 16px;padding:0 16px;background:#fff;border-radius:16px;box-shadow:var(--card-shadow)}
+.erl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 0}.erl .sk{justify-self:start;max-width:100%}.erl li+li{border-top:1px solid var(--line)}
+.erl a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.erl small{grid-column:2;color:var(--sub);font-size:12px}
+/* 태블릿 너비(패널과 나란히): 제목이 너무 짧게 잘리지 않게 두 줄까지 */
+@media (min-width:761px) and (max-width:1100px){#list .row:not(.core)>.ti{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0;margin:8px 0;line-height:1.4}}
+@media (max-width:760px){
+#earlier>.div{padding-left:18px}.erl{margin:0 10px}
+.erl li{grid-template-columns:minmax(0,1fr)}.erl .sk{justify-self:start}.erl small{grid-column:1}
+body[data-scope="mom"] #list .row>.ti{-webkit-line-clamp:3}}
 .mv-h{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
 .b-sec ul.mvs{list-style:none;margin:0;padding:0}
 .b-sec .mvs li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;font-size:13.5px;line-height:1.5}
@@ -2553,6 +2575,7 @@ JS = r"""
     list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
     $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
+    if ($('earlier')) $('earlier').hidden = scope !== 'mom' || !!words.length;
     catsel.disabled = isWorld || isFlow;
     theme.disabled = isWorld || isFlow; sort.disabled = isWorld || isFlow || scope === 'mom'; q.disabled = isFlow;
 

@@ -42,7 +42,7 @@ from dart import fetch_disclosures  # noqa: E402
 from foreign import build as build_foreign, collect_foreign, fx_score, match_domestic, summarize_fx, translate  # noqa: E402
 from novelty import mark_rehash  # noqa: E402
 import pb  # noqa: E402
-from picks import evaluate, save_picks, summary as picks_summary  # noqa: E402
+from picks import earlier, evaluate, save_picks, summary as picks_summary  # noqa: E402
 from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
@@ -99,7 +99,7 @@ def main() -> None:
 
     articles, date_status = pubdate.verify(articles, now, now - timedelta(hours=config.WINDOW_HOURS), quick)
     statuses.append(date_status)
-    stories, n_ai = process(articles, ROOT / "data" / "history.json", now, StockMatcher(stock_list))
+    stories, n_ai = process(articles, ROOT / "data" / "history.json", now, matcher := StockMatcher(stock_list))
     ids = {id(s): story_id(s) for s in stories}
     ai_deadline = time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"]
     # 판별이 시간의 2/3까지, 요약은 남은 시간
@@ -211,7 +211,7 @@ def main() -> None:
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
                        brief=screen(brief, quotes, kr_live(quotes, now)), foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "earlier": earlier(data / "picks", data / "archive", now, matcher, {s.stocks[0][1] for s in stories if s.momentum > 0 and s.stocks}), "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
                                "graded": graded, "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

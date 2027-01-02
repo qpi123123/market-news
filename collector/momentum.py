@@ -35,8 +35,15 @@ CATALYSTS = {
 # 가격이 이미 움직였다는 단어 — 재료가 아니라 결과라서 촉매로 치지 않고 '이미 반영' 표시만 (점수 감점)
 PRICED_WORDS = ["상한가", "급등", "신고가", "특징주", "급상승"]
 # 악재: 감점이 아니라 모멘텀에서 제외. 단, 호재로 뒤집히는 조합은 예외
-EXCLUDE = re.compile(r"철회|해지|취소|무산|횡령|배임|거래정지|상장폐지|유상증자|해킹|유출|과징금|압수수색|리콜|영업정지|하한가")
-EXCLUDE_OK = re.compile(r"(?:해킹|유출)[^,]*(?:보안주|관련주|수혜|대응|방지|차단|솔루션)|유상증자\s*(?:철회|취소|무산)|거래정지\s*해제|상장폐지\s*(?:사유\s*)?해소|관리종목\s*해제|취소\s*소송\s*승소")
+EXCLUDE = re.compile(r"철회|해지|취소|무산|횡령|배임|거래정지|상장폐지|유상증자|해킹|유출|과징금|압수수색|리콜|영업정지|하한가|존립|부도|파산|부적합|셧다운|(?:임상|시험|개발|입찰|인수|매각|계약)[^,…]{0,12}실패|실패[^,…]{0,6}(?:쇼크|충격)")
+EXCLUDE_OK = re.compile(r"(?:해킹|유출)[^,]*(?:보안주|관련주|수혜|솔루션)|유상증자\s*(?:철회|취소|무산)|거래정지\s*해제|상장폐지\s*(?:사유\s*)?해소|관리종목\s*해제|취소\s*소송\s*승소")
+
+
+def bad_news(title: str) -> bool:
+    """악재 제목인가 (호재로 뒤집히는 말은 빼고 봄)."""
+    return bool(EXCLUDE.search(EXCLUDE_OK.sub("", title)))
+
+
 # 약한 재료(행사·수상) — 진짜 촉매가 없으면 제외, 있으면 감점
 WEAK = re.compile(r"수상|표창|수출의\s*탑|기념|협약식|봉사|후원|시상|감사패|기부|캠페인|올해의|어워드|브랜드\s*대상|대상\s*받|랭킹|평판")
 # 재료가 아닌 기사 형식 → 모멘텀 제외
@@ -58,6 +65,8 @@ _CAT_RE = {w: re.compile(rf"(?<![가-힣]){re.escape(w)}(?!위|인계|자)" if w
 _CAT_RE["국책"] = re.compile(r"국책(?!은행|연구)")   # '국책은행' '국책연구원'은 과제가 아님
 # '선정'은 사업·과제를 따낸 경우만 ('올해의 항공사 선정' 같은 수상성 선정 제외)
 _CAT_RE["선정"] = re.compile(r"(?:사업자|우선협상|협상대상|공급사|공급업체|협력사|파트너|과제|수행기관|주관사|시행사|납품업체|벤더)\S*\s*(?:로\s*|으로\s*)?선정")
+# '승인'은 허가를 받은 경우만 ('사람 승인 필수', '승인 절차' 제외)
+_CAT_RE["승인"] = re.compile(r"(?<![가-힣])승인(?!자|\s*(?:필수|필요|절차|없이|전|대기|여부|거부|불발))")
 # '수혜'는 정책·제도 수혜만 ('수혜 기대 포인트는' 같은 막연한 수혜 제외)
 _CAT_RE["수혜"] = re.compile(r"(?:정책|정부|법안|법|제도|규제|예산|보조금|관세|세제)\S*\s*(?:\S+\s*){0,2}수혜")
 # 국내 종목 없이 미국 종목만 다룬 기사 (미국장 분야에서 보여주고, 국내 단기 모멘텀에서는 뺌)
@@ -100,8 +109,7 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
         if NOT_CATALYST.search(s.lead.title) or is_feature(s):   # 해설·펀드·통계 기사
             continue
         text = " ".join(a.title for a in s.articles[:6])
-        head = " ".join(a.title for a in s.articles[:3])
-        if EXCLUDE.search(EXCLUDE_OK.sub("", head)):   # 철회·해지·횡령 등 악재 → 모멘텀 아님
+        if any(bad_news(a.title) for a in s.articles[:3]):   # 철회·해지·횡령 등 악재 → 모멘텀 아님
             continue
         priced = kw.find(text, PRICED_WORDS)
         weak = bool(WEAK.search(s.lead.title))

@@ -663,6 +663,30 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class StockTail(unittest.TestCase):
+    def test_tail(self):
+        from stocks import StockMatcher
+        m = StockMatcher([{"name": n, "code": c, "market": "코스닥"} for n, c in
+                          (("아스트", "067390"), ("하이브", "352820"), ("카카오게임즈", "293490"), ("현대자동차", "005380"), ("SK하이닉스", "000660"))])
+        names = lambda t: [n for n, _, _ in m.find(t)]
+        self.assertEqual(names("아스트라제네카, 美 리듬 112억달러에 인수"), [])
+        self.assertEqual(names("하이브리드차 판매 급증"), [])
+        self.assertEqual(names("아스트, 항공기 부품 수주"), ["아스트"])
+        self.assertEqual(names("카카오게임즈에서 신작 출시"), ["카카오게임즈"])
+        self.assertEqual(names("현대차그룹주 강세, 현대차마저 CATL"), ["현대차"])
+        self.assertEqual(names("SK하이닉스가 양산"), ["SK하이닉스"])
+
+    def test_bad_news(self):
+        from momentum import _CAT_RE, bad_news
+        for t in ("인보사 美 임상 두 번 모두 실패… 코오롱티슈진 존립 기로", "네오위즈 ‘피망’ 해킹으로 회원 5만7000명 개인정보 유출",
+                  "LG엔솔, 해킹에 전 세계 15개 공장 멈췄다"):
+            self.assertTrue(bad_news(t), t)
+        for t in ("통신사 해킹에 보안주 강세", "올릭스, 황반변성 치료제 미국 임상 2a상 승인", "에이직랜드, 유상증자 철회"):
+            self.assertFalse(bad_news(t), t)
+        self.assertFalse(_CAT_RE["승인"].search('카카오, AI 안전 기준 강화…"결제·계약 전 사람 승인 필수"'))
+        self.assertTrue(_CAT_RE["승인"].search("JW중외제약, 비만치료제 3상 임상계획 승인"))
+
+
 class OtherTitle(unittest.TestCase):
     def test_other(self):
         from process import Story

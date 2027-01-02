@@ -20,6 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from briefing import is_trading_day
+from momentum import _CAT_RE, CATALYSTS, bad_news
 from process import Story
 from sources import SourceStatus, http_get
 
@@ -46,6 +47,26 @@ def _record_day(now: datetime) -> date:
     return d
 
 
+def earlier(folder: Path, archive: Path, now: datetime, matcher, shown: set[str]) -> dict:
+    """모멘텀 탭이 빈 휴장일·월요일 아침용: 기록해 둔 재료 중 24시간이 지난 것. 원문 주소를 모르면 뺌."""
+    files = sorted(folder.glob("*.json"))
+    if not files:
+        return {}
+    d = json.loads(files[-1].read_text(encoding="utf-8"))
+    urls = {r["title"]: r.get("url", "") for f in sorted(archive.glob("*.json"))[-7:]
+            for r in json.loads(f.read_text(encoding="utf-8")).get("top", [])}
+    rows = []
+    for p in d["picks"]:
+        first = datetime.fromisoformat(p["first"])
+        url = p.get("url") or urls.get(p["title"], "")
+        cats = list(dict.fromkeys(label for w, label in CATALYSTS.items() if _CAT_RE[w].search(p["title"])))   # 지금 규칙으로 다시 봄
+        if (p["code"] in shown or not url or not cats or bad_news(p["title"]) or now - first < timedelta(hours=24)
+                or p["code"] not in {c for _, c, _ in matcher.find(p["title"])}):
+            continue
+        rows.append({"name": p["name"], "title": p["title"], "url": url, "cats": cats[:2], "first": first})
+    return {"date": d["date"], "rows": rows}
+
+
 def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, markets: dict[str, str]) -> int:
     picks, codes = [], set()
     for s in sorted(stories, key=lambda s: s.momentum, reverse=True):
@@ -60,7 +81,7 @@ def save_picks(folder: Path, now: datetime, stories: list[Story], moves: dict, m
             continue
         day, kind = entry_point(s.first_published)
         picks.append({
-            "title": s.lead.title, "name": name, "code": code, "market": markets.get(code, ""), "mom": s.momentum,
+            "title": s.lead.title, "url": s.lead.url, "name": name, "code": code, "market": markets.get(code, ""), "mom": s.momentum,
             "catalysts": next((r[4:].split(", ") for r in s.mom_reasons if r.startswith("촉매: ")), []),
             "first": s.first_published.isoformat(timespec="minutes"),
             "entry_day": day.isoformat(), "entry_type": kind,   # 가격은 그날 시세가 나온 뒤 evaluate가 채움
