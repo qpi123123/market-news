@@ -23,7 +23,7 @@ from pathlib import Path
 import config
 import groq
 from briefing import BANNED
-from process import Story, is_caption, is_noise
+from process import Story, is_caption, is_feature, is_noise
 from sources import SourceStatus
 
 MAX_ITEMS = 8          # 고객당 최대 항목
@@ -46,7 +46,7 @@ FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
              re.compile(r"상승|급등|오름|올라|강세|감산|치솟"), re.compile(r"하락|급락|내림|약세|증산")),
     "전기요금": (re.compile(r"전기\s*요금|전기료"), "전기요금", "전기요금 인상", "전기요금 인하",
                re.compile(r"인상|올려|올린|오른"), re.compile(r"인하|내려|내린")),
-    "관세": (re.compile(r"관세|232조"), "미국 관세", "관세 강화", "관세 완화",
+    "관세": (re.compile(r"관세|무역확장법"), "미국 관세", "관세 강화", "관세 완화",
              re.compile(r"부과|인상|강화|확대|폭탄|위협|발동"), re.compile(r"인하|면제|유예|철회|타결|합의|완화|제외")),
     "미국 반도체": (re.compile(r"엔비디아|마이크론|브로드컴|필라델피아\s*반도체|TSMC|AMD|반도체\s*지수"), "미국·대만 반도체",
                 "미국 반도체 강세", "미국 반도체 약세",
@@ -56,9 +56,9 @@ FACTORS: dict[str, tuple[re.Pattern, str, str, str, re.Pattern, re.Pattern]] = {
     "주주환원": (re.compile(r"밸류업|배당소득|분리과세|상법\s*개정|주주환원\s*(?:정책|제도|세제|촉진)|자사주\s*(?:의무\s*)?소각\s*(?:의무|법)"),
               "주주환원 제도", "주주환원 제도 강화", "주주환원 제도 후퇴",
               re.compile(r"확대|도입|상향|소각|증액|역대|강화|늘"), re.compile(r"축소|중단|삭감|줄")),
-    "지정학": (re.compile(r"우크라이나|러시아|중동|이스라엘|이란|북한|미사일|휴전|종전|나토|NATO|호르무즈"), "분쟁·안보",
+    "지정학": (re.compile(r"우크라|러시아|중동|이스라엘|이란|북한|미사일|나토|NATO|호르무즈"), "분쟁·안보",
             "안보 긴장 고조", "안보 긴장 완화",
-            re.compile(r"긴장|공습|공격|미사일|충돌|격화|추락|경고|확전|도발"), re.compile(r"휴전|종전|평화|협상\s*타결")),
+            re.compile(r"긴장|공습|공격|미사일|충돌|격화|추락|경고|확전|도발|(?:휴전|종전)\S*\s*(?:종료|위반|파기|결렬|무산)"), re.compile(r"(?:휴전|종전)(?!\S*\s*(?:종료|위반|파기|결렬|무산))|평화|협상\s*타결")),
 }
 
 # 직접 기사: 제목 단어 → (무슨 일, 부호). 위에서부터 먼저 맞는 것. 부호 0 = 기대와 부담 공존(±)
@@ -131,6 +131,17 @@ def theme_dir(title: str, theme: str) -> int:
     return 1 if up and not down else -1 if down and not up else 0
 
 
+# 남의 나라 금리 (중국 국채금리 하락은 국내 은행 예대마진과 무관)
+_FOREIGN_RATE = re.compile(r"中|중국|日|일본|BOJ|ECB|유럽|유로존|英|영란|인도|튀르키예|호주|브라질|러시아")
+_HOME_RATE = re.compile(r"美|미국|연준|FOMC|파월|한은|한국은행|금통위|국고채")
+# 사실이 아니라 주장·가정인 제목 ('호황 때 개혁해야', '반도체 빼면 적자')
+_CLAIM = re.compile(r"해야|빼면|제외하면|만약|가정하면|(?:할|될|올)까")
+
+
+def off_target(fk: str, title: str) -> bool:
+    return bool(_CLAIM.search(title)) or fk == "금리" and bool(_FOREIGN_RATE.search(title)) and not _HOME_RATE.search(title)
+
+
 def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict]:
     """고객 1명에 닿는 기사 목록 (규칙). 각 항목: what(무슨 일), effects[(종목, 부호, 이유)]"""
     found: dict[str, dict] = {}
@@ -139,7 +150,7 @@ def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict
             continue
         sid = ids[id(s)]
         codes = {st[1] for st in s.stocks}
-        title = head_article(s).title
+        title = s.lead.title if s.big else head_article(s).title
         direct = [h for h in client["holdings"] if h["code"] in codes]
         if direct:
             d = direct_dir(title)
@@ -148,12 +159,12 @@ def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict
                 found[sid] = {"kind": "direct", "s": s, "key": ("direct", sid), "what": what,
                               "effects": [(h, sign, what) for h in direct]}
             continue
-        if not s.stock_related:
+        if not s.stock_related or is_feature(s):   # 기획·전망 기사로 변수·업종 방향을 정하지 않음
             continue
         hit = None
         for fk, spec in FACTORS.items():
             hs = [h for h in client["holdings"] if fk in h.get("factors", {})]
-            if hs and spec[0].search(title):
+            if hs and spec[0].search(title) and not off_target(fk, title):
                 hit = (fk, hs)
                 break
         if hit:
@@ -167,7 +178,7 @@ def _match(client: dict, stories: list[Story], ids: dict[int, str]) -> list[dict
         hs = [h for h in client["holdings"] if set(h.get("themes", [])) & set(s.themes)]
         if hs:
             th = next(t for t in s.themes if any(t in h.get("themes", []) for h in hs))
-            d = theme_dir(title, th)
+            d = 0 if _CLAIM.search(title) else theme_dir(title, th)
             hs = [h for h in hs if th in h.get("themes", [])]
             if d:
                 found[sid] = {"kind": "theme", "s": s, "key": ("theme", th, d),

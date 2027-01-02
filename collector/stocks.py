@@ -81,6 +81,15 @@ ALIASES = {
 DISPLAY = {"005380": "현대차", "015760": "한국전력", "033780": "KT&G"}
 
 
+# 반도체 기사에서 '삼성·SK'는 삼성전자·SK하이닉스 (지주사 SK가 아님), '삼전닉스'도 같은 말
+_CHIP = re.compile(r"반도체|메모리|HBM|D램|낸드|파운드리|첨단\s*공정")
+_DUO = re.compile(r"(?<![가-힣])삼성\s*[·ㆍ,/]\s*SK(?![가-힣A-Za-z]{2})|(?<![가-힣])삼전\s*[·ㆍ]?\s*닉스")
+
+
+def expand(text: str) -> str:
+    return _DUO.sub(lambda m: "삼성전자·SK하이닉스" if "닉스" in m.group(0) or _CHIP.search(text) else m.group(0), text)
+
+
 class StockMatcher:
     """제목에서 종목명을 찾음. 긴 이름 우선 (삼성전자우 < 삼성전자 < 삼성)."""
 
@@ -119,6 +128,7 @@ class StockMatcher:
         """[(종목명, 종목코드, 업종)]"""
         if not self.pattern or SPORTS.search(text):  # 스포츠 기사의 구단 이름(현대건설 배구단 등) 제외
             return []
+        text = expand(text)
         found = dict.fromkeys(self.alias.get(m.group(0), m.group(0)) for m in self.pattern.finditer(text))
         if not MARKET_CTX.search(text):
             found = {n: None for n in found if n not in AMBIGUOUS}

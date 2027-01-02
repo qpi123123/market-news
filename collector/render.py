@@ -927,8 +927,9 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     starred = {id(s) for s in [s for s in stories if s.stock_related and len(s.outlets) >= 2][:STAR_N]}   # 1곳만 쓴 기사는 ★ 없음
     ids = {id(s): story_id(s) for s in stories}
 
-    by_time = sorted(stories, key=lambda s: s.first_published, reverse=True)
-    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves, why_line(s.lead_text, (summaries or {}).get(ids[id(s)]))) for s in by_time)
+    # 파일 안의 순서도 핵심부터 (글자만 읽는 도구가 위에서부터 읽어도 중요한 것이 먼저 나오게)
+    by_rank = sorted(stories, key=lambda s: (not s.stock_related or s.is_world and not s.big, -s.score))
+    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves, why_line(s.lead_text, (summaries or {}).get(ids[id(s)]))) for s in by_rank)
 
     world = sorted([s for s in stories if s.is_world], key=lambda s: s.world_score, reverse=True)[:config.WORLD_TOP_N]
     world_cards = "".join(render_world_card(s, ids[id(s)], now, i + 1) for i, s in enumerate(world))

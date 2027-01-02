@@ -678,6 +678,25 @@ class Feature(unittest.TestCase):
             self.assertFalse(is_feature(self.story(t)), t)
         self.assertFalse(is_feature(self.story("엔비디아 급락한 이유", 6)))   # 여러 곳이 다루면 사건
 
+    def test_pb_targets(self):
+        from pb import factor_dir, off_target, FACTORS
+        self.assertTrue(off_target("금리", "中경제, '추락 신호' 경고…국채금리, 대출증가세 '하락'"))
+        self.assertFalse(off_target("금리", "한은 기준금리 인하, 일본은 동결"))
+        self.assertIsNone(FACTORS["관세"][0].search("외국인 '232조' 매도 폭탄 버티다 무너진 코스피"))   # 금액
+        self.assertEqual(factor_dir("지정학", "러·우크라 새해 휴전 종료…상대방 수천차례 휴전 위반 주장"), 1)
+        self.assertEqual(factor_dir("지정학", "러·우크라 휴전 합의"), -1)
+
+    def test_bad_news_not_momentum(self):
+        from momentum import EXCLUDE, EXCLUDE_OK
+        bad = lambda t: bool(EXCLUDE.search(EXCLUDE_OK.sub("", t)))
+        self.assertTrue(bad("네오위즈 '피망' 해킹으로 회원 5만7000명 개인정보 유출"))
+        self.assertFalse(bad("잇단 해킹에 보안주 수주 기대"))
+
+    def test_samsung_sk(self):
+        from stocks import expand
+        self.assertIn("SK하이닉스", expand("AI 반도체 특수 더 간다…삼성·SK 증설 가속"))
+        self.assertNotIn("SK하이닉스", expand("삼성·SK 총수, 신년 회동"))
+
     def test_why_line(self):
         from render import why_line
         self.assertEqual(why_line("", [["숫자가 다른 문장", True], ["맞는 문장", False]]), "맞는 문장")

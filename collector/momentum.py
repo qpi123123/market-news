@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timedelta
 
 import keywords as kw
-from process import OLD_NEWS_DAYS, Story
+from process import OLD_NEWS_DAYS, Story, is_feature
 from sources import KST, SourceStatus, fetch_quote
 
 MAX_PRICE_LOOKUPS = 25   # 한 실행에 등락률을 조회할 종목 수 (Yahoo 요청 제한 대비)
@@ -35,8 +35,8 @@ CATALYSTS = {
 # 가격이 이미 움직였다는 단어 — 재료가 아니라 결과라서 촉매로 치지 않고 '이미 반영' 표시만 (점수 감점)
 PRICED_WORDS = ["상한가", "급등", "신고가", "특징주", "급상승"]
 # 악재: 감점이 아니라 모멘텀에서 제외. 단, 호재로 뒤집히는 조합은 예외
-EXCLUDE = re.compile(r"철회|해지|취소|무산|횡령|배임|거래정지|상장폐지|유상증자")
-EXCLUDE_OK = re.compile(r"유상증자\s*(?:철회|취소|무산)|거래정지\s*해제|상장폐지\s*(?:사유\s*)?해소|관리종목\s*해제|취소\s*소송\s*승소")
+EXCLUDE = re.compile(r"철회|해지|취소|무산|횡령|배임|거래정지|상장폐지|유상증자|해킹|유출|과징금|압수수색|리콜|영업정지|하한가")
+EXCLUDE_OK = re.compile(r"(?:해킹|유출)[^,]*(?:보안주|관련주|수혜|대응|방지|차단|솔루션)|유상증자\s*(?:철회|취소|무산)|거래정지\s*해제|상장폐지\s*(?:사유\s*)?해소|관리종목\s*해제|취소\s*소송\s*승소")
 # 약한 재료(행사·수상) — 진짜 촉매가 없으면 제외, 있으면 감점
 WEAK = re.compile(r"수상|표창|수출의\s*탑|기념|협약식|봉사|후원|시상|감사패|기부|캠페인|올해의|어워드|브랜드\s*대상|대상\s*받|랭킹|평판")
 # 재료가 아닌 기사 형식 → 모멘텀 제외
@@ -97,7 +97,7 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
             continue
         if not s.stocks:   # 기사에 종목이 직접 나오지 않으면 모멘텀 아님 (테마·통계·정부 기사)
             continue
-        if NOT_CATALYST.search(s.lead.title):   # 해설·펀드·통계 기사
+        if NOT_CATALYST.search(s.lead.title) or is_feature(s):   # 해설·펀드·통계 기사
             continue
         text = " ".join(a.title for a in s.articles[:6])
         head = " ".join(a.title for a in s.articles[:3])
