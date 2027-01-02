@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "at": "19:35",
+ "at": "19:50",
  "sections": [
   {
    "title": "오늘 시장 3줄 요약",
@@ -12,17 +12,17 @@
      ]
     },
     {
-     "text": "코스피는 전일 대비 1.16% 하락했으며 반도체·방산·은행·증권 등 방어·수출주 중심으로 약세를 보임.",
+     "text": "코스피는 5,177.80(-1.16%)으로 하락 마감했고 코스닥은 779.11(+2.27%)로 상승 마감함.",
      "refs": [
+      "9bf00d6a58",
       "@시세"
      ]
     },
     {
-     "text": "다음 거래일(1월 4일)에는 유가 상승 압력과 미국 중동 공습 관련 리스크가 항공·운송·에너지 섹터에 변동성을 줄 가능성이 있음.",
+     "text": "미국과 이스라엘의 대이란 공습 시작으로 WTI가 80.64달러(+5.61%)로 급등하며 위험 회피 심리가 확대됨.",
      "refs": [
-      "2866931589",
-      "9bf00d6a58",
-      "ffb57d4478"
+      "d2eb6ec3b4",
+      "@시세"
      ]
     }
    ]
@@ -31,38 +31,58 @@
    "title": "고객 질문",
    "lines": [
     {
-     "text": "“코스피가 왜 하락했나요?”",
+     "text": "중동에서 공습이 터졌는데 유가랑 시장은 어떻게 보나요?",
      "refs": []
     },
     {
-     "text": "“유가 상승이 국내 주식에 어떤 영향을 줄까요?”",
+     "text": "미국 국채 금리가 뛰었는데 바이오나 성장주는 밀릴까요?",
      "refs": []
     }
    ],
    "qa": [
     {
-     "q": "“코스피가 왜 하락했나요?”",
+     "q": "중동에서 공습이 터졌는데 유가랑 시장은 어떻게 보나요?",
      "a": [
       {
-       "text": "전일 반도체 SOX 지수가 1.6% 하락하면서 반도체 관련 주가 압박이 코스피 하락에 기여했습니다.",
-       "refs": [
-        "@시세"
-       ]
-      }
-     ]
-    },
-    {
-     "q": "“유가 상승이 국내 주식에 어떤 영향을 줄까요?”",
-     "a": [
-      {
-       "text": "유가가 5.61% 상승하면서 항공·운송 섹터는 단기적으로 비용 부담이 커질 가능성이 있습니다.",
+       "text": "단기적으로는 원유 공급 차질 우려로 인한 유가 급등세가 시장 전반에 부담을 줄 수 있습니다.",
        "refs": [
         "@시세"
        ]
       },
       {
-       "text": "동시에 정유·화학 섹터는 유가 상승에 따라 마진 개선 기대감으로 상승했습니다.",
+       "text": "미국과 이스라엘의 대이란 공습 이후 WTI가 5.61% 급등했고 유가의 100달러 재돌파 가능성까지 제기되고 있습니다.",
        "refs": [
+        "2866931589",
+        "@시세"
+       ]
+      },
+      {
+       "text": "이란 혁명수비대가 주요 해역 유조선 접안 금지를 발표해 당분간 유가 변동성이 확대될 수 있습니다.",
+       "refs": [
+        "74faecf477"
+       ]
+      }
+     ]
+    },
+    {
+     "q": "미국 국채 금리가 뛰었는데 바이오나 성장주는 밀릴까요?",
+     "a": [
+      {
+       "text": "단기적으로는 미국 국채 10년물 금리가 5.20%(+0.14%p)로 상승하면서 성장주 전반에 부담으로 작용할 수 있습니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "금리 상승은 미래 이익에 대한 할인율을 높여 성장주와 바이오 업종에 부담 요인입니다.",
+       "refs": [
+        "@시세"
+       ]
+      },
+      {
+       "text": "지난 국내 장에서는 반도체가 흔들리자 바이오 업종(+3.80%)으로 수급이 이동하는 흐름도 나타났습니다.",
+       "refs": [
+        "4665cb883a",
         "@시세"
        ]
       }
@@ -74,20 +94,19 @@
    "title": "간밤 해외",
    "lines": [
     {
-     "text": "미국 다우는 49,520.78(-0.88%)에, S&P500은 7,265.61(-0.90%)에, 나스닥은 24,493.17(-0.96%)에 각각 하락했습니다.",
+     "text": "지난 미국장에서 다우(-0.88%), S&P500(-0.90%), 나스닥(-0.96%)은 중동 군사 충돌 재개 영향으로 일제히 하락 마감함.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "미국 기술 ETF(XLK)는 1.37% 하락했고, 반도체 SOX는 1.60% 하락했습니다.",
+     "text": "필라델피아 반도체 지수가 -1.60% 하락해 다음 국내 거래일 반도체 업종에 부담 요인으로 작용할 가능성이 있음.",
      "refs": [
-      "8ebaebbbe8",
       "@시세"
      ]
     },
     {
-     "text": "미국 에너지 ETF(XLE)는 0.11% 상승했지만, 유가가 5.61% 급등하면서 에너지 관련 원자재 가격 상승 압력이 국내 정유·화학 섹터에 긍정적 영향을 줄 수 있습니다.",
+     "text": "미 국채 10년물 금리가 5.20%(+0.14%p)로 상승해 국내 성장주와 바이오 업종에 부담을 줄 수 있음.",
      "refs": [
       "@시세"
      ]
@@ -104,28 +123,28 @@
    "title": "오늘 국내 체크포인트",
    "lines": [
     {
-     "text": "반도체·방산: 미국 SOX·ITA 하락과 연계된 추가 매도 압력 관찰 필요.",
+     "text": "미국과 이스라엘의 대이란 공습으로 국제유가가 급등해 국내 정유·화학 업종과 유가 민감주의 흐름을 확인할 필요가 있음.",
      "refs": [
-      "8ebaebbbe8"
+      "9bf00d6a58",
+      "@시세"
      ]
     },
     {
-     "text": "항공·운송: 중동 공습 재개로 항공편 차질이 발생하면서 운송비 상승 위험이 존재.",
-     "refs": [
-      "d2eb6ec3b4"
-     ]
-    },
-    {
-     "text": "정유·화학: 유가 급등이 마진 개선으로 이어질 가능성 검토.",
+     "text": "구리 가격이 6.03달러(+10.92%)로 급등해 국내 전선·비철금속 업종에 우호적인 영향을 미칠지 점검할 필요가 있음.",
      "refs": [
       "@시세"
      ]
     },
     {
-     "text": "2차전지·전기차: LIT ETF가 1.3% 상승했으며, 국내 2차전지 ETF도 상승세 지속 여부 관찰.",
+     "text": "미국 시장에서 방산 ETF(ITA)가 -1.87% 하락해 다음 국내 거래일 방산 업종 수급을 관찰할 필요가 있음.",
      "refs": [
-      "156c84cb52",
       "@시세"
+     ]
+    },
+    {
+     "text": "트럼프 미 대통령이 미국 내 車공장 신·증설 기업에 10% 우대관세를 적용하겠다고 밝혀 국내 자동차 업종의 반응을 지켜볼 필요가 있음.",
+     "refs": [
+      "bc7d015f5c"
      ]
     }
    ]
@@ -134,57 +153,41 @@
    "title": "리스크",
    "lines": [
     {
-     "text": "미국 기술·반도체 섹터 약세가 국내 동일 업종에 추가 하락 압력으로 작용 가능성.",
+     "text": "미국과 이스라엘의 대이란 공습 이후 이란이 파괴적 대응을 예고해 중동 확전과 추가 유가 급등 위험이 상존함.",
      "refs": [
-      "8ebaebbbe8"
+      "74faecf477"
+     ]
+    },
+    {
+     "text": "미 국채 10년물 금리가 5.20%(+0.14%p)로 상승하고 VIX 지수도 17.69(+5.17%)로 상승해 위험자산 전반에 하방 압력이 확대될 수 있음.",
+     "refs": [
+      "@시세"
      ]
     }
    ]
   }
  ],
- "v": 19,
+ "v": 20,
  "off": true,
  "next": "2027-01-04",
  "dropped": {
-  "환율 영향": 1,
   "근거 없음": 1,
-  "입력에 없는 숫자": 1,
-  "시세표와 다름": 1
+  "원인에 출처 없음": 1
  },
  "pre": false,
  "learned": [
   "근거 없음",
-  "원인에 출처 없음",
-  "입력에 없는 숫자"
+  "입력에 없는 숫자",
+  "원인에 출처 없음"
  ],
  "bad": [
   {
-   "t": "원/달러는 0.51% 하락해 원화 강세가 지속되었으며, 이는 수출주(자동차·조선) 상승에 제한적 영향을 미침.",
-   "why": "환율 영향"
-  },
-  {
-   "t": "또한 방산 ITA ETF가 1.9% 하락해 방산 섹터도 약세를 보였습니다.",
+   "t": "다음 거래일은 중동 군사 충돌 격화에 따른 원유 가격 변동과 국내 정유·항공 업종의 영향 여부를 확인할 필요가 있음.",
    "why": "근거 없음"
   },
   {
-   "t": "미국 다우·S&P·나스닥이 모두 0.9% 내외 하락했으며, 이는 중동에서 미·이스라엘이 이란을 공습한 소식이 투자 심리를 위축시켰기 때문입니다.",
-   "why": "입력에 없는 숫자"
-  },
-  {
-   "t": "원/달러: 원화 강세가 지속되면서 수출주 상승 여력이 제한될 수 있음.",
-   "why": "시세표와 다름"
-  },
-  {
-   "t": "원/달러는 0.51% 하락해 원화 강세가 지속되었으며, 이는 수출주(자동차·조선) 상승에 제한적 영향을 미침.",
-   "why": "환율 영향"
-  },
-  {
-   "t": "또한 방산 ITA ETF가 1.9% 하락해 방산 섹터도 약세를 보였습니다.",
-   "why": "근거 없음"
-  },
-  {
-   "t": "원/달러: 원화 강세가 지속되면서 수출주 상승 여력이 제한될 수 있음.",
-   "why": "시세표와 다름"
+   "t": "금리 상승 환경은 바이오 및 성장주 전반의 투자 심리를 위축시키는 원인이 됩니다.",
+   "why": "원인에 출처 없음"
   }
  ],
  "q": {
@@ -231,6 +234,7 @@
    "03a8b579dd",
    "059e13ba95",
    "05bc374057",
+   "05d4c0b9d6",
    "065d3877ad",
    "06a07ec7d2",
    "06cccfaf66",
@@ -270,12 +274,14 @@
    "1f598b2c31",
    "21c1b7cafa",
    "21d4fcca96",
+   "2205da254b",
    "2261ad929c",
    "227bbf1920",
    "22bb7d20fb",
    "2356bfea8f",
    "23581af702",
    "235cee36b3",
+   "237519eb17",
    "239b83319c",
    "241cea4b36",
    "26cd87ceb6",
@@ -286,6 +292,7 @@
    "28c2283250",
    "2a460dacc5",
    "2ae59ac5f2",
+   "2bf6cc6dc4",
    "2c1ef67d25",
    "2d90257ae1",
    "2da975c9fe",
@@ -305,7 +312,6 @@
    "3605e7ea1e",
    "370979db43",
    "37100ff73a",
-   "38d5f35a84",
    "39856d88da",
    "39a24a7b5c",
    "3a19993eea",
@@ -343,6 +349,7 @@
    "52bf888f99",
    "53070a69b1",
    "536d8b62fa",
+   "53cab7d0a6",
    "548a9231f2",
    "54ee34b9fc",
    "56a16cb35e",
@@ -358,8 +365,10 @@
    "5df88c7697",
    "5ed8e43dfe",
    "5f0e03b097",
+   "5fbfe07e62",
    "5fd5e3ddc6",
    "605b735f1d",
+   "606ca1e01f",
    "620c17ddc8",
    "620f8ffec4",
    "6307d8ad18",
@@ -385,7 +394,6 @@
    "7006c90aa4",
    "720a3e1b4a",
    "73e38b622b",
-   "753168927f",
    "75339b7e2b",
    "754e54615d",
    "7643630de7",
@@ -446,7 +454,6 @@
    "927796207a",
    "9284b23a25",
    "932a9b6074",
-   "93aca8b108",
    "9414334398",
    "947e772357",
    "95a1bcd35e",
@@ -525,7 +532,6 @@
    "c294304689",
    "c3137158ed",
    "c3a68f60cf",
-   "c652c19562",
    "c698e5ec71",
    "c704c040f9",
    "c73d1ee6ef",
@@ -548,9 +554,9 @@
    "d891e0bcbd",
    "d8ed9b1916",
    "d95a07aad4",
-   "db3c3e9764",
    "dc4ba1e800",
    "de4cd068bc",
+   "de4fe576aa",
    "e05dd75210",
    "e086604932",
    "e12100bb04",
@@ -565,7 +571,6 @@
    "e5fb45bfa5",
    "e609d01b75",
    "e613530e98",
-   "e65da4f856",
    "e6b134c6c2",
    "e7347249a6",
    "e79a223a50",
@@ -574,6 +579,7 @@
    "ebe8538f26",
    "ecfd205238",
    "ed50406c55",
+   "ed76bb24f9",
    "ef490157ff",
    "ef4cea416c",
    "efb7e4e9cc",
@@ -586,6 +592,7 @@
    "f2f322daf7",
    "f36a1f0366",
    "f440ef2b0b",
+   "f82c4b0831",
    "f958e18d86",
    "fba686d31d",
    "fcfdcb5541",
@@ -601,11 +608,6 @@
    "t": "미, 이스라엘과 함께 이란 표적 공습",
    "u": "https://www.yna.co.kr/view/AKR20270102012400071"
   },
-  "8ebaebbbe8": {
-   "o": "Reuters",
-   "t": "미국, 엔비디아 사태 이후 중국의 AI 반도체 접근 제한 강화",
-   "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5"
-  },
   "2866931589": {
    "o": "CNBC",
    "t": "미국의 대이란 추가 공습 우려에 유가 배럴당 100달러 재돌파 가능성 제기",
@@ -616,20 +618,20 @@
    "t": "미국과 이스라엘의 대(對)이란 공습에 유가 상승·비트코인 하락",
    "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPYlRGSjVwR0dGeGxiVlNnWlB4WjhxQkJPTWo4clBDZkxmcnp3WklGTTk1clNLNlp3YUc2aWt6Q1N3TlV6MV85VFdhTXhyMWRabFhkVWc2dkdqaTl5UENsZGpNOHlzZmlwcEJaZVdQMUVjTW9QX0lqUE56V29IZ3NuTlRmajVUVlpHRWRXYllQVkhESW5ORmk1NUVjeS1uSDlwTXhYRWNzbWhVUm8yZEZIUFlSaDNKV0dHOWRMcTRPUHczdWNNUWVNTkVNZU8za1oxQm04?oc=5"
   },
-  "ffb57d4478": {
-   "o": "Reuters",
-   "t": "이란에 대한 재차 공습으로 국제유가 상승 압력 확대",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5"
-  },
   "d2eb6ec3b4": {
    "o": "CNBC",
    "t": "미·이스라엘의 대이란 공습 재개로 중동 전역 항공편 운항 차질",
    "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeWg4VUt6VjJnSjBLa3hTZWJaU3lYUHVYS1Z0ZU11cGVMMXRiQnljTDFvWkhEblZWT3plOGk5RE5pN2xSNEsxNE5KUTF2U01sbW5fZHhPMlJMV2V1TlVOV3dhcThNbklMdzBiQXh0RU9CSTRfQm5CUDhJdy1jVVdPZjEzZmMwU0hrdzBFd2FpaTJlQWdsSUo3SWhHeFpfN2VrUFVwLWpHSdIBrAFBVV95cUxOQllaSndoLTlNQWRxSGhOZkxQNWJKS1VTMlJuMDZHRDlQMTlJbUEySV9vNHpaSS1RUTk2b2xCYTkwUjN2Y1hhYVJySk4yTHp2MDZLeXlYYzJMRmFwd0NCM1B4M1dSSGhCRWJZMVFBdkdRdEY4V2U3UlFMNlB5all5UWtvSHdCNmRUMVplQzIyemwwTjd4WGtKd0EtVG1kYzQ3aUZPanJRNFFUMHJu?oc=5"
   },
-  "156c84cb52": {
-   "o": "뉴시스",
-   "t": "'韓침공' BYD·지커 작년 국내 11개월 판매, 현대차·기아 中현지 전기차 실적의 7배",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1yQTNldTE2Y1h4OGdoLTEyTDByU3RTdXF6Y0x2dC12eGNKOXdoTGJqTENTMWg3bVoyWGN2U2ZmaGJKeTN4UlJna2lZRngwNXpXSVZrSktxS0VvT3pKSjB6MdIBeEFVX3lxTFBrRDFBZGhhbjlFbmNNSXprMEpidXI5cndCYzY3cmtfOTFqRmpRWlZNRUNYWGxqU1NOV1RJakl5TS1RMVZMdm1yUWhRU1Ftd1QtZFZLSHFSc2lKUllSdXlSeGFBRVVfaXRFb3ZENFhEZm5xVnRFbXdXeQ?oc=5"
+  "bc7d015f5c": {
+   "o": "연합뉴스",
+   "t": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
+   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxUnFhbjdoOTRaNENqM3Itc2RfSS1EWDBjYXN5elJMN3V0bmZVUUdDWDgtR2cyZll2cGVGRndJMUhVcmJ3cHBpTkN5UnZiTXdMaC1LVEdrQTduWUHSAWBBVV95cUxQWnZsN0Y1SmpJWG5BWjRWdWluUEJ5OU5oOGVWWTh0UE1ESFB4Rk1PLTh2UkZ0U2N1ajRhUnVPbWptYWlmMEVLZ3lSOW5fQnhrZjR5anA4WE5sVjk0d3hxSTg?oc=5"
+  },
+  "4665cb883a": {
+   "o": "파이낸셜뉴스",
+   "t": "[이번주 증시는?]산타랠리 대신 수급 공방…반도체 흔들리자 바이오·2차전지 부상",
+   "u": "https://www.fnnews.com/news/202612311059566199"
   }
  }
 }
