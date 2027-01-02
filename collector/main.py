@@ -47,6 +47,7 @@ from themestocks import attach_related, update_map  # noqa: E402
 from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 import misses  # noqa: E402
+import weekend  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from learn import tune  # noqa: E402
 import signals  # noqa: E402
@@ -176,8 +177,13 @@ def main() -> None:
     top = top_story(stories)
     moved = movers.update(data / "movers.json", closed, stories, fx_stories, now, top.first_published if top and top.big else None)
     try:
+        since = weekend.since_close(data / "archive", now, stories)
+    except Exception:   # 곁다리 기능이 수집·게시를 멈추지 않게
+        traceback.print_exc()
+        since = []
+    try:
         brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
-                                                       fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded), moved)
+                                                       fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded), moved, since)
     except Exception as e:   # 브리핑 오류로 뉴스 수집·게시까지 멈추지 않게 (2027-01-02)
         traceback.print_exc()
         brief = json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None
@@ -214,14 +220,14 @@ def main() -> None:
             brief_dates.append(f.stem)
 
     shown_brief = screen(brief, quotes, kr_live(quotes, now))
-    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"], (perf.get("misses") or {}).get("hot")), encoding="utf-8")
+    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"], (perf.get("misses") or {}).get("hot"), since), encoding="utf-8")
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
                        brief=shown_brief, foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
                                "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "earlier": earlier(data / "picks", data / "archive", now, matcher, {s.stocks[0][1] for s in stories if s.momentum > 0 and s.stocks}), "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
-                               "graded": graded, "hot": (perf.get("misses") or {}).get("hot"), "briefs": briefs[-14:]})
+                               "graded": graded, "since": since, "hot": (perf.get("misses") or {}).get("hot"), "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

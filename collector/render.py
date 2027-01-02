@@ -405,6 +405,18 @@ def render_earlier(e: dict | None) -> str:
     return f'<section id="earlier" hidden><div class="div">앞서 나온 재료 · {day.month}/{day.day} 장 전</div><ul class="erl">{li}</ul></section>'
 
 
+def _since_li(rows: list) -> str:
+    return "".join(f'<li><a href="{escape(safe_url(r["url"]))}" target="_blank" rel="noopener">{escape(r["title"])}</a>'
+                   f'<small>{escape(r["first"])} · {r["outlets"]}곳</small></li>' for r in rows)
+
+
+def render_since(rows: list | None) -> str:
+    """주식 관련 목록 위: 장이 쉬는 동안의 큰 뉴스 중 24시간이 지나 목록에서 빠진 것 (접어 둠)."""
+    if not rows:
+        return ""
+    return (f'<details id="since"><summary>장이 쉬는 동안 주요 뉴스 {len(rows)}건</summary><ul class="erl">{_since_li(rows)}</ul></details>')
+
+
 def trading_days(now: datetime) -> str:
     """오늘부터 열흘 안의 거래일 — 갱신이 멈췄는지 화면에서 따질 때 씀 (휴장일에는 경고하지 않게)."""
     from briefing import is_trading_day
@@ -773,7 +785,7 @@ def render_brief_page(brief: dict) -> str:
             f'<body class="brief-page"><main><section class="brief">{body}</section></main></body></html>')
 
 
-def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str, hot: list | None = None) -> str:
+def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str, hot: list | None = None, since: list | None = None) -> str:
     """docs/today.html — 탭을 누르지 않아도 글자로 다 읽히는 한 장 (듀엣 같은 도구·인쇄용). 스크립트 없음."""
     core = sorted((s for s in stories if s.stock_related), key=lambda s: -s.score)[:10]
     li = []
@@ -787,6 +799,8 @@ def render_today(brief: dict | None, stories: list[Story], moved: list, calendar
     mv = render_movers(moved)
     themes = "".join(f'<li>{escape(g["theme"])} ({g["day"][5:].replace("-", "/")}) — ' + " / ".join(
         f'<a href="{escape(safe_url(u))}">{escape(t)}</a>' for t, u in g["links"]) + "</li>" for g in hot or [])
+    if since:
+        news += f'<div class="b-sec"><h3>장이 쉬는 동안 주요 뉴스</h3><ol class="td">{_since_li(since)}</ol></div>'
     if themes:
         news += f'<div class="b-sec"><h3>오르는 테마 <small>최근 3거래일 급등 기사</small></h3><ul>{themes}</ul></div>'
     tail = news + (f'<div class="b-sec">{mv}</div>' if mv else "") + render_calendar(calendar, now)
@@ -1170,6 +1184,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 <div class="wrap open">
   <main>
     <p class="stamp"><b id="lag" data-days="{trading_days(now)}" hidden></b><span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
+    {render_since(extras.get("since"))}
     {render_disclosures(disclosures or [], moves or {})}
     {brief_html}
     {render_pb(extras.get("pb"), now, set(panel))}
@@ -2217,6 +2232,8 @@ body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl 
 .picks th,.picks td{border:0;padding:0}.picks th:nth-child(3){display:none}
 .picks td:nth-child(3){grid-row:2;grid-column:2/-1;max-width:none;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .picks td:nth-child(2){overflow:hidden;text-overflow:ellipsis}}
+#since{margin:8px 0 0}#since summary{cursor:pointer;padding:10px 24px;font-size:13px;font-weight:600;color:var(--sub);list-style-position:inside}
+#since .erl li{grid-template-columns:minmax(0,1fr)}#since .erl small{grid-column:1}
 .erl{list-style:none;margin:0 16px;padding:0 16px;background:#fff;border-radius:16px;box-shadow:var(--card-shadow)}
 .erl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 0}.erl .sk{justify-self:start;max-width:100%}.erl li+li{border-top:1px solid var(--line)}
 .erl a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
@@ -2676,6 +2693,7 @@ JS = r"""
     $('flow').hidden = scope !== 'flow'; if (scope === 'flow') document.querySelectorAll('.hm-wrap').forEach(w => w.scrollLeft = w.scrollWidth);   // 최신 날짜부터
     $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
+    if ($('since')) $('since').hidden = scope !== 'rel' || !!words.length;
     if ($('hot')) $('hot').hidden = scope !== 'mom' || !!words.length;
     if ($('earlier')) $('earlier').hidden = scope !== 'mom' || !!words.length;
     catsel.disabled = isWorld || isFlow;

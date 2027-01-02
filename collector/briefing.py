@@ -102,7 +102,7 @@ def top_changed(saved: dict, stories: list[Story], now: datetime) -> bool:
 
 
 def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = None,
-           fx_ids: dict[int, str] | None = None) -> tuple[str, dict[int, str]]:
+           fx_ids: dict[int, str] | None = None, since: list[dict] | None = None) -> tuple[str, dict[int, str]]:
     # 발행일을 확인하지 못한 기사뿐인 사건은 브리핑 근거로 쓰지 않음
     stories = [s for s in stories if not bc.RETRO.search(s.lead.title) and any(confirmed(a) for a in s.articles)]
     top = top_story(stories)
@@ -143,6 +143,13 @@ def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = N
             refs[n] = ids[id(s)]
             a = next((a for a in s.articles if a.via != "구글"), s.lead)   # 언론사 직접 주소 우선
             src[refs[n]] = {"o": a.outlet, "t": s.lead.title, "u": a.url}
+            n += 1
+    if since:   # 연휴·주말: 24시간이 지나 목록에서 빠진 큰 뉴스 (weekend.py)
+        lines.append("[장이 쉬는 동안 나온 주요 뉴스]")
+        for r in since:
+            lines.append(f"{n}. {r['title']} ({r['first'][:5]} · {r['outlets']}곳 보도){' / ' + r['lead'][:120] if r.get('lead') else ''}")
+            refs[n] = hashlib.md5(r["url"].encode()).hexdigest()[:10]
+            src[refs[n]] = {"o": r["outlet"], "t": r["title"], "u": r["url"]}
             n += 1
     return "\n".join(lines), refs, src
 
@@ -273,7 +280,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                   now: datetime, quick: bool, fx: list[Story] | None = None,
                   fx_ids: dict[int, str] | None = None,
                   calendar: list[dict] | None = None, signals: list[tuple] | None = None,
-                  local: tuple[str, dict] = ("", {}), moved: list[dict] | None = None) -> tuple[dict | None, SourceStatus, bool]:
+                  local: tuple[str, dict] = ("", {}), moved: list[dict] | None = None,
+                  since: list[dict] | None = None) -> tuple[dict | None, SourceStatus, bool]:
     """반환: (브리핑, 상태, 새로 만들었는지)"""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
@@ -290,7 +298,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     if not want or not key or not config.AI_ENABLED:
         why = "키 없음" if not key else "오늘 브리핑 있음 · 핵심 1위 그대로" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
-    items, refs, src = _items(stories, ids, fx, fx_ids)
+    items, refs, src = _items(stories, ids, fx, fx_ids, since)
     state = "" if closed else "미국장은 아직 열려 있음: 미국 숫자는 마감 전 장중 값이니 '마감'이라고 쓰지 않는다.\n"
     live = kr_live(quotes, now)   # 예약 실행이 늦어 장중에 쓰는 날 — 장중 숫자를 '마감'으로 쓴 일 (12/22)
     if live:

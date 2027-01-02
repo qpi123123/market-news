@@ -819,6 +819,25 @@ class Today(unittest.TestCase):
         self.assertIn("한은", render_today(None, [s], [], [], now, ""))
 
 
+class Weekend(unittest.TestCase):
+    def test_since_close(self):
+        import tempfile, weekend, briefing as B
+        top = [{"title": t, "url": "https://a/" + str(i), "outlet": "연합뉴스", "first": f, "outlets": n, "lead": ""} for i, (t, f, n) in enumerate((
+            ("트럼프, 정제 구리에 15% 관세", "12/31 12:34", 14), ("[뉴욕증시] 사흘째 하락", "12/31 06:23", 8), ("작은 소식", "12/31 10:00", 2),
+            ("장 마감 전 소식 발표", "12/30 10:00", 9), ("미국 공장 지으면 10% 우대관세", "01/03 21:00", 11)))]
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "2027-01-03.json").write_text(json.dumps({"date": "2027-01-03", "top": top}), encoding="utf-8")
+            f = lambda *a: [r["title"] for r in weekend.since_close(Path(tmp), datetime(*a, tzinfo=KST), [])]
+            self.assertEqual(f(2027, 1, 4, 8, 10), ["트럼프, 정제 구리에 15% 관세"])   # 24시간 안의 것은 본 목록에 있음
+            big = Story([Article("미국, 이란 공습", "", "u", "연합뉴스", datetime(2027, 1, 4, 7, 0, tzinfo=KST), "RSS")], datetime(2027, 1, 4, 7, 0, tzinfo=KST), datetime(2027, 1, 4, 7, 0, tzinfo=KST))
+            big.big = {"key": "전쟁:이란", "subs": []}
+            self.assertEqual(len(weekend.since_close(Path(tmp), datetime(2027, 1, 4, 8, 10, tzinfo=KST), [big])), 1)
+            self.assertEqual(f(2027, 1, 5, 8, 10), [])                                  # 평일 아침에는 비움
+            items, refs, src = B._items([], {}, since=weekend.since_close(Path(tmp), datetime(2027, 1, 4, 8, 10, tzinfo=KST), []))
+        self.assertIn("1. 트럼프, 정제 구리에 15% 관세 (12/31 · 14곳 보도)", items)
+        self.assertEqual(src[refs[1]]["u"], "https://a/0")
+
+
 class ExportControl(unittest.TestCase):
     def test_merge(self):
         from process import merge_events
