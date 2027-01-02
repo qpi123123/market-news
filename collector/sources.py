@@ -34,6 +34,7 @@ class Article:
     lead: str = ""    # 기사 앞부분 몇 문장 (패널 표시용)
     targeted: bool = False  # 시장 관련 검색어로 찾은 기사
     world: bool = False     # 해외 뉴스 소스에서 온 기사
+    checked: str = ""       # 구글 기사만: 발행일을 언론사 쪽에서 확인했으면 "ok", 못 했으면 "no" (pubdate.py)
 
 
 @dataclass

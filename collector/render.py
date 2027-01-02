@@ -48,7 +48,8 @@ def safe_url(url: str) -> str:
 
 
 def story_id(s: Story) -> str:
-    return hashlib.md5(s.lead.url.encode()).hexdigest()[:10]
+    # 큰 사건은 대표 제목이 바뀌어도 같은 id (읽음 표시·요약 저장 기준)
+    return hashlib.md5((s.big["id"] if s.big else s.lead.url).encode()).hexdigest()[:10]
 
 
 def short_time(dt: datetime, now: datetime, stacked: bool = True) -> str:
@@ -133,6 +134,8 @@ def market_button(quotes: list[Quote]) -> str:
 def common_attrs(s: Story, sid: str) -> str:
     # 검색어: 대표 제목은 화면 글자에서 읽으므로 빼고, 같은 사건의 다른 제목 3개·언론사·종목·테마만 (페이지 용량 절감)
     others = list(dict.fromkeys(a.title for a in s.articles[1:6] if a.title != s.lead.title))[:3]
+    if s.big:   # 한 줄로 합쳐진 세부 소식도 검색에 걸리게
+        others = [x.lead.title for _, subs in s.big["subs"] for x in subs]
     search = escape(" ".join([*others, *s.outlets, *(st[0] for st in s.stocks), *s.themes]).lower())
     return (f'data-id="{sid}" data-cats="{" ".join(s.categories)}" data-themes="{escape(" ".join(s.themes))}" '
             f'data-stocks="{escape("|".join(st[0] for st in s.stocks))}" '
@@ -160,6 +163,24 @@ def stock_chip(name: str, code: str, moves: dict, warn: str = "") -> str:
             f' <small class="skd">{escape(chip_basis(m))}</small><i class="{cls}">{pct:+.1f}%</i></span>')
 
 
+SUB_MAX = 3   # 큰 사건 세부 소식: 갈래마다 보여줄 제목 수 (보도 많은 순)
+
+
+def render_subs(s: Story) -> str:
+    """큰 사건 아래 접어 둔 세부 소식."""
+    if not s.big:
+        return ""
+    groups = []
+    for name, subs in s.big["subs"]:
+        items = []
+        for x in subs[:SUB_MAX]:
+            src = next((a for a in x.articles if a.via != "구글"), x.lead)
+            items.append(f'<li><a href="{escape(safe_url(src.url))}" target="_blank" rel="noopener">{escape(x.lead.title)}</a><em>{len(x.outlets)}곳</em></li>')
+        groups.append(f'<section><h4>{escape(name)}<small>{len(subs)}건</small></h4><ul>{"".join(items)}</ul></section>')
+    total = sum(len(subs) for _, subs in s.big["subs"])
+    return f'<details class="subs"><summary>세부 소식 {total}건</summary><div class="sgs">{"".join(groups)}</div></details>'
+
+
 def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None) -> str:
     bucket_key, bucket_label = session_of(s.first_published)
     mm = getattr(s, "mom_mismatch", "")
@@ -182,7 +203,7 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
         f'<span class="ti">{escape(s.lead.title)}</span>'
         # 칸 고정: [종목·등락률] [촉매] [보도 수] — 값이 없어도 칸을 비워 두어 위아래 줄이 맞게
         f'<span class="meta"><span class="m-stock">{stocks}</span><span class="m-cat">{cat_tag}</span>'
-        f'<span class="n">{len(s.outlets)}곳</span></span></div>'
+        f'<span class="n">{len(s.outlets)}곳</span></span>{render_subs(s)}</div>'
     )
 
 
@@ -873,6 +894,13 @@ LAST_DETAIL_OLD = ""   # 지난 날짜 기사 상세 (docs/detail-old.json, 누�
 DETAIL_RECENT_H = 24
 
 
+def stamp(iso: str | None) -> str:
+    if not iso:
+        return "기록 없음"
+    t = datetime.fromisoformat(iso)
+    return f"{t.month}/{t.day} {t:%H:%M}"
+
+
 def render_page(stories: list[Story], quotes: list[Quote], statuses: list[SourceStatus],
                 n_articles: int, n_ai: int, now: datetime, window_hours: int,
                 stock_list: list[dict] | None = None, theme_log: dict | None = None,
@@ -1001,7 +1029,6 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
       <button id="watchbtn" class="icon-btn" type="button" title="관심종목 설정" aria-label="관심종목 설정">☆</button>
       <button id="live" class="pill live" type="button" aria-live="polite" aria-label="새 기사 불러오기" hidden></button>
       <button id="refresh" class="icon-btn" type="button" title="새로고침 (새 수집 결과 확인)" aria-label="새로고침">↻</button>
-      <span class="updated" title="{"빠른 갱신: 언론사 RSS·시세만 새로 받음" if mode == "quick" else "전체 수집"}">{md(now)} {now:%H:%M} 갱신{" · 빠른" if mode == "quick" else ""}</span>
     </div>
   </div>
 </header>
@@ -1019,6 +1046,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 
 <div class="wrap open">
   <main>
+    <p class="stamp"><span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
     {render_disclosures(disclosures or [], moves or {})}
     {brief_html}
     {render_pb(extras.get("pb"), now, set(panel))}
@@ -2009,6 +2037,23 @@ body[data-sort="score"] .top .ti::before,body[data-sort="mom"] .top .ti::before{
   .pb-item{padding:12px 14px}
   .pb-prof{padding:12px 14px}
 }
+
+/* 수집 시각 · 큰 사건 세부 소식 */
+.stamp{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:flex-end;margin:0;padding:10px 8px 0;font-size:12px;color:#636368;font-variant-numeric:tabular-nums lining-nums}
+.stamp b{font-weight:600;color:var(--ink)}
+.subs{grid-column:1/-1;margin:-8px 0 10px;padding-left:80px;min-width:0;cursor:default}
+body[data-scope="mom"] .subs{padding-left:86px}
+.subs summary{display:inline-block;cursor:pointer;font-size:12.5px;font-weight:600;color:#515156;padding:5px 0;list-style:none}
+.subs summary::-webkit-details-marker{display:none}
+.subs summary::after{content:" ▾"}.subs[open] summary::after{content:" ▴"}
+.sgs section{padding:8px 0 2px}
+.sgs h4{margin:0 0 3px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.sgs h4 small{margin-left:6px;font-weight:500;color:#636368}
+.sgs ul{margin:0;padding:0;list-style:none}
+.sgs li{display:flex;gap:10px;align-items:baseline;padding:3px 0;font-size:13.5px;line-height:1.45}
+.sgs a{flex:1;min-width:0;color:var(--ink);text-decoration:none}.sgs a:hover{text-decoration:underline}
+.sgs em{flex:none;font-style:normal;font-size:12px;color:#636368}
+@media (max-width:760px){ .subs,body[data-scope="mom"] .subs{padding-left:50px} }
 """
 
 JS = r"""
@@ -2367,6 +2412,7 @@ JS = r"""
     dragging = false;
   });
   document.querySelector('main').addEventListener('click', e => {
+    if (e.target.closest('.subs')) return;   // 세부 소식 펼치기·링크
     const it = e.target.closest('.row,.wcard,.frow'); if (it) openPanel(it);
   });
   $('close').addEventListener('click', () => closePanel());
@@ -2426,7 +2472,9 @@ JS = r"""
       visible.sort((a, b) => b.dataset[key] - a.dataset[key]);
       const frag = document.createDocumentFragment();
       let bucket = null;
-      for (const r of visible) {
+      const top10 = scope === 'rel' && key === 'score' && !newOnly && !words.length && !cat && !theme.value && visible.length > 10;
+      for (const [i, r] of visible.entries()) {
+        if (top10 && (i === 0 || i === 10)) frag.append(el('div', { class: 'div' }, i ? '그 밖의 뉴스' : '지금 핵심 10'));
         if (key === 'time' && r.dataset.bucket !== bucket) {
           bucket = r.dataset.bucket;
           frag.append(el('div', { class: 'div' }, r.dataset.label));

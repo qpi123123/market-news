@@ -581,5 +581,129 @@ class Crypto24h(unittest.TestCase):
         self.assertIsNone(sources.pct_24h([now - 3600], [43000], now, 43800))   # 24시간 전 값 없음
 
 
+class BigEvents(unittest.TestCase):
+    """2027-01-02 이란 공습 재개 기사가 수십 줄로 나뉘고, 지난해 기사가 오늘 1위권에 오른 일."""
+    T = datetime(2027, 1, 2, 7, 40, tzinfo=KST)
+
+    def one(self, title, outlets=("연합뉴스",), minutes=0, via="RSS", summary="", checked=""):
+        t = self.T + timedelta(minutes=minutes)
+        arts = [Article(title=title, summary=summary, url=f"https://e.com/{title}{o}", outlet=o, published=t, via=via, checked=checked) for o in outlets]
+        return Story(articles=arts, first_published=t, latest_published=t)
+
+    def iran(self):
+        return [self.one("[속보] 미, 이스라엘과 함께 이란 표적 공습", ("연합뉴스", "뉴시스", "뉴스1")),
+                self.one('[속보] "트럼프, 이란 공습 재개 결정"', ("KBS", "SBS", "뉴시스"), 10),
+                self.one("이란, 중동 미군기지 향해 미사일 보복", ("YTN", "MBC"), 80),
+                self.one("국제유가 100달러 넘나…이란 공습에 급등", ("한국경제", "매일경제"), 120),
+                self.one("산업부, 중동 사태에 최고가격제 재도입 검토", ("연합뉴스",), 300)]
+
+    def test_one_row_with_subs(self):
+        from bigevents import merge_big
+        before = self.one("트럼프, 이란 공습 검토…유가 7% 급등", ("조선일보",), -600)
+        other = self.one("SK하이닉스 신년사 발표", ("한국경제",), 60)
+        out = merge_big(self.iran() + [before, other])
+        big = [s for s in out if s.big]
+        self.assertEqual(len(big), 1)
+        self.assertEqual(len(out), 3)   # 공습 전날 기사·다른 사건은 따로
+        self.assertEqual(len(big[0].outlets), 9)   # 겹치는 언론사는 한 번만
+        self.assertEqual(big[0].lead.title, "미, 이스라엘과 함께 이란 표적 공습")
+        self.assertTrue({"보복·확전", "유가·물류", "정부 대응"} <= {n for n, _ in big[0].big["subs"]})
+
+    def test_few_outlets_not_big(self):
+        from bigevents import merge_big
+        self.assertFalse([s for s in merge_big(self.iran()[:1]) if s.big])
+
+    def test_index_days_not_merged(self):
+        from process import merge_events
+        a = self.one("코스피 급락 마감", minutes=-600)
+        b = self.one("코스피 장중 하락", minutes=60)
+        c = self.one("이틀 새 18% 폭락했던 코스피…지난해 악몽 되풀이?", minutes=90)
+        self.assertEqual(len(merge_events([a, b, c])), 3)
+
+    def test_stale_titles(self):
+        from pubdate import stale_title
+        t = datetime(2027, 1, 1, 19, 41, tzinfo=KST)
+        for x in ("'검은 목요일'에 패닉…코스피·코스닥, 7%대 급락 마감(종합)", "코스피 상승 마감", "[ET특징주]NC, 성장 둔화 우려에 하락세",
+                  "15일 코스피는 전 거래일보다 121.20(2.36%) 하락한 5010."):
+            self.assertTrue(stale_title(x, t), x)
+        for x in ("뉴욕증시 하락 마감", "코스피 5000선 시험대…첫 증시 전망"):
+            self.assertFalse(stale_title(x, t), x)
+        self.assertFalse(stale_title("코스피 1.16% 하락 마감", datetime(2026, 12, 30, 16, 0, tzinfo=KST)))
+        self.assertFalse(stale_title("코스피 1.16% 하락 마감", datetime(2026, 12, 31, 6, 0, tzinfo=KST)))
+
+    def test_google_time_replaced(self):
+        import pubdate
+        g = self.one("국채금리 급등", ("매일경제",), via="구글").articles[0]
+        r = self.one("국채금리 급등", ("매일경제",), -300).articles[0]
+        x = self.one("어디에도 없는 기사", ("매일경제",), via="구글").articles[0]
+        pubdate.verify([g, r, x], self.T, self.T - timedelta(hours=24), quick=True)
+        self.assertEqual((g.published, g.checked, x.checked), (r.published, "ok", "no"))
+        got = pubdate.parse_listing("<url><n:news><n:publication_date><![CDATA[2027-01-02T09:05:57.883Z]]></n:publication_date>"
+                                    "<n:title><![CDATA[국채 금리 &quot;급등&quot;]]></n:title></n:news></url>")
+        self.assertEqual(got["국채금리급등"][0], datetime(2027, 1, 2, 18, 5, 57, 883000, tzinfo=KST))
+
+    def test_ranking(self):
+        from bigevents import merge_big
+        from process import tag_and_score
+        big = next(s for s in merge_big(self.iran()) if s.big)
+        leak = self.one("볼보코리아 고객 개인정보 해킹 유출 가능성", tuple(f"언론{i}" for i in range(10)))
+        rate = self.one("연준, 기준금리 0.25%p 인상", ("연합뉴스", "한국경제", "KBS"))
+        unsure = self.one("연준, 기준금리 0.5%p 인상", ("연합뉴스", "한국경제", "KBS"), via="구글", checked="no")
+        for s in (big, leak, rate, unsure):
+            tag_and_score(s, self.T + timedelta(hours=6))
+        self.assertEqual(big.score_parts["시장 전체"], 0)   # 9곳뿐이면 시장 전체 사건으로 보지 않음
+        big.articles += self.one("미, 이란 공습", tuple(f"매체{i}" for i in range(8))).articles
+        tag_and_score(big, self.T + timedelta(hours=6))
+        self.assertGreater(big.score, rate.score)
+        self.assertGreater(rate.score, leak.score)
+        self.assertAlmostEqual(rate.score - unsure.score, 6.0)
+
+
+class BriefTable(unittest.TestCase):
+    """'금리 변동이 없는데'라고 썼지만 미 10년물은 +0.14%p였던 2027-01-02 브리핑."""
+    def q(self, name, v, unit=""):
+        from sources import Quote
+        return Quote("", name, unit, price=5.0, change=v, pct=v)
+
+    def setUp(self):
+        self.quotes = [self.q("미 국채 10년", 0.144, "%"), self.q("WTI", 5.61, "$"), self.q("코스피", -1.16),
+                       self.q("코스닥", 2.27), self.q("S&P500", -0.90), self.q("나스닥", -0.96)]
+
+    def test_against_table(self):
+        import brief_check as bc
+        for t in ("금리 변동이 없는데 성장주에 어떤 영향을 줄까요?", "국제유가 하락으로 항공 업종에 유리함", "코스피는 보합으로 마감함", "미국 금리가 안정적임"):
+            self.assertTrue(bc.against_table(t, self.quotes), t)
+        for t in ("미 10년물 금리 상승은 성장주에 부담", "금리가 내리면 성장주에 유리", "유가 하락 시 항공 업종에 유리", "코스피 상승 가능성은 반도체에 달림",
+                  "국고채 금리는 변동이 없음", "유가 급등에도 코스닥은 상승", "코스피 하락에도 코스닥은 상승"):
+            self.assertFalse(bc.against_table(t, self.quotes), t)
+
+    def test_screen_drops_outdated(self):
+        import brief_check as bc
+        brief = {"q": bc.snapshot(self.quotes), "sections": [
+            {"title": "오늘 시장 3줄 요약", "lines": [{"text": "코스피는 1.16% 하락함", "refs": ["@시세"]}, {"text": "이란 공습 재개가 최대 변수임", "refs": ["a"]}]},
+            {"title": "고객 질문", "lines": [], "qa": [{"q": "금리 변동이 없는데 성장주는요?", "a": [{"text": "x", "refs": []}]}]}]}
+        now = [self.q("코스피", 0.52) if q.name == "코스피" else q for q in self.quotes]
+        out = bc.screen(brief, now)
+        text = " ".join(l["text"] for l in out["sections"][0]["lines"])
+        self.assertNotIn("1.16", text)
+        self.assertIn("이란", text)
+        self.assertIn("+0.52%", text)
+        self.assertEqual(len(out["sections"]), 1)
+
+    def test_top_changed(self):
+        now = NOW
+        a, b = story("이란 공습 재개", outlets=9), story("연준 기준금리 인상", outlets=9)
+        for i, x in enumerate(b.articles):
+            x.url = f"https://b.com/{i}"
+        a.score, b.score = 20, 15
+        saved = {"date": now.date().isoformat(), "at": "06:30", "top": briefing.top_info(a)}
+        self.assertFalse(briefing.top_changed(saved, [a, b], now))
+        b.score = 20.5
+        self.assertFalse(briefing.top_changed(saved, [a, b], now))   # 근소한 차이
+        b.score = 25
+        self.assertTrue(briefing.top_changed(saved, [a, b], now))
+        self.assertFalse(briefing.top_changed({**saved, "at": "07:30"}, [a, b], now))   # 쓴 지 한 시간 안
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -101,9 +101,9 @@ def _call(key: str, model: str, batch: list[tuple[str, str]], low_reasoning: boo
 
 def _apply(s: Story, r: dict) -> None:
     s.ai = r
-    s.stock_related = r["rel"] and not is_noise(s)
+    s.stock_related = bool(s.big) or r["rel"] and not is_noise(s)
     if not s.is_world:
-        v = 1.5 * r.get("mom", 0) + (0 if r["rel"] else -3)
+        v = 1.5 * r.get("mom", 0) + (0 if r["rel"] or s.big else -3)
         s.score += v
         s.score_parts["AI 판단"] = round(v, 1)   # AI가 본 주가 반응 가능성 → 시장 영향 점수
     if s.is_world:
@@ -191,7 +191,7 @@ def classify(stories: list[Story], ids: dict[int, str], cache_path: Path, deadli
     cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
     for s in stories:
-        if s.ai is None:
+        if s.ai is None and not s.big:   # 큰 사건은 규칙으로 시장 전체 영향이 확인된 것
             s.unclassified = not is_noise(s)
             s.stock_related = False
 

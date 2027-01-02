@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -16,7 +17,9 @@ from pathlib import Path
 import config
 import brief_check as bc
 import groq
+from krx import KRX_HOLIDAYS, is_trading_day  # noqa: F401
 from process import Story
+from pubdate import confirmed
 from sources import SourceStatus, Quote, http_get
 
 GROQ = "https://api.groq.com/openai/v1/chat/completions"
@@ -24,7 +27,7 @@ MORNING_HOURS = range(5, 10)
 ALERT_MIN = 14.0
 MAX_ALERTS = 5
 
-BRIEF_VERSION = 18   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
+BRIEF_VERSION = 19   # 구성이 바뀌면 올림 → 오늘 브리핑이 예전 형식이면 다시 만듦
 
 SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당이다. 독자는 국내 테마주 단기 매매를 하는 개인 투자자.
 주어진 시장 숫자·뉴스 목록만 근거로 쓴다. 숫자는 목록에 있는 것만, 근거 없는 내용·종목 추천·매수 권유 금지.
@@ -36,6 +39,8 @@ SYSTEM = """너는 증권사 PB에게 시황 메일을 쓰는 리서치 담당�
 국내와 미국을 섞지 않는다: 미국 업종·지수의 등락을 국내 업종이 오르내린 것처럼 쓰지 않고, 국내 업종은 '국내 업종' 숫자로만 말한다.
 원인(누가 샀는지, 왜 움직였는지)은 그 원인이 적힌 뉴스가 있을 때만 쓰고 그 뉴스 번호를 붙인다. 없으면 숫자만 쓴다.
 뉴스가 하락을 다뤘으면 상승의 근거로 쓰지 않는다. 문장 내용이 실제로 적힌 뉴스 번호만 붙인다. 같은 내용을 여러 항목에 되풀이하지 않는다. 본문에 '(뉴스 3)'이라고 쓰지 않는다. **굵은 글씨** 같은 꾸밈 기호 금지.
+금리·유가·환율·지수가 움직였으면 '변동이 없다'고 쓰지 않는다. 질문도 시장 숫자와 맞아야 한다.
+뉴스 1번이 [지금 핵심 1위]면 3줄 요약과 '간밤 해외'에서 반드시 다루고, 국내 시장에 닿는 길(유가·금리·환율·업종)까지 쓴다.
 환율은 '원화 강세' 또는 '원화 약세' 중 하나로만 표현 (원·달러 상승/하락, 원/엔 같은 표현 금지).
 모든 문장 끝에 근거 뉴스 번호를 [3]처럼 붙인다. 뉴스 내용을 말하면 반드시 그 뉴스 번호, 시장 숫자(지수·환율·금리 등)만 말하면 [시세].
 근거 표시가 없는 문장은 자동으로 삭제되니 한 문장도 빼먹지 않는다.
@@ -60,22 +65,68 @@ A: 2~3문장 존댓말(~습니다) 답. 문장마다 끝에 근거 번호. 사�
 SCHEDULE = re.compile(r"일정|예정|앞두고|발표 ?(?:날|일)|이번 ?주|다음 ?주|내주|FOMC|금통위|CPI|고용지표|실적 발표|청약|상장 ?(?:예정|첫날)|보호예수")
 
 
+def top_story(stories: list[Story]) -> Story | None:
+    """목록 맨 위(영향순 1위) 사건."""
+    return max((s for s in stories if s.stock_related), key=lambda s: s.score, default=None)
+
+
+def _urls(s: Story) -> set[str]:
+    return {hashlib.md5(a.url.encode()).hexdigest()[:10] for a in s.articles}
+
+
+def top_info(s: Story) -> dict:
+    return {"key": s.big["key"] if s.big else "", "title": s.lead.title, "urls": sorted(_urls(s))}
+
+
+REWRITE_GAP = timedelta(minutes=60)
+REWRITE_MAX = 6      # 하루에 다시 쓰는 횟수 상한 (AI 무료 한도)
+REWRITE_LEAD = 1.0   # 예전 1위보다 이만큼은 앞서야 바뀐 것으로 봄 (엎치락뒤치락 방지)
+
+
+def top_changed(saved: dict, stories: list[Story], now: datetime) -> bool:
+    """브리핑을 쓴 뒤 핵심 1위 사건이 다른 사건으로 바뀌었나."""
+    top, old = top_story(stories), saved.get("top")
+    if not top or not old:
+        return False
+    at = datetime.fromisoformat(f"{saved['date']}T{saved['at']}:00").replace(tzinfo=now.tzinfo)
+    if now - at < REWRITE_GAP or saved["date"] == now.date().isoformat() and saved.get("rev", 0) >= REWRITE_MAX:
+        return False
+    urls = set(old["urls"])
+
+    def same(s: Story) -> bool:
+        return bool(old["key"] and s.big and s.big["key"] == old["key"] or urls & _urls(s))
+    if same(top):
+        return False
+    before = next((s for s in stories if s.stock_related and same(s)), None)
+    return before is None or top.score >= before.score + REWRITE_LEAD
+
+
 def _items(stories: list[Story], ids: dict[int, str], fx: list[Story] | None = None,
            fx_ids: dict[int, str] | None = None) -> tuple[str, dict[int, str]]:
-    stories = [s for s in stories if not bc.RETRO.search(s.lead.title)]
-    mom = sorted([s for s in stories if s.momentum > 0], key=lambda s: -s.momentum)[:8]
+    # 발행일을 확인하지 못한 기사뿐인 사건은 브리핑 근거로 쓰지 않음
+    stories = [s for s in stories if not bc.RETRO.search(s.lead.title) and any(confirmed(a) for a in s.articles)]
+    top = top_story(stories)
+    rest = [s for s in stories if s is not top]
+    mom = sorted([s for s in rest if s.momentum > 0], key=lambda s: -s.momentum)[:8]
     taken = {id(s) for s in mom}
-    rel = sorted([s for s in stories if s.stock_related and id(s) not in taken and not s.is_world], key=lambda s: -s.score)[:8]
+    rel = sorted([s for s in rest if s.stock_related and id(s) not in taken and not s.is_world], key=lambda s: -s.score)[:8]
     taken |= {id(s) for s in rel}
-    world = sorted([s for s in stories if s.is_world], key=lambda s: -s.world_score)[:5]
-    sched = [s for s in sorted(stories, key=lambda s: -s.score) if id(s) not in taken and SCHEDULE.search(s.lead.title)][:6]
+    world = sorted([s for s in rest if s.is_world], key=lambda s: -s.world_score)[:5]
+    sched = [s for s in sorted(rest, key=lambda s: -s.score) if id(s) not in taken and SCHEDULE.search(s.lead.title)][:6]
     fxs = sorted([s for s in (fx or []) if s.ai and s.ai.get("ko")], key=lambda s: -s.score)[:8]
     lines, refs, n = [], {}, 1
     src: dict[str, dict] = {}   # 근거 기사 id → 언론사·제목·주소 (지난 브리핑에서도 원문으로 가게 저장)
+    if top:
+        subs = " / 세부 소식: " + "; ".join(f"{n} — {x[0].lead.title}" for n, x in top.big["subs"]) if top.big else ""
+        lines += ["[지금 핵심 1위]", f"{n}. {top.lead.title} ({len(top.outlets)}곳 보도) / {(top.lead_text or top.summary)[:200]}{subs}"]
+        refs[n] = ids[id(top)]
+        a = next((a for a in top.articles if a.via != "구글"), top.lead)
+        src[refs[n]] = {"o": a.outlet, "t": top.lead.title, "u": a.url}
+        n += 1
     for s in fxs:   # 해외 원문: 국내 보도 여부를 함께 줌
         dom = getattr(s, "dom", None)
         tag = "국내 미보도" if dom is None else "국내 보도됨"
-        if n == 1:
+        if s is fxs[0]:
             lines.append("[해외 원문 (영문 기사 번역)]")
         lines.append(f"{n}. {s.ai['ko']} ({', '.join(s.outlets[:3])} · {tag}){' / ' + s.ai['sum'] if s.ai.get('sum') else ''}")
         refs[n] = fx_ids[id(s)]
@@ -117,20 +168,12 @@ def archive_brief(folder: Path, brief: dict) -> None:
         old.unlink()
 
 
-# 한국거래소 휴장일 (주말 제외). 연초에 다음 해 날짜를 추가할 것.
-KRX_HOLIDAYS = {"2026-12-25", "2026-12-31",
-                "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-01", "2027-05-03", "2027-05-05", "2027-05-13", "2027-07-19",
-                "2027-08-16", "2027-09-14", "2027-09-15", "2027-09-16", "2027-10-04", "2027-10-11", "2027-12-27", "2027-12-31"}
 WD = "월화수목금토일"
 CAL_DAYS = 8   # 화면 일정표(8일 이내)와 같은 범위
 
 # 매매 권유로 읽히는 표현 → 문장째 버림
 BANNED = re.compile(r"추격 ?매수|매수 ?기회|매도 ?기회|저가 ?매수|매수 ?(?:추천|권유|유효|관점)|담아|비중 ?(?:확대|축소)|"
                     r"사야|팔아야|매수하|매도하|진입 ?(?:기회|시점)|(?<!순)매수\s*[·/]\s*매도|타이밍|매매 ?시점")
-
-
-def is_trading_day(d) -> bool:
-    return d.weekday() < 5 and d.isoformat() not in KRX_HOLIDAYS
 
 
 def next_trading_day(now: datetime):
@@ -235,12 +278,15 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
     closed = us_closed(quotes, now)
-    want = not quick and (now.hour in MORNING_HOURS or not fresh_today)
+    # 쓰는 때: ① 미국장 마감 뒤 아침 전체 수집 ② 아침 것을 놓쳤으면 그 뒤 첫 실행 ③ 핵심 1위 사건이 바뀌었을 때
+    want = not quick and closed and now.hour in MORNING_HOURS or not quick and now.hour >= 6 and not fresh_today
     # 미국장 마감 뒤 첫 실행이면 빠른 갱신이라도 만듦: 오늘 브리핑이 없거나, 마감 전 시세로 쓴 것뿐일 때 (예약 실행이 자주 늦거나 빠짐)
     want = want or (closed and 6 <= now.hour < 15 and (not fresh_today or saved.get("pre")))
+    changed = bool(saved) and not want and top_changed(saved, stories, now)
+    want = want or changed
     key = os.environ.get("GROQ_API_KEY", "") or os.environ.get("GEMINI_API_KEY", "")
     if not want or not key or not config.AI_ENABLED:
-        why = "키 없음" if not key else "오늘 아침 브리핑 있음" if fresh_today else "아침 전체 수집 때만 생성"
+        why = "키 없음" if not key else "오늘 브리핑 있음 · 핵심 1위 그대로" if fresh_today else "아침 전체 수집 때만 생성"
         return saved, SourceStatus(f"AI 아침 브리핑 ({groq.used('brief') or 'Gemini·Groq'})", True, 0, why), False
     items, refs, src = _items(stories, ids, fx, fx_ids)
     state = "" if closed else "미국장은 아직 열려 있음: 미국 숫자는 마감 전 장중 값이니 '마감'이라고 쓰지 않는다.\n"
@@ -327,6 +373,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                    else "입력에 없는 날짜" if _bad_date(t, allowed_md, allowed_m)
                    else "입력에 없는 숫자" if any(x not in known_nums for x in t_nums)
                    else "시세와 방향 반대" if wrong_way
+                   else "시세표와 다름" if bc.against_table(t, quotes)
                    else "장중인데 마감" if live and bc.closed_while_live(t)
                    else "환율 영향" if bc.effect_key(t) == "원화"
                    else "영향이 거꾸로" if bc.reversed_effect(t)
@@ -367,7 +414,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                 m = re.match(r"^(Q|질문)\s*[:.：]\s*(.+)$", body)
                 if m:
                     q = re.sub(r"\s*\[[^\]]*\]", "", m.group(2)).strip()
-                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, moves)                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
+                    why = "권유 표현" if BANNED.search(q) else "국내·미국 혼동" if bc.against_local(q, moves) else "시세표와 다름" if bc.against_table(q, quotes)                         else "환율 영향" if bc.effect_key(q) == "원화" else ""
                     if why:   # 질문을 버리면 그 답도 버림
                         drop(q, why)
                         skip_answer = True
@@ -433,6 +480,9 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
         head = {"title": "오늘 시장 3줄 요약", "lines": []}
         sections.insert(0, head)
     if head:
+        top = top_story([s for s in stories if any(confirmed(a) for a in s.articles)])
+        if top and not any(ids[id(top)] in l["refs"] for l in head["lines"]):   # AI가 핵심 1위를 빠뜨리면 제목 그대로 넣음
+            head["lines"] = [{"text": f"지금 가장 큰 사건: {top.lead.title}", "refs": [ids[id(top)]]}] + head["lines"][:2]
         head["lines"] = bc.summary_fill(head["lines"], quotes, moves, live)
     if fx_text and abroad:
         abroad["lines"].append({"text": fx_text, "refs": ["@시세"]})
@@ -442,6 +492,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     used_ids = {r for sec in sections for l in sec["lines"] + [a for x in sec.get("qa", []) for a in x["a"]] for r in l["refs"]}
     brief = {"date": now.date().isoformat(), "at": now.strftime("%H:%M"), "sections": sections, "v": BRIEF_VERSION,
              "off": not is_trading_day(now.date()), "next": nd.isoformat(), "dropped": first_dropped, "pre": not closed, "learned": learned, "bad": cut_log[:20],
+             "q": bc.snapshot(quotes), "top": top_info(top_story(stories)) if top_story(stories) else None,
+             "rev": saved.get("rev", 0) + 1 if fresh_today else 0,
              "src": {k: v for k, v in src.items() if k in used_ids}}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")

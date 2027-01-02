@@ -11,8 +11,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
+from bigevents import merge_big
 from brief_check import RETRO
 import keywords as kw
+from pubdate import confirmed
 from sources import KST, Article
 
 # 같은 사건 판정: 제목 글자쌍(bigram)이 MIN_SHARED개 이상 겹치고, 짧은 쪽 제목의 MIN_OVERLAP 이상이 겹치면 같은 사건.
@@ -26,6 +28,7 @@ HISTORY_MIN_SHARED = 10
 HISTORY_MIN_OVERLAP = 0.8
 HISTORY_DAYS = 14        # 첫 보도 기록 보관 기간
 OLD_NEWS_DAYS = 2        # 이 이상 지난 재료는 '오래된 재료'로 표시
+BIG_WIDE = 15             # 큰 사건 중 이만큼 많은 언론사가 다뤄야 '시장 전체' 가산 (가자지구 공격 7곳은 제외)
 BIG_ISSUE_OUTLETS = 5    # 시장 키워드가 없어도 이만큼 많은 언론사가 다루면 주식 관련으로 봄
 
 
@@ -50,6 +53,7 @@ class Story:
     world_cats: list[str] = field(default_factory=list)  # 해외 뉴스 분류
     world_score: float = 0.0
     score_parts: dict = field(default_factory=dict)       # 영향순 점수 내역 (화면 패널에 표시)
+    big: dict | None = None                               # 큰 사건: {"key", "id", "subs": [(세부 이름, [Story])]} — bigevents.py
 
     @property
     def is_world(self) -> bool:
@@ -269,9 +273,14 @@ EVENT_KINDS = [
     ("하락", re.compile(r"급락|폭락|하락|약세|추락|최저|붕괴|무너|위태")),
     ("상승", re.compile(r"급등|폭등|상승|강세|최고치|돌파|랠리")),
     ("관세", re.compile(r"관세")),
+    ("금리 결정", re.compile(r"금리\s*(?:인상|인하|동결)|매파|비둘기파")),
 ]
 # 종목이 아닌 묶기 대상 (제목에 있을 때)
-EVENT_ENTITIES = re.compile(r"비트코인|이더리움|코스피|코스닥|원·달러|환율|국제유가|유가|금값|엔비디아|테슬라|나스닥|트럼프")
+EVENT_ENTITIES = re.compile(r"비트코인|이더리움|코스피|코스닥|원·달러|환율|국제유가|유가|금값|엔비디아|테슬라|나스닥|국채금리|10년물|연준|한은|금통위|트럼프")
+_SAME_ENT = {"국제유가": "유가", "10년물": "국채금리", "금통위": "한은"}
+# 매일 오르내리는 시세는 같은 날 기사끼리만 묶음 ('15일 5010 마감'과 1/2 기사가 한 사건이 되던 문제)
+_DAILY = {"코스피", "코스닥", "원·달러", "환율", "유가", "금값", "나스닥", "국채금리", "비트코인", "이더리움"}
+_RECALL = re.compile(r"지난해|작년|악몽|되풀이|재현|당시|했던|연대기|역사")
 MERGE_HOURS = 20
 
 
@@ -284,12 +293,14 @@ def _event_key(s: Story, matcher) -> tuple | None:
             ent = found[0][1]
     if ent is None:
         m = EVENT_ENTITIES.search(title)
-        ent = m.group(0).replace("국제유가", "유가") if m else None
+        ent = _SAME_ENT.get(m.group(0), m.group(0)) if m else None
     if ent is None:
         return None
     for text in (title, (s.summary or "")[:120]):
         kind = next((k for k, pat in EVENT_KINDS if pat.search(text)), None)
         if kind:
+            if ent in _DAILY:
+                return None if _RECALL.search(title) else (ent, kind, s.is_world, s.first_published.date())
             return (ent, kind, s.is_world)
     return None
 
@@ -415,6 +426,22 @@ def apply_history(stories: list[Story], path: Path, now: datetime) -> None:
     path.write_text(json.dumps(records, ensure_ascii=False, indent=0), encoding="utf-8")
 
 
+# 시장 전체를 흔드는 일: 기준금리·국채금리·관세 (전쟁은 bigevents가 큰 사건으로 묶음)
+MACRO = re.compile(r"(?:연준|FOMC|한은|금통위|기준금리|국채|10년물)[^,]{0,25}(?:인상|인하|동결|급등|급락|최고|최저|쇼크)|"
+                   r"(?:美|미국|트럼프|상호|보편|품목|中|중국|EU)[^,]{0,25}관세|관세[^,]{0,15}(?:부과|발효|인상|폭탄|유예|협상)")
+# 많이 보도돼도 증시에는 작은 일: 개인정보 유출·해킹 사과, 생활 이슈. 주가·제재 얘기가 있으면 예외
+MINOR = re.compile(r"개인정보|정보\s*유출|해킹")
+_MINOR_OK = re.compile(r"주가|급락|하한가|과징금|영업정지|보안주|관련주|수혜")
+
+
+def is_minor(s: Story, reach: float) -> bool:
+    """reach: 시장 범위 + 종목 크기 점수."""
+    title = s.lead.title
+    if MINOR.search(title):
+        return not _MINOR_OK.search(title)
+    return reach < 1.0
+
+
 def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     text = " ".join(f"{a.title} {a.summary}" for a in s.articles[:5])
     if matcher:
@@ -432,6 +459,9 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     ) and not is_noise(s)
 
     title_text = " ".join(a.title for a in s.articles[:5])
+    if s.big:
+        s.stocks, s.stock_related = [], True
+        title_text = " ".join(a.title for a in s.articles)
     hours_since = (now - s.latest_published).total_seconds() / 3600
 
     fresh = max(0.0, 6.0 - hours_since / 4)                       # 최신일수록 가산
@@ -454,10 +484,19 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
              + (1.0 if s.themes else 0.0))
     code = s.stocks[0][1] if s.stocks else ""
     size = 0.0 if not code else 3.0 if code in config.LARGE_CAPS else (1.0 if (matcher and matcher.market.get(code) == "코스닥") else 1.5)
-    penalty = old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0) + (8.0 if RETRO.search(s.lead.title) else 0.0)
-    s.score_parts = {"보도": round(coverage, 1), "시장 범위": round(scope, 1), "종목 크기": size,
+    # ⑧ 시장 전체 사건 +: 15곳 이상이 다룬 전쟁 10, 금리·관세 6 (3곳 이상)  ⑨ 증시와 거리가 먼 기사는 보도 무게를 3까지만
+    # ⑩ 발행일을 확인하지 못한 기사뿐이면 −6
+    macro = (10.0 if len(s.outlets) >= BIG_WIDE else 0.0) if s.big else 6.0 if len(s.outlets) >= 3 and MACRO.search(s.lead.title) else 0.0
+    if not s.big and is_minor(s, scope + size):
+        coverage = min(coverage, 3.0)
+    unsure = 0.0 if any(confirmed(a) for a in s.articles) else 6.0
+    penalty = unsure + old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0) + (8.0 if RETRO.search(s.lead.title) else 0.0)
+    s.score_parts = {"보도": round(coverage, 1), "시장 범위": round(scope, 1), "종목 크기": size, "시장 전체": macro,
                      "신선도": round(0.5 * fresh, 1), "감점": -penalty}
-    s.score = coverage + scope + size + 0.5 * fresh - penalty
+    s.score = coverage + scope + size + macro + 0.5 * fresh - penalty
+    if unsure:
+        s.score_parts["감점"] = -(penalty - unsure)
+        s.score_parts["발행일 미확인"] = -unsure
 
 
 def add_reaction(stories: list[Story], moves: dict) -> None:
@@ -481,6 +520,7 @@ def score_world(s: Story, now: datetime) -> None:
         + 2.0 * len(s.world_cats)                     # 분쟁·테러·정치·외교·경제 키워드
         + max(0.0, 6.0 - hours_since / 4)
         - (4.0 if s.days_old >= OLD_NEWS_DAYS else 0.0)
+        + (20.0 if s.big and len(s.outlets) >= BIG_WIDE else 0.0)                    # 큰 사건은 해외 정리에서도 맨 위
     )
 
 
@@ -490,6 +530,7 @@ def process(articles: list[Article], history_path: Path, now: datetime, matcher=
     # 시장 영향은 거르지 않고 중요도 점수·★로 표시.
     ai_written = [a for a in articles if is_ai_written(a)]
     stories = merge_rare(merge_events(group_stories([a for a in articles if not is_ai_written(a)]), matcher), matcher)
+    stories = merge_big(stories, matcher)
     apply_history(stories, history_path, now)
     for s in stories:
         tag_and_score(s, now, matcher)

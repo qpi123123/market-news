@@ -29,7 +29,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config  # noqa: E402
 from ai import classify  # noqa: E402
 from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa: E402
-from briefing import make_briefing, notify  # noqa: E402
+from brief_check import screen  # noqa: E402
+from briefing import kr_live, make_briefing, notify  # noqa: E402
 from calendar_us import update_calendar  # noqa: E402
 import groq  # noqa: E402
 import leadlog  # noqa: E402
@@ -48,6 +49,7 @@ from learn import tune  # noqa: E402
 import signals  # noqa: E402
 import quotecache  # noqa: E402
 from process import process  # noqa: E402
+import pubdate  # noqa: E402
 from render import render_page, story_id  # noqa: E402
 from sources import KST, SourceStatus, collect  # noqa: E402
 from stocks import StockMatcher, load_stocks  # noqa: E402
@@ -79,6 +81,10 @@ def main() -> None:
     kept = quotecache.load(quote_path, now, quick, json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None)
     articles, statuses, quotes, search_statuses = collect(now, quick, kept and kept[0])
     meta = {"full_at": now.isoformat(), "search_statuses": [asdict(st) for st in search_statuses]}
+    runs_path = ROOT / "data" / "runs.json"   # 마지막 빠른 갱신 시각 (전체 수집 때도 화면에 보여주려고 따로 기록)
+    if quick:
+        runs_path.write_text(json.dumps({"quick_at": now.isoformat()}), encoding="utf-8")
+    quick_at = json.loads(runs_path.read_text(encoding="utf-8"))["quick_at"] if runs_path.exists() else ""
     if quick:
         # 빠른 갱신: 구글·네이버로 찾았던 기사는 직전 실행 결과에서 이어받음
         prev, prev_meta, where = load_previous(articles_json, now - timedelta(hours=config.WINDOW_HOURS))
@@ -89,6 +95,8 @@ def main() -> None:
         statuses.append(SourceStatus("직전 기사 이어받기", bool(prev), len(prev), where))
     statuses.append(SourceStatus("상장 종목 목록 (KRX)", bool(stock_list), len(stock_list), stock_msg))
 
+    articles, date_status = pubdate.verify(articles, now, now - timedelta(hours=config.WINDOW_HOURS), quick)
+    statuses.append(date_status)
     stories, n_ai = process(articles, ROOT / "data" / "history.json", now, StockMatcher(stock_list))
     ids = {id(s): story_id(s) for s in stories}
     ai_deadline = time.time() + config.AI_TIME_BUDGET["quick" if quick else "full"]
@@ -191,8 +199,9 @@ def main() -> None:
 
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
-                       theme_map=theme_map, disclosures=disclosures, perf=perf, brief=brief, foreign=fx_stories,
-                       extras={"calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
+                       theme_map=theme_map, disclosures=disclosures, perf=perf,
+                       brief=screen(brief, quotes, kr_live(quotes, now)), foreign=fx_stories,
+                       extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
                                "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "brief_dates": brief_dates,
                                "graded": graded, "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"

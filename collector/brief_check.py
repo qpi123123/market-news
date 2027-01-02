@@ -185,6 +185,81 @@ def states_quote(t: str, quotes: list) -> bool:
     return False
 
 
+# 숫자 없이 한 말도 시세표와 대조: '금리 변동이 없는데'(미 10년물 +0.14%p인 날, 2027-01-02), '유가 하락'(실제 상승)
+_ASSETS = [   # (문장에서 부르는 말, 시세 이름, 방향 부호, '움직였다'고 볼 크기)
+    (r"(?<!기준)금리|국채|10년물", ("미 국채 10년", "미 국채 2년"), 1, 0.03),
+    (r"유가|WTI|원유|브렌트유?", ("WTI", "브렌트유", "브렌트"), 1, 0.3),
+    (r"환율|원/달러|원·달러", ("원/달러",), 1, 0.2), (r"원화(?:\s*가치)?", ("원/달러",), -1, 0.2),
+    (r"코스피", ("코스피",), 1, 0.2), (r"코스닥", ("코스닥",), 1, 0.2),
+    (r"나스닥", ("나스닥",), 1, 0.2), (r"S&P\s*500?", ("S&P500",), 1, 0.2), (r"다우", ("다우",), 1, 0.2),
+    (r"비트코인", ("비트코인",), 1, 0.5),
+]
+_FLAT = (r"(?:변동|변화|움직임|등락)(?:\s*폭)?(?:이|은|가|는|도)?\s*(?:거의\s*|크게\s*|별로\s*)?(?:없|미미|제한|적)|보합|제자리|횡보|"
+         r"안정(?:세|적|된|을)|그대로(?:인|였|다)")
+_IF = r"(?!\S{0,3}(?:면|을 경우|할 경우| 경우| 시(?:\s|,)|려면))(?!\S{0,3}\s*(?:가능성|우려|기대|전망|압력|위험|리스크|여부|요인|시에|때))"
+
+
+def against_table(t: str, quotes: list) -> bool:
+    """'변동 없음' 또는 오르내림을 시세표와 반대로 말한 문장. 가정('오르면')·전망('상승 우려')은 대상 아님."""
+    by = {q.name: q for q in quotes}
+    for word, names, sign, big in _ASSETS:
+        moves = [sign * v for n in names if n in by
+                 for v in [by[n].change if by[n].unit == "%" else by[n].pct] if v is not None]
+        if not moves:
+            continue
+        if "금리" in word and re.search(r"국고채|(?:국내|한국|시중)\s*(?:시장\s*)?금리", t):   # 국내 금리 얘기를 미국 금리와 대조하지 않음
+            continue
+        if any(abs(v) >= big for v in moves) and re.search(rf"(?:{word})[^,.]{{0,8}}?(?:{_FLAT})", t):
+            return True
+        up, down = all(v >= big for v in moves), all(v <= -big for v in moves)
+        wrong = DOWN + "|약세" if up else UP + "|강세" if down else ""
+        right = UP + "|강세" if up else DOWN + "|약세"
+        for m in re.finditer(rf"(?:{word})(?:이|가|는|은|도)?\s*(?:(?!{right})[^,.]){{0,6}}?(?:{wrong}){_IF}", t) if wrong else ():
+            if not re.search(r"\d+\.\d", m.group(0)):   # 숫자가 붙은 말은 check_quotes가 봄
+                return True
+    return False
+
+
+def snapshot(quotes: list) -> dict[str, str]:
+    """브리핑을 쓸 때의 등락 숫자 — 나중에 화면 시세가 바뀌면 그 숫자를 말한 문장을 빼기 위해 저장."""
+    return {q.name: f"{abs(v):.2f}" for q in quotes for v in [q.change if q.unit == "%" else q.pct] if v is not None}
+
+
+def outdated(t: str, old: dict[str, str], now: dict[str, str]) -> bool:
+    """문장이 말한 지수·환율·금리 숫자가 지금 시세표의 숫자와 다른가."""
+    nums = set(re.findall(r"\d+\.\d{2}(?!\d)", t))
+    for name, v in old.items():
+        names = ALIASES.get(name) or [name, *re.findall(r"\(([A-Z]+)\)", name)]
+        if v in nums and now.get(name, v) != v and any(n in t for n in names):
+            return True
+    return False
+
+
+def screen(brief: dict | None, quotes: list, live: bool = False) -> dict | None:
+    """화면에 내보내기 직전: 지금 시세표와 어긋나는 AI 문장을 뺌 (저장된 브리핑은 그대로 둠)."""
+    if not brief or "q" not in brief:
+        return brief
+    now = snapshot(quotes)
+
+    def ok(t: str) -> bool:
+        return not against_table(t, quotes) and not outdated(t, brief["q"], now)
+    out = []
+    for sec in brief["sections"]:
+        sec = dict(sec)
+        if "qa" in sec:
+            sec["qa"] = [{"q": x["q"], "a": a} for x in sec["qa"] if ok(x["q"]) for a in [[y for y in x["a"] if ok(y["text"])]] if a]
+            sec["lines"] = [{"text": x["q"], "refs": []} for x in sec["qa"]]
+        else:
+            sec["lines"] = [l for l in sec["lines"] if ok(l["text"])]
+            if sec["title"] == "오늘 시장 3줄 요약":
+                sec["lines"] = summary_fill(sec["lines"], quotes, {}, live)
+        if sec["title"] == "간밤 해외" and fx_line(quotes) and not any("원/달러" in l["text"] for l in sec["lines"]):
+            sec["lines"].append({"text": fx_line(quotes), "refs": ["@시세"]})
+        if sec["lines"]:
+            out.append(sec)
+    return {**brief, "sections": out}
+
+
 # 지난 1년을 돌아보는 연재·결산 기사 — 오늘 시장의 원인이 될 수 없음 ('[2026 코스피 연대기②]'를 하락 이유로 단 12/31)
 RETRO = re.compile(r"연대기|아듀\s*20\d\d|(?:연말|올해|올\s*한\s*해|20\d\d년?)\s*(?:증시|코스피|코스닥|시장|주식)?\s*결산(?!\s*(?:법인|배당))|(?:돌아본|되돌아본)|10대\s*뉴스")
 
@@ -285,6 +360,7 @@ LESSONS = {
     "기사와 반대": "하락을 다룬 뉴스를 상승의 근거로 썼음. 뉴스가 말한 방향 그대로 쓸 것",
     "원인에 출처 없음": "누가 샀는지·왜 움직였는지를 [시세]만 달고 썼음. 원인은 그 원인이 적힌 뉴스 번호가 있을 때만 쓸 것",
     "국내·미국 혼동": "미국 업종 등락을 국내 업종 등락처럼 썼음. 국내 업종은 '국내 업종' 숫자로, 미국은 '미국 반도체 지수'처럼 나라를 밝힐 것",
+    "시세표와 다름": "시세표에서 움직인 금리·유가·환율·지수를 '변동 없음'이나 반대 방향으로 썼음. 괄호 안 숫자의 부호와 크기를 보고 쓸 것",
     "답변 말투": "고객 답변을 '~함/~임'으로 끝냈음. 답변은 모두 '~습니다'로 끝낼 것",
     "단위 고침": "시장 숫자의 단위를 바꿔 썼음. VIX와 지수의 괄호 안 숫자는 포인트가 아니라 %",
 }
