@@ -420,7 +420,7 @@ def render_sector_signals(quotes: list[Quote], graded: dict | None = None) -> st
                     f'<td class="why">{escape(why)}</td></tr>')
     if not rows:
         return ""
-    return ('<div class="b-sec"><h3>업종 시그널 <small>간밤 해외 가격으로 본 오늘 국내 업종 분위기 · 지난 1년간 잘 안 맞은 업종은 중립 · 규칙 계산</small></h3>'
+    return ('<div class="b-sec"><h3 title="간밤 해외 가격으로 본 국내 업종 분위기. 지난 1년간 잘 안 맞은 업종은 중립으로 표시">업종 시그널 <small>간밤 해외 가격 기준</small></h3>'
             f'<table class="sigt"><tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -445,7 +445,7 @@ def render_brief_grade(graded: dict | None, briefs: list[dict] | None) -> str:
         for k, n in b.get("dropped", {}).items():
             cut[k] = cut.get(k, 0) + n
     cut_txt = " · ".join(f"{escape(k)} {n}" for k, n in sorted(cut.items(), key=lambda kv: -kv[1]) if n) or "없음"
-    return ('<div class="fl-card"><h2>브리핑 채점 <small>업종 시그널 방향과 그날 국내 업종 ETF 등락 비교 · 지난 1년 · 50%면 동전 던지기 · 끔 = 잘 안 맞아 중립으로만 표시</small></h2>'
+    return ('<div class="fl-card"><h2 title="업종 시그널 방향과 그날 국내 업종 ETF 등락을 비교. 끔 = 잘 안 맞아 중립으로만 표시">브리핑 채점 <small>지난 1년 · 50%면 동전 던지기</small></h2>'
             f'<table class="pf-t"><thead><tr><th>업종</th><th class="num">적중</th><th>조정</th>'
             f'<th class="num">{int(day[5:7])}/{int(day[8:10])} 결과</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
             f'<p class="fl-note">최근 브리핑 {len(briefs or [])}개에서 거르거나 고친 문장: {cut_txt}</p></div>')
@@ -498,7 +498,7 @@ def render_qa(sec: dict | None, chips) -> str:
         return " ".join(out)
     items = "".join('<div class="qa"><p class="qa-q">' + escape(x["q"]) + '</p><p class="qa-a">' + answer(x["a"]) + "</p></div>"
                     for x in sec["qa"])
-    return ('<div class="b-sec b-qa"><h3>고객 질문 <small>예상 질문과 답변 예시 · 수집 기사·시세만 근거 · 투자 권유 아님</small></h3>'
+    return ('<div class="b-sec b-qa"><h3>고객 질문</h3>'
             + items + '</div>')
 
 
@@ -573,7 +573,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
 
     mom_html = ""
     if mom:
-        mom_html = ('<div class="b-sec"><h3>오늘의 재료 TOP 5 <small>모멘텀 점수순 · 규칙 계산 · 매수 추천 아님</small></h3><ul class="b-list">'
+        mom_html = ('<div class="b-sec"><h3>오늘의 재료 TOP 5 <small>모멘텀 점수순</small></h3><ul class="b-list">'
                     + "".join(
                         f'<li><button class="ref link" type="button" data-ref="{escape(i)}">{escape(t)}</button>'
                         f'<em>{escape(" · ".join(x for x in (stock, cat) if x))}'
@@ -651,10 +651,8 @@ def render_pb(pb: list | None, now: datetime, valid: set) -> str:
                       f'<div class="pb-prof"><p>{escape(c["profile"])}</p><ul class="pb-hold">{"".join(hold)}</ul></div>'
                       f'<div class="pb-list">{"".join(items) or empty}</div></div>')
     head = ('<div class="b-head"><h2>고객 포트폴리오 <span>가상 고객 ' + str(len(pb)) + '명</span></h2>'
-            '<p>무슨 일 → 보유 종목에 + 유리 / − 불리 / ± 기대와 부담 → 고객에게 할 말 · 방향은 규칙 계산 · 방향을 정할 수 없는 기사는 뺌 · 투자 권유 아님</p></div>')
-    note = ('<p class="fl-note pb-note">연습용 가상 고객 (실제 고객 정보 아님) · <b>직접</b> 기사에 보유 종목이 나옴 · '
-            '<b>변수</b> 보유 종목이 민감한 금리·환율·유가·관세 등 (같은 변수·같은 방향은 1건만) · <b>업종</b> 같은 업종 기사 · '
-            '설명 문장의 <b>AI</b>는 권유 표현·근거에 없는 숫자 검사를 통과한 AI 문장, <b>규칙</b>은 규칙으로 만든 문장</p>')
+            '<p>+ 유리 · − 불리 · ± 둘 다 · 투자 권유 아님</p></div>')
+    note = ('<p class="fl-note pb-note">연습용 가상 고객 · <b>직접</b> 보유 종목 기사 · <b>변수</b> 금리·환율·유가·관세 · <b>업종</b> 같은 업종 기사</p>')
     return (f'<section id="pb" class="pb" hidden>{head}<div class="pb-pick" role="tablist" aria-label="고객 선택">{"".join(pick)}</div>'
             f'{"".join(bodies)}{note}</section>')
 
@@ -732,11 +730,11 @@ def render_perf(perf: dict | None) -> str:
         tune_note = f'{verdict} · {tune_note}' if tune_note else verdict
     if tune_note:
         tune_note = f'<p class="fl-note" title="촉매별 성과가 대조군보다 꾸준히 좋거나 나쁠 때만 점수를 0.5~1.5배로 조정">{tune_note}</p>'
-    return (f'<div class="fl-card"><h2>모멘텀 성과 <small>최근 {perf["days"]}거래일 · 상위 10개 재료 · 매수가는 첫 보도 뒤 처음 살 수 있는 가격 · 코스피·코스닥 종목은 각 지수와 비교 · 매수 추천 아님</small></h2>'
+    return (f'<div class="fl-card"><h2 title="매수가는 첫 보도 뒤 처음 살 수 있는 가격. 코스피·코스닥 종목은 각 지수와 비교">모멘텀 성과 <small>최근 {perf["days"]}거래일 · 상위 10개 재료 · 매수 추천 아님</small></h2>'
             f'<div class="pf-row">{stat("매수 후 첫 종가", perf.get("ret1"))}{stat("세 번째 종가", perf.get("ret3"))}</div>{tune_note}'
-            f'<h3 class="pf-h">대조군 <small>같은 날 기사에 나온 다른 종목 10개 (무작위) · 같은 매수 규칙 · 위 숫자가 이보다 높아야 점수가 쓸모 있음</small></h3>'
+            f'<h3 class="pf-h">대조군 <small>같은 날 기사에 나온 다른 종목 10개</small></h3>'
             f'<div class="pf-row">{stat("대조군 첫 종가", perf.get("ctrl1"))}{stat("대조군 세 번째 종가", perf.get("ctrl3"))}</div>'
-            + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>급등·상한가 기사, 또는 거론 종목이 이미 크게 오른 재료</small></h3>'
+            + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>이미 크게 오른 재료인지</small></h3>'
                f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
                if perf.get("fresh") or perf.get("priced") else "")
             + (f'<h3 class="pf-h">촉매별 첫 종가 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
@@ -2069,12 +2067,25 @@ body[data-scope="mom"] .subs{padding-left:86px}
 @media (min-width:1101px) and (max-width:1700px){ .meta{grid-template-columns:auto auto 34px} }
 /* 지금 핵심 10: 제목을 끝까지 + 요약 한 줄 */
 .why{display:none}
+/* 브리핑·고객·복기: 쓸 수 없는 검색·필터 줄을 숨김 */
+body:is([data-scope=brief],[data-scope=pb],[data-scope=flow]) .ctl{display:none}
+.b-head{row-gap:0}.b-head p{order:3;flex-basis:100%}
+.b-sec .bboard{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.pill.new{color:var(--ink)}.row.new .tm::after{color:var(--ink)}   /* 빨강은 상승에만 */
+.pill.new.on{background:var(--ink);color:#fff}
+@media (max-width:760px){
+  .b-sec .bboard{grid-template-columns:1fr!important}
+  .pb-pick{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .pb-c{flex-direction:row!important;justify-content:center;align-items:baseline;gap:6px;padding:9px 4px!important}
+  .pb-c small{display:none}.pb-c i{position:static;transform:none}
+  .pf-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 .p-home{padding:6px 2px 24px}.ph-sec{margin-bottom:22px}
 .ph-sec h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
 .ph-sec .b-three{margin:0}.ph-sec .b-three li{font-size:14.5px;font-weight:500}
 .ph-top{list-style:none;margin:0;padding:0}.ph-top li+li{border-top:1px solid var(--line)}
 .ph-top button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:inherit;font-size:14.5px;line-height:1.5;color:var(--ink);cursor:pointer}
-.ph-top button:hover{text-decoration:underline}.ph-tip{font-size:12px;color:var(--sub)}
+.ph-top button:hover{text-decoration:underline}
 #list .row.core{grid-template-areas:"tm st ti n" "tm st why n" "tm st sk n";grid-template-columns:42px 14px minmax(0,1fr) auto;row-gap:0;align-items:start;contain-intrinsic-size:auto 84px}
 #list .row.core>.tm{grid-area:tm;padding-top:10px}#list .row.core>.st{grid-area:st}
 #list .row.core>.mscore{display:none}
@@ -2423,7 +2434,6 @@ JS = r"""
         sec('다가오는 일정', c);
       }
     }
-    box.append(el('small', { class: 'ph-tip' }, '기사를 누르면 여기에 내용 · ↑ ↓ 이동 · Esc 닫기'));
     pbody.replaceChildren(box);
   }
   function closePanel(fromHistory) {

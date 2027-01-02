@@ -749,7 +749,7 @@ class GeminiRetry(unittest.TestCase):
             self.assertEqual(groq._gemini("brief", [], 10, 0, 5), groq.GEMINI_MODELS["brief"][1])   # 잘린 답은 버리고 다음 모델
         finally:
             groq._post, groq.RETRY_WAIT = keep[0], keep[1]
-            groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear()
+            groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear(); groq.DEAD.clear()
             if keep[2] is None:
                 del os.environ["GEMINI_API_KEY"]
             else:

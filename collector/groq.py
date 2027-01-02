@@ -31,6 +31,7 @@ RETRY_WAIT = 6.0
 THINK_ROOM = 4000   # Gemini 3 계열은 '생각' 토큰도 max_tokens에 들어감 → 답이 잘리지 않게 여유
 
 FAILS: list[str] = []          # Gemini가 막힌 이유 (상태 줄에 남김 — 한도인지 혼잡인지 알 수 있게)
+DEAD: set[str] = set()          # 이번 실행에서 막힌 모델 — 기다리느라 수집이 늦어지지 않게 다시 부르지 않음
 USAGE: dict[str, dict] = {}   # "작업|모델" → {calls, in, out}
 
 
@@ -61,6 +62,8 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
     if not key or task not in GEMINI_MODELS:
         return None
     for model in GEMINI_MODELS[task]:
+        if model in DEAD:
+            continue
         payload = {"model": model, "messages": messages, "max_tokens": max_tokens + THINK_ROOM, "temperature": temperature,
                    "reasoning_effort": "low" if task == "brief" else "minimal"}   # '생각' 토큰 최소화
         for n in range(3):
@@ -81,9 +84,11 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
                 if e.code in (500, 502, 503, 504) and n < 2:   # 서버 혼잡 → 잠깐 뒤 다시
                     time.sleep(RETRY_WAIT * (n + 1))
                     continue
+                DEAD.add(model)
                 break   # 429(한도)·404(모델명 바뀜)·기타 → 다음 모델
             except Exception as e:
                 FAILS.append(f"{task} {short_model(model)} {type(e).__name__}")
+                DEAD.add(model)
                 break
     return None
 
