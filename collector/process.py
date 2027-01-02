@@ -298,7 +298,8 @@ def _event_key(s: Story, matcher) -> tuple | None:
         ent = _SAME_ENT.get(m.group(0), m.group(0)) if m else None
     if ent is None:
         return None
-    for text in (title, (s.summary or "")[:120]):
+    # 트럼프는 거의 모든 기사에 나오므로 제목에 일의 종류까지 있어야 묶음
+    for text in (title,) if ent == "트럼프" else (title, (s.summary or "")[:120]):
         kind = next((k for k, pat in EVENT_KINDS if pat.search(text)), None)
         if kind:
             if kind in ("하락", "상승") and _NOT_NOW.search(title):
