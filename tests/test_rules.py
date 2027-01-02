@@ -663,6 +663,19 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class OtherTitle(unittest.TestCase):
+    def test_other(self):
+        from process import Story
+        from render import other_title
+        from sources import Article, KST
+        t = datetime(2027, 1, 2, 10, 0, tzinfo=KST)
+        art = lambda o, x: Article(x, "", "https://a/" + o, o, t, "구글")
+        s = Story([art("연합뉴스", "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'"), art("MBC", "트럼프, 미국에 자동차 공장 신·증설하는 기업에 '10% 우대관세'"),
+                   art("중앙일보", "트럼프 “美 공장 늘리면 車 관세 10%로 인하”…현대차 수혜 주목")], t, t)
+        self.assertTrue(other_title(s).startswith("중앙일보:"))
+        self.assertEqual(other_title(Story(s.articles[:2], t, t)), "")
+
+
 class Movers(unittest.TestCase):
     """크게 움직인 시세와 이유 기사 짝짓기."""
 

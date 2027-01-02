@@ -189,6 +189,19 @@ def why_line(lead: str, bullets: list | None) -> str:
     return next((b for b, unsure in bullets or [] if not unsure), "")
 
 
+def other_title(s: Story) -> str:
+    """기사 본문도 요약도 없을 때: 같은 사건의 다른 제목 중 새 낱말이 가장 많은 것 ('중앙일보: …')."""
+    base = s.lead.title
+    best, most = "", 2   # 새 낱말이 3개는 돼야 보여줄 값어치가 있음
+    for a in s.articles[1:]:
+        if len(a.title) > 80 or a.title.startswith("["):
+            continue
+        fresh = {w[:2] for w in re.findall(r"[가-힣A-Za-z0-9%]{2,}", a.title)} - {w[:2] for w in re.findall(r"[가-힣A-Za-z0-9%]{2,}", base)}
+        if len(fresh) > most:
+            best, most = f"{a.outlet}: {a.title}", len(fresh)
+    return best
+
+
 def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None, why: str = "") -> str:
     bucket_key, bucket_label = session_of(s.first_published)
     mm = getattr(s, "mom_mismatch", "")
@@ -944,7 +957,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 
     # 파일 안의 순서도 핵심부터 (글자만 읽는 도구가 위에서부터 읽어도 중요한 것이 먼저 나오게)
     by_rank = sorted(stories, key=lambda s: (not s.stock_related or s.is_world and not s.big, -s.score))
-    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves, why_line(s.lead_text, (summaries or {}).get(ids[id(s)]))) for s in by_rank)
+    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves, why_line(s.lead_text, (summaries or {}).get(ids[id(s)])) or other_title(s)) for s in by_rank)
 
     world = sorted([s for s in stories if s.is_world], key=lambda s: s.world_score, reverse=True)[:config.WORLD_TOP_N]
     world_cards = "".join(render_world_card(s, ids[id(s)], now, i + 1) for i, s in enumerate(world))
@@ -1928,8 +1941,8 @@ body[data-scope="mom"] .mscore{background:rgba(29,29,31,calc(.06 + var(--h) * .2
 .p-stocks a{background:#fff;border-color:transparent;box-shadow:var(--card-shadow)}
 .fbb{background:#fff;border-color:transparent;box-shadow:var(--card-shadow)}
 .fbb.on{background:var(--ink);color:#fff;box-shadow:none}
-#pbody.pin{animation:mn-slide .45s var(--ease)}
-@keyframes mn-slide{from{opacity:0;transform:translateX(18px)}}
+#pbody.pin{animation:mn-slide .25s var(--ease)}
+@keyframes mn-slide{from{opacity:.75;transform:translateX(8px)}}
 /* ---- 브리핑·해외 카드·복기·공시: 흰 상자, 테두리 대신 아주 옅은 윤곽 ---- */
 .disc{background:transparent;border-bottom:1px solid rgba(0,0,0,.06)}
 .b-sec,.wcard,.fl-card{background:#fff;border:0;border-radius:16px;box-shadow:var(--card-shadow)}
@@ -2095,6 +2108,8 @@ body[data-scope="mom"] .subs{padding-left:86px}
 .sigt td.sw{display:table-cell;color:var(--sub);font-size:13px;text-align:right}
 .sig-flat{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--sub)}.sig-flat b{font-weight:600;color:var(--ink2);margin-right:4px}
 .b-sec ul:is(.b-list,.b-cal,.b-disc){padding-left:0;margin-left:0}
+/* 낱말 중간에서 줄이 끊기지 않게 */
+.ti,.why,#panel h2,#panel li,.p-lead,.wcard h3,.wl,.b-sec li,.b-three li,.b-concl p,.mvs a,.pb-t,.pb-say,.ph-top button,.qa-a,.sig-flat,.fl-note{word-break:keep-all;overflow-wrap:anywhere}
 .mv-h{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
 .b-sec ul.mvs{list-style:none;margin:0;padding:0}
 .b-sec .mvs li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;font-size:13.5px;line-height:1.5}
@@ -2317,7 +2332,7 @@ JS = r"""
     [...new Set(d.tags)].forEach(t => tags.append(el('span', {}, t)));
 
     const meta = el('div', { class: 'p-meta' });
-    meta.append('첫 보도 ', el('b', {}, d.first), ` · ${d.outlets.length}곳 보도: ${d.outlets.join(', ')}`);
+    meta.append('첫 보도 ', el('b', {}, d.first), ` · ${d.outlets.length}곳 보도: ${d.outlets.slice(0, 4).join(', ')}${d.outlets.length > 4 ? ' 외' : ''}`);
     const scoreLine = d.parts && Object.keys(d.parts).length
       ? el('p', { class: 'p-score', title: SORT_TIP }, `영향 점수 ${d.score} = ` + Object.entries(d.parts).map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join(' · '))
       : null;
@@ -2355,7 +2370,7 @@ JS = r"""
     if (d.ai_sum && d.ai_sum.length) {
       const box = el('div', { class: 'p-sum' });
       const h = el('h3', {}, 'AI 요약');
-      h.append(el('small', {}, '기사 본문 기반 · 참고용 · 정확한 내용은 원문 확인'));
+      h.append(el('small', {}, '기사 본문 기반'));
       box.append(h);
       const ul = el('ul');
       d.ai_sum.forEach(t => {   // [문장, 원문에 없는 숫자 있음]
@@ -2368,8 +2383,7 @@ JS = r"""
       parts.push(box);
       if (d.lead) parts.push(el('h3', {}, '기사 앞부분'));
     }
-    parts.push(d.lead ? el('p', { class: 'p-lead' }, d.lead)
-                      : el('p', { class: 'p-none' }, '이 기사는 수집 소스에서 본문 요약을 제공하지 않음. 아래 원문에서 확인.'));
+    if (d.lead) parts.push(el('p', { class: 'p-lead' }, d.lead));
 
     if (d.cands && d.cands.length) {
       const box = el('div', { class: 'p-box' });
