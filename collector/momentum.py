@@ -107,7 +107,8 @@ def score_momentum(stories: list[Story], theme_log: dict, stock_markets: dict[st
     for t, n in today.items():
         past = [theme_log.get(d, {}).get(t, 0) for d in past_days if d in theme_log]
         avg = sum(past) / len(past) if past else 0
-        if past and n >= 3 and n >= SURGE_RATIO * max(avg, 1):
+        known = sum(bool(theme_log.get(d, {}).get(t)) for d in past_days) >= 2   # 사전에 새로 넣은 테마는 비교할 과거가 없음
+        if past and known and n >= 3 and n >= SURGE_RATIO * max(avg, 1):
             hot.add(t)
 
     for s in stories:
