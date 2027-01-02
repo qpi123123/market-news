@@ -463,6 +463,9 @@ class BriefCheck(unittest.TestCase):
         self.assertTrue(off("KTX 진입중인 서울역 선로에 들어간 20대 남성 중상"))
         self.assertFalse(off("순천 제강공장서 불…생산 중단"))
         self.assertFalse(off("러시아 미사일에 민간인 숨져"))
+        self.assertTrue(off("자동차 부품 빼돌려 중고거래 판매해 도박자금 마련 30대 실형"))
+        self.assertTrue(off("지난해 강원 소비자물가, 전년 대비 2.9% 상승"))
+        self.assertFalse(off("지난해 소비자물가 2.9% 상승…한은 목표 웃돌아"))
 
     def test_unclassified_not_in_stock_list(self):
         import ai, os, tempfile
