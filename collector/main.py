@@ -48,6 +48,8 @@ from carry import carried_statuses, load_previous, save_articles  # noqa: E402
 from enrich import fill_leads  # noqa: E402
 import misses  # noqa: E402
 import weekend  # noqa: E402
+import health  # noqa: E402
+import rankcheck  # noqa: E402
 from momentum import score_momentum, stock_moves  # noqa: E402
 from learn import tune  # noqa: E402
 import signals  # noqa: E402
@@ -84,6 +86,7 @@ def main() -> None:
     brief_path, quote_path = ROOT / "data" / "briefing.json", ROOT / "data" / "quotes.json"
     kept = quotecache.load(quote_path, now, quick, json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None)
     articles, statuses, quotes, search_statuses = collect(now, quick, kept and kept[0])
+    fresh = len(articles)   # 이번에 새로 받은 기사 (직전 것을 이어받기 전)
     meta = {"full_at": now.isoformat(), "search_statuses": [asdict(st) for st in search_statuses]}
     runs_path = ROOT / "data" / "runs.json"   # 마지막 빠른 갱신 시각 (전체 수집 때도 화면에 보여주려고 따로 기록)
     if quick:
@@ -196,6 +199,16 @@ def main() -> None:
                                   disclosures, calendar, quotes, now, quick, deadline=time.time() + 60)
     statuses.append(pb_status)
     statuses.append(groq.save_usage(data / "ai_usage.json", now))
+    # 스스로 점검: 순위 채점(기록만) + 수집 이상
+    warns: list[str] = []
+    try:
+        perf["rank"] = rankcheck.update(data / "rank.json", stories, now)
+        warns = health.check(data / "health.json", stories, fresh, quick, now)
+    except Exception:   # 점검이 수집·게시를 멈추지 않게
+        traceback.print_exc()
+    statuses.append(SourceStatus("수집 자체 검사", not warns, fresh, " · ".join(warns) or "새로 받은 기사 수와 큰 뉴스 정상"))
+    for w in warns:
+        print(f"::warning::{w}")
 
     # 날짜별 보관 — 전체 수집 때만 (빠른 갱신은 소스가 적어 테마 건수가 왜곡됨)
     if quick:
@@ -220,14 +233,14 @@ def main() -> None:
             brief_dates.append(f.stem)
 
     shown_brief = screen(brief, quotes, kr_live(quotes, now))
-    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"], (perf.get("misses") or {}).get("hot"), since), encoding="utf-8")
+    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"], (perf.get("misses") or {}).get("hot"), since, warns), encoding="utf-8")
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
                        brief=shown_brief, foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
                                "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "earlier": earlier(data / "picks", data / "archive", now, matcher, {s.stocks[0][1] for s in stories if s.momentum > 0 and s.stocks}), "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
-                               "graded": graded, "since": since, "hot": (perf.get("misses") or {}).get("hot"), "briefs": briefs[-14:]})
+                               "graded": graded, "since": since, "warns": warns, "hot": (perf.get("misses") or {}).get("hot"), "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")

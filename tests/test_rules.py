@@ -819,6 +819,49 @@ class Today(unittest.TestCase):
         self.assertIn("한은", render_today(None, [s], [], [], now, ""))
 
 
+def _st(title, outlets, t, score=1.0, rel=True):
+    s = Story([Article(title, "", f"https://{o}/{title}", o, t, "RSS") for o in outlets], t, t)
+    s.stock_related, s.score = rel, score
+    return s
+
+
+class RankCheck(unittest.TestCase):
+    def test_grades(self):
+        import tempfile, rankcheck as R
+        t = datetime(2027, 1, 4, 8, 0, tzinfo=KST)
+        few, many = ["가", "나"], [f"언론{i}" for i in range(8)]
+        filler = [_st(f"채움{i}", ["다"], t, 50 - i) for i in range(12)]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "r.json"
+            R.update(p, [_st("원래 있던 것", few, t)], t)                                  # 첫 실행 것은 채점 안 함
+            R.update(p, [_st("맞힘", few, t, 99), _st("묻힘", few, t, 1), _st("늦음", many, t, 98), *filler], t + timedelta(hours=1))
+            R.update(p, [_st("맞힘", few + many, t, 99), _st("묻힘", few + many, t, 97), _st("늦음", many, t, 98), _st("원래 있던 것", few + many, t, 96)], t + timedelta(hours=5))
+            got = R.update(p, [_st("맞힘", few + many, t, 99)], t + timedelta(hours=26))
+            self.assertEqual((got["grown"], got["hit"], got["late"]), (2, 1, 1))           # 퍼진 뒤 순위가 오른 '묻힘'은 맞힌 것이 아님
+            self.assertEqual(json.loads(p.read_text(encoding="utf-8"))["days"]["2027-01-04"]["miss"][0]["t"], "묻힘")
+            again = R.update(p, [_st("맞힘", few + many, t, 99)], t + timedelta(hours=52))
+            self.assertEqual(again["grown"], 2)                                            # 오래 남아 있어도 두 번 세지 않음
+
+
+class Health(unittest.TestCase):
+    def test_check(self):
+        import tempfile, health as H
+        t = datetime(2027, 1, 4, 8, 0, tzinfo=KST)
+        big = _st("큰 뉴스", [f"언론{i}" for i in range(9)], t)
+        small = _st("작은 뉴스", ["가"], t)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "h.json"
+            h = lambda k: t + timedelta(hours=k)
+            for k in (0, 1, 2):
+                self.assertEqual(H.check(p, [big, small], 1000, True, h(k)), [])
+            self.assertEqual(H.check(p, [big], 600, True, h(3)), [])                        # 조금 준 것은 정상
+            self.assertIn("기사 수 급감", H.check(p, [big], 300, True, h(3))[0])
+            self.assertEqual(H.check(p, [big], 300, False, h(3)), [])                       # 전체 수집과 섞어 비교하지 않음
+            self.assertIn("큰 뉴스 1건 빠짐", H.check(p, [small], 1000, True, h(4))[0])
+            self.assertIn("큰 뉴스 1건 빠짐", H.check(p, [small], 1000, True, h(5))[0])       # 돌아올 때까지 계속 알림
+            self.assertEqual(H.check(p, [small], 1000, True, h(23)), [])                    # 시간이 지나 빠진 것은 정상
+
+
 class AgedOut(unittest.TestCase):
     def test_keep(self):
         from archive import aged_out

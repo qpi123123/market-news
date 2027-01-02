@@ -417,6 +417,11 @@ def render_since(rows: list | None) -> str:
     return (f'<details id="since"><summary>장이 쉬는 동안 주요 뉴스 {len(rows)}건</summary><ul class="erl">{_since_li(rows)}</ul></details>')
 
 
+def render_warns(warns: list | None) -> str:
+    """수집 이상이 있을 때만 보이는 표시 (health.py)."""
+    return "".join(f'<b class="warn" title="{escape(w)}">{escape(w.split(":")[0])}</b>' for w in warns or [])
+
+
 def trading_days(now: datetime) -> str:
     """오늘부터 열흘 안의 거래일 — 갱신이 멈췄는지 화면에서 따질 때 씀 (휴장일에는 경고하지 않게)."""
     from briefing import is_trading_day
@@ -785,7 +790,7 @@ def render_brief_page(brief: dict) -> str:
             f'<body class="brief-page"><main><section class="brief">{body}</section></main></body></html>')
 
 
-def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str, hot: list | None = None, since: list | None = None) -> str:
+def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str, hot: list | None = None, since: list | None = None, warns: list | None = None) -> str:
     """docs/today.html — 탭을 누르지 않아도 글자로 다 읽히는 한 장 (듀엣 같은 도구·인쇄용). 스크립트 없음."""
     core = sorted((s for s in stories if s.stock_related), key=lambda s: -s.score)[:10]
     li = []
@@ -811,7 +816,7 @@ def render_today(brief: dict | None, stories: list[Story], moved: list, calendar
         if brief["date"] != now.date().isoformat():
             page = page.replace("투자 권유 아님</p>", f"투자 권유 아님 · {md(datetime.fromisoformat(brief['date']))} 브리핑</p>")
     stamp = datetime.fromisoformat(full_at) if full_at else now
-    page = page.replace('<p class="b-back">', f'<p class="b-back"><span>기사 {md(now)} {now:%H:%M} · 전체 수집 {md(stamp)} {stamp:%H:%M}</span> ')
+    page = page.replace('<p class="b-back">', f'<p class="b-back"><span>기사 {md(now)} {now:%H:%M} · 전체 수집 {md(stamp)} {stamp:%H:%M}{" · 수집 이상: " + escape(" · ".join(warns)) if warns else ""}</span> ')
     return page.replace("</section></main>", tail + "</section></main>")
 
 
@@ -862,6 +867,7 @@ def render_perf(perf: dict | None) -> str:
             + (f'<h3 class="pf-h">급등주를 먼저 골랐나 <small>{perf["misses"]["since"][5:].replace("-", "/")}부터 · 8% 이상 급등 기사</small></h3>'
                f'<p class="fl-note">{perf["misses"]["n"]}건 중 먼저 고른 것 <b>{perf["misses"]["picked"]}건</b> · 많이 놓친 유형: '
                + escape(" · ".join(f"{k} {v}" for k, v in perf["misses"]["why"])) + '</p>' if perf.get("misses", {}).get("n") else "")
+            + render_rank(perf.get("rank"))
             + (f'<h3 class="pf-h">이미 반영 표시별 첫 종가 성과 <small>이미 크게 오른 재료인지</small></h3>'
                f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
                if perf.get("fresh") or perf.get("priced") else "")
@@ -903,6 +909,14 @@ def render_usage(usage: list) -> str:
     return ('<div class="fl-card"><h2>AI 토큰 사용량 <small>최근 7일 · 입력+출력 · k=천 토큰 · 무료 한도 관리용</small></h2>'
             '<table class="pf-t rec usage"><thead><tr><th>날짜</th><th class="num">합계</th><th class="num">Groq</th><th class="num">Gemini</th><th>작업별 (모델)</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def render_rank(r: dict | None) -> str:
+    """번진 뉴스를 먼저 올렸나 (rankcheck.py) — 채점이 끝난 날이 있을 때만."""
+    if not r or not r["grown"] + r["late"]:
+        return ""
+    return (f'<h3 class="pf-h">크게 번진 뉴스를 먼저 올렸나 <small>{r["since"][5:].replace("-", "/")}부터 · 24시간 안에 8곳 이상 보도</small></h3>'
+            f'<p class="fl-note">3곳 이하일 때 본 {r["grown"]}건 중 10위 안 <b>{r["hit"]}건</b> · 이미 퍼진 뒤 처음 본 것 {r["late"]}건</p>')
 
 
 def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None, extras: dict | None = None) -> str:
@@ -1183,7 +1197,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
 
 <div class="wrap open">
   <main>
-    <p class="stamp"><b id="lag" data-days="{trading_days(now)}" hidden></b><span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
+    <p class="stamp"><b id="lag" data-days="{trading_days(now)}" hidden></b>{render_warns(extras.get("warns"))}<span title="구글 검색까지 모두 새로 수집">마지막 전체 수집 <b>{stamp(extras.get("full_at"))}</b></span><span title="언론사 RSS만 새로 수집">마지막 빠른 갱신 <b>{stamp(extras.get("quick_at"))}</b></span></p>
     {render_since(extras.get("since"))}
     {render_disclosures(disclosures or [], moves or {})}
     {brief_html}
@@ -2178,7 +2192,7 @@ body[data-sort="score"] .top .ti::before,body[data-sort="mom"] .top .ti::before{
 
 /* 수집 시각 · 큰 사건 세부 소식 */
 .stamp{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:flex-end;margin:0;padding:10px 8px 0;font-size:12px;color:#636368;font-variant-numeric:tabular-nums lining-nums}
-.stamp b{font-weight:600;color:var(--ink)}#lag{background:var(--ink);color:#fff;border-radius:999px;padding:1px 9px}
+.stamp b{font-weight:600;color:var(--ink)}#lag,.stamp .warn{background:var(--ink);color:#fff;border-radius:999px;padding:1px 9px}
 .subs{grid-column:1/-1;margin:-8px 0 10px;padding-left:80px;min-width:0;cursor:default}
 body[data-scope="mom"] .subs{padding-left:86px}
 .subs summary{display:inline-block;cursor:pointer;font-size:12.5px;font-weight:600;color:#515156;padding:5px 0;list-style:none}
