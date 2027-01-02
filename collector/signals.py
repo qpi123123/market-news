@@ -33,6 +33,7 @@ SECTOR_SIGNALS = [
     ("항공·운송", [("WTI", -1)], ["140710.KS"]),
     ("전선·비철금속", [("구리", 1)], ["117680.KS", "487240.KS"]),
 ]
+OUTLIER = {"구리": 6.0}    # 하루 이보다 크게 움직이면 시그널에서 뺌 (2026-12-31 미국 구리 관세로 미국 가격만 +10.9% → '전선 우호'로 잘못 읽음)
 BASE, HIGH = 1.0, 2.0      # 우호/부담으로 부르는 기준 (%)
 MIN_N = 20                 # 이만큼 신호가 나온 업종만 조정
 OK_HIT = 55                # 적중률이 이보다 낮으면 기준을 올림 (동전 던지기 50)
@@ -131,5 +132,8 @@ def today(quotes: list[Quote], graded: dict | None) -> list[tuple[str, str, str]
         if not got:
             continue
         thr = ((graded or {}).get("sectors", {}).get(sector) or {"thr": BASE})["thr"]
+        if any(abs(p) >= OUTLIER.get(n, 99) for n, _, p in got):
+            out.append((sector, "중립", " · ".join(f"{n} {p:+.1f}%" for n, _, p in got) + " (이례적 급변, 판단 보류)"))
+            continue
         out.append((sector, label(_mean([s * p for _, s, p in got]), thr), " · ".join(f"{n} {p:+.1f}%" for n, _, p in got)))
     return out

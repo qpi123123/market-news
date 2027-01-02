@@ -273,7 +273,7 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
                   now: datetime, quick: bool, fx: list[Story] | None = None,
                   fx_ids: dict[int, str] | None = None,
                   calendar: list[dict] | None = None, signals: list[tuple] | None = None,
-                  local: tuple[str, dict] = ("", {})) -> tuple[dict | None, SourceStatus, bool]:
+                  local: tuple[str, dict] = ("", {}), moved: list[dict] | None = None) -> tuple[dict | None, SourceStatus, bool]:
     """반환: (브리핑, 상태, 새로 만들었는지)"""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
     fresh_today = saved and saved.get("date") == now.date().isoformat() and saved.get("v") == BRIEF_VERSION
@@ -307,6 +307,8 @@ def make_briefing(path: Path, stories: list[Story], ids: dict[int, str], quotes:
     sig = "" if us_old else ", ".join(f"{n} {v}({why})" for n, v, why in signals or [] if v != "중립")
     sig = f"업종 시그널(규칙 계산, 방향은 이와 다르게 쓰지 않음): {sig}\n\n" if sig else ""
     user = f"{_today_text(now)}{state}{market}\n\n{sig}{_calendar_text(calendar, now)}뉴스:\n{items}"
+    if moved:   # 시세가 크게 움직인 이유를 추측하지 않게 기사 제목을 함께 줌
+        user = user.replace("\n\n뉴스:\n", "\n\n크게 움직인 시세의 이유(기사 제목 그대로):\n" + "\n".join(f"- {m['n']} {m['chg']}: {m['t']}" for m in moved) + "\n\n뉴스:\n", 1)
     learned = bc.lessons(path.parent / "briefs")   # 최근 브리핑에서 되풀이된 실수 → 이번 지시문에 추가
     system = SYSTEM + ("\n\n최근 브리핑에서 되풀이된 실수 (이번에는 하지 않는다):\n" + "\n".join(f"- {bc.LESSONS[k]}" for k in learned) if learned else "")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]

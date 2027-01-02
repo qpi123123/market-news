@@ -663,6 +663,37 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class Movers(unittest.TestCase):
+    """크게 움직인 시세와 이유 기사 짝짓기."""
+
+    def test_direction(self):
+        from movers import same_way
+        for t, name, up, want in (("국제유가 3% 급락…美 원유재고 급증에 중동 긴장에도 하락", "WTI", False, True),
+                                  ("국제유가 3% 급락…美 원유재고 급증", "WTI", True, False),
+                                  ("미국, 구리 수입품 관세 부과 발표에 구리 가격 급등", "구리", True, True),
+                                  ("코스피 배당락에 1%대 하락 전망", "코스피", False, False),
+                                  ("미 국채가 약세…유가 상승에 인플레 경계", "미 국채 10년", True, True)):
+            self.assertEqual(same_way(t, name, up), want, t)
+
+    def test_not_after_event(self):
+        from movers import find
+        from sources import KST, Quote
+        q = Quote("유가", "WTI", "$", 80.64, 4.28, 5.61); q.as_of = datetime(2027, 1, 1, 7, 0, tzinfo=KST)
+        def item(t, when):
+            return {"t": t, "u": "https://a/1", "o": "연합뉴스", "n": 1, "at": when}
+        late = item("이란 공습에 국제유가 급등…100달러 우려", datetime(2027, 1, 1, 12, 0, tzinfo=KST))
+        before = item("국제유가 5% 급등…호르무즈 긴장 고조", datetime(2027, 1, 1, 6, 30, tzinfo=KST))
+        event = datetime(2027, 1, 1, 9, 0, tzinfo=KST)
+        self.assertEqual(find(q, [late, before], event)["t"], before["t"])
+        self.assertIsNone(find(q, [late], event))
+
+    def test_copper_outlier(self):
+        import signals
+        from sources import Quote
+        got = {s: v for s, v, _ in signals.today([Quote("원자재", "구리", "$", 6.0, 0.59, 10.9)], {"sectors": {}})}
+        self.assertEqual(got["전선·비철금속"], "중립")
+
+
 class FxTheme(unittest.TestCase):
     def test_fix(self):
         from foreign import fix_theme

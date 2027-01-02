@@ -31,7 +31,8 @@ import config  # noqa: E402
 from ai import classify  # noqa: E402
 from archive import build_archive_pages, save_snapshot, update_theme_log  # noqa: E402
 from brief_check import screen  # noqa: E402
-from briefing import kr_live, make_briefing, notify  # noqa: E402
+from briefing import kr_live, make_briefing, notify, top_story  # noqa: E402
+import movers  # noqa: E402
 from calendar_us import update_calendar  # noqa: E402
 import groq  # noqa: E402
 import leadlog  # noqa: E402
@@ -165,9 +166,11 @@ def main() -> None:
     graded, sig_status = signals.update(data / "signals.json", now, quick)   # 업종 시그널 채점·기준 조정 (지난 1년 시세)
     if sig_status:
         statuses.append(sig_status)
+    top = top_story(stories)
+    moved = movers.update(data / "movers.json", closed, stories, fx_stories, now, top.first_published if top and top.big else None)
     try:
         brief, brief_status, brief_new = make_briefing(data / "briefing.json", stories, ids, closed, now, quick,
-                                                       fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded))
+                                                       fx_stories, fx_ids, calendar, signals.today(closed, graded), signals.local_moves(graded), moved)
     except Exception as e:   # 브리핑 오류로 뉴스 수집·게시까지 멈추지 않게 (2027-01-02)
         traceback.print_exc()
         brief = json.loads(brief_path.read_text(encoding="utf-8")) if brief_path.exists() else None
@@ -208,7 +211,7 @@ def main() -> None:
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
                        brief=screen(brief, quotes, kr_live(quotes, now)), foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
-                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "brief_dates": brief_dates,
+                               "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "brief_dates": brief_dates,
                                "graded": graded, "briefs": briefs[-14:]})
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

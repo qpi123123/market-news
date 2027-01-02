@@ -90,8 +90,7 @@ def render_flow_link() -> str:
     return ('<div class="mcard mflow"><h3>투자자별 매매동향</h3>'
             '<a class="fl-link" href="https://data.krx.co.kr/" target="_blank" rel="noopener">'
             '한국거래소 정보데이터시스템에서 보기 ↗</a>'
-            '<p class="note">외국인·기관·개인 순매수는 무료 공식 API가 없어 직접 표시하지 않음. '
-            '정보데이터시스템 → 주식 → 거래실적 → 투자자별 거래실적</p></div>')
+            '<p class="note">주식 → 거래실적 → 투자자별 거래실적</p></div>')
 
 
 HIDDEN_GROUPS = {"미국 업종"}   # 지표판에선 뺌 (브리핑 '업종 시그널' 계산에는 그대로 씀)
@@ -117,8 +116,8 @@ def render_market(quotes: list[Quote], now: datetime) -> str:
         cards.append(f'<div class="mcard"><h3>{escape(group)}</h3>{"".join(rows)}</div>')
     cards.insert(1, render_flow_link())   # '국내' 지수 바로 다음
     return (f'<section id="market" hidden><div class="mgrid">{"".join(cards)}</div>'
-            f'<p class="note">등락은 직전 거래일 종가 대비 (비트코인은 24시간 전 대비) · 오른쪽은 기준일(오늘이면 KST 시각) · '
-            f'흐린 값은 오래된 값 · 출처: Yahoo Finance(시세), 한국은행 ECOS(국고채·원/달러 15:30 종가, 일별), 두바이유는 무료 API 없음</p></section>')
+            f'<p class="note">직전 종가 대비, 비트코인은 24시간 전 대비 · '
+            f'흐린 값은 오래된 값 · Yahoo Finance, 한국은행</p></section>')
 
 
 def market_button(quotes: list[Quote]) -> str:
@@ -410,6 +409,17 @@ def render_brief_board(quotes: list[Quote]) -> str:
     return f'<div class="bboard">{"".join(cols)}</div>' if cols else ""
 
 
+def render_movers(moved: list | None) -> str:
+    """크게 움직인 시세와 이유 기사 (movers.py)."""
+    rows = []
+    for m in moved or []:
+        link = safe_url(m["u"])
+        if link:
+            rows.append(f'<li><b>{escape(m["n"])}</b><i class="{"up" if m["up"] else "down"}">{escape(m["chg"])}</i>'
+                        f'<a href="{escape(link)}" target="_blank" rel="noopener">{escape(m["t"])}</a></li>')
+    return f'<h4 class="mv-h">크게 움직인 이유</h4><ul class="mvs">{"".join(rows)}</ul>' if rows else ""
+
+
 def render_sector_signals(quotes: list[Quote], graded: dict | None = None) -> str:
     rows = []
     for sector, sig, why in signals.today(quotes, graded):
@@ -509,7 +519,7 @@ def brief_title(off: bool, day) -> str:
 def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None = None,
                  mom: list | None = None, fx_hot: list | None = None, disclosures: list | None = None,
                  valid: dict | None = None, calendar: list | None = None, past_dates: list | None = None,
-                 graded: dict | None = None) -> str:
+                 graded: dict | None = None, moved: list | None = None) -> str:
     """증권사 모닝 브리핑 구성: 결론 → 숫자판 → 업종 시그널 → 간밤 해외 → 국내 체크포인트 → 오늘의 재료 → 공시 → 일정 → 리스크.
     mom: [(id, 제목, 종목, 촉매, 등락률)], fx_hot: [(id, 번역 제목, 국내 대비 표시)]."""
     quotes = quotes or []
@@ -558,7 +568,7 @@ def render_brief(brief: dict | None, now: datetime, quotes: list[Quote] | None =
     qa_html = render_qa(next((x for x in (brief or {}).get("sections", []) if "qa" in x), None), chips)
 
     board = render_brief_board(quotes)
-    board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>직전 종가 대비 · 지연 시세</small></h3>{board}</div>' if board else ""
+    board_html = f'<div class="b-sec"><h3>{"지난 해외 시장" if off else "간밤 시장"} <small>직전 종가 대비 · 지연 시세</small></h3>{board}{render_movers(moved)}</div>' if board else ""
 
     # 간밤 해외: AI 요약 + 국내 미보도 원문
     fx_html = ""
@@ -966,7 +976,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     brief_fx = [(fx_ids[id(f)], f.ai.get("ko") or f.lead.title,
                  "국내 미보도" if getattr(f, "dom", None) is None else f"국내보다 {_lag_text(_fx_lag(f))} 빠름") for f in fx_edge]
     brief_html = render_brief(brief, now, quotes, brief_mom, brief_fx, disclosures, panel, extras.get("calendar"),
-                              extras.get("brief_dates"), extras.get("graded"))
+                              extras.get("brief_dates"), extras.get("graded"), extras.get("moved"))
     # 기사 상세(패널) 데이터는 페이지에 넣지 않고 docs/detail.json으로 따로 씀 → 첫 화면 용량 절반 이하
     global LAST_DETAIL, LAST_DETAIL_OLD
     cut = now - timedelta(hours=DETAIL_RECENT_H)
@@ -2075,6 +2085,10 @@ body[data-scope="mom"] .subs{padding-left:86px}
 #fxlist .frow .m-cat:has(.lag:not(.done)),#fxlist .frow .m-stock:has(.sk){margin-left:10px}
 #fxlist .frow .n{display:none}#fxlist .lag.done{display:none}
 @media (max-width:760px){#fxlist .frow{grid-template-columns:38px auto auto minmax(0,1fr)!important}}
+.mv-h{margin:12px 0 2px;font-size:12px;font-weight:600;color:var(--sub)}
+.b-sec ul.mvs{list-style:none;margin:0;padding:0}
+.b-sec .mvs li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;font-size:13.5px;line-height:1.5}
+.mvs li+li{border-top:1px solid var(--line)}.mvs b{font-weight:600}.mvs i{font-style:normal;font-variant-numeric:tabular-nums}.mvs a{color:var(--ink);text-decoration:none}.mvs a:hover{text-decoration:underline}
 /* 브리핑·고객·복기: 쓸 수 없는 검색·필터 줄을 숨김 */
 body:is([data-scope=brief],[data-scope=pb],[data-scope=flow]) .ctl{display:none}
 .b-head{row-gap:0}.b-head p{order:3;flex-basis:100%}
