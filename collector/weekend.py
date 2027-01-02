@@ -17,6 +17,7 @@ from process import bigrams
 from pubdate import last_session
 from sources import KST
 
+_HEAD = re.compile(r"^\s*\[(?:속보|\d보|종합|상보)\]\s*|\s*｜[^｜]*$")   # 지난 뉴스라 '속보' 머리말과 끝의 코너 이름은 뗌
 MIN_OUTLETS = 5
 TOP = 7
 _MARKET = re.compile(r"뉴욕증시|마감|개장\s*전|특징주|마켓톡스|반도체지수|국제유가 \d|환율 (?:하락|상승)|신년사")   # 지난 시황은 지나면 쓸모가 없음
@@ -36,7 +37,7 @@ def since_close(archive: Path, now: datetime, stories: list) -> list[dict]:
     rows: dict[str, dict] = {}
     for f in sorted(archive.glob("*.json"))[-8:]:
         d = json.loads(f.read_text(encoding="utf-8"))
-        for r in d["top"]:
+        for r in d.get("aged", []) + d["top"]:
             first = _at(d["date"], r.get("first", "")).replace(tzinfo=KST)
             if close <= first <= now - timedelta(hours=24) and r["outlets"] >= MIN_OUTLETS:
                 rows[r["title"]] = {**r, "at": first}
@@ -46,5 +47,5 @@ def since_close(archive: Path, now: datetime, stories: list) -> list[dict]:
         if _MARKET.search(r["title"]) or any(about(b, r["title"]) for b in bigs) or any(_same(g, h) for h in have):
             continue
         have.append(g)
-        out.append(r)
+        out.append({**r, "title": _HEAD.sub("", r["title"])})
     return sorted(out[:TOP], key=lambda r: r["at"], reverse=True)

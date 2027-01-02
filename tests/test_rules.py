@@ -819,11 +819,23 @@ class Today(unittest.TestCase):
         self.assertIn("한은", render_today(None, [s], [], [], now, ""))
 
 
+class AgedOut(unittest.TestCase):
+    def test_keep(self):
+        from archive import aged_out
+        row = lambda t, f, n: {"title": t, "url": "https://a/" + t, "first": f, "outlets": n}
+        old = {"date": "2027-01-02", "top": [row("저녁", "01/01 21:01", 11), row("작은", "01/01 21:01", 2), row("묶임", "01/02 10:00", 9), row("남음", "01/01 21:30", 8)]}
+        now = datetime(2027, 1, 2, 21, 3, tzinfo=KST)
+        got = aged_out(old, [row("남음", "01/01 21:30", 8)], now)
+        self.assertEqual([r["title"] for r in got], ["저녁"])
+        again = aged_out({"date": "2027-01-02", "top": [], "aged": got}, [], now)   # 다음 수집에도 유지
+        self.assertEqual([r["title"] for r in again], ["저녁"])
+
+
 class Weekend(unittest.TestCase):
     def test_since_close(self):
         import tempfile, weekend, briefing as B
         top = [{"title": t, "url": "https://a/" + str(i), "outlet": "연합뉴스", "first": f, "outlets": n, "lead": ""} for i, (t, f, n) in enumerate((
-            ("트럼프, 정제 구리에 15% 관세", "12/31 12:34", 14), ("[뉴욕증시] 사흘째 하락", "12/31 06:23", 8), ("작은 소식", "12/31 10:00", 2),
+            ("[속보] 트럼프, 정제 구리에 15% 관세｜코너", "12/31 12:34", 14), ("[뉴욕증시] 사흘째 하락", "12/31 06:23", 8), ("작은 소식", "12/31 10:00", 2),
             ("장 마감 전 소식 발표", "12/30 10:00", 9), ("미국 공장 지으면 10% 우대관세", "01/03 21:00", 11)))]
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "2027-01-03.json").write_text(json.dumps({"date": "2027-01-03", "top": top}), encoding="utf-8")

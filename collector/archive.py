@@ -3,14 +3,15 @@
 저장소에는 작은 JSON만 남김 (페이지 자체는 커밋하지 않음):
 - data/themes.json            : 날짜별 테마 건수 {"2026-11-22": {"반도체": 12, ...}}
 - data/archive/YYYY-MM-DD.json : 그날의 주식 관련 상위 60건 + 해외 상위 10건
-같은 날 여러 번 실행되면 마지막 실행 결과로 덮어씀.
+같은 날 여러 번 실행되면 마지막 실행 결과로 덮어씀. 단, 24시간이 지나 빠진 큰 뉴스는 "aged"에 남김
+(전날 마지막 수집 뒤에 나온 저녁 뉴스가 어느 날짜에도 안 남던 문제, 2027-01-02).
 지난 날짜 페이지(docs/archive/*.html)는 실행할 때마다 이 JSON으로 다시 만듦.
 """
 
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from process import Story
 KEEP_DAYS = 400
 SNAPSHOT_TOP = 60
 SNAPSHOT_WORLD = 10
+AGED_OUTLETS = 5   # 이만큼 여러 곳이 다룬 뉴스만 따로 남김
 
 
 def theme_counts(stories: list[Story]) -> dict[str, int]:
@@ -50,6 +52,18 @@ def _story_record(s: Story) -> dict:
     }
 
 
+def aged_out(old: dict, top: list[dict], now: datetime) -> list[dict]:
+    """직전 기록에 있던 큰 뉴스 중 24시간이 지나 이번 목록에서 빠진 것. 다른 이유(잡음·묶기)로 빠진 것은 되살리지 않음."""
+    from misses import _at
+    keep = {r["url"]: r for r in old.get("aged", [])}
+    limit = now.replace(tzinfo=None) - timedelta(hours=23, minutes=30)
+    for r in old.get("top", []):
+        if r["outlets"] >= AGED_OUTLETS and _at(old["date"], r["first"]).replace(tzinfo=None) <= limit:
+            keep[r["url"]] = r
+    now_urls = {r["url"] for r in top}
+    return [r for u, r in keep.items() if u not in now_urls]
+
+
 def save_snapshot(folder: Path, now: datetime, stories: list[Story]) -> None:
     by_score = sorted(stories, key=lambda s: s.score, reverse=True)
     world = sorted([s for s in stories if s.is_world], key=lambda s: s.world_score, reverse=True)
@@ -59,6 +73,9 @@ def save_snapshot(folder: Path, now: datetime, stories: list[Story]) -> None:
         "top": [_story_record(s) for s in by_score if s.stock_related][:SNAPSHOT_TOP],
         "world": [_story_record(s) for s in world][:SNAPSHOT_WORLD],
     }
+    path = folder / f"{snap['date']}.json"
+    if path.exists():
+        snap["aged"] = aged_out(json.loads(path.read_text(encoding="utf-8")), snap["top"], now)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{snap['date']}.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
 
