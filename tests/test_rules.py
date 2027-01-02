@@ -207,6 +207,21 @@ class Misses(unittest.TestCase):
             self.assertEqual(surge(title, name, others), want, title + name)
 
 
+class DateStore(unittest.TestCase):
+    def test_store(self):
+        import pubdate, tempfile
+        from unittest import mock
+        now = datetime(2027, 1, 4, 10, 0, tzinfo=KST)
+        a = Article(title="삼성 새 공장 착공", summary="", url="u", outlet="조선일보", published=now - timedelta(hours=5), via="구글")
+        old = {"조선일보": {pubdate.norm(a.title): (now - timedelta(hours=6), True), "옛제목": (now - timedelta(hours=40), True)}}
+        with mock.patch.object(pubdate, "_listing", lambda o, n: {}), tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(pubdate, "site_url", lambda: ""):
+            kept, _ = pubdate.verify([a], now, now - timedelta(hours=24), True, old)   # 지금 목록에 없어도 쌓아 둔 것으로 확인
+            self.assertEqual(kept[0].checked, "ok")
+            pubdate.save_store(Path(tmp) / "dates.json", old, now)
+            self.assertEqual(list(pubdate.load_store(Path(tmp) / "dates.json")["조선일보"]), [pubdate.norm(a.title)])   # 30시간 지난 것은 버림
+
+
 class Hot(unittest.TestCase):
     def test_window(self):
         from misses import hot
@@ -220,10 +235,10 @@ class SurgeDates(unittest.TestCase):
         import pubdate
         from unittest import mock
         now = datetime(2027, 1, 4, 10, 0, tzinfo=KST)
-        outlet = next(iter(pubdate.SITEMAPS))
-        def art(title, hours):
+        outlet = "매일경제"   # 목록이 길어 갱신 때마다 받지 않는 곳
+        def art(title, hours, outlet=outlet):
             return Article(title=title, summary="", url=title, outlet=outlet, published=now - timedelta(hours=hours), via="구글")
-        a, b, c = art("[특징주] 가나다, 10% 급등", 1), art("가나다 신제품 공개", 1), art("[특징주] 라마바, 12% 급등", 1)
+        a, b, c = art("[특징주] 가나다, 10% 급등", 1), art("가나다 신제품 공개", 1, "서울경제"), art("[특징주] 라마바, 12% 급등", 1)
         listing = {pubdate.norm(a.title): (now - timedelta(hours=1), True), pubdate.norm(c.title): (now - timedelta(days=12), True),
                    pubdate.norm(b.title): (now, True)}
         with mock.patch.object(pubdate, "_listing", lambda o, n: listing):

@@ -100,7 +100,10 @@ def main() -> None:
         statuses.append(SourceStatus("직전 기사 이어받기", bool(prev), len(prev), where))
     statuses.append(SourceStatus("상장 종목 목록 (KRX)", bool(stock_list), len(stock_list), stock_msg))
 
-    articles, date_status = pubdate.verify(articles, now, now - timedelta(hours=config.WINDOW_HOURS), quick)
+    dates_path = ROOT / "docs" / "dates.json"
+    articles, date_status = pubdate.verify(articles, now, now - timedelta(hours=config.WINDOW_HOURS), quick, dates := pubdate.load_store(dates_path))
+    dates_path.parent.mkdir(exist_ok=True)
+    pubdate.save_store(dates_path, dates, now)
     statuses.append(date_status)
     stories, n_ai = process(articles, ROOT / "data" / "history.json", now, matcher := StockMatcher(stock_list))
     ids = {id(s): story_id(s) for s in stories}

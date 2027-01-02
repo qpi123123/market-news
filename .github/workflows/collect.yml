@@ -32,9 +32,18 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write           # 갱신 시계 깨우기
     outputs:
       run: ${{ steps.check.outputs.run || steps.late.outputs.run || 'yes' }}   # 확인에 실패하면 수집하는 쪽으로
     steps:
+      # 예약이 하나라도 도착하면 갱신 시계도 깨움 (시계 예약이 모두 빠진 날 대비). 이미 돌고 있으면 하나만 남음
+      - if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ticker.yml -R "$GITHUB_REPOSITORY"
       - if: github.event_name == 'schedule' || github.event.inputs.mode == 'morning'
         uses: actions/checkout@v4
         with:

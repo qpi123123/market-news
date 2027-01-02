@@ -13,10 +13,13 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from pathlib import Path
 
+from carry import site_url
 from krx import is_trading_day
 from sources import KST, Article, SourceStatus, http_get
 
@@ -46,7 +49,30 @@ SITEMAPS = {
     "아시아경제": ["https://www.asiae.co.kr/news/sitemap-latest-article"],
     "한국경제": ["https://www.hankyung.com/sitemap/latest-article.xml"],
     "디지털타임스": ["https://www.dt.co.kr/sitemap/latest-articles"],
+    "비즈니스워치": ["https://news.bizwatch.co.kr/sitemap/sitemap_cur_news.xml"],
+    "디지털데일리": ["https://www.ddaily.co.kr/sitemap.xml"],
+    "전자신문": ["https://rss.etnews.com/Section901.xml"],
+    "이데일리": ["https://rss.edaily.co.kr/edaily_news.xml", "https://rss.edaily.co.kr/stock_news.xml"],
 }
+# 목록에 최근 몇 시간치만 있는 곳 → 빠른 갱신 때마다 받아 30시간치를 쌓음 (docs/dates.json으로 게시, 저장소에는 안 남김)
+SHORT = {"조선일보", "조선비즈", "뉴스1", "전자신문", "이데일리", "비즈니스워치"}
+STORE_HOURS = 30
+
+
+def load_store(local: Path) -> dict[str, dict[str, tuple[datetime, bool]]]:
+    """직전 실행까지 쌓은 {언론사: {제목: (발행 시각, 시각까지 있나)}}"""
+    url = site_url()
+    try:
+        raw = http_get(f"{url}/{local.name}", timeout=15, retries=0) if url else local.read_bytes()
+        return {o: {t: (datetime.fromisoformat(d), bool(full)) for t, (d, full) in v.items()} for o, v in json.loads(raw).items()}
+    except Exception:
+        return {}
+
+
+def save_store(local: Path, store: dict, now: datetime) -> None:
+    cut = now - timedelta(hours=STORE_HOURS)
+    data = {o: {t: (d.isoformat(), int(full)) for t, (d, full) in v.items() if d >= cut} for o, v in store.items() if o in SHORT}
+    local.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
 def norm(title: str) -> str:
@@ -131,8 +157,9 @@ def stale_title(title: str, published: datetime) -> bool:
 _SURGE = re.compile(r"특징주|상한가|급등")
 
 
-def verify(articles: list[Article], now: datetime, since: datetime, quick: bool = False) -> tuple[list[Article], SourceStatus]:
-    """구글로 찾은 기사의 시각을 언론사 시각으로 바로잡고, 옛 기사를 뺌. 빠른 갱신 때는 최근 3시간 급등 기사만 확인."""
+def verify(articles: list[Article], now: datetime, since: datetime, quick: bool = False, store: dict | None = None) -> tuple[list[Article], SourceStatus]:
+    """구글로 찾은 기사의 시각을 언론사 시각으로 바로잡고, 옛 기사를 뺌. 빠른 갱신 때는 목록이 짧은 언론사와 최근 3시간 급등 기사만 새로 받음.
+    store: 짧은 목록을 쌓아 둔 것 (여기서 채움)."""
     own = {(a.outlet, norm(a.title)): a.published for a in articles if a.via != "구글"}
     todo = []
     for a in articles:
@@ -144,12 +171,14 @@ def verify(articles: list[Article], now: datetime, since: datetime, quick: bool 
         else:
             a.checked = "no"
             todo.append(a)
-    if quick:
-        todo = [a for a in todo if _SURGE.search(a.title) and now - a.published < timedelta(hours=3)]
+    store = {} if store is None else store
+    look = [a for a in todo if _SURGE.search(a.title) and now - a.published < timedelta(hours=3)] if quick else todo
     if todo:
-        outlets = sorted({a.outlet for a in todo} & set(SITEMAPS))
+        outlets = sorted({a.outlet for a in look} & set(SITEMAPS) | SHORT)
         with ThreadPoolExecutor(max_workers=8) as pool:
             listing = dict(zip(outlets, pool.map(lambda o: _listing(o, now), outlets)))
+        for o in SHORT:
+            listing[o] = store[o] = {**store.get(o, {}), **listing.get(o, {})}
         for a in todo:
             hit = listing.get(a.outlet, {}).get(norm(a.title))
             if hit:
