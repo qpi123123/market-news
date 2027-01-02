@@ -241,4 +241,4 @@ def summary(folder: Path, days: int = 30) -> dict:
             "ctrl1": stats("ret1", ctrl), "ctrl3": stats("ret3", ctrl),
             "priced": stats("ret1", [r for r in rows if r.get("priced")]),
             "fresh": stats("ret1", [r for r in rows if "priced" in r and not r["priced"]]),
-            "cats": [(c, s) for c, s in cats if s][:8], "recent": rows[-30:][::-1]}
+            "cats": [(c, s) for c, s in cats if s][:8], "recent": [r for r in rows if "ret1" in r][-20:][::-1]}

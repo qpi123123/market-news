@@ -367,7 +367,7 @@ def panel_data(s: Story) -> dict:
 # 테마 흐름 (날짜별 기록 기반)
 # ---------------------------------------------------------------------------
 # 순차 파랑 (dataviz 기준 팔레트 blue 100→600). 0건은 빈 칸.
-HEAT = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#5598e7", "#3987e5", "#256abf", "#184f95"]
+HEAT = ["#eeeef0", "#e0e0e3", "#d0d0d4", "#bcbcc2", "#a3a3aa", "#6a6a71", "#47474d", "#29292d"]   # 무채색 (빨강·파랑은 등락에만)
 
 
 def render_disclosures(disclosures: list[dict], moves: dict) -> str:
@@ -825,7 +825,7 @@ def render_perf(perf: dict | None) -> str:
                f'<div class="pf-row">{stat("이미 반영 아님", perf.get("fresh"))}{stat("이미 반영", perf.get("priced"))}</div>'
                if perf.get("fresh") or perf.get("priced") else "")
             + (f'<h3 class="pf-h">촉매별 첫 종가 성과</h3><table class="pf-t"><thead><tr><th>촉매</th><th class="num">건</th><th class="num">평균</th><th class="num">적중</th></tr></thead><tbody>{cats}</tbody></table>' if cats else "")
-            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">첫 종가</th><th class="num">셋째 종가</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
+            + (f'<h3 class="pf-h">최근 기록</h3><table class="pf-t rec picks"><thead><tr><th>날짜</th><th>종목</th><th>재료</th><th class="num">첫 종가</th><th class="num">셋째 종가</th></tr></thead><tbody>{rec}</tbody></table>' if rec else "")
             + '</div>')
 
 
@@ -860,7 +860,7 @@ def render_usage(usage: list) -> str:
         rows.append(f'<tr><td>{u["date"][5:].replace("-", "/")}</td><td class="num">{u["total"] / 1000:,.1f}k</td>'
                     f'<td class="num">{grq}</td><td class="num">{gem}</td><td class="ti2" title="{tasks}">{tasks}</td></tr>')
     return ('<div class="fl-card"><h2>AI 토큰 사용량 <small>최근 7일 · 입력+출력 · k=천 토큰 · 무료 한도 관리용</small></h2>'
-            '<table class="pf-t rec"><thead><tr><th>날짜</th><th class="num">합계</th><th class="num">Groq</th><th class="num">Gemini</th><th>작업별 (모델)</th></tr></thead>'
+            '<table class="pf-t rec usage"><thead><tr><th>날짜</th><th class="num">합계</th><th class="num">Groq</th><th class="num">Gemini</th><th>작업별 (모델)</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -932,7 +932,7 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
                 cells.append(f'<td class="z" title="{escape(t)} · {d.month}/{d.day} · 0건">·</td>')
                 continue
             step = min(len(HEAT) - 1, max(0, round(v / vmax * (len(HEAT) - 1))))
-            ink = "#fff" if step >= 6 else "#1d1d1f"   # 글자 대비 4.5:1 이상
+            ink = "#fff" if step >= 5 else "#1d1d1f"   # 글자 대비 4.5:1 이상
             cells.append(f'<td style="background:{HEAT[step]};color:{ink}" '
                          f'title="{escape(t)} · {d.month}/{d.day} · 주식 관련 뉴스 {v}건">{v}</td>')
         body.append(f'<tr><th class="rt">{escape(t)}</th>{"".join(cells)}</tr>')
@@ -940,18 +940,18 @@ def render_flow(log: dict, dates: list, now: datetime, perf: dict | None = None,
     heat = (f'<div class="hm-wrap"><table class="hm"><thead><tr><th></th>{head}</tr></thead>'
             f'<tbody>{"".join(body) or "<tr><td>기록 없음</td></tr>"}</tbody></table></div>'
             f'<div class="hm-legend"><span>적음</span>{swatches}<span>많음</span>'
-            f'<span class="hm-k">· 0건</span><span class="hm-k"><i class="nd"></i> 기록 없음</span></div>')
+            f'</div>')
 
-    archive = "".join(f'<a href="archive/{d}.html">{d[5:7]}/{d[8:10]}</a>' for d in dates[:60]) or "아직 없음"
+    opts = "".join(f'<option value="archive/{d}.html">{int(d[5:7])}/{int(d[8:10])} ({WEEKDAYS[datetime.fromisoformat(d).weekday()]})</option>' for d in dates)
+    archive = (f'<select class="b-past" aria-label="지난 날짜 뉴스 보기" onchange="if(this.value)location.href=this.value">'
+               f'<option value="">날짜 선택</option>{opts}</select>') if opts else "아직 없음"
     return (f'<section id="flow" hidden>{render_perf(perf)}{render_brief_grade(extras.get("graded"), extras.get("briefs"))}{render_lead(extras.get("lead") or {})}'
             f'<div class="fl-card"><h2>내 피드백 <small>기사 패널의 👍/👎 — 판별 기준 개선용</small></h2>'
             f'<p class="fl-note" id="fbcount">아직 없음</p><button id="fbexport" class="pill" type="button">피드백 파일 내려받기</button>'
             f'<p class="fl-note">내려받은 파일을 Claude에게 주면 AI 판별·모멘텀 기준을 고치는 데 씀. 이 브라우저에만 저장됨.</p></div>'
-            f'<p class="fl-note">테마별 주식 관련 뉴스 건수 기록 · {n_days}일째 '
-            f'(하루 마지막 수집 기준). 테마는 키워드 사전 기준. 칸에 마우스를 올리면 건수 표시.</p>'
-            f'<div class="fl-card"><h2>이번 주 테마 변화</h2>{weekly}</div>'
+            f'<div class="fl-card"><h2>이번 주 테마 변화 <small>주식 관련 뉴스 건수 · {n_days}일째 기록</small></h2>{weekly}</div>'
             f'<div class="fl-card"><h2>최근 14일 테마 흐름</h2>{heat}</div>'
-            f'<div class="fl-card"><h2>지난 날짜 페이지</h2><div class="arch">{archive}</div></div>'
+            f'<div class="fl-card"><h2>지난 날짜 뉴스</h2>{archive}</div>'
             f'{render_usage(extras.get("usage") or [])}</section>')
 
 
@@ -2039,7 +2039,7 @@ body[data-scope="mom"] .mscore{background:rgba(29,29,31,calc(.06 + var(--h) * .2
 .qa-q{margin:0 0 4px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .qa-q::before{content:"Q ";color:var(--faint);font-weight:700}
 .qa-a{margin:0;font-size:14px;line-height:1.7;color:var(--ink2)}
-.b-head .b-past{margin-left:auto;font:inherit;font-size:12.5px;color:var(--ink2);background:var(--fill);border:0;border-radius:9px;padding:5px 10px;cursor:pointer}
+#flow .b-past,.b-head .b-past{margin-left:auto;font:inherit;font-size:12.5px;color:var(--ink2);background:var(--fill);border:0;border-radius:9px;padding:5px 10px;cursor:pointer}
 a.ref.src{text-decoration:none;display:inline-block}
 .brief-page main{max-width:980px;margin:0 auto}
 .b-back{margin:0 0 8px;font-size:13px}.b-back a{color:var(--ink2);text-decoration:none}
@@ -2174,6 +2174,21 @@ body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl 
 #earlier>.div{padding-left:24px}
 .td{margin:0;padding-left:22px}.td li{padding:7px 0;line-height:1.5}.td a{color:var(--ink);text-decoration:none;font-weight:600}
 .td small{display:block;color:var(--sub);font-size:12px}.td p{margin:2px 0 0;font-size:14px;color:var(--ink2)}.b-back span{float:right;color:var(--sub);font-size:12px}
+.fb-bar.up{background:var(--ink)}.fb-bar.down{background:#a3a3aa}   /* 뉴스 건수는 시세가 아니라 무채색 */
+.hm th.rt{position:sticky;left:0;background:#fff;z-index:1}
+.pf-t.rec:not(.picks) td:nth-child(n+3){white-space:nowrap}.pf-t.rec:not(.picks) td:last-child:not(.num){white-space:normal}
+.hm thead th:first-child{position:sticky;left:0;background:#fff;z-index:2}
+#flow .b-past{margin:0;padding:8px 12px;font-size:14px}.hm-legend span{white-space:nowrap}
+@media (max-width:760px){.usage :is(th,td):last-child{display:none}}
+@media (max-width:760px){.pf-t.rec:not(.picks) .ti2{white-space:normal;max-width:none;word-break:keep-all;overflow-wrap:anywhere}}
+/* 복기 최근 기록: 휴대폰에선 두 줄 (종목·수익률 / 재료) */
+.picks td:nth-child(2){white-space:nowrap;font-weight:600}.pf-t th{white-space:nowrap}
+@media (max-width:760px){
+.picks,.picks thead,.picks tbody{display:block}
+.picks tr{display:grid;grid-template-columns:42px minmax(0,1fr) 58px 62px;gap:2px 6px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.picks th,.picks td{border:0;padding:0}.picks th:nth-child(3){display:none}
+.picks td:nth-child(3){grid-row:2;grid-column:2/-1;max-width:none;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.picks td:nth-child(2){overflow:hidden;text-overflow:ellipsis}}
 .erl{list-style:none;margin:0 16px;padding:0 16px;background:#fff;border-radius:16px;box-shadow:var(--card-shadow)}
 .erl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 0}.erl .sk{justify-self:start;max-width:100%}.erl li+li{border-top:1px solid var(--line)}
 .erl a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
@@ -2630,7 +2645,8 @@ JS = r"""
     const isWorld = scope === 'world' || isFx, isBrief = scope === 'brief', isPb = scope === 'pb', isFlow = scope === 'flow' || isBrief || isPb;
     wrap.classList.toggle('open', scope !== 'flow'); panel.hidden = scope === 'flow';
     list.hidden = isWorld || isFlow; worldBox.hidden = !isWorld;
-    $('flow').hidden = scope !== 'flow'; $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
+    $('flow').hidden = scope !== 'flow'; if (scope === 'flow') document.querySelectorAll('.hm-wrap').forEach(w => w.scrollLeft = w.scrollWidth);   // 최신 날짜부터
+    $('brief').hidden = !isBrief; $('pb').hidden = !isPb;
     if ($('disc')) $('disc').hidden = scope !== 'mom';
     if ($('earlier')) $('earlier').hidden = scope !== 'mom' || !!words.length;
     catsel.disabled = isWorld || isFlow;
