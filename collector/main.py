@@ -206,10 +206,12 @@ def main() -> None:
         if not brief or f.stem != brief["date"]:
             brief_dates.append(f.stem)
 
+    shown_brief = screen(brief, quotes, kr_live(quotes, now))
+    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"]), encoding="utf-8")
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
-                       brief=screen(brief, quotes, kr_live(quotes, now)), foreign=fx_stories,
+                       brief=shown_brief, foreign=fx_stories,
                        extras={"full_at": meta["full_at"], "quick_at": quick_at, "calendar": calendar, "usage": groq.usage_summary(data / "ai_usage.json"),
                                "lead": leadlog.summary(data / "fx_lead.json", now), "pb": pb_view, "moved": moved, "earlier": earlier(data / "picks", data / "archive", now, matcher, {s.stocks[0][1] for s in stories if s.momentum > 0 and s.stocks}), "started": top.first_published if top and top.big else None, "brief_dates": brief_dates,
                                "graded": graded, "briefs": briefs[-14:]})

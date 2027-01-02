@@ -753,6 +753,30 @@ def render_brief_page(brief: dict) -> str:
             f'<body class="brief-page"><main><section class="brief">{body}</section></main></body></html>')
 
 
+def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str) -> str:
+    """docs/today.html — 탭을 누르지 않아도 글자로 다 읽히는 한 장 (듀엣 같은 도구·인쇄용). 스크립트 없음."""
+    core = sorted((s for s in stories if s.stock_related), key=lambda s: -s.score)[:10]
+    li = []
+    for s in core:
+        direct = next((a for a in s.articles if a.via != "구글"), s.lead)
+        why = why_line(s.lead_text, None) or other_title(s)
+        li.append(f'<li><a href="{escape(safe_url(direct.url))}">{escape(s.lead.title)}</a>'
+                  f'<small>{md(s.first_published)} {s.first_published:%H:%M} · {len(s.outlets)}곳{" · " + escape(s.stocks[0][0]) if s.stocks else ""}</small>'
+                  + (f'<p>{escape(why)}</p>' if why else "") + "</li>")
+    news = f'<div class="b-sec"><h3>지금 핵심 10</h3><ol class="td">{"".join(li)}</ol></div>' if li else ""
+    mv = render_movers(moved)
+    tail = news + (f'<div class="b-sec">{mv}</div>' if mv else "") + render_calendar(calendar, now)
+    page = render_brief_page(brief or {"date": now.date().isoformat(), "at": "", "sections": []})
+    page = page.replace("../", "").replace(" · 지난 브리핑 보관본", "").replace("← 오늘 화면", "← 앱 화면")
+    if brief:
+        page = page.replace("<small>오늘 시장 3줄 요약</small>", f"<small>시장 3줄 · {brief_basis(brief)}</small>")
+        if brief["date"] != now.date().isoformat():
+            page = page.replace("투자 권유 아님</p>", f"투자 권유 아님 · {md(datetime.fromisoformat(brief['date']))} 브리핑</p>")
+    stamp = datetime.fromisoformat(full_at) if full_at else now
+    page = page.replace('<p class="b-back">', f'<p class="b-back"><span>기사 {md(now)} {now:%H:%M} · 전체 수집 {md(stamp)} {stamp:%H:%M}</span> ')
+    return page.replace("</section></main>", tail + "</section></main>")
+
+
 def render_perf(perf: dict | None) -> str:
     perf = perf or {}
     if not perf.get("days"):
@@ -2148,6 +2172,8 @@ body[data-scope="mom"] .subs{padding-left:86px}
 body[data-scope="fx"] .ctl :is(#filterbtn,select),body[data-scope="world"] .ctl :is(#filterbtn,select){display:none!important}   /* 해외에선 못 쓰는 필터 */
 #fxfold{margin-left:auto;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;cursor:pointer}
 #earlier>.div{padding-left:24px}
+.td{margin:0;padding-left:22px}.td li{padding:7px 0;line-height:1.5}.td a{color:var(--ink);text-decoration:none;font-weight:600}
+.td small{display:block;color:var(--sub);font-size:12px}.td p{margin:2px 0 0;font-size:14px;color:var(--ink2)}.b-back span{float:right;color:var(--sub);font-size:12px}
 .erl{list-style:none;margin:0 16px;padding:0 16px;background:#fff;border-radius:16px;box-shadow:var(--card-shadow)}
 .erl li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 0}.erl .sk{justify-self:start;max-width:100%}.erl li+li{border-top:1px solid var(--line)}
 .erl a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}

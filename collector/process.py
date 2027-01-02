@@ -281,6 +281,8 @@ _SAME_ENT = {"국제유가": "유가", "10년물": "국채금리", "금통위": 
 # 매일 오르내리는 시세는 같은 날 기사끼리만 묶음 ('15일 5010 마감'과 1/2 기사가 한 사건이 되던 문제)
 _DAILY = {"코스피", "코스닥", "원·달러", "환율", "유가", "금값", "나스닥", "국채금리", "비트코인", "이더리움"}
 _RECALL = re.compile(r"지난해|작년|악몽|되풀이|재현|당시|했던|연대기|역사")
+# 전망·경고·회고 제목은 오늘 오르내린 일이 아님 ('엔비디아 65% 폭락 경고' ↔ '44% 폭락한 엔비디아, 올해 전망'이 합쳐지던 문제)
+_NOT_NOW = re.compile(r"전망|경고|시나리오|예상|낙관론|비관론|뇌관|올해|내년|지난해|작년|악몽|스캔들")
 MERGE_HOURS = 20
 
 
@@ -299,6 +301,8 @@ def _event_key(s: Story, matcher) -> tuple | None:
     for text in (title, (s.summary or "")[:120]):
         kind = next((k for k, pat in EVENT_KINDS if pat.search(text)), None)
         if kind:
+            if kind in ("하락", "상승") and _NOT_NOW.search(title):
+                return None
             if ent in _DAILY:
                 return None if _RECALL.search(title) else (ent, kind, s.is_world, s.first_published.date())
             return (ent, kind, s.is_world)

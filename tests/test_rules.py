@@ -701,6 +701,34 @@ class Basis(unittest.TestCase):
         self.assertEqual(render_brief_board([q]), "")
 
 
+class Today(unittest.TestCase):
+    def test_page(self):
+        from process import Story
+        from render import render_today
+        from sources import Article, KST
+        now = datetime(2027, 1, 5, 8, 9, tzinfo=KST)
+        s = Story([Article("한은, 기준금리 동결", "", "https://a/1", "연합뉴스", now, "RSS")], now, now)
+        s.stock_related, s.score = True, 9.0
+        brief = {"date": "2027-01-05", "at": "08:09", "sections": [{"title": "오늘 시장 3줄 요약", "lines": [{"text": "코스피 상승 마감함.", "refs": []}]}]}
+        page = render_today(brief, [s], [], [], now, now.isoformat())
+        for w in ("한은, 기준금리 동결", "https://a/1", "국내 1/4 종가 기준", "코스피 상승 마감함."):
+            self.assertIn(w, page)
+        self.assertNotIn("../", page)
+        self.assertNotIn("<script", page)
+        self.assertIn("한은", render_today(None, [s], [], [], now, ""))
+
+
+class NotNow(unittest.TestCase):
+    def test_outlook_not_merged(self):
+        from process import Story, merge_events
+        from sources import Article, KST
+        t = datetime(2027, 1, 2, 7, 0, tzinfo=KST)
+        st = lambda x, h: Story([Article(x, "", "https://a/" + x[:9], "연합뉴스", t + timedelta(hours=h), "RSS")], t + timedelta(hours=h), t + timedelta(hours=h))
+        self.assertEqual(len(merge_events([st("엔비디아 65% 폭락·유가 30달러 경고…낙관론 뒤덮은 월가 '4대 뇌관'", 0),
+                                           st("‘젠슨황 스캔들’에 44% 폭락한 엔비디아…“올해 66% 상승” 전망, 왜?", 3)])), 2)
+        self.assertEqual(len(merge_events([st("엔비디아 7% 급락…반도체 동반 약세", 0), st("엔비디아 주가 폭락에 나스닥 휘청", 1)])), 1)
+
+
 class OtherTitle(unittest.TestCase):
     def test_other(self):
         from process import Story
