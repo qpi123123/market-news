@@ -744,6 +744,9 @@ class GeminiRetry(unittest.TestCase):
             self.assertEqual(groq._gemini("brief", [], 10, 0, 5), "답")
             self.assertEqual(len(set(calls)), 1)             # 같은 모델로 다시
             self.assertIn("HTTP 503", groq.FAILS[-1])
+            groq._post = lambda url, key, p, timeout: {"choices": [{"finish_reason": "length" if p["model"] == groq.GEMINI_MODELS["brief"][0] else "stop",
+                                                                   "message": {"content": p["model"]}}]}
+            self.assertEqual(groq._gemini("brief", [], 10, 0, 5), groq.GEMINI_MODELS["brief"][1])   # 잘린 답은 버리고 다음 모델
         finally:
             groq._post, groq.RETRY_WAIT = keep[0], keep[1]
             groq.USAGE.clear(); groq.USAGE.update(keep[3]); groq.FAILS.clear()

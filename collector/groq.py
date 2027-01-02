@@ -20,12 +20,15 @@ ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 # 작업 → Gemini 모델 순서 (이름이 바뀌어 404가 나면 다음 이름으로)
 GEMINI_MODELS = {
-    "brief": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"],
-    "fx": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
-    "pb": ["gemini-2.5-flash-lite", "gemini-flash-lite-latest"],
+    # 2026-12-01부터 2.5-flash는 3.5-flash-lite로 자동 연결돼 브리핑을 약한 모델이 쓰고 있었음 → 무료 티어의 현재 모델을 직접 지정
+    # (aistudio.google.com/docs/pricing·deprecations, 2027-01-02 확인)
+    "brief": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"],
+    "fx": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
+    "pb": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
 }
 DAYS_KEPT = 30
 RETRY_WAIT = 6.0
+THINK_ROOM = 4000   # Gemini 3 계열은 '생각' 토큰도 max_tokens에 들어감 → 답이 잘리지 않게 여유
 
 FAILS: list[str] = []          # Gemini가 막힌 이유 (상태 줄에 남김 — 한도인지 혼잡인지 알 수 있게)
 USAGE: dict[str, dict] = {}   # "작업|모델" → {calls, in, out}
@@ -58,15 +61,17 @@ def _gemini(task: str, messages: list[dict], max_tokens: int, temperature: float
     if not key or task not in GEMINI_MODELS:
         return None
     for model in GEMINI_MODELS[task]:
-        payload = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
-                   "reasoning_effort": "low" if task == "brief" else "none"}   # '생각' 토큰 최소화
+        payload = {"model": model, "messages": messages, "max_tokens": max_tokens + THINK_ROOM, "temperature": temperature,
+                   "reasoning_effort": "low" if task == "brief" else "minimal"}   # '생각' 토큰 최소화
         for n in range(3):
             try:
                 data = _post(GEMINI, key, payload, timeout)
                 record(task, model, data)
-                text = data["choices"][0]["message"].get("content") or ""
-                if text.strip():
+                choice = data["choices"][0]
+                text = choice["message"].get("content") or ""
+                if text.strip() and choice.get("finish_reason") != "length":
                     return text
+                FAILS.append(f"{task} {short_model(model)} {'답이 잘림' if text.strip() else '빈 답'}")
                 break
             except urllib.error.HTTPError as e:
                 if e.code == 400 and "reasoning_effort" in payload:   # 이 모델이 설정을 모름 → 빼고 재시도
