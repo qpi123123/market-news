@@ -289,6 +289,13 @@ _NOT_NOW = re.compile(r"전망|경고|시나리오|예상|낙관론|비관론|�
 MERGE_HOURS = 20
 
 
+# 미국의 대중 수출통제는 제목마다 주어가 달라(美·미 상무부·트럼프) 따로 묶음. 중국의 보복·반발과 주가 기사는 다른 일
+_EXPORT = re.compile(r"(?:美|미국|미\s|트럼프).*(?:중국|대중|對中|中).*수출\s*(?:통제|규제)|(?:美|미국|미\s).*(?:AI\s*칩|반도체).*수출\s*(?:통제|규제)")
+_EXPORT_NOT = re.compile(r"보복|맞대응|반발|맞서|급등|급락|강세|약세|관련주|수혜|여파|우려|영향")
+_SOON = re.compile(r"임박|예정|앞두고|초읽기|눈앞")
+_DONE = re.compile(r"발효|시행|통과|발표|확정|서명|타결")
+
+
 def _event_key(s: Story, matcher) -> tuple | None:
     title = s.lead.title
     ent = None
@@ -296,6 +303,8 @@ def _event_key(s: Story, matcher) -> tuple | None:
         found = matcher.find(title)
         if found:
             ent = found[0][1]
+    if ent is None and _EXPORT.search(title) and not _EXPORT_NOT.search(title):
+        return ("미국", "대중 수출통제")
     if ent is None:
         m = EVENT_ENTITIES.search(title)
         ent = _SAME_ENT.get(m.group(0), m.group(0)) if m else None
@@ -336,6 +345,8 @@ def _absorb(tgt: Story, s: Story) -> None:
     """s의 기사를 tgt에 합침 (매체 수는 articles에서 계산되므로 함께 합쳐짐)."""
     arts = sorted(tgt.articles + s.articles, key=lambda a: (a.published, a.via == "구글", a.url))
     body = [a for a in arts if not PHOTO.search(a.title) and not is_caption(a.title)]
+    if body and _SOON.search(body[0].title):   # '임박'으로 시작한 일이 '발효'되면 발효 기사를 대표로
+        body.sort(key=lambda a: not (_DONE.search(a.title) and not _SOON.search(a.title)))
     if body and body[0] is not arts[0]:
         arts = [body[0]] + [a for a in arts if a is not body[0]]
     tgt.articles = arts

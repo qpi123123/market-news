@@ -819,6 +819,17 @@ class Today(unittest.TestCase):
         self.assertIn("한은", render_today(None, [s], [], [], now, ""))
 
 
+class ExportControl(unittest.TestCase):
+    def test_merge(self):
+        from process import merge_events
+        t = datetime(2027, 1, 2, 11, 0, tzinfo=KST)
+        st = lambda x, h: Story([Article(x, "", "https://a/" + x[:12], "연합뉴스", t + timedelta(hours=h), "RSS")], t + timedelta(hours=h), t + timedelta(hours=h))
+        out = merge_events([st("美, 대중 반도체 수출통제 강화 임박…장비 기술지원도 제한", 0), st("美, 중국 겨냥 AI 칩 수출통제법 발효… 트럼프 거부권 기한 만료", 4),
+                            st("中, 美 반도체 수출통제에 보복 예고", 5), st("美 대중 수출통제 여파…국내 장비주 약세", 5)])
+        self.assertEqual(len(out), 3)
+        self.assertIn("발효", out[0].lead.title)
+
+
 class NotNow(unittest.TestCase):
     def test_outlook_not_merged(self):
         from process import Story, merge_events
