@@ -659,6 +659,38 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class Feature(unittest.TestCase):
+    """기획·전망 기사는 핵심에서 내리고, 새로 정해진 일은 올림 (2027-01-02)."""
+
+    def story(self, title, n=1):
+        from process import Story
+        from sources import Article, KST
+        t = datetime(2027, 1, 2, 10, 0, tzinfo=KST)
+        return Story([Article(title, "", f"https://a/{i}", f"매체{i}", t, "RSS") for i in range(n)], t, t)
+
+    def test_feature(self):
+        from process import is_feature
+        for t in ("23조원 기술수출 잭팟에도 주가 38% 폭락…K바이오, 올해는 다를까", "AI 반도체 특수 더 간다 [비즈360]",
+                  "본업 망했는데 주가 폭등한 이유", "삼성·SK 물밑 영업전 [CES 2027 프리뷰②]"):
+            self.assertTrue(is_feature(self.story(t)), t)
+        for t in ("美, 중국 겨냥 AI 칩 수출통제법 발효… 트럼프 거부권 기한 만료", "[속보] 안보실 필요 조치 지속", "[단독] 삼성전자, HBM 공급 계약 체결",
+                  "테슬라, 휴머노이드 로봇 '옵티머스' 3세대 공개"):
+            self.assertFalse(is_feature(self.story(t)), t)
+        self.assertFalse(is_feature(self.story("엔비디아 급락한 이유", 6)))   # 여러 곳이 다루면 사건
+
+    def test_why_line(self):
+        from render import why_line
+        self.assertEqual(why_line("", [["숫자가 다른 문장", True], ["맞는 문장", False]]), "맞는 문장")
+        self.assertEqual(why_line("", None), "")
+        self.assertEqual(why_line("정부가 24시간 점검체계를 가동하고 있다고 밝혔다. 이어 말했다.", None), "정부가 24시간 점검체계를 가동하고 있다고 밝혔다.")
+
+    def test_summary_date(self):
+        from summarize import unverified
+        src = "119대 의회가 3일 낮 12시 출범. 2024년 선거. 3월 회의는 19일."
+        self.assertEqual(unverified(["2024년 3월 19일 의회가 3일 출범한다."], src), [0])
+        self.assertEqual(unverified(["의회가 3일 낮 12시 출범한다."], src), [])
+
+
 class Relay(unittest.TestCase):
     """GitHub 예약이 빠져도 장중 갱신이 이어지게 (2027-01-02)."""
 

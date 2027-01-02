@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timedelta
 from html import escape
 
@@ -181,7 +182,15 @@ def render_subs(s: Story) -> str:
     return f'<details class="subs"><summary>세부 소식 {total}건</summary><div class="sgs">{"".join(groups)}</div></details>'
 
 
-def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None) -> str:
+def why_line(lead: str, bullets: list | None) -> str:
+    """핵심 10 제목 아래 한 줄: 기사 첫 문장 → 없으면 AI 요약 첫 문장 (원문에 없는 숫자·날짜가 있는 문장은 건너뜀)."""
+    first = re.split(r"(?<=[다요음함]\.)\s", lead.strip(), maxsplit=1)[0]
+    if re.search(r"[다요음함]\.$", first) and 20 <= len(first) <= 220:
+        return first
+    return next((b for b, unsure in bullets or [] if not unsure), "")
+
+
+def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | None = None, why: str = "") -> str:
     bucket_key, bucket_label = session_of(s.first_published)
     mm = getattr(s, "mom_mismatch", "")
     stocks = stock_chip(s.stocks[0][0], s.stocks[0][1], moves or {}, mm) if s.stocks else ""   # 한 줄엔 대표 종목 1개
@@ -201,6 +210,7 @@ def render_row(s: Story, sid: str, now: datetime, starred: bool, moves: dict | N
         f'<span class="st">{"★" if starred else ""}</span>'
         f'{f"<span class=mscore style=--h:{min(1, max(0, (s.momentum - 8) / 12)):.2f}>{s.momentum:.0f}</span>" if s.momentum >= MOM_MIN else ""}'
         f'<span class="ti">{escape(s.lead.title)}</span>'
+        f'{f"<span class=why>{escape(why)}</span>" if why else ""}'
         # 칸 고정: [종목·등락률] [촉매] [보도 수] — 값이 없어도 칸을 비워 두어 위아래 줄이 맞게
         f'<span class="meta"><span class="m-stock">{stocks}</span><span class="m-cat">{cat_tag}</span>'
         f'<span class="n">{len(s.outlets)}곳</span></span>{render_subs(s)}</div>'
@@ -918,7 +928,7 @@ def render_page(stories: list[Story], quotes: list[Quote], statuses: list[Source
     ids = {id(s): story_id(s) for s in stories}
 
     by_time = sorted(stories, key=lambda s: s.first_published, reverse=True)
-    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves) for s in by_time)
+    rows = "".join(render_row(s, ids[id(s)], now, id(s) in starred, moves, why_line(s.lead_text, (summaries or {}).get(ids[id(s)]))) for s in by_time)
 
     world = sorted([s for s in stories if s.is_world], key=lambda s: s.world_score, reverse=True)[:config.WORLD_TOP_N]
     world_cards = "".join(render_world_card(s, ids[id(s)], now, i + 1) for i, s in enumerate(world))
@@ -2054,6 +2064,23 @@ body[data-scope="mom"] .subs{padding-left:86px}
 .sgs a{flex:1;min-width:0;color:var(--ink);text-decoration:none}.sgs a:hover{text-decoration:underline}
 .sgs em{flex:none;font-style:normal;font-size:12px;color:#636368}
 @media (max-width:760px){ .subs,body[data-scope="mom"] .subs{padding-left:50px} }
+/* 패널이 늘 열린 PC 폭: 빈 칸을 줄이고 제목에 폭을 줌 */
+@media (min-width:1101px) and (max-width:1700px){ .meta{grid-template-columns:auto auto 34px} }
+/* 지금 핵심 10: 제목을 끝까지 + 요약 한 줄 */
+.why{display:none}
+#list .row.core{grid-template-areas:"tm st ti n" "tm st why n" "tm st sk n";grid-template-columns:42px 14px minmax(0,1fr) auto;row-gap:0;align-items:start;contain-intrinsic-size:auto 84px}
+#list .row.core>.tm{grid-area:tm;padding-top:10px}#list .row.core>.st{grid-area:st}
+#list .row.core>.mscore{display:none}
+#list .row.core>.ti{grid-area:ti;white-space:normal;display:block;overflow:visible;margin:0;padding:10px 0 9px;line-height:1.45;font-weight:700}
+#list .row.core>.why{grid-area:why;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:-5px 0 10px;font-size:13.5px;line-height:1.55;color:#515156}
+#list .row.core .meta{display:contents}
+#list .row.core .n{grid-area:n;align-self:start;padding-top:11px}
+#list .row.core .m-stock{grid-area:sk;justify-content:flex-start;margin:-4px 0 10px}
+#list .row.core .m-cat{grid-area:sk;justify-self:end;margin:-4px 0 10px}
+#list .row.core .m-stock:not(:has(.sk:not(.dup))),#list .row.core .m-cat:empty{display:none}
+@media (max-width:760px){
+  #list .row.core{grid-template-areas:"tm ti n" "tm why n" "tm sk n";grid-template-columns:38px minmax(0,1fr) auto}
+}
 """
 
 JS = r"""
@@ -2479,6 +2506,7 @@ JS = r"""
           bucket = r.dataset.bucket;
           frag.append(el('div', { class: 'div' }, r.dataset.label));
         }
+        r.classList.toggle('core', top10 && i < 10);
         frag.append(r);
       }
       list.replaceChildren(frag); markGroups(list);

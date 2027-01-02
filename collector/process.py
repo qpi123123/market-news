@@ -434,6 +434,24 @@ MINOR = re.compile(r"개인정보|정보\s*유출|해킹")
 _MINOR_OK = re.compile(r"주가|급락|하한가|과징금|영업정지|보안주|관련주|수혜")
 
 
+# 기획·전망·칼럼: 새로 일어난 일이 아니라 해설 → 여러 곳이 다루지 않았으면 핵심에서 내림
+_TAG = re.compile(r"[\[【<〈]([^\]】>〉]{2,30})[\]】>〉]")
+_NEWS_TAG = re.compile(r"속보|단독|종합|상보|\d보|특징주|공시|영상|사진|포토|그래픽|마감|개장|오전|美|이란|외신|인사|부고")
+_FEATURE = re.compile(
+    r"[①-⑳]|프리뷰|신년사|신년\s*(?:인터뷰|기획|대담)|(?:다를까|줄까|올까|갈까|할까|될까|클까|불붙나|이어지나|흔들리나|오나|되나|뜨나|왜|뭐길래|누구길래)\s*[?…]?\s*$|"
+    r"이유(?:는|가)?\s*\??\s*$|(?:까|열어|들여다|살펴|따져)보니|눈여겨|필승|알았더라면|이것\s*$|관전\s*포인트|성적표|주도주가?\s*보인다|기대됩니다|시나리오|고점론|"
+    r"기대감\s*↑|과제\s*$|관건[\"”']?\s*$|\d+대\s*(?:뇌관|변수|과제|뉴스)|10가지|치열\s*$|총집결|격돌|출격|냉담|새해(?:에도)?[^,]{0,20}(?:변수|기대|증시)")
+_FACT = re.compile(r"발효|발표|체결|수주|공개|인상|인하|흑자|적자|승인|허가|제재|부과|시행|합의|계약|착공|돌파|중단|공시|선포|인수|합병|파업|리콜|동결|상장\s*폐지|사상\s*최[대고저]")
+FEATURE_MAX = 5   # 이만큼 여러 곳이 다루면 기획 기사로 보지 않음
+
+
+def is_feature(s: Story) -> bool:
+    if s.big or len(s.outlets) >= FEATURE_MAX and "신년사" not in s.lead.title:
+        return False
+    title = s.lead.title
+    return bool(_FEATURE.search(title)) or any(not _NEWS_TAG.search(t) for t in _TAG.findall(title))
+
+
 def is_minor(s: Story, reach: float) -> bool:
     """reach: 시장 범위 + 종목 크기 점수."""
     title = s.lead.title
@@ -489,11 +507,14 @@ def tag_and_score(s: Story, now: datetime, matcher=None) -> None:
     macro = (10.0 if len(s.outlets) >= BIG_WIDE else 0.0) if s.big else 6.0 if len(s.outlets) >= 3 and MACRO.search(s.lead.title) else 0.0
     if not s.big and is_minor(s, scope + size):
         coverage = min(coverage, 3.0)
+    kind = 0.0 if s.big else -6.0 if is_feature(s) else 2.5 if _FACT.search(s.lead.title) and scope + size >= 2 else 0.0   # ⑪ 해설 −6 · 새로 정해진 일 +2.5
     unsure = 0.0 if any(confirmed(a) for a in s.articles) else 6.0
     penalty = unsure + old + (4.0 if not market_cats and not s.stocks and not s.themes else 0.0) + (8.0 if RETRO.search(s.lead.title) else 0.0)
     s.score_parts = {"보도": round(coverage, 1), "시장 범위": round(scope, 1), "종목 크기": size, "시장 전체": macro,
                      "신선도": round(0.5 * fresh, 1), "감점": -penalty}
-    s.score = coverage + scope + size + macro + 0.5 * fresh - penalty
+    if kind:
+        s.score_parts["기획·전망" if kind < 0 else "새로 정해진 일"] = kind
+    s.score = coverage + scope + size + macro + 0.5 * fresh + kind - penalty
     if unsure:
         s.score_parts["감점"] = -(penalty - unsure)
         s.score_parts["발행일 미확인"] = -unsure

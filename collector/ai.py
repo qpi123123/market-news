@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import config
-from process import Story, is_noise
+from process import Story, is_feature, is_noise
 from sources import KST, SourceStatus, http_get
 import groq
 
@@ -104,6 +104,10 @@ def _apply(s: Story, r: dict) -> None:
     s.stock_related = bool(s.big) or r["rel"] and not is_noise(s)
     if not s.is_world:
         v = 1.5 * r.get("mom", 0) + (0 if r["rel"] or s.big else -3)
+        if is_feature(s):
+            v = min(v, 0.0)   # 기획·전망은 가산점 없음
+        elif not s.big and r["rel"]:   # 정세 중요도 2 → +1.5, 3 → +3
+            v += 1.5 * max(0, r["imp"] - 1)
         s.score += v
         s.score_parts["AI 판단"] = round(v, 1)   # AI가 본 주가 반응 가능성 → 시장 영향 점수
     if s.is_world:

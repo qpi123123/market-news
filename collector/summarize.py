@@ -53,6 +53,7 @@ def article_body(url: str) -> str:
     return "\n".join(lines)[:MAX_CHARS]
 
 
+DATE = re.compile(r"(?:19|20)\d\d년\s*\d{1,2}월(?:\s*\d{1,2}일)?")   # 숫자가 따로따로 원문에 있어도 날짜 전체가 없으면 지어낸 것 ('2024년 3월 19일 … 출범', 2027-01-02)
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -60,7 +61,9 @@ def unverified(bullets: list[str], source: str) -> list[int]:
     """요약 문장 중 원문(제목+본문)에 없는 숫자가 있는 문장 번호. 숫자는 쉼표를 빼고 비교 ('1,200'='1200').
     작은 모델이 숫자를 지어내거나 반올림으로 바꾸는 것('2.37%'→'2.4%')을 잡음."""
     src = {n.replace(",", "") for n in NUM.findall(source)}
-    return [i for i, b in enumerate(bullets) if any(n.replace(",", "") not in src for n in NUM.findall(b))]
+    flat = re.sub(r"\s+", "", source)
+    return [i for i, b in enumerate(bullets) if any(n.replace(",", "") not in src for n in NUM.findall(b))
+            or any(re.sub(r"\s+", "", d) not in flat for d in DATE.findall(b))]
 
 
 def _call(key: str, model: str, title: str, body: str, low_reasoning: bool = True) -> list[str]:
@@ -87,7 +90,7 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     cache = {k: v for k, v in cache.items() if datetime.fromisoformat(v["at"]) > now - timedelta(days=CACHE_DAYS)}
     # 화면에는 [문장, 원문 확인 필요 여부]로 넘김 (예전 저장분은 대조 기록이 없어 표시 없음)
-    result = {ids[id(s)]: [[b, i in cache[ids[id(s)]].get("chk", [])] for i, b in enumerate(cache[ids[id(s)]]["s"])]
+    result = {ids[id(s)]: [[b, i in cache[ids[id(s)]].get("chk", []) or "d" not in cache[ids[id(s)]] and bool(DATE.search(b))] for i, b in enumerate(cache[ids[id(s)]]["s"])]
               for s in stories if ids[id(s)] in cache}
 
     if not config.AI_ENABLED or not os.environ.get("GROQ_API_KEY"):
@@ -143,7 +146,7 @@ def summarize(stories: list[Story], ids: dict[int, str], cache_path: Path, quick
         if bullets:
             sid = ids[id(s)]
             chk = unverified(bullets, " ".join((s.lead.title, direct.title, body)))
-            cache[sid] = {"s": bullets, "at": now.isoformat(), "chk": chk}
+            cache[sid] = {"s": bullets, "at": now.isoformat(), "chk": chk, "d": 1}   # d: 날짜까지 대조함
             result[sid] = [[b, i in chk] for i, b in enumerate(bullets)]
             done += 1
             flagged += bool(chk)
