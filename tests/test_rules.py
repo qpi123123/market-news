@@ -663,6 +663,21 @@ class BigEvents(unittest.TestCase):
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
 
 
+class Calendar(unittest.TestCase):
+    def test_fixed(self):
+        import tempfile
+        import calendar_us as c
+        from datetime import date
+        from sources import KST
+        self.assertEqual(c.expiry(2027, 1), date(2027, 1, 14))
+        self.assertEqual(c.expiry(2027, 9), date(2027, 9, 9))
+        with tempfile.TemporaryDirectory() as tmp:
+            got, _ = c.update_calendar(Path(tmp) / "c.json", datetime(2027, 1, 7, 9, 0, tzinfo=KST), True)
+        names = [(e["ko"], e["at"].day) for e in got]
+        self.assertIn(("미국 고용지표(비농업 고용·실업률)", 8), names)
+        self.assertIn(("한국은행 금통위 기준금리 결정", 14), names)
+
+
 class Feature(unittest.TestCase):
     """기획·전망 기사는 핵심에서 내리고, 새로 정해진 일은 올림 (2027-01-02)."""
 

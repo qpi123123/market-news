@@ -13,9 +13,10 @@ import html
 import json
 import os
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from krx import KRX_HOLIDAYS, is_trading_day
 from sources import SourceStatus, http_get
 
 try:
@@ -44,6 +45,49 @@ NAMES = [
     (r"Unemployment Insurance Weekly Claims", "미국 신규 실업수당 청구", 1),
     (r"Manufacturers' Shipments|Construction Spending|Wholesale Trade|Business Formation", "", 0),   # 시장 영향 작아 제외
 ]
+
+
+# 자동 수집을 막는 곳·국내 일정은 공식 페이지에서 확인해 직접 적어 둠 (2027-01-02 확인). 연말에 다음 해 날짜를 추가할 것.
+# 미 노동통계국 bls.gov/schedule/news_release/{empsit,cpi,ppi}.htm — 모두 미 동부 08:30
+BLS_2027 = {
+    "미국 고용지표(비농업 고용·실업률)": (3, "1/8 2/5 3/5 4/2 5/7 6/4 7/2 8/6 9/3 10/8 11/5 12/3"),
+    "미국 소비자물가(CPI)": (3, "1/13 2/11 3/10 4/13 5/12 6/10 7/14 8/11 9/14 10/14 11/10 12/10"),
+    "미국 생산자물가(PPI)": (2, "1/14 2/12 3/12 4/14 5/13 6/11 7/15 8/10 9/10 10/15 11/12 12/15"),
+}
+# 한국은행 통화정책방향 결정회의 (bok.or.kr)
+BOK_2027 = "1/14 2/25 4/9 5/27 7/15 8/26 10/15 11/25"
+
+
+def expiry(year: int, month: int) -> date:
+    """국내 옵션 만기일: 둘째 목요일, 휴장이면 앞 거래일."""
+    d = date(year, month, 1)
+    d += timedelta(days=(3 - d.weekday()) % 7 + 7)
+    while not is_trading_day(d):
+        d -= timedelta(days=1)
+    return d
+
+
+def fixed_events(now: datetime) -> list[dict]:
+    """직접 적어 둔 일정. tm: 시각 대신 보여줄 말 (정확한 시각이 공식 일정표에 없는 것)."""
+    out = []
+    for ko, (imp, days) in BLS_2027.items():
+        for x in days.split():
+            m, d = map(int, x.split("/"))
+            out.append({"en": "BLS", "ko": ko, "imp": imp, "at": _kst(2027, m, d, "8:30 AM").isoformat(), "src": "BLS"})
+    for x in BOK_2027.split():
+        m, d = map(int, x.split("/"))
+        out.append({"en": "BOK", "ko": "한국은행 금통위 기준금리 결정", "imp": 3, "tm": "오전",
+                    "at": datetime(2027, m, d, 10, 0, tzinfo=KST).isoformat(), "src": "한국은행"})
+    for k in range(2):
+        y, m = (now.year, now.month + k) if now.month + k <= 12 else (now.year + 1, 1)
+        d, quad = expiry(y, m), m % 3 == 0
+        out.append({"en": "KRX", "ko": "국내 선물·옵션 동시만기" if quad else "국내 옵션 만기", "imp": 2 if quad else 1, "tm": "장중",
+                    "at": datetime(d.year, d.month, d.day, 15, 20, tzinfo=KST).isoformat(), "src": "KRX 규정"})
+    for h in KRX_HOLIDAYS:
+        d = date.fromisoformat(h)
+        out.append({"en": "KRX", "ko": "국내 증시 휴장", "imp": 1, "tm": "종일",
+                    "at": datetime(d.year, d.month, d.day, 15, 30, tzinfo=KST).isoformat(), "src": "KRX"})
+    return out
 
 
 def _name(en: str) -> tuple[str, int]:
@@ -154,9 +198,11 @@ def update_calendar(path: Path, now: datetime, quick: bool) -> tuple[list[dict],
             events = got
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"updated": now.isoformat(), "events": events}, ensure_ascii=False), encoding="utf-8")
-        note = (f"실패: {', '.join(fails)} · " if fails else "") + ("" if os.environ.get("FRED_API_KEY") else "FRED 키 없음(CPI·고용 일정 생략)")
+        note = (f"실패: {', '.join(fails)} · " if fails else "") + ("" if os.environ.get("FRED_API_KEY") else "고용·CPI·PPI는 직접 적은 2027년 일정")
+    if now.year > 2027 or (now.year, now.month) == (2027, 12):
+        note += " · 2028년 일정을 추가할 때가 됨 (calendar_us.py, krx.py)"
     out, seen = [], set()
-    for e in events:
+    for e in events + fixed_events(now):
         at = datetime.fromisoformat(e["at"])
         if not (now - timedelta(hours=2) <= at <= now + timedelta(days=8)):
             continue
@@ -164,6 +210,6 @@ def update_calendar(path: Path, now: datetime, quick: bool) -> tuple[list[dict],
         if not ko or (ko, at.date()) in seen:
             continue
         seen.add((ko, at.date()))
-        out.append({"ko": ko, "en": e["en"], "imp": imp, "at": at, "src": e["src"]})
+        out.append({"ko": ko, "en": e["en"], "imp": imp, "at": at, "src": e["src"], "tm": e.get("tm", "")})
     out.sort(key=lambda e: e["at"])
-    return out, SourceStatus("미국 경제지표 일정 (BEA·Census·Fed·FRED)", bool(out) or quick, len(out), note)
+    return out, SourceStatus("경제 일정 (BEA·Census·Fed·BLS·한국은행)", bool(out) or quick, len(out), note)

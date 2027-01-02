@@ -221,7 +221,7 @@ def _calendar_text(calendar: list[dict] | None, now: datetime) -> str:
         return ""
     wd = "월화수목금토일"
     return "공식 일정(한국 시간):\n" + "\n".join(
-        f"- {e['at'].month}/{e['at'].day}({wd[e['at'].weekday()]}) {e['at']:%H:%M} {e['ko']}" for e in rows) + "\n\n"
+        f"- {e['at'].month}/{e['at'].day}({wd[e['at'].weekday()]}) {e.get('tm') or format(e['at'], '%H:%M')} {e['ko']}" for e in rows) + "\n\n"
 
 
 def _quotes_text(quotes: list[Quote]) -> str:

@@ -463,9 +463,9 @@ def render_calendar(calendar: list, now: datetime) -> str:
         at = e["at"]
         day = "오늘" if at.date() == now.date() else f"{at.month}/{at.day}({wd[at.weekday()]})"
         stars = "●" * e["imp"] + "○" * (3 - e["imp"])
-        items.append(f'<li class="i{e["imp"]}"><span class="cd">{day}</span><span class="ct">{at:%H:%M}</span>'
+        items.append(f'<li class="i{e["imp"]}"><span class="cd">{day}</span><span class="ct">{e.get("tm") or f"{at:%H:%M}"}</span>'
                      f'<b>{escape(e["ko"])}</b><span class="ci" title="시장 영향 {e["imp"]}/3">{stars}</span></li>')
-    return ('<div class="b-sec"><h3>일정 <small>미국 지표·FOMC · 한국 시간 · 미 경제분석국·인구조사국·연준 공식 일정표 · 8일 이내</small></h3>'
+    return ('<div class="b-sec"><h3>일정 <small>한국 시간 · 공식 일정표 · 8일 이내</small></h3>'
             f'<ul class="b-cal">{"".join(items)}</ul></div>')
 
 
