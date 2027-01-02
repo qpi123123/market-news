@@ -2069,6 +2069,12 @@ body[data-scope="mom"] .subs{padding-left:86px}
 @media (min-width:1101px) and (max-width:1700px){ .meta{grid-template-columns:auto auto 34px} }
 /* 지금 핵심 10: 제목을 끝까지 + 요약 한 줄 */
 .why{display:none}
+.p-home{padding:6px 2px 24px}.ph-sec{margin-bottom:22px}
+.ph-sec h3{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.ph-sec .b-three{margin:0}.ph-sec .b-three li{font-size:14.5px;font-weight:500}
+.ph-top{list-style:none;margin:0;padding:0}.ph-top li+li{border-top:1px solid var(--line)}
+.ph-top button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:inherit;font-size:14.5px;line-height:1.5;color:var(--ink);cursor:pointer}
+.ph-top button:hover{text-decoration:underline}.ph-tip{font-size:12px;color:var(--sub)}
 #list .row.core{grid-template-areas:"tm st ti n" "tm st why n" "tm st sk n";grid-template-columns:42px 14px minmax(0,1fr) auto;row-gap:0;align-items:start;contain-intrinsic-size:auto 84px}
 #list .row.core>.tm{grid-area:tm;padding-top:10px}#list .row.core>.st{grid-area:st}
 #list .row.core>.mscore{display:none}
@@ -2395,12 +2401,29 @@ JS = r"""
   }
   const isMobile = () => window.matchMedia('(max-width:760px)').matches;
   function emptyPanel() {
-    const box = el('div', { class: 'p-empty' });
-    const ic = el('div', { class: 'p-empty-ic' });
-    ic.innerHTML = '<svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="34" height="30" rx="6"/><path d="M14 18h20M14 24h20M14 30h12"/></svg>';
-    box.append(ic,
-               el('p', {}, '왼쪽에서 기사를 선택하면 여기에 내용이 표시됨'),
-               el('small', {}, '↑ ↓ 키로 기사 이동 · Esc 선택 해제'));
+    // 빈 칸 대신: 뉴스 탭 → 브리핑 3줄·일정, 브리핑·고객 탭 → 지금 핵심 5건 (같은 내용이 한 화면에 두 번 나오지 않게)
+    const box = el('div', { class: 'p-home' });
+    const sec = (title, node) => { const d = el('div', { class: 'ph-sec' }); d.append(el('h3', {}, title), node); box.append(d); };
+    if (scope === 'brief' || scope === 'pb') {
+      const ul = el('ul', { class: 'ph-top' });
+      [...list.querySelectorAll('.row.rel')].sort((a, b) => b.dataset.score - a.dataset.score).slice(0, 5).forEach(r => {
+        const b = el('button', { type: 'button' }, r.querySelector('.ti').textContent.trim());
+        b.addEventListener('click', () => openPanel(r));
+        const li = el('li'); li.append(b); ul.append(li);
+      });
+      if (ul.children.length) sec('지금 핵심', ul);
+    } else {
+      const three = document.querySelector('#brief .b-three'), cal = document.querySelector('#brief .b-cal');
+      if (three) {
+        const c = three.cloneNode(true); c.querySelectorAll('.ref').forEach(x => x.remove());
+        sec('오늘 시장 3줄', c);
+      }
+      if (cal) {
+        const c = cal.cloneNode(true); [...c.children].slice(5).forEach(x => x.remove());
+        sec('다가오는 일정', c);
+      }
+    }
+    box.append(el('small', { class: 'ph-tip' }, '기사를 누르면 여기에 내용 · ↑ ↓ 이동 · Esc 닫기'));
     pbody.replaceChildren(box);
   }
   function closePanel(fromHistory) {
@@ -2580,6 +2603,7 @@ JS = r"""
       grp.querySelector('.gsub').textContent = cur ? cur.firstChild.textContent.trim() : '';
     });
     closeMenus(); render();
+    if (!selected) emptyPanel();
   }
   $('scope').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

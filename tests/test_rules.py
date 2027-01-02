@@ -690,7 +690,7 @@ class Feature(unittest.TestCase):
     def test_feature(self):
         from process import is_feature
         for t in ("23조원 기술수출 잭팟에도 주가 38% 폭락…K바이오, 올해는 다를까", "AI 반도체 특수 더 간다 [비즈360]",
-                  "본업 망했는데 주가 폭등한 이유", "삼성·SK 물밑 영업전 [CES 2027 프리뷰②]"):
+                  "본업 망했는데 주가 폭등한 이유", "새해 '삼전·닉스'는 과연?··\"AI '묻지마 투자'는 끝\"", "삼성·SK 물밑 영업전 [CES 2027 프리뷰②]"):
             self.assertTrue(is_feature(self.story(t)), t)
         for t in ("美, 중국 겨냥 AI 칩 수출통제법 발효… 트럼프 거부권 기한 만료", "[속보] 안보실 필요 조치 지속", "[단독] 삼성전자, HBM 공급 계약 체결",
                   "테슬라, 휴머노이드 로봇 '옵티머스' 3세대 공개"):
