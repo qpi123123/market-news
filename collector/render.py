@@ -766,7 +766,7 @@ def render_brief_page(brief: dict) -> str:
             f'<body class="brief-page"><main><section class="brief">{body}</section></main></body></html>')
 
 
-def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str) -> str:
+def render_today(brief: dict | None, stories: list[Story], moved: list, calendar: list, now: datetime, full_at: str, hot: list | None = None) -> str:
     """docs/today.html — 탭을 누르지 않아도 글자로 다 읽히는 한 장 (듀엣 같은 도구·인쇄용). 스크립트 없음."""
     core = sorted((s for s in stories if s.stock_related), key=lambda s: -s.score)[:10]
     li = []
@@ -778,6 +778,10 @@ def render_today(brief: dict | None, stories: list[Story], moved: list, calendar
                   + (f'<p>{escape(why)}</p>' if why else "") + "</li>")
     news = f'<div class="b-sec"><h3>지금 핵심 10</h3><ol class="td">{"".join(li)}</ol></div>' if li else ""
     mv = render_movers(moved)
+    themes = "".join(f'<li>{escape(g["theme"])} ({g["day"][5:].replace("-", "/")}) — ' + " / ".join(
+        f'<a href="{escape(safe_url(u))}">{escape(t)}</a>' for t, u in g["links"]) + "</li>" for g in hot or [])
+    if themes:
+        news += f'<div class="b-sec"><h3>오르는 테마 <small>최근 3거래일 급등 기사</small></h3><ul>{themes}</ul></div>'
     tail = news + (f'<div class="b-sec">{mv}</div>' if mv else "") + render_calendar(calendar, now)
     page = render_brief_page(brief or {"date": now.date().isoformat(), "at": "", "sections": []})
     page = page.replace("../", "").replace(" · 지난 브리핑 보관본", "").replace("← 오늘 화면", "← 앱 화면")

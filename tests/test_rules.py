@@ -784,6 +784,8 @@ class Today(unittest.TestCase):
         for w in ("한은, 기준금리 동결", "https://a/1", "국내 1/4 종가 기준", "코스피 상승 마감함."):
             self.assertIn(w, page)
         self.assertNotIn("../", page)
+        hot = [{"theme": "로봇", "names": ["가"], "day": "2027-01-04", "links": [("가 20% 급등", "https://a/2")]}]
+        self.assertIn("가 20% 급등", render_today(brief, [s], [], [], now, now.isoformat(), hot))
         self.assertNotIn("<script", page)
         self.assertIn("한은", render_today(None, [s], [], [], now, ""))
 

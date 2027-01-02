@@ -210,7 +210,7 @@ def main() -> None:
             brief_dates.append(f.stem)
 
     shown_brief = screen(brief, quotes, kr_live(quotes, now))
-    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"]), encoding="utf-8")
+    (ROOT / "docs" / "today.html").write_text(_r.render_today(shown_brief, stories, moved, calendar, now, meta["full_at"], (perf.get("misses") or {}).get("hot")), encoding="utf-8")
     page = render_page(stories, quotes, statuses, len(articles), n_ai, now, config.WINDOW_HOURS, stock_list,
                        theme_log, archive_dates, mode="quick" if quick else "full", summaries=summaries, moves=moves,
                        theme_map=theme_map, disclosures=disclosures, perf=perf,
