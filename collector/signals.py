@@ -15,7 +15,7 @@ from pathlib import Path
 
 import config
 from picks import _candles
-from sources import Quote, SourceStatus
+from sources import Quote, SourceStatus, ecos_candles
 
 # 업종, [(해외 시세 이름, 부호)], 채점용 국내 ETF·지수
 SECTOR_SIGNALS = [
@@ -84,7 +84,7 @@ def update(path: Path, now: datetime, quick: bool) -> tuple[dict, SourceStatus |
     pct: dict[str, dict] = {}
     for s in sorted(need):
         try:
-            c = _candles(s, "1y")
+            c = ecos_candles(s[5:]) if s.startswith("ecos:") else _candles(s, "1y")
             if (now.hour, now.minute) < (16, 0):   # 장중 값으로 채점하지 않음
                 c = [x for x in c if x[0] < now.date()]
             pct[s] = _pct(c)

@@ -414,7 +414,7 @@ class BriefCheck(unittest.TestCase):
             qc.save(p, now, [q], {"005930": {"pct": -2.0}})
             later = now + timedelta(minutes=30)
             self.assertEqual(qc.load(p, later, True, good), ([q], {"005930": {"pct": -2.0}}))
-            for args in ((later, False, good), (later, True, {**good, "pre": True}), (later, True, None), (now + timedelta(hours=2), True, good)):
+            for args in ((later, False, good), (later, True, {**good, "pre": True}), (later, True, None), (now + timedelta(hours=5), True, good)):
                 self.assertIsNone(qc.load(p, *args))
 
     def test_ticker(self):
@@ -657,6 +657,30 @@ class BigEvents(unittest.TestCase):
         self.assertGreater(big.score, rate.score)
         self.assertGreater(rate.score, leak.score)
         self.assertAlmostEqual(rate.score - unsure.score, 6.0)
+
+
+class Relay(unittest.TestCase):
+    """GitHub 예약이 빠져도 장중 갱신이 이어지게 (2027-01-02)."""
+
+    def test_slots(self):
+        from relay import next_slot
+        at = lambda d, h, m: datetime(2027, 1, d, h, m, tzinfo=KST)
+        self.assertEqual(next_slot(at(4, 6, 40)), at(4, 7, 50))
+        self.assertEqual(next_slot(at(4, 8, 3)), at(4, 8, 10))
+        self.assertEqual(next_slot(at(4, 8, 9)), at(4, 8, 20))      # 1분도 안 남았으면 그다음
+        self.assertEqual(next_slot(at(4, 12, 31)), at(4, 12, 50))
+        self.assertIsNone(next_slot(at(4, 15, 50)))
+        self.assertIsNone(next_slot(at(4, 3, 0)))
+        self.assertIsNone(next_slot(at(2, 10, 0)))                  # 토요일
+
+    def test_full_or_quick(self):
+        from relay import full_done
+        at = lambda h, m: datetime(2027, 1, 4, h, m, tzinfo=KST)
+        self.assertTrue(full_done(at(7, 50), at(6, 23)))
+        self.assertFalse(full_done(at(8, 10), at(6, 23)))
+        self.assertTrue(full_done(at(11, 0), at(8, 10)))
+        self.assertFalse(full_done(at(12, 10), at(8, 10)))
+        self.assertFalse(full_done(at(8, 10), None))
 
 
 class BriefTable(unittest.TestCase):

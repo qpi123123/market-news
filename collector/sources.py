@@ -316,19 +316,28 @@ def fetch_naver(since: datetime) -> tuple[list[Article], list[SourceStatus]]:
 # ---------------------------------------------------------------------------
 # 시세
 # ---------------------------------------------------------------------------
+def ecos_raw(code: str, key: str, days: int) -> dict:
+    table, item = code.split("/")
+    end = datetime.now(KST).date()
+    return json.loads(http_get(
+        f"https://ecos.bok.or.kr/api/StatisticSearch/{urllib.parse.quote(key)}/json/kr/1/400/"
+        f"{table}/D/{end - timedelta(days=days):%Y%m%d}/{end:%Y%m%d}/{item}", timeout=20, retries=1))
+
+
+def ecos_candles(code: str) -> list[tuple]:
+    """1년 일별 값을 (날짜, None, 종가)로 — 업종 시그널 채점용."""
+    rows = ecos_raw(code, os.environ.get("ECOS_API_KEY", ""), 366)["StatisticSearch"]["row"]
+    return sorted((datetime.strptime(r["TIME"], "%Y%m%d").date(), None, float(r["DATA_VALUE"])) for r in rows)
+
+
 def fetch_ecos(q: Quote, code: str) -> Quote:
     """한국은행 ECOS 일별 통계 (예: 817Y002/010200000 = 국고채 3년). 최근 두 영업일 값으로 변화폭 계산."""
     key = os.environ.get("ECOS_API_KEY", "")
     if not key:
         q.note = "ECOS_API_KEY 없음"
         return q
-    table, item = code.split("/")
-    end = datetime.now(KST).date()
-    start = end - timedelta(days=14)
-    url = (f"https://ecos.bok.or.kr/api/StatisticSearch/{urllib.parse.quote(key)}/json/kr/1/20/"
-           f"{table}/D/{start:%Y%m%d}/{end:%Y%m%d}/{item}")
     try:
-        data = json.loads(http_get(url, timeout=20, retries=1))
+        data = ecos_raw(code, key, 14)
         rows = data.get("StatisticSearch", {}).get("row", [])
         if not rows:
             msg = data.get("RESULT", {}).get("MESSAGE", "자료 없음")
@@ -337,7 +346,7 @@ def fetch_ecos(q: Quote, code: str) -> Quote:
         rows.sort(key=lambda r: r["TIME"])
         last = float(rows[-1]["DATA_VALUE"])
         q.price = last
-        q.as_of = datetime.strptime(rows[-1]["TIME"], "%Y%m%d").replace(hour=16, tzinfo=KST)
+        q.as_of = datetime.strptime(rows[-1]["TIME"], "%Y%m%d").replace(hour=15, minute=30, tzinfo=KST)
         if len(rows) >= 2:
             prev = float(rows[-2]["DATA_VALUE"])
             q.change = last - prev

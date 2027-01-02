@@ -130,7 +130,8 @@ def fx_line(quotes: list) -> str:
     if not q or abs(q.pct) < 0.2:
         return ""
     up = q.pct > 0
-    return (f"원/달러 {abs(q.pct):.2f}% {'상승, 원화 약세' if up else '하락, 원화 강세'} — 통상 수출주에는 {'유리' if up else '불리'}, "
+    day = f"{q.as_of.month}/{q.as_of.day} 서울 마감 " if q.as_of else ""
+    return (f"원/달러 {day}{abs(q.pct):.2f}% {'상승, 원화 약세' if up else '하락, 원화 강세'} — 통상 수출주에는 {'유리' if up else '불리'}, "
             f"수입·항공에는 {'부담' if up else '유리'}.")
 
 

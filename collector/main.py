@@ -126,7 +126,7 @@ def main() -> None:
     tuned = tune(data / "picks")   # 복기 기록이 20거래일 쌓이면 촉매별 점수를 성과에 맞춰 조정
     score_momentum(stories, prev_log, stock_markets, now, disclosures, tuned["weights"])
     if kept:
-        moves, move_status = kept[1], SourceStatus("시세 (Yahoo, 지연)", True, len(kept[1]), "직전 값 사용 — 2시간에 한 번 이하로 받음")
+        moves, move_status = kept[1], SourceStatus("시세 (Yahoo, 지연)", True, len(kept[1]), "직전 값 사용 — 전체 수집 때만 새로 받음")
     else:
         moves, move_status = stock_moves(stories, stock_markets, disclosures, pb.holding_codes(ROOT / "collector" / "clients.json"))
         quotecache.save(quote_path, now, quotes, moves)
